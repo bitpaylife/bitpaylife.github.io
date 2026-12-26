@@ -470,7 +470,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--dim);fon
 #bottomNav{display:none}
 @media(max-width:860px){
   body{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  #bottomNav{display:grid;grid-template-columns:repeat(8,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;
+  #bottomNav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;
     background:rgba(2,12,24,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line2);
     padding:8px 4px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   #bottomNav a{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);text-decoration:none;
@@ -1482,6 +1482,17 @@ html[data-theme="light"] .menu-btn{background:linear-gradient(135deg,#0284c7,#38
 .superapp-line{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
 .superapp-line .stat{border:1px solid var(--line2);border-radius:12px;padding:8px 13px;background:var(--panel);font-size:.82rem;color:var(--muted);font-weight:600}
 .superapp-line .stat b{color:var(--ink);font-family:"Chakra Petch"}
+/* pages moved off the bottom bar live here, first thing in MENU */
+.menu-quick-label{font-family:"Chakra Petch";font-size:.7rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--dim);margin:4px 4px 10px}
+.menu-quick{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}
+.menu-quick a{display:flex;align-items:center;gap:11px;padding:13px 14px;border:1px solid var(--line);border-radius:15px;background:var(--panel);color:var(--ink);text-decoration:none;min-height:64px}
+.menu-quick a:hover{border-color:var(--cyan)}
+.menu-quick a.active{border-color:var(--cyan);background:var(--panel2)}
+.menu-quick .dic{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(56,214,255,.1);border:1px solid var(--line2);color:var(--cyan2)}
+.menu-quick .dic svg{width:20px;height:20px}
+.menu-quick b{font-family:"Chakra Petch";display:block;line-height:1.2}
+.menu-quick span{color:var(--muted);font-size:.8rem;display:block;line-height:1.3}
+@media(max-width:380px){.menu-quick{grid-template-columns:1fr}}
 
 /* ===== shopping mall ===== */
 .mall-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
@@ -1604,8 +1615,9 @@ html[data-theme="light"] .s2-alert small{color:var(--muted)}
 html[data-theme="light"] .s2-ai-msg.bot{background:#fff;color:var(--ink)}
 
 /* ===== BPL-01 Super AI Builder Core ===== */
-#bottomNav{grid-template-columns:repeat(9,1fr)}
-#bottomNav a{font-size:.58rem;white-space:nowrap}
+#bottomNav{grid-template-columns:repeat(5,1fr)}
+#bottomNav a{font-size:.74rem;white-space:nowrap}
+#bottomNav a svg{width:23px;height:23px}
 @media(max-width:1500px){.nav{gap:12px}.nav-links a{padding:10px 6px;font-size:.86rem}.theme-toggle button{padding:6px 8px;font-size:.78rem}.brand{font-size:.92rem}.brand small{letter-spacing:.14em}}
 @media(max-width:1600px){.nav-cta{display:none}}
 .sai-core{display:grid;grid-template-columns:1.25fr .75fr;gap:0;margin-top:36px;border:1px solid var(--line2);border-radius:24px;overflow:hidden;background:var(--panel)}
@@ -1819,6 +1831,13 @@ a.s2-dash-btn{text-decoration:none}
       <span class="stat"><b>BPL-01</b> <span id="menuAiState">AI online</span></span>
       <span class="stat" id="menuEdition">Edition: detecting…</span>
     </div>
+    <p class="menu-quick-label">More pages</p>
+    <nav class="menu-quick" aria-label="More pages">
+      <a href="#/map" data-nav="map" data-close-menu><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg></span><span><b>Live Map</b><span>Streets, GPS, routes</span></span></a>
+      <a href="#/whitepapers" data-nav="whitepapers" data-close-menu><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8L19 7.5v14H6z"/><path d="M14 2.5v5h5"/><path d="M9 12h6M9 16h6"/></svg></span><span><b>Papers</b><span>Whitepapers &amp; blueprint</span></span></a>
+      <a href="#/join" data-nav="join" data-close-menu><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="M5 13l7-7 7 7"/><path d="M5 21h14"/></svg></span><span><b>Join</b><span>Join Vision 2030</span></span></a>
+      <a href="#/vision" data-nav="vision" data-close-menu><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19"/></svg></span><span><b>AI Vision</b><span>Face mesh scanner</span></span></a>
+    </nav>
     <input class="drawer-search" id="menuSearch" type="search" placeholder="Search every system — news, bot, mall, district…" aria-label="Search all BitPayLife systems">
     <div class="menu-crumbs" id="menuCrumbs" aria-label="Menu path"></div>
     <div id="menuTree" aria-live="polite"></div>
@@ -3436,11 +3455,7 @@ a.s2-dash-btn{text-decoration:none}
   <a href="#/news" data-nav="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="15" height="15" rx="2"/><path d="M18 9h2a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg>News</a>
   <a href="#/social" data-nav="social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c1.2-3.2 3.6-4.8 6.5-4.8s5.3 1.6 6.5 4.8"/><circle cx="17.5" cy="9.5" r="2.8"/><path d="M16.5 15.4c2.3.2 4 1.7 5 4.1"/></svg>Social</a>
   <a href="#/market" data-nav="market"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/></svg>Market</a>
-  <a href="#/map" data-nav="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg>Map</a>
-  <a href="#/vision" data-nav="vision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19"/></svg>Vision</a>
   <a href="#/superai" data-nav="superai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1.4"/><circle cx="15" cy="14" r="1.4"/><path d="M9.5 17.5h5"/></svg>Super AI</a>
-  <a href="#/whitepapers" data-nav="whitepapers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8L19 7.5v14H6z"/><path d="M14 2.5v5h5"/><path d="M9 12h6M9 16h6"/></svg>Papers</a>
-  <a href="#/join" data-nav="join"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="M5 13l7-7 7 7"/><path d="M5 21h14"/></svg>Join</a>
 </nav>
 
 <script>
@@ -9944,6 +9959,9 @@ a.s2-dash-btn{text-decoration:none}
     },120000);
     /* wiring */
     $("menuBtn").addEventListener("click",openMenu);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-close-menu]"),function(a){
+      a.addEventListener("click",closeMenu);
+    });
     $("drawerClose").addEventListener("click",closeMenu);
     $("drawerOverlay").addEventListener("click",closeMenu);
     document.addEventListener("keydown",function(e){
