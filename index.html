@@ -2031,6 +2031,9 @@ html[data-theme="light"] .menu-btn{background:linear-gradient(135deg,#0284c7,#38
 .paper-more{margin-top:14px}
 .paper-status{color:var(--muted);font-size:.9rem;margin:10px 0 0}
 .paper-status b{color:var(--green)}
+.paper-sources{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 0}
+.paper-sources span{border:1px solid var(--line2);border-radius:999px;padding:5px 11px;font-size:.8rem;font-weight:750;color:var(--muted);background:var(--bg2)}
+.paper-sources span b{color:var(--cyan)}
 /* ===== social dashboard upgrade ===== */
 .s2-dash{margin:0 0 14px;padding:16px}
 .s2-dash h3{margin:0 0 3px;font-family:"Chakra Petch";font-size:1.12rem;color:#fff}
@@ -4274,7 +4277,7 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
         <div class="news-empty">Fetching the latest stories from BBC World, GDELT, Cointelegraph, Spaceflight News and Hacker News…</div>
       </div>
 
-      <p class="note"><strong>About this feed:</strong> headlines come directly from BBC World, GDELT, Cointelegraph / CoinDesk, Spaceflight News and Hacker News — the publisher named on each card and refresh automatically every 60 seconds while this page is open. BitPayLife does not write or edit these stories — tap “Read at source” for the full article from the original publisher.</p>
+      <p class="note"><strong>About this feed:</strong> headlines come directly from BBC World, GDELT, Cointelegraph / CoinDesk, Spaceflight News and Hacker News, and district editions auto-press local media — Amar Ujala, Dainik Jagran, Hindustan, ABP News, Aaj Tak, Dainik Bhaskar, Hindustan Times, Times of India, The Indian Express, NDTV, The Hindu, India Today and BBC — the publisher named on each card and refresh automatically every 60 seconds while this page is open. BitPayLife does not write or edit these stories — tap “Read at source” for the full article from the original publisher.</p>
     </div>
   </section>
 
@@ -4688,7 +4691,7 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
         </details>
         <details>
           <summary>Where does the news come from? Can I trust it?</summary>
-          <p>Headlines come live from real publishers — BBC World, GDELT, Cointelegraph / CoinDesk, Spaceflight News, Hacker News and regional papers for district editions. Every story names its publisher and links to the original; read the full story there before sharing. If a wire is busy, the last good headlines stay on screen and refresh automatically.</p>
+          <p>Headlines come live from real publishers — BBC World, GDELT, Cointelegraph / CoinDesk, Spaceflight News, Hacker News and, for India district editions, local media auto-pressed by BPL-01: Amar Ujala district/state feeds, ABP News, Aaj Tak, Dainik Bhaskar, BBC Hindi, Hindustan Times, Times of India, The Indian Express, NDTV, The Hindu, India Today, BBC India, plus Dainik Jagran and Hindustan through Google News. If a district wire is thin, the edition falls back to state and then India news so it is never empty. Every story names its publisher and links to the original; read the full story there before sharing. If a wire is busy, the last good headlines stay on screen and refresh automatically.</p>
         </details>
         <details>
           <summary>Can I buy things in the Mall? Who do I pay?</summary>
@@ -7864,7 +7867,7 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
   var rssMem={},rssFlight={},rssQueue=Promise.resolve(),rssLastAt=0;
   function rssSpace(){
     rssQueue=rssQueue.then(function(){
-      var wait=Math.max(0,650-(Date.now()-rssLastAt));
+      var wait=Math.max(0,450-(Date.now()-rssLastAt));
       return new Promise(function(r){setTimeout(r,wait)}).then(function(){rssLastAt=Date.now()});
     });
     return rssQueue;
@@ -7920,7 +7923,7 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
       var keys=[];
       for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
         if(k&&k.indexOf("bpl_rss_")===0)keys.push(k)}
-      if(keys.length>14)keys.slice(0,keys.length-14).forEach(function(k){localStorage.removeItem(k)});
+      if(keys.length>40)keys.slice(0,keys.length-40).forEach(function(k){localStorage.removeItem(k)});
     }catch(e){}
   }
   function rssCacheLoad(feed){
@@ -7935,7 +7938,7 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
     if(/amarujala\.com|rss\.dw\.com/.test(feed))
       routes.push(function(){return fetchText(feed,12000).then(function(t){return parseRssXml(t,source)})});
     routes.push(function(){return rssSpace().then(function(){
-      return fetchText("https://corsproxy.link/?url="+enc,9000);
+      return fetchText("https://corsproxy.link/?url="+enc,14000);
     }).then(function(t){return parseRssXml(t,source)})});
     routes.push(function(){return rssSpace().then(function(){
       return fetchJson("https://api.rss2json.com/v1/api.json?rss_url="+enc,9000);
@@ -7956,8 +7959,6 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
     routes.push(function(){return fetchText("https://api.allorigins.win/raw?url="+enc,9000)
       .then(function(t){return parseRssXml(t,source)})});
     routes.push(function(){return fetchText("https://api.codetabs.com/v1/proxy?quest="+enc,9000)
-      .then(function(t){return parseRssXml(t,source)})});
-    routes.push(function(){return fetchText("https://corsproxy.io/?url="+enc,9000)
       .then(function(t){return parseRssXml(t,source)})});
     routes.push(function(){return fetchText(feed,9000)
       .then(function(t){return parseRssXml(t,source)})});
@@ -7994,7 +7995,7 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
                 else reject(new Error("all news routes busy"));
               }
             });
-          },i*2200);
+          },i*1400);
         });
       });
     }
@@ -12848,6 +12849,200 @@ window.BPLLoadMaps=function(cb,onErr){
       }).filter(function(a){return a.title&&a.url&&a.image});
     }).catch(function(){return []});
   }
+
+  /* ===== Local news media pool (India): real publisher RSS, auto-pressed =====
+     District/state papers first (Amar Ujala district+state feeds are direct
+     CORS-open), then ABP / Aaj Tak / Dainik Bhaskar / BBC Hindi, English
+     papers (Hindustan Times, Times of India, Indian Express, NDTV, The
+     Hindu, India Today, BBC India) and Google News place + site: queries
+     for Dainik Jagran / Hindustan, whose own RSS is not public. Every story
+     keeps its publisher name, summary and original link. If the district
+     wire is thin the edition falls back state -> India, never empty. */
+  var HINDI_PLACE={"Uttar Pradesh":"उत्तर प्रदेश","Lucknow":"लखनऊ","Kushinagar":"कुशीनगर",
+    "Gorakhpur":"गोरखपुर","Varanasi":"वाराणसी","Kanpur Nagar":"कानपुर","Prayagraj":"प्रयागराज",
+    "Agra":"आगरा","Meerut":"मेरठ","Ghaziabad":"गाजियाबाद","Noida":"नोएडा","Ayodhya":"अयोध्या",
+    "Mathura":"मथुरा","Bareilly":"बरेली","Aligarh":"अलीगढ़","Moradabad":"मुरादाबाद",
+    "Jhansi":"झांसी","Deoria":"देवरिया","Basti":"बस्ती","Gonda":"गोंडा","Bahraich":"बहराइच",
+    "Azamgarh":"आजमगढ़","Jaunpur":"जौनपुर","Sultanpur":"सुल्तानपुर","Raebareli":"रायबरेली",
+    "Hardoi":"हरदोई","Sitapur":"सीतापुर","Ballia":"बलिया","Ghazipur":"गाजीपुर","Bihar":"बिहार",
+    "Patna":"पटना","Delhi":"दिल्ली","Uttarakhand":"उत्तराखंड","Dehradun":"देहरादून",
+    "Madhya Pradesh":"मध्य प्रदेश","Rajasthan":"राजस्थान","Jaipur":"जयपुर","Haryana":"हरियाणा",
+    "Punjab":"पंजाब","Jharkhand":"झारखंड","Ranchi":"रांची","Maharashtra":"महाराष्ट्र",
+    "Mumbai":"मुंबई","India":"भारत"};
+  var AMAR_ALIAS={"kanpur-nagar":"kanpur","prayagraj":"allahabad","gautam-buddh-nagar":"noida",
+    "jammu-kashmir":"jammu","sonbhadra":"mirzapur"};
+  var ABP_STATE={"Uttar Pradesh":"up-uk","Maharashtra":"maharashtra","Delhi":"delhi-ncr",
+    "Rajasthan":"rajasthan","Haryana":"haryana","Punjab":"punjab","Gujarat":"gujarat",
+    "Himachal Pradesh":"himachal-pradesh"};
+  var IE_CITY={"Lucknow":"lucknow","Mumbai":"mumbai","Pune":"pune","Delhi":"delhi",
+    "New Delhi":"delhi","Kolkata":"kolkata","Chennai":"chennai","Hyderabad":"hyderabad",
+    "Ahmedabad":"ahmedabad","Jaipur":"jaipur","Patna":"patna","Bhopal":"bhopal"};
+  function slugifyPlace(x){
+    var slug=String(x||"").toLowerCase().replace(/&/g,"and")
+      .replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+    return AMAR_ALIAS[slug]||slug;
+  }
+  function indiaFeeds(){
+    var place=state.district||state.custom||state.st||"India";
+    var qPlace=place+(state.st&&state.st!==place?" "+state.st:"")+" India";
+    var amarD=state.district?"https://www.amarujala.com/rss/"+slugifyPlace(state.district)+".xml":"";
+    var amarS=state.st?"https://www.amarujala.com/rss/"+slugifyPlace(state.st)+".xml"
+      :"https://www.amarujala.com/rss/uttar-pradesh.xml";
+    var abp=ABP_STATE[state.st]?"https://www.abplive.com/states/"+ABP_STATE[state.st]+"/feed":"";
+    var ieCity=IE_CITY[state.district]?"https://indianexpress.com/section/cities/"+
+      IE_CITY[state.district]+"/feed/":"";
+    var google={url:googleNewsUrl(),source:"",scope:"place"};
+    var jagran={url:googleUrlFor("site:jagran.com "+qPlace+" when:7d","IN"),source:"",scope:"place"};
+    var hindustan={url:googleUrlFor("site:livehindustan.com "+qPlace+" when:7d","IN"),source:"",scope:"place"};
+    var en=[
+      google,
+      {url:"https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml",source:"Hindustan Times",scope:"india"},
+      {url:"https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms",source:"Times of India",scope:"india"},
+      ieCity?{url:ieCity,source:"The Indian Express",scope:"city"}
+            :{url:"https://indianexpress.com/section/india/feed/",source:"The Indian Express",scope:"india"},
+      {url:"https://feeds.feedburner.com/ndtvnews-india-news",source:"NDTV",scope:"india"},
+      {url:"https://www.thehindu.com/news/national/feeder/default.rss",source:"The Hindu",scope:"india"},
+      {url:"https://feeds.bbci.co.uk/news/world/asia/india/rss.xml",source:"BBC News",scope:"india"},
+      {url:"https://www.indiatoday.in/rss/1206578",source:"India Today",scope:"india"}
+    ];
+    var hi=[];
+    if(amarD)hi.push({url:amarD,source:"Amar Ujala",scope:"district"});
+    if(amarS&&amarS!==amarD)hi.push({url:amarS,source:"Amar Ujala",scope:"state"});
+    if(abp)hi.push({url:abp,source:"ABP News",scope:"state"});
+    hi.push(
+      {url:"https://www.aajtak.in/rssfeeds/?id=home",source:"Aaj Tak",scope:"india"},
+      {url:"https://www.bhaskar.com/rss-v1--category-1061.xml",source:"Dainik Bhaskar",scope:"india"},
+      {url:"https://feeds.bbci.co.uk/hindi/rss.xml",source:"BBC News Hindi",scope:"india"},
+      google,jagran,hindustan);
+    var feeds=(state.lang==="hi")?hi.concat(en.slice(1,4)):en.concat(hi.slice(0,4)).concat([jagran]);
+    var seen={},out=[];
+    feeds.forEach(function(f){if(f&&f.url&&!seen[f.url]){seen[f.url]=1;out.push(f)}});
+    return out.slice(0,13);
+  }
+  function mergeIndia(parts){
+    var terms=[state.district,state.custom,state.st].filter(Boolean);
+    var hindiTerms=terms.map(function(t){return HINDI_PLACE[t]}).filter(Boolean);
+    var slugs=terms.map(slugifyPlace).filter(Boolean);
+    var seen={},scored=[];
+    parts.forEach(function(part){
+      (part.items||[]).forEach(function(raw){
+        if(!raw||!raw.title||!raw.url)return;
+        var a={};for(var k in raw)a[k]=raw[k];
+        var key=a.url+"|"+a.title.toLowerCase().slice(0,60);
+        if(seen[key])return;seen[key]=1;
+        var hay=(a.title+" "+(a.summary||"")).toLowerCase();
+        var placeHit=terms.some(function(t){return hay.indexOf(t.toLowerCase())>=0})||
+          hindiTerms.some(function(t){return (a.title+" "+(a.summary||"")).indexOf(t)>=0})||
+          slugs.some(function(sg){return a.url.toLowerCase().indexOf(sg)>=0});
+        var scope=part.feed.scope;
+        var score=scope==="district"?60:scope==="city"?55:scope==="state"?50:
+          scope==="place"?45:(placeHit?50:15);
+        var isHindi=/[\u0900-\u097F]/.test(a.title);
+        if(state.lang==="hi")score+=isHindi?15:0;
+        else if(state.lang==="en")score+=isHindi?0:15;
+        if(a.image)score+=3;
+        var ageH=Math.max(0,(Date.now()-(a.ts||Date.now()))/3600000);
+        score+=Math.max(0,10-ageH/6);
+        if(ageH>24*7)score-=25;
+        a.scopeLabel=scope==="district"||scope==="city"?(state.district||state.st||"Local"):
+          scope==="state"||scope==="place"?(state.st||state.district||"India"):
+          (placeHit?(state.st||state.district||"India"):"India");
+        if(!a.summary)a.summary=a.scopeLabel+" news via "+a.source+
+          ". Summary unavailable in the feed — read the full story at the publisher.";
+        a.localScore=score;
+        scored.push(a);
+      });
+    });
+    scored.sort(function(x,y){return (y.localScore-x.localScore)||(y.ts-x.ts)});
+    var perSource={},out=[];
+    scored.forEach(function(a){
+      var src=a.source||"News wire";
+      perSource[src]=(perSource[src]||0)+1;
+      if(perSource[src]<=10&&out.length<140)out.push(a);
+    });
+    return out;
+  }
+  function indiaCachedPool(){
+    if(!window.BPLRssCache)return [];
+    var parts=[];
+    indiaFeeds().forEach(function(feed){
+      var hit=window.BPLRssCache(feed.url);
+      if(hit&&hit.items&&hit.items.length)parts.push({feed:feed,items:hit.items});
+    });
+    return mergeIndia(parts);
+  }
+  function fetchIndiaLocal(onPartial){
+    var feeds=indiaFeeds(),parts=[],idx=0,partials=0;
+    function worker(){
+      if(idx>=feeds.length)return Promise.resolve();
+      var feed=feeds[idx++];
+      return window.BPLFetchRss(feed.url,feed.source).then(function(items){
+        parts.push({feed:feed,items:items});
+        if(onPartial&&parts.length>=2){
+          var merged=mergeIndia(parts);
+          if(merged.length>=8&&(partials===0||parts.length%3===0)){
+            partials++;onPartial(merged);
+          }
+        }
+      }).catch(function(){}).then(worker);
+    }
+    return Promise.all([worker(),worker(),worker()]).then(function(){
+      var merged=mergeIndia(parts);
+      if(!merged.length)merged=indiaCachedPool();
+      if(!merged.length)throw new Error("local media wire busy");
+      state.pool=merged;state.poolTs=Date.now();
+      state.poolFor=[state.country,state.st,state.district,state.custom,state.lang].join("|");
+      var srcSeen={},sources=[];
+      merged.forEach(function(a){
+        if(a.source&&!srcSeen[a.source]){srcSeen[a.source]=1;sources.push(a.source)}
+      });
+      state.poolSources=sources;
+      return merged;
+    });
+  }
+  /* BPL-01 bot auto-press: verified local stories go straight into the
+     News Room publish grid, publisher + original link kept on every card. */
+  function pressLocalToRoom(list,place){
+    try{
+      if(typeof pub==="undefined"||typeof verifyBatch!=="function")return 0;
+      var checked=verifyBatch((list||[]).slice(0,40));
+      var fresh=checked.ok.filter(function(a){return !pub.seen[a.url]}).slice(0,5);
+      fresh.forEach(function(a){
+        var copy={};for(var k in a)copy[k]=a[k];
+        pub.seen[a.url]=1;copy.place=place;copy.placeCode=state.country;
+        copy.publishedAt=Date.now();pub.items.unshift(copy);
+      });
+      pub.items=pub.items.slice(0,48);
+      if(fresh.length){
+        state.ai.published+=fresh.length;aiStats();
+        aiLog("publish","🗞 BPL-01 auto-pressed "+fresh.length+" verified "+place+
+          " stories from local media into the News Room — "+
+          fresh.map(function(a){return a.source}).filter(function(v,i,arr){
+            return arr.indexOf(v)===i}).join(", ")+".");
+        if(typeof renderPublish==="function")renderPublish();
+      }
+      return fresh.length;
+    }catch(e){return 0}
+  }
+  var CAT_KEYWORDS={
+    sports:/cricket|football|match|wicket|olympic|\bipl\b|क्रिकेट|खेल|मैच|फुटबॉल/i,
+    politics:/election|minister|government|assembly|parliament|\bbjp\b|congress|samajwadi|yogi|modi|akhilesh|चुनाव|मंत्री|सरकार|नेता|विधानसभा|संसद|राजनीति/i,
+    crime:/police|arrested|murder|crime|theft|robbery|\bfir\b|पुलिस|गिरफ्तार|हत्या|अपराध|चोरी|लूट|आरोपी/i,
+    business:/market|jobs|business|economy|shares|stock|व्यापार|बाजार|नौकरी|रोजगार|शेयर|आर्थिक/i,
+    entertainment:/film|movie|bollywood|actor|festival|song|फिल्म|गाना|मेला|त्योहार|अभिनेता/i,
+    education:/school|exam|student|university|board result|शिक्षा|स्कूल|परीक्षा|छात्र|विश्वविद्यालय/i,
+    health:/hospital|health|disease|doctor|treatment|अस्पताल|स्वास्थ्य|बीमारी|इलाज|डॉक्टर/i,
+    weather:/weather|rain|farmer|crop|heatwave|flood|मौसम|बारिश|किसान|फसल|तापमान|बाढ़/i,
+    local:/village|town|panchayat|development|nagar|गांव|कस्बा|तहसील|ब्लॉक|विकास|पंचायत|नगर/i
+  };
+  function classifyPool(cat,pool){
+    if(!cat||cat.id==="top")return (pool||[]).slice();
+    var re=CAT_KEYWORDS[cat.id];
+    if(!re)return [];
+    return (pool||[]).filter(function(a){
+      return re.test(a.title+" "+(a.summary||""));
+    });
+  }
   var regionRetryTimer=null,regionSeq=0;
   function fetchRegion(silent){
     var key=[state.country,state.st,state.district,state.custom,state.lang].join("|");
@@ -12861,7 +13056,15 @@ window.BPLLoadMaps=function(cb,onErr){
     var status=$("deskStatus"),url=googleNewsUrl();
     /* instant paint from last-good cache — page is never blank */
     var cached=window.BPLRssCache?window.BPLRssCache(url):null;
-    if(cached&&cached.items.length&&!state.articles.length){
+    var cachedPool=(state.country==="IN")?indiaCachedPool():[];
+    if(cachedPool.length>=5&&!state.articles.length){
+      state.pool=cachedPool;state.poolTs=Date.now()-120000;
+      state.poolFor=key;
+      state.articles=cachedPool.slice(0,60);
+      renderDesk(state.articles,0);
+      if(status)status.textContent="Showing saved "+placeLabel()+
+        " local-media headlines — BPL-01 is pressing fresh news now…";
+    }else if(cached&&cached.items.length&&!state.articles.length){
       state.articles=cached.items.slice(0,25);
       renderDesk(state.articles,0);
       if(status)status.textContent="Showing last saved "+placeLabel()+" headlines — fresh news is loading now…";
@@ -12869,37 +13072,45 @@ window.BPLLoadMaps=function(cb,onErr){
       status.textContent="BPL-01 is collecting "+placeLabel()+" news in "+LANGS[state.lang]+"…";
     }
     var place=placeLabel();
-    var mainFetch=window.BPLFetchRss(url,"");
+    var mainFetch;
+    if(state.country==="IN"){
+      /* Local media pool: district -> state -> India, progressive paint */
+      mainFetch=fetchIndiaLocal(function(partial){
+        if(mySeq!==regionSeq||!partial.length)return;
+        state.pool=partial;state.poolFor=key;
+        state.articles=partial.slice(0,60);
+        renderDesk(state.articles,0);
+        loadPaper(state.articles,false);
+        if(status)status.textContent="🗞 BPL-01 auto-pressing "+place+
+          " local media — "+partial.length+" stories in so far, more papers joining…";
+      });
+    }else{
+      mainFetch=window.BPLFetchRss(url,"").catch(function(){
+        var reg=regionByCode(state.country);
+        return window.BPLFetchRss(googleUrlFor(state.country==="WORLD"?"":reg.name,state.country),"");
+      }).catch(function(){
+        return window.BPLFetchRss("https://feeds.bbci.co.uk/news/world/rss.xml","BBC World");
+      });
+    }
     loadPaper(state.articles,false);
     mainFetch.then(function(list){
-      /* Hindi India editions also merge Amar Ujala (direct publisher feed,
-         real photos) stories that mention this place. */
-      if(state.lang!=="hi"||state.country!=="IN")return list;
-      return window.BPLFetchRss("https://www.amarujala.com/rss/uttar-pradesh.xml","Amar Ujala")
-        .then(function(amar){
-          var words=[state.district,state.st].filter(Boolean).map(function(w){return w.toLowerCase()});
-          var mine=amar.filter(function(a){
-            var t=a.title.toLowerCase();
-            return words.some(function(w){return t.indexOf(w)>=0});
-          }).slice(0,6);
-          var seen={},merged=[];
-          mine.concat(list).forEach(function(a){
-            var k=a.title.toLowerCase().slice(0,60);
-            if(!seen[k]){seen[k]=1;merged.push(a)}
-          });
-          return merged;
-        }).catch(function(){return list});
-    }).then(function(list){
       if(mySeq!==regionSeq){cache[key]={ts:Date.now(),articles:list.slice(0,60)};return}
       state.loading=false;
+      if(state.country==="IN"&&list.length>60)state.pool=list;
       list=list.slice(0,60);
       var prev=seenUrls[key]||{},fresh=0;
       list.forEach(function(a){a.isNew=!!Object.keys(prev).length&&!prev[a.url];if(a.isNew)fresh++});
       var nowSeen={};list.forEach(function(a){nowSeen[a.url]=1});seenUrls[key]=nowSeen;
       cache[key]={ts:Date.now(),articles:list};
       state.articles=list;
+      if(state.country!=="IN"){state.pool=list;state.poolTs=Date.now();state.poolFor=key}
       state.ai.scanned+=list.length;state.ai.published+=1+(fresh?fresh:0);state.ai.editions+=1;aiStats();
-      aiLog("scan","Scanned "+list.length+" "+place+" stories from the live wire ("+LANGS[state.lang]+" edition).");
+      var srcNames=[];list.forEach(function(a){
+        if(a.source&&srcNames.indexOf(a.source)<0)srcNames.push(a.source)});
+      aiLog("scan","Scanned "+list.length+" "+place+" stories from "+
+        srcNames.slice(0,8).join(", ")+(srcNames.length>8?" +"+(srcNames.length-8)+" more papers":"")+
+        " ("+LANGS[state.lang]+" edition).");
+      pressLocalToRoom(list,place);
       if(list[0])aiLog("publish","Published lead story to the flash screen: “"+list[0].title.slice(0,80)+"” — "+list[0].source+".");
       if(fresh)aiLog("publish","⚡ "+fresh+" brand-new "+(fresh===1?"story":"stories")+" just landed — added to the edition automatically.");
       renderDesk(list,fresh);
@@ -12977,7 +13188,7 @@ window.BPLLoadMaps=function(cb,onErr){
   function metaRow(a,lead){
     var meta=el("div","news-meta");
     meta.appendChild(el("span","src-badge",(a.source||"B").charAt(0).toUpperCase()));
-    meta.appendChild(el("span","news-cat World",lead?t("leadStory"):placeLabel().split(" › ").pop()));
+    meta.appendChild(el("span","news-cat World",lead?t("leadStory"):(a.scopeLabel||placeLabel().split(" › ").pop())));
     if(a.isNew)meta.appendChild(el("span","new-badge","⚡ NEW"));
     meta.appendChild(el("span",null,a.source+" · "+ago(a.ts)+" · "+
       new Date(a.ts).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})));
@@ -13143,6 +13354,10 @@ window.BPLLoadMaps=function(cb,onErr){
     return base+"?hl="+hl+"&gl="+gl+"&ceid="+encodeURIComponent(gl+":"+hl);
   }
   function fetchHeadlinesFor(query,code,force){
+    if(code==="IN"&&!force&&state.pool&&state.pool.length&&
+       Date.now()-(state.poolTs||0)<300000){
+      return Promise.resolve(state.pool.slice(0,12));
+    }
     var key=[query,code,state.lang].join("|"),hit=levelCache[key];
     if(!force&&hit&&Date.now()-hit.ts<300000)return Promise.resolve(hit.articles);
     return window.BPLFetchRss(googleUrlFor(query,code),"",{force:!!force})
@@ -14183,7 +14398,7 @@ window.BPLLoadMaps=function(cb,onErr){
     {id:"weather",hi:"मौसम व किसान",en:"Weather & Farmers",ur:"موسم",ar:"طقس",bn:"আবহাওয়া",termHi:"मौसम बारिश किसान फसल",termEn:"weather rain farmers crop"},
     {id:"local",hi:"कस्बा व गांव",en:"Towns & Villages",ur:"قصبہ",ar:"البلدات",bn:"শহর ও গ্রাম",termHi:"कस्बा तहसील ब्लॉक गांव विकास",termEn:"town village development"}
   ];
-  var paperCache={},paperToken=0,paperKey="",paperCounts={};
+  var paperCache={},paperToken=0,paperKey="",paperCounts={},paperExtras={};
   function paperPlace(){
     if(state.custom)return state.custom;
     return state.district||state.st||regionByCode(state.country).name;
@@ -14221,7 +14436,7 @@ window.BPLLoadMaps=function(cb,onErr){
     }
     var meta=el("div","news-meta");
     meta.appendChild(el("span","src-badge",(a.source||"B").charAt(0).toUpperCase()));
-    meta.appendChild(el("span","news-cat World",catLabel(cat)));
+    meta.appendChild(el("span","news-cat World",catLabel(cat)+(a.scopeLabel?" · "+a.scopeLabel:"")));
     if(a.isNew)meta.appendChild(el("span","new-badge","⚡ NEW"));
     meta.appendChild(el("span",null,a.source+" · "+ago(a.ts)));
     art.appendChild(meta);
@@ -14235,7 +14450,7 @@ window.BPLLoadMaps=function(cb,onErr){
     var box=$(secId);if(!box)return;
     box.textContent="";
     var seen={},uniq=[];
-    (list||[]).slice().sort(function(x,y){return y.ts-x.ts}).forEach(function(a){
+    (list||[]).slice().sort(function(x,y){return ((y.localScore||0)-(x.localScore||0))||(y.ts-x.ts)}).forEach(function(a){
       var k=a.title.toLowerCase().slice(0,60);
       if(!seen[k]){seen[k]=1;uniq.push(a)}
     });
@@ -14281,24 +14496,68 @@ window.BPLLoadMaps=function(cb,onErr){
       box.appendChild(el("span","","Weather for "+place+" is in the Weather & Farmers section below."));
     });
   }
+
+  function currentPool(topList){
+    var expect=[state.country,state.st,state.district,state.custom,state.lang].join("|");
+    if(state.pool&&state.pool.length&&state.poolFor===expect)return state.pool;
+    return (topList&&topList.length)?topList:(state.articles||[]);
+  }
+  function paperSourceNames(pool){
+    var seen={},names=[];
+    (pool||[]).forEach(function(a){
+      if(a.source&&!seen[a.source]){seen[a.source]=1;names.push(a.source)}
+    });
+    return names;
+  }
+  function fillPaperFromPool(place,topList){
+    var pool=currentPool(topList);
+    if(!pool.length)return 0;
+    PAPER_CATS.forEach(function(cat){
+      var list=(cat.id==="top")?pool.slice(0,60)
+        :classifyPool(cat,pool).concat(paperExtras[cat.id]||[]);
+      if(list.length)fillPaperSection("paperSec-"+cat.id,cat,list);
+    });
+    var track=$("paperFlashTrack");
+    if(track){
+      track.textContent="";
+      for(var r=0;r<2;r++)pool.slice(0,8).forEach(function(a){
+        track.appendChild(el("span",null,"⚡ "+a.title));
+      });
+    }
+    var strip=$("paperSources");
+    if(strip){
+      strip.textContent="";
+      var counts={};
+      pool.forEach(function(a){counts[a.source]=(counts[a.source]||0)+1});
+      var label=el("span");label.appendChild(el("b",null,"🗞 BPL-01 auto-press"));
+      strip.appendChild(label);
+      paperSourceNames(pool).slice(0,12).forEach(function(name){
+        strip.appendChild(el("span",null,name+" · "+counts[name]));
+      });
+    }
+    var st=$("paperStatus");
+    if(st){
+      var names=paperSourceNames(pool);
+      st.textContent="";
+      st.appendChild(el("b",null,"✓ "+place+" edition ready"));
+      st.appendChild(document.createTextNode(" · "+pool.length+" stories from "+
+        names.length+" sources ("+names.slice(0,6).join(", ")+
+        (names.length>6?" +"+(names.length-6)+" more":"")+") across "+
+        PAPER_CATS.length+" sections · updated "+
+        new Date().toLocaleTimeString("en-GB")+
+        " · BPL-01 auto-presses new local stories automatically."));
+    }
+    return pool.length;
+  }
   function loadPaper(topList,force){
     var paper=$("districtPaper");if(!paper)return;
     var place=paperPlace();
     var key=[place,state.country,state.st,state.lang].join("|");
     if(key===paperKey&&!force){
-      if(topList&&topList.length){
-        fillPaperSection("paperSec-top",PAPER_CATS[0],topList);
-        var track=$("paperFlashTrack");
-        if(track){
-          track.textContent="";
-          for(var r=0;r<2;r++)topList.slice(0,8).forEach(function(a){
-            track.appendChild(el("span",null,"⚡ "+a.title));
-          });
-        }
-      }
+      fillPaperFromPool(place,topList);
       return;
     }
-    paperKey=key;paperCounts={};
+    paperKey=key;paperCounts={};paperExtras={};
     var token=++paperToken;
     paper.textContent="";
     var top=el("div","paper-top");
@@ -14349,8 +14608,10 @@ window.BPLLoadMaps=function(cb,onErr){
     }
     paper.appendChild(nav);
     var status=el("p","paper-status");status.id="paperStatus";
-    status.textContent="BPL-01 is printing the "+place+" edition — sections fill one by one, from sports to town news…";
+    status.textContent="BPL-01 is auto-pressing the "+place+" edition from local media — district papers first, then state and India…";
     paper.appendChild(status);
+    var sourcesStrip=el("div","paper-sources");sourcesStrip.id="paperSources";
+    paper.appendChild(sourcesStrip);
     PAPER_CATS.forEach(function(cat){
       var sec=el("section","paper-sec");sec.id="paperSection-"+cat.id;
       sec.appendChild(el("h4",null,catLabel(cat)+(state.lang!=="en"?" · "+cat.en:"")));
@@ -14367,35 +14628,51 @@ window.BPLLoadMaps=function(cb,onErr){
       tbody.appendChild(el("p","paper-status","Collecting town news — "+towns[0]+", "+towns[1]+"…"));
       tsec.appendChild(tbody);paper.appendChild(tsec);
     }
-    if(topList&&topList.length)fillPaperSection("paperSec-top",PAPER_CATS[0],topList);
-    var doneCats=0,totalStories=(topList||[]).length;
-    function pool(items,worker){
+    fillPaperFromPool(place,topList);
+    var doneCats=0;
+    function pool(items,worker,parallel){
       var idx=0;
       function next(){
         if(idx>=items.length)return Promise.resolve();
         var item=items[idx++];
-        return worker(item).then(next,next);
+        return Promise.resolve().then(function(){return worker(item)}).then(next,next);
       }
-      return Promise.all([next(),next()]);
+      var runners=[];for(var i=0;i<(parallel||1);i++)runners.push(next());
+      return Promise.all(runners);
     }
-    var chain=pool(PAPER_CATS.slice(1),function(cat){
-      return (function(){
+    function waitForPool(){
+      if(state.country!=="IN")return Promise.resolve();
+      var expect=[state.country,state.st,state.district,state.custom,state.lang].join("|");
+      var started=Date.now();
+      return new Promise(function(resolve){
+        (function check(){
+          if(token!==paperToken)return resolve();
+          if(state.pool&&state.pool.length&&state.poolFor===expect&&!state.loading)return resolve();
+          if(Date.now()-started>14000||!state.loading)return resolve();
+          setTimeout(check,500);
+        })();
+      });
+    }
+    var chain=waitForPool().then(function(){
+      if(token!==paperToken)return null;
+      fillPaperFromPool(place,topList);
+      return pool(PAPER_CATS.slice(1),function(cat){
         if(token!==paperToken)return null;
+        var classified=classifyPool(cat,currentPool(topList));
+        if(classified.length>=5){doneCats++;return null}
         var q=paperQuery(cat);
         var url=googleUrlFor(q,state.country);
         return window.BPLFetchRss(url,"").then(function(list){
           if(token!==paperToken)return;
-          doneCats++;totalStories+=list.length;
-          fillPaperSection("paperSec-"+cat.id,cat,list);
-          var st=$("paperStatus");
-          if(st)st.textContent="📰 "+place+" edition printing: "+doneCats+"/"+(PAPER_CATS.length-1)+
-            " sections ready · "+totalStories+" stories collected so far · auto-refresh every 2 minutes.";
+          doneCats++;
+          paperExtras[cat.id]=list;
+          fillPaperSection("paperSec-"+cat.id,cat,classified.concat(list));
         }).catch(function(){
           if(token!==paperToken)return;
           doneCats++;
-          fillPaperSection("paperSec-"+cat.id,cat,[]);
+          fillPaperSection("paperSec-"+cat.id,cat,classified);
         });
-      })();
+      });
     });
     if(towns.length){
       chain=chain.then(function(){
@@ -14410,12 +14687,10 @@ window.BPLLoadMaps=function(cb,onErr){
           ul.appendChild(li0);tbox.appendChild(ul);tbody2.appendChild(tbox);
           townJobs.push(function(){
             if(token!==paperToken)return null;
-            var q=town+" "+place+(state.lang==="hi"?" खबर":" news")+" when:30d";
-            return window.BPLFetchRss(googleUrlFor(q,state.country),"").then(function(list){
-              if(token!==paperToken)return;
+            function renderTown(list){
               ul.textContent="";
               if(!list.length){
-                var li=el("li");li.appendChild(el("small",null,"No "+town+" story in the last 30 days — BPL-01 keeps checking."));
+                var li=el("li");li.appendChild(el("small",null,"No "+town+" story right now — BPL-01 keeps checking local media."));
                 ul.appendChild(li);return;
               }
               list.slice(0,6).forEach(function(a){
@@ -14425,29 +14700,50 @@ window.BPLLoadMaps=function(cb,onErr){
                 li.appendChild(el("small",null,a.source+" · "+ago(a.ts)));
                 ul.appendChild(li);
               });
+            }
+            var townSlug=slugifyPlace(town);
+            var mine=currentPool(topList).filter(function(a){
+              return a.title.toLowerCase().indexOf(town.toLowerCase())>=0||
+                a.url.toLowerCase().indexOf(townSlug)>=0;
+            });
+            if(mine.length>=2){renderTown(mine);return null}
+            var q=town+" "+place+(state.lang==="hi"?" खबर":" news")+" when:30d";
+            return window.BPLFetchRss(googleUrlFor(q,state.country),"").then(function(list){
+              if(token!==paperToken)return;
+              renderTown(mine.concat(list));
             }).catch(function(){
               if(token!==paperToken)return;
-              ul.textContent="";
-              var li=el("li");li.appendChild(el("small",null,town+" wire busy — retrying automatically."));
-              ul.appendChild(li);
+              renderTown(mine);
             });
           });
         });
-        return pool(townJobs,function(job){return job()});
+        return pool(townJobs,function(job){return job()},2);
       });
     }
     chain.then(function(){
       if(token!==paperToken)return;
+      var poolAll=currentPool(topList),uniq={};
+      poolAll.forEach(function(a){uniq[a.url]=1});
+      Object.keys(paperExtras).forEach(function(k){
+        (paperExtras[k]||[]).forEach(function(a){uniq[a.url]=1});
+      });
+      var totalStories=Object.keys(uniq).length;
+      var names=paperSourceNames(poolAll);
+      fillPaperFromPool(place,topList);
       var st=$("paperStatus");
-      if(st){
+      if(st&&totalStories){
         st.textContent="";
         st.appendChild(el("b",null,"✓ "+place+" edition ready"));
-        st.appendChild(document.createTextNode(" · "+totalStories+
-          " stories across "+PAPER_CATS.length+" sections"+(towns.length?" + "+towns.length+" towns":"")+
-          " · updated "+new Date().toLocaleTimeString("en-GB")+" · new stories flash automatically."));
+        st.appendChild(document.createTextNode(" · "+totalStories+" stories from "+
+          names.length+" sources ("+names.slice(0,6).join(", ")+
+          (names.length>6?" +"+(names.length-6)+" more":"")+") across "+
+          PAPER_CATS.length+" sections"+(towns.length?" + "+towns.length+" towns":"")+
+          " · updated "+new Date().toLocaleTimeString("en-GB")+
+          " · BPL-01 auto-presses new local stories automatically."));
       }
-      aiLog("publish","📰 "+place+" district newspaper printed: "+totalStories+" stories, "+
-        PAPER_CATS.length+" sections"+(towns.length?", "+towns.length+" towns":"")+".");
+      aiLog("publish","📰 "+place+" newspaper auto-pressed: "+totalStories+" stories from "+
+        names.slice(0,8).join(", ")+", "+PAPER_CATS.length+" sections"+
+        (towns.length?", "+towns.length+" towns":"")+".");
     });
   }
 
