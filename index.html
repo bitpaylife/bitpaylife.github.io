@@ -2492,6 +2492,45 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
  .holo-dock button svg{display:none}
  .holo-panel{bottom:calc(238px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:42dvh}
 }
+/* ===== Hologram clean view: bigger model, hide/show text, auto-hide ===== */
+.holo-viewctl{position:absolute;top:56px;right:14px;z-index:11;display:flex;gap:7px}
+.holo-viewctl button{display:inline-flex;align-items:center;gap:7px;background:rgba(2,14,28,.82);color:#eaf6ff;border:1px solid rgba(124,234,255,.5);border-radius:999px;padding:9px 15px;font-weight:700;font-size:.86rem;cursor:pointer;min-height:44px;backdrop-filter:blur(8px)}
+.holo-viewctl button:hover,.holo-viewctl button[aria-pressed="true"]{background:linear-gradient(135deg,#0ea5d6,#38d6ff);color:#02121f;border-color:#7ceaff}
+.holo-stage.holo-clean .holo-title,.holo-stage.holo-clean .holo-hud,.holo-stage.holo-clean .holo-toolbar,.holo-stage.holo-clean .holo-dock,.holo-stage.holo-clean .holo-info,.holo-stage.holo-clean .holo-panel,.holo-stage.holo-clean .holo-search,.holo-stage.holo-clean #holoHotspots{display:none!important}
+.holo-search{position:absolute;top:54px;left:50%;transform:translateX(-50%);z-index:10;width:min(380px,44vw)}
+.holo-search input{width:100%;min-height:46px;border-radius:999px;border:1px solid rgba(124,234,255,.5);background:rgba(2,14,28,.85);color:#fff;padding:11px 18px;font-size:.95rem;backdrop-filter:blur(8px)}
+.holo-search input::placeholder{color:#8fb8d4}
+.holo-search-results{position:absolute;top:calc(100% + 8px);left:0;right:0;max-height:min(320px,46dvh);overflow:auto;background:rgba(2,16,32,.96);border:1px solid rgba(124,234,255,.45);border-radius:16px;padding:6px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.holo-search-results[hidden]{display:none!important}
+.holo-search-results button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-radius:11px;background:transparent;color:#eaf6ff;padding:11px 12px;font-weight:600;font-size:.92rem;cursor:pointer;min-height:44px}
+.holo-search-results button:hover,.holo-search-results button:focus-visible{background:rgba(56,214,255,.18)}
+.holo-search-results button small{color:#8fb8d4;font-weight:600;flex:none}
+.holo-search-results .hs-none{color:#a9c8de;padding:12px;font-size:.9rem}
+.holo-stage.holo-clean .holo-viewctl{top:14px;opacity:.55}
+.holo-stage.holo-clean .holo-viewctl:hover,.holo-stage.holo-clean .holo-viewctl:focus-within{opacity:1}
+.holo-title,.holo-hud,.holo-info,.holo-search,#holoHotspots{transition:opacity .45s ease}
+.holo-stage.holo-idle .holo-title,.holo-stage.holo-idle .holo-hud,.holo-stage.holo-idle .holo-info,.holo-stage.holo-idle .holo-search,.holo-stage.holo-idle #holoHotspots{opacity:0;pointer-events:none}
+.holo-stage.holo-idle .holo-hotspot{pointer-events:none}
+.holo-stage.holo-no-labels .holo-hotspot span{display:none}
+.holo-stage.holo-no-labels .holo-hotspot{padding:10px;border-radius:50%}
+.holo-info{bottom:218px;padding-right:54px}
+.holo-info.holo-info-hidden{display:none!important}
+.holo-info .hi-close{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:11px;border:1px solid rgba(124,234,255,.45);background:rgba(10,42,74,.75);color:#fff;cursor:pointer;font-size:1rem;line-height:1}
+.holo-info .hi-close:hover{background:rgba(56,214,255,.35)}
+[dir="rtl"] .holo-info{padding-right:18px;padding-left:54px}
+[dir="rtl"] .holo-info .hi-close{right:auto;left:10px}
+.holo-panel{top:112px}
+@media(max-width:860px){
+ .holo-viewctl{top:46px;right:10px;gap:6px}
+ .holo-viewctl button{min-height:40px;padding:7px 11px;font-size:.78rem}
+ .holo-stage.holo-clean .holo-viewctl{top:12px;right:10px}
+ .holo-info{display:block;left:10px;right:10px;bottom:calc(238px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:none;max-height:34dvh;overflow:auto;padding:13px 54px 13px 15px}
+ .holo-info h3{font-size:1.02rem}
+ .holo-info p{font-size:.88rem;margin-bottom:9px}
+ .holo-search{top:138px;left:10px;right:10px;width:auto;transform:none}
+ .holo-search input{min-height:44px;font-size:.9rem}
+}
+@media(prefers-reduced-motion:reduce){.holo-title,.holo-hud,.holo-info,#holoHotspots{transition:none}}
 .nav-links a{white-space:nowrap}
 .brand,.brand small{white-space:nowrap}
 @media(max-width:1500px){.nav-links a[href="#/whitepapers"],.nav-links a[href="#/roadmap"]{display:none}}
@@ -5493,6 +5532,14 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
       <video preload="none" id="holoArVideo" playsinline muted aria-hidden="true"></video>
       <div id="holoCanvasWrap" aria-label="Interactive 3D hologram city. Drag to rotate, pinch or scroll to zoom."></div>
       <div class="holo-hud"><span class="hud-chip"><b>●</b> <span data-t="holo_hud_live">Hologram World · Live Model</span></span><span class="hud-chip" data-t="holo_hud_drag">Drag = Rotate · Pinch = Zoom</span></div>
+      <div class="holo-viewctl" aria-label="Hologram view controls">
+        <button type="button" id="holoCleanBtn" aria-pressed="false" title="Hide all text and panels — only the hologram"><span aria-hidden="true">👁</span><span id="holoCleanLabel">Hide Text</span></button>
+        <button type="button" id="holoFullBtn" title="Hologram full screen"><span aria-hidden="true">⛶</span><span data-t="holo_full">Full Screen</span></button>
+      </div>
+      <form class="holo-search" id="holoSearchForm" role="search" aria-label="Search every BitPayLife section inside the hologram">
+        <input type="search" id="holoSearchInput" placeholder="🔍 Search the whole system — News, Market, Token…" autocomplete="off" aria-label="Search every BitPayLife section">
+        <div class="holo-search-results" id="holoSearchResults" hidden></div>
+      </form>
       <div class="holo-title">
         <p class="eyebrow" data-t="holo_eyebrow">BitPayLife 2050 · One Page, Whole Website Inside</p>
         <h2 data-t="holo_title">Hologram World</h2>
@@ -5500,6 +5547,7 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
       </div>
       <div id="holoHotspots"></div>
       <div class="holo-info" id="holoInfo" aria-live="polite">
+        <button class="hi-close" type="button" id="holoInfoClose" aria-label="Close this info box">✕</button>
         <span class="bp-pill goal"><i></i><span id="holoInfoStatus">Future Goal</span></span>
         <h3 id="holoInfoTitle">BPL Tower — 2050</h3>
         <p id="holoInfoText">The BitPayLife tower at the centre of the city. Tap a glowing point — its story and its own page open here.</p>
@@ -5519,11 +5567,13 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
         <button class="holo-toggle" type="button" data-holo-layer="robot" aria-pressed="true" data-t="holo_layer_robot">Robot</button>
         <button class="holo-toggle" type="button" data-holo-layer="globe" aria-pressed="true" data-t="holo_layer_globe">Globe</button>
         <button class="holo-toggle" type="button" data-holo-layer="fx" aria-pressed="true" data-t="holo_layer_fx">Rings + Stars</button>
+        <button class="holo-toggle" type="button" data-holo-layer="districts" aria-pressed="true" title="Show or hide the section buildings around the city">🏙 Districts</button>
         <button class="btn small" type="button" id="holoZoomIn">Zoom +</button>
         <button class="btn small" type="button" id="holoZoomOut">Zoom −</button>
         <button class="holo-toggle" type="button" id="holoSpin" aria-pressed="true" data-t="holo_spin">Auto-Rotate</button>
         <button class="btn small" type="button" id="holoReset" data-t="holo_reset">Reset View</button>
-        <button class="btn small" type="button" id="holoFullBtn" data-t="holo_full">Full Screen</button>
+        <button class="holo-toggle" type="button" id="holoLabelsBtn" aria-pressed="true" title="Show or hide the name labels on the glowing points">🏷 Labels</button>
+        <button class="holo-toggle" type="button" id="holoAutoHideBtn" aria-pressed="true" title="Text and labels fade away by themselves after a few seconds; touch to bring them back">Auto-Hide Text</button>
         <button class="btn small primary" type="button" id="holoArBtn" data-t="holo_ar">AR Camera — See It in Your Room</button>
       </div>
       <nav class="holo-dock" aria-label="Activities inside the hologram">
@@ -16937,6 +16987,8 @@ window.BPLLoadMaps=function(cb,onErr){
   };
   function setInfo(key){
     var d=INFO[key]; if(!d)return;
+    var box=document.getElementById("holoInfo"); if(box)box.classList.remove("holo-info-hidden");
+    stage.classList.remove("holo-idle"); if(window.__holoArmIdle)window.__holoArmIdle();
     document.getElementById("holoInfoStatus").textContent=d.status;
     document.getElementById("holoInfoTitle").textContent=d.title;
     document.getElementById("holoInfoText").textContent=d.text;
@@ -16973,13 +17025,13 @@ window.BPLLoadMaps=function(cb,onErr){
   function build(){
     var W=wrap.clientWidth||900,H=wrap.clientHeight||520;
     scene=new THREE.Scene(); scene.fog=new THREE.Fog(0x04101f,70,150);
-    camera=new THREE.PerspectiveCamera(45,W/H,.1,300); camera.position.set(31,22,41);
+    camera=new THREE.PerspectiveCamera(45,W/H,.1,300); camera.position.set(25,18,33);
     renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); renderer.setSize(W,H);
     renderer.setClearColor(0x000000,0); wrap.appendChild(renderer.domElement);
     controls=new THREE.OrbitControls(camera,renderer.domElement);
-    controls.target.set(0,8.5,0); controls.enableDamping=true; controls.dampingFactor=.06;
-    controls.enablePan=false; controls.minDistance=17; controls.maxDistance=78;
+    controls.target.set(0,9.5,0); controls.enableDamping=true; controls.dampingFactor=.06;
+    controls.enablePan=false; controls.minDistance=12; controls.maxDistance=90;
     controls.maxPolarAngle=1.48; controls.autoRotate=!reduced; controls.autoRotateSpeed=.65;
     scene.add(new THREE.AmbientLight(0x9fd8ff,.85));
     var key=new THREE.PointLight(0x38d6ff,2.2,120); key.position.set(24,34,20); scene.add(key);
@@ -17114,10 +17166,51 @@ window.BPLLoadMaps=function(cb,onErr){
     var holder=document.getElementById("holoHotspots");
     defs.forEach(function(d){
       var btn=document.createElement("button"); btn.type="button";
-      btn.className="holo-hotspot"+(d.gold?" gold":""); btn.innerHTML="<i></i>"+d.label;
+      btn.className="holo-hotspot"+(d.gold?" gold":"");
+      btn.setAttribute("aria-label",d.label.replace(/^\S+\s/,"")+" — tap for info");
+      btn.innerHTML="<i></i><span>"+d.label+"</span>";
       btn.addEventListener("click",function(){setInfo(d.key);
         statusEl.textContent=d.label.replace(/^\S+\s/,"")+" selected — its story and page link are in the box.";});
       holder.appendChild(btn); d.el=btn; hotspots.push(d);
+    });
+    /* district buildings: every main section is a building in the city;
+       tapping its glowing label opens that section's panel inside here */
+    var districts=new THREE.Group(); groups.districts=districts; scene.add(districts);
+    var SECTIONS=[
+      {key:"news",label:"📰 News",color:0x38d6ff,h:7.5},
+      {key:"social",label:"👥 Social",color:0x3ee6a8,h:6.2},
+      {key:"market",label:"📈 Market",color:0xf2c66d,h:8.6},
+      {key:"vision",label:"👁 AI Vision",color:0xb78bff,h:7},
+      {key:"superai",label:"🧠 Super AI",color:0xff8fb3,h:9.2},
+      {key:"map",label:"🗺 Live Map",color:0x3ee6a8,h:5.8},
+      {key:"mall",label:"🛍 Mall",color:0xf2c66d,h:6.6},
+      {key:"academy",label:"🎓 Academy",color:0x38d6ff,h:6},
+      {key:"papers",label:"📄 Whitepapers",color:0xb78bff,h:7.8},
+      {key:"join",label:"🚀 Join",color:0xff8fb3,h:6.4}
+    ];
+    SECTIONS.forEach(function(s,i){
+      var ang=1.1+i*(Math.PI*2/SECTIONS.length),rad=16.6;
+      var bx=Math.cos(ang)*rad,bz=Math.sin(ang)*rad;
+      var geo=new THREE.BoxGeometry(2.6,s.h,2.6);
+      var mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x0d3355,transparent:true,opacity:.72,roughness:.3,metalness:.5,emissive:s.color,emissiveIntensity:.16}));
+      mesh.position.set(bx,s.h/2,bz); mesh.rotation.y=-ang; districts.add(mesh);
+      var edges=new THREE.LineSegments(new THREE.EdgesGeometry(geo),
+        new THREE.LineBasicMaterial({color:s.color,transparent:true,opacity:.9}));
+      edges.position.copy(mesh.position); edges.rotation.y=-ang; districts.add(edges);
+      var beacon=new THREE.Mesh(new THREE.SphereGeometry(.34,16,12),
+        new THREE.MeshBasicMaterial({color:s.color}));
+      beacon.position.set(bx,s.h+.55,bz); districts.add(beacon);
+      var btn=document.createElement("button"); btn.type="button";
+      btn.className="holo-hotspot";
+      btn.setAttribute("aria-label",s.label.replace(/^\S+\s/,"")+" building — tap to open inside the hologram");
+      btn.innerHTML="<i></i><span>"+s.label+"</span>";
+      btn.addEventListener("click",function(){
+        stage.classList.remove("holo-idle"); if(window.__holoArmIdle)window.__holoArmIdle();
+        if(window.BPLHolo&&window.BPLHolo.open)window.BPLHolo.open(s.key);
+        statusEl.textContent=s.label.replace(/^\S+\s/,"")+" opened inside the hologram — close the panel or tap 👁 Hide Text for a clean view.";
+      });
+      holder.appendChild(btn);
+      hotspots.push({key:s.key,label:s.label,layer:"districts",el:btn,pos:new THREE.Vector3(bx,s.h+1.5,bz)});
     });
     clock=new THREE.Clock();
     statusEl.textContent=(window.BPLLang?BPLLang.t("holo_ready"):"Hologram ready — drag to rotate, pinch to zoom, tap a glowing point or an activity.");
@@ -17183,8 +17276,145 @@ window.BPLLoadMaps=function(cb,onErr){
   });
   document.getElementById("holoReset").addEventListener("click",function(){
     if(!camera||!controls)return;
-    camera.position.set(31,22,41); controls.target.set(0,8.5,0); setInfo("tower");
+    camera.position.set(25,18,33); controls.target.set(0,9.5,0); setInfo("tower");
   });
+  /* Clean view, labels, auto-hide, info close, in-hologram search */
+  var cleanBtn=document.getElementById("holoCleanBtn"),cleanLabel=document.getElementById("holoCleanLabel");
+  var labelsBtn=document.getElementById("holoLabelsBtn"),autoBtn=document.getElementById("holoAutoHideBtn");
+  var idleTimer=0,autoHide=true,lastWake=0;
+  function armIdle(){
+    clearTimeout(idleTimer);
+    if(!autoHide||stage.classList.contains("holo-clean"))return;
+    idleTimer=setTimeout(function(){
+      var inp=document.getElementById("holoSearchInput");
+      if(document.activeElement===inp){armIdle();return}
+      stage.classList.add("holo-idle");
+    },5000);
+  }
+  window.__holoArmIdle=armIdle;
+  function wake(){
+    var now=Date.now(); if(now-lastWake<350)return; lastWake=now;
+    stage.classList.remove("holo-idle"); armIdle();
+  }
+  stage.addEventListener("pointerdown",wake);
+  stage.addEventListener("pointermove",wake);
+  stage.addEventListener("touchstart",wake,{passive:true});
+  function setClean(on){
+    stage.classList.toggle("holo-clean",on);
+    stage.classList.remove("holo-idle");
+    if(cleanBtn)cleanBtn.setAttribute("aria-pressed",on?"true":"false");
+    if(cleanLabel)cleanLabel.textContent=on?"Show Text":"Hide Text";
+    if(!on)armIdle(); else clearTimeout(idleTimer);
+    statusEl.textContent=on?"Clean view — only the hologram. Tap 👁 Show Text to bring everything back.":"Text and panels are back. Tap 👁 Hide Text any time for a clean hologram.";
+  }
+  if(cleanBtn)cleanBtn.addEventListener("click",function(){setClean(!stage.classList.contains("holo-clean"))});
+  if(labelsBtn)labelsBtn.addEventListener("click",function(){
+    var show=labelsBtn.getAttribute("aria-pressed")!=="true";
+    labelsBtn.setAttribute("aria-pressed",show?"true":"false");
+    stage.classList.toggle("holo-no-labels",!show);
+    wake();
+  });
+  if(autoBtn)autoBtn.addEventListener("click",function(){
+    autoHide=autoBtn.getAttribute("aria-pressed")!=="true";
+    autoBtn.setAttribute("aria-pressed",autoHide?"true":"false");
+    stage.classList.remove("holo-idle"); armIdle();
+    statusEl.textContent=autoHide?"Auto-hide on — title, labels and search fade after 5 seconds; touch the hologram to bring them back.":"Auto-hide off — title and labels stay visible.";
+  });
+  var infoClose=document.getElementById("holoInfoClose");
+  if(infoClose)infoClose.addEventListener("click",function(){
+    document.getElementById("holoInfo").classList.add("holo-info-hidden");
+    statusEl.textContent="Info box hidden — tap any glowing point to open it again, or 👁 Hide Text for a fully clean hologram.";
+  });
+  if(window.matchMedia&&matchMedia("(max-width:860px)").matches)
+    document.getElementById("holoInfo").classList.add("holo-info-hidden");
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&stage.classList.contains("holo-clean"))setClean(false);
+  });
+  window.addEventListener("bpl:page",function(e){
+    if(e.detail&&e.detail.page==="hologram"){stage.classList.remove("holo-idle");armIdle()}
+  });
+  armIdle();
+  /* Search the whole system from inside the hologram */
+  var DIRECTORY=[
+    ["📰 News","panel","news","headlines live wire district world"],
+    ["👥 Social","panel","social","members feed post follow message"],
+    ["📈 Market","panel","market","crypto prices btc eth bot trading paper"],
+    ["👁 AI Vision","panel","vision","camera face emotion hand pose qr ocr"],
+    ["🧠 Super AI","panel","superai","bpl-01 builder command chat ai"],
+    ["🗺 Live Map","panel","map","gps route place search location"],
+    ["🛍 Mall","panel","mall","shopping store marketplace buy"],
+    ["🎓 Academy","panel","academy","learn course quiz certificate tube video"],
+    ["🏙 Blueprint","panel","blueprint","folder activities wallet exchange governance"],
+    ["📄 Whitepapers","panel","papers","vision 2030 documents token plan"],
+    ["🚀 Join Vision 2030","panel","join","follow x youtube threads community"],
+    ["🪙 BPL Token","panel","token","coin supply 21 billion sale"],
+    ["🛣 Roadmap","panel","roadmap","12 months phases plan future"],
+    ["❓ FAQ","panel","faq","questions answers free bitpay scam"],
+    ["▶ Start Here","panel","start","new guide 60 seconds begin"],
+    ["🤖 BPL-01 Robot Zone","page","#/robotzone","robot humanoid"],
+    ["🏦 Treasury — 21B Supply","page","#/treasury","vesting lock allocation"],
+    ["🌍 Smart Hubs & Villages","page","#/smarthubs","villages hubs globe"],
+    ["🗼 Structure — Whole System","page","#/structure","tower layers system"],
+    ["🗳 Governance Vote","page","#/governance","dao vote"],
+    ["👛 Wallet","page","#/wallet","wallet future goal"],
+    ["💱 Exchange","page","#/exchange","exchange calculator convert"],
+    ["🧺 Marketplace","page","#/marketplace","sectors sell buy"],
+    ["💬 Live Messenger","page","#/messenger","chat call message"],
+    ["📺 BPL Tube","page","#/tube","videos youtube"],
+    ["🎬 Video Studio","page","#/videostudio","video edit create"],
+    ["😊 Face Scan","page","#/facescan","face mesh 478"],
+    ["🎭 Emotion & Stress","page","#/emotion","emotion happiness"],
+    ["✋ Hand Tracker","page","#/hands","hand finger"],
+    ["🧍 Pose Tracker","page","#/pose","body pose"],
+    ["🔳 QR Scanner","page","#/qr","qr code scan"],
+    ["🔤 Text Reader OCR","page","#/ocr","ocr read text"],
+    ["🌾 Agriculture","page","#/agriculture","farm farming kheti"],
+    ["📱 App Store & Install","page","#/appstore","app download install"],
+    ["📈 Progress — Changelog","page","#/progress","updates changelog new"],
+    ["👤 About & Founder","page","#/about","mahfooz founder about"],
+    ["✉ Contact","page","#/contact","contact message x"]
+  ];
+  var sForm=document.getElementById("holoSearchForm"),sInput=document.getElementById("holoSearchInput"),
+      sResults=document.getElementById("holoSearchResults");
+  function openEntry(entry){
+    sResults.hidden=true; sInput.blur(); wake();
+    if(entry[1]==="panel"&&window.BPLHolo&&window.BPLHolo.open)window.BPLHolo.open(entry[2]);
+    else location.hash=entry[2];
+  }
+  function renderSearch(){
+    var q=(sInput.value||"").trim().toLowerCase();
+    var hits=DIRECTORY.filter(function(e){
+      return !q||(e[0]+" "+e[3]).toLowerCase().indexOf(q)>-1;
+    });
+    sResults.textContent="";
+    if(!hits.length){
+      var none=document.createElement("div");none.className="hs-none";
+      none.textContent="No section matches — try News, Market, Token, Robot…";
+      sResults.appendChild(none);
+    }
+    hits.forEach(function(e){
+      var b=document.createElement("button");b.type="button";
+      var name=document.createElement("span");name.textContent=e[0];
+      var kind=document.createElement("small");kind.textContent=e[1]==="panel"?"opens inside":"full page →";
+      b.appendChild(name);b.appendChild(kind);
+      b.addEventListener("click",function(){openEntry(e)});
+      sResults.appendChild(b);
+    });
+    sResults.hidden=false;
+  }
+  if(sForm&&sInput){
+    sInput.addEventListener("focus",function(){wake();renderSearch()});
+    sInput.addEventListener("input",renderSearch);
+    sForm.addEventListener("submit",function(ev){
+      ev.preventDefault();
+      var q=(sInput.value||"").trim().toLowerCase();
+      var hit=DIRECTORY.filter(function(e){return (e[0]+" "+e[3]).toLowerCase().indexOf(q)>-1})[0];
+      if(hit)openEntry(hit);
+    });
+    document.addEventListener("pointerdown",function(ev){
+      if(!sForm.contains(ev.target))sResults.hidden=true;
+    });
+  }
   /* AR camera overlay */
   var arBtn=document.getElementById("holoArBtn"), arVideo=document.getElementById("holoArVideo");
   function stopAr(){
@@ -17267,7 +17497,23 @@ window.BPLLoadMaps=function(cb,onErr){
     join:{href:"#/join",status:{en:"Community · @bitpaylife",hi:"समुदाय · @bitpaylife",ar:"المجتمع · @bitpaylife"},
       title:{en:"Join Vision 2030",hi:"Vision 2030 से जुड़ें",ar:"انضم إلى Vision 2030"},
       text:{en:"Follow @bitpaylife on X, YouTube and Threads. For contact, message on X — Mahfooz reads messages himself there.",hi:"X, YouTube और Threads पर @bitpaylife फ़ॉलो करें। संपर्क के लिए X पर संदेश भेजें — महफ़ूज़ खुद पढ़ते हैं।",ar:"تابع @bitpaylife على X ويوتيوب وThreads. للتواصل راسل على X — محفوظ يقرأ الرسائل بنفسه."},
-      links:[["X @bitpaylife ↗","https://x.com/bitpaylife"],["YouTube @bitpaylife ↗","https://www.youtube.com/@bitpaylife"],["Threads @bitpaylife ↗","https://www.threads.com/@bitpaylife"],["Contact page","#/contact"]]}
+      links:[["X @bitpaylife ↗","https://x.com/bitpaylife"],["YouTube @bitpaylife ↗","https://www.youtube.com/@bitpaylife"],["Threads @bitpaylife ↗","https://www.threads.com/@bitpaylife"],["Contact page","#/contact"]]},
+    token:{href:"#/token",status:{en:"Future Goal · Not Live · No Sale"},
+      title:{en:"BPL Token — 21 Billion Fixed"},
+      text:{en:"The coin turning above the tower: 21 billion total supply, never more. The token has not launched, there is no sale and no contract address — anyone selling BPL today is not BitPayLife."},
+      links:[["BPL Token one-pager","#/token"],["Treasury — supply & vesting plan","#/treasury"],["Whitepapers","#/whitepapers"]]},
+    roadmap:{href:"#/roadmap",status:{en:"Plan · 12 Months · 4 Phases"},
+      title:{en:"Roadmap — the road to the city"},
+      text:{en:"The first road to the 2050 hologram city: 12 months, 4 phases, each phase on its own page — live tools first, token and mainnet only when truly built."},
+      links:[["Roadmap","#/roadmap"],["Progress — what changed lately","#/progress"],["Structure — whole system","#/structure"]]},
+    faq:{href:"#/faq",status:{en:"Straight Answers"},
+      title:{en:"FAQ — common doubts, plain words"},
+      text:{en:"Is it free? Is this BitPay? When does the token come? Where does AI Vision data go? Every common question answered honestly, with no investment ask."},
+      links:[["Read the FAQ","#/faq"],["About & Founder","#/about"],["Contact","#/contact"]]},
+    start:{href:"#/start",status:{en:"New Here · 60 Seconds"},
+      title:{en:"Start Here — one-minute guide"},
+      text:{en:"Five steps: try what is live, join Social, learn in the Academy, read the whitepapers, check the FAQ. Free community project by Mahfooz Alam Khan — nothing to buy."},
+      links:[["Start Here guide","#/start"],["Join Vision 2030","#/join"],["Progress — changelog","#/progress"]]}
   };
   function linkList(links){
     var ul=el("ul","hp-list");
@@ -17384,6 +17630,11 @@ window.BPLLoadMaps=function(cb,onErr){
     var p=stage.requestFullscreen?stage.requestFullscreen():null;
     if(p&&p.catch)p.catch(function(){stage.classList.add("holo-expanded")});
     else if(!stage.requestFullscreen)stage.classList.add("holo-expanded");
+    setTimeout(function(){window.dispatchEvent(new Event("resize"))},80);
+    setTimeout(function(){window.dispatchEvent(new Event("resize"))},400);
+  });
+  document.addEventListener("fullscreenchange",function(){
+    setTimeout(function(){window.dispatchEvent(new Event("resize"))},80);
   });
   window.BPLHolo={open:open,close:close};
 })();
@@ -17628,7 +17879,7 @@ window.BPLLoadMaps=function(cb,onErr){
     holo_layer_city:"City",holo_layer_tower:"Tower + Coin",holo_layer_robot:"Robot",holo_layer_globe:"Globe",holo_layer_fx:"Rings + Stars",holo_spin:"Auto-Rotate",holo_reset:"Reset View",holo_full:"Full Screen",holo_ar:"AR Camera — See It in Your Room",holo_ar_stop:"Stop AR Camera",
     holo_parts_title:"Every part also has its own page",holo_parts_lead:"Nothing is crammed into one place. Use the activities inside the hologram above, or open any part on its own page — with its honest status: what is live today, what is being built, what is a future goal.",
     holo_videos_title:"Vision videos — sent by Mahfooz",holo_videos_lead:"These are the three videos this hologram model was built from. Press play and see the BitPayLife of 2050.",
-    holo_ready:"Hologram ready — drag to rotate, pinch to zoom, tap a glowing point or an activity below. With AR Camera the same hologram stands in your room.",
+    holo_ready:"Hologram ready — drag to rotate, pinch to zoom, tap a glowing building or search the whole system above. Tap 👁 Hide Text for a clean hologram, ⛶ for full screen. With AR Camera the same hologram stands in your room.",
     holo_loading:"Loading the hologram model…",open_full:"Open full page →",close_panel:"Close",
     lang_note_auto:"Language: {lang} — Auto by your IP country{where}, because you chose Auto. Pick English or any language above to change — your choice is saved on this device.",
     lang_note_manual:"Language: {lang} — your saved choice on this device. English is the default; choose Auto only if you want your IP country to decide.",
