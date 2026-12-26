@@ -1679,6 +1679,61 @@ html[data-theme="light"] .sai-down{color:#be123c}
   .sai-table{font-size:.86rem}
   .sai-table th,.sai-table td{padding:8px 5px}
 }
+
+/* ===== clean professional news channel + AI guess + social photo/500-word ===== */
+#news{padding-top:34px}
+#news .eyebrow{margin-bottom:6px}
+#news h2{font-size:clamp(2rem,4.6vw,3.2rem);margin:0 0 8px;letter-spacing:-.01em}
+#news .lead{max-width:760px;font-size:1.02rem;line-height:1.6;margin:0}
+.chan-tabs{position:sticky;top:72px;z-index:30;display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 18px;padding:10px;border:1px solid var(--line2);border-radius:16px;background:var(--panel);box-shadow:0 12px 32px rgba(2,20,40,.18)}
+.chan-tab{flex:1 1 150px;min-height:52px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);color:var(--muted);font-weight:800;font-size:.95rem;cursor:pointer;padding:10px 12px}
+.chan-tab small{display:block;font-weight:600;font-size:.76rem;color:var(--dim);margin-top:2px}
+.chan-tab[aria-selected=true]{background:linear-gradient(92deg,#0284c7,#0ea5d6);color:#fff;border-color:transparent}
+.chan-tab[aria-selected=true] small{color:rgba(255,255,255,.85)}
+#news .breaking{margin-top:0;border-radius:14px}
+#news .flash-hero{min-height:380px;margin-top:16px;border-radius:20px}
+#news .news-bar{margin-top:26px}
+#news .news-grid{grid-template-columns:repeat(3,1fr);gap:18px}
+#news .news-card{padding:18px;border-radius:18px;gap:9px}
+#news .news-card h3{font-size:1.08rem;line-height:1.42}
+#news .news-thumb{aspect-ratio:16/9;margin:0 0 4px;border-radius:12px}
+#news .news-desk{margin-top:0;border-radius:20px}
+#news .masthead{padding:20px 24px 14px}
+#news .world-dash{padding:18px 24px 6px}
+#news #worldDashMap{height:270px}
+#news .dash-map-fallback{height:270px}
+#news .newsroom{margin-top:0;border-radius:20px;padding:22px}
+#news .video-shell{margin-top:18px;border-radius:20px}
+.clean-fold{border-top:1px solid var(--line)}
+.clean-fold>summary{cursor:pointer;list-style:none;padding:18px 24px;font-family:"Chakra Petch";font-weight:700;letter-spacing:.06em;color:var(--cyan2);min-height:52px}
+.clean-fold>summary::-webkit-details-marker{display:none}
+.clean-fold>summary::after{content:"  ▾";color:var(--dim)}
+.clean-fold[open]>summary::after{content:"  ▴"}
+.clean-fold .ai-editor,.clean-fold .publish-room{border-top:0}
+@media(max-width:1100px){#news .news-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){#news .news-grid{grid-template-columns:1fr}.chan-tabs{top:64px;padding:8px}.chan-tab{flex:1 1 42%;font-size:.88rem;min-height:50px}#news .flash-hero{min-height:340px}#news #worldDashMap,#news .dash-map-fallback{height:230px}#news .newsroom{padding:16px}}
+.sai-guess{margin-top:16px;border:1px solid var(--green);border-radius:20px;background:var(--panel);padding:24px}
+.sai-guess h3{margin:0 0 6px;font-size:1.3rem}
+.sai-guess-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.sai-guess-list button{text-align:left;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);border-radius:14px;padding:14px 16px;font-weight:800;cursor:pointer;min-height:56px;font-size:.95rem}
+.sai-guess-list button small{display:block;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.45}
+.sai-guess-list button:hover{border-color:var(--green)}
+.guess-build-btn{display:block;width:100%;margin-top:12px;min-height:52px;border:0;border-radius:13px;background:linear-gradient(92deg,#0284c7,#059669);color:#fff;font-weight:800;font-size:.95rem;cursor:pointer;padding:12px}
+@media(max-width:640px){.sai-guess{padding:18px 16px}.sai-guess-list{grid-template-columns:1fr}}
+.s2-provider.fb{background:#1877f2;border-color:#1877f2;color:#fff}
+.s2-provider.fb:hover{background:#1668d8;border-color:#1668d8}
+.s2-provider .fmark{width:22px;height:22px;border-radius:50%;background:#fff;color:#1877f2;display:grid;place-items:center;font-weight:800;font-family:"Chakra Petch";flex:none}
+.fb-setup{margin-top:10px;border:1px solid rgba(148,197,255,.3);border-radius:12px;padding:12px 14px;color:#b7cbde;font-size:.86rem;line-height:1.6}
+.fb-setup summary{cursor:pointer;font-weight:800;color:#7ceaff;min-height:32px}
+.fb-setup ol{margin:8px 0 0;padding-left:20px}
+html[data-theme="light"] .fb-setup{color:var(--muted);border-color:rgba(8,90,140,.3)}
+html[data-theme="light"] .fb-setup summary{color:#0369a1}
+.word-count{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:.84rem;font-weight:700;color:#93aec4}
+.word-count b{color:#7ceaff}
+.word-count.over,.word-count.over b{color:#fb7185}
+html[data-theme="light"] .word-count{color:var(--muted)}
+html[data-theme="light"] .word-count b{color:#0369a1}
+a.s2-dash-btn{text-decoration:none}
 </style>
 </head>
 <body>
@@ -2266,9 +2321,9 @@ html[data-theme="light"] .sai-down{color:#be123c}
   <!-- GLOBAL NEWS -->
   <section id="news" data-page="news">
     <div class="wrap">
-      <p class="eyebrow">BitPayLife Global News · Live Desk</p>
-      <h2>World News Room</h2>
-      <p class="lead">The BitPayLife newsroom desk: BPL-01 anchors real world news flashing live with photos — world, crypto, space and technology, refreshed automatically every 60 seconds. Every story shows its original publisher and links back to the source.</p>
+      <p class="eyebrow">BitPayLife Global News · Live</p>
+      <h2>BitPayLife News</h2>
+      <p class="lead">Top story first, then clean headlines. Your country, state and district akhbaar is one tap away — live, in your language, with the original publisher named on every story.</p>
       <div class="news-desk" id="newsDesk" aria-label="BitPayLife Global News Desk">
         <div class="masthead">
           <div class="masthead-top">
@@ -2766,10 +2821,10 @@ html[data-theme="light"] .sai-down{color:#be123c}
 
       <div class="s2-glass s2-dash" aria-label="BitPayLife Social dashboard">
         <h3>🤖 Autonomous Super Intelligence Social</h3>
-        <p class="hint">Facebook + Instagram + X in one dashboard — feed, stories, reels, people, messages, notifications and your BPL-01 AI assistant. Photo, video, everything share karo, problem-free.</p>
+        <p class="hint">Facebook + Instagram + X in one dashboard — feed, photo stories, people, messages, notifications and your BPL-01 AI assistant. Post likho (500 words tak) ya photo share karo. Video ke liye YouTube hai — wahan upload karke link yahan paste karo.</p>
         <div class="s2-dash-grid">
           <button class="s2-dash-btn" type="button" data-dash="feed"><span class="ic">🏠</span><b>Feed</b><small>Posts from everyone</small></button>
-          <button class="s2-dash-btn" type="button" data-dash="video"><span class="ic">🎬</span><b>Reels / Video</b><small>Watch &amp; share video</small></button>
+          <button class="s2-dash-btn" type="button" data-dash="video"><span class="ic">▶</span><b>YouTube Videos</b><small>Link paste karo, yahin chalega</small></button>
           <button class="s2-dash-btn" type="button" data-dash="people"><span class="ic">👥</span><b>People</b><small>Follow members</small></button>
           <button class="s2-dash-btn" type="button" data-dash="messages"><span class="ic">💬</span><b>Messages</b><small>Private chat</small></button>
           <button class="s2-dash-btn" type="button" data-dash="alerts"><span class="ic">🔔</span><b>Notifications</b><small>Likes, replies, follows</small><span class="bdg" id="s2AlertBadge" hidden>0</span></button>
@@ -2784,8 +2839,18 @@ html[data-theme="light"] .sai-down{color:#be123c}
         <p class="hint" style="color:#94a3b8;font-size:.9rem;margin:0 0 14px">Sign in once — your profile and posts are shared with every visitor, on every device. Your password is handled by Google / Firebase Auth; BitPayLife never sees or stores it.</p>
         <div class="s2-providers">
           <button class="s2-provider" id="s2GoogleBtn" type="button"><span class="gmark" aria-hidden="true">G</span><span class="pname">Continue with Google</span></button>
+          <button class="s2-provider fb" id="s2FacebookBtn" type="button"><span class="fmark" aria-hidden="true">f</span><span class="pname">Continue with Facebook</span></button>
         </div>
-        <p class="hint" style="color:#93aec4;font-size:.8rem;margin:4px 0 0">Google and email sign-in are live now. Facebook, Instagram and X sign-in need developer-app approval from Meta / X, so they are not offered until that is granted.</p>
+        <p class="hint" style="color:#93aec4;font-size:.8rem;margin:4px 0 0">Google aur email sign-in live hai. Facebook button ready hai — owner ko ek baar Meta developer app jodna hoga (neeche steps), uske baad Facebook login bhi live ho jayega. Instagram / X sign-in abhi nahi hai.</p>
+        <details class="fb-setup"><summary>Owner ke liye: Facebook login ON karne ke steps (ek baar, free)</summary>
+          <ol>
+            <li>developers.facebook.com par “BitPayLife” naam ka app banao, usme <b>Facebook Login</b> product add karo.</li>
+            <li>App ki <b>App ID</b> aur <b>App Secret</b> copy karo.</li>
+            <li>Firebase Console → Authentication → Sign-in method → <b>Facebook</b> ON karke App ID + App Secret paste karo. Wahan jo <b>OAuth redirect URI</b> mile, use Facebook app ke Facebook Login settings me “Valid OAuth Redirect URIs” me paste karo.</li>
+            <li>Firebase → Authentication → Settings → Authorized domains me <b>bitpaylife.com</b> confirm karo.</li>
+            <li>Bas — uske baad upar wala “Continue with Facebook” button seedha kaam karega. Password hamesha Facebook/Firebase ke paas rehta hai, BitPayLife kabhi nahi dekhta.</li>
+          </ol>
+        </details>
         <div class="s2-divider">OR WITH EMAIL</div>
         <div class="soc-tabs" role="tablist" aria-label="Login or sign up" style="margin-top:12px">
           <button class="soc-tab" id="socTabLogin" type="button" role="tab" aria-selected="true">Log In</button>
@@ -2811,7 +2876,7 @@ html[data-theme="light"] .sai-down{color:#be123c}
           <button class="s2-chip on" type="button" data-filter="all">Global Live</button>
           <button class="s2-chip" type="button" data-filter="following">Following</button>
           <button class="s2-chip" type="button" data-filter="photo">📷 Photos</button>
-          <button class="s2-chip" type="button" data-filter="video">🎬 Videos</button>
+          <button class="s2-chip" type="button" data-filter="video">▶ YouTube</button>
           <button class="s2-chip" type="button" data-filter="Crypto Signal">Crypto Signals</button>
           <button class="s2-chip" type="button" data-filter="Vision 2030">Vision 2030</button>
           <button class="s2-chip" type="button" data-filter="saved">★ Saved</button>
@@ -2850,12 +2915,12 @@ html[data-theme="light"] .sai-down{color:#be123c}
         <div class="s2-grid2" id="s2Markets" style="margin-top:12px"></div>
       </div>
 
-      <!-- REELS / VIDEO -->
+      <!-- YOUTUBE VIDEOS (no video upload here) -->
       <div class="s2-panel" id="s2Panel-video">
         <div class="s2-glass s2-card" style="margin-top:0">
-          <h3>🎬 Reels &amp; Video</h3>
-          <p class="hint">Share a short video from your phone (small clip) or paste a YouTube / video link — it plays right here in the feed.</p>
-          <div class="s2-row"><button class="s2-btn grad" id="s2VideoPostBtn" type="button">🎬 Share a Video</button></div>
+          <h3>▶ YouTube Videos</h3>
+          <p class="hint">Yahan video upload nahi hota. Video pehle <b>YouTube par upload</b> karo, phir uska link apni post me paste karo — video yahin feed me chalega. Post sirf text (500 words tak) + photo ki hoti hai.</p>
+          <div class="s2-row"><a class="s2-btn grad" href="https://www.youtube.com/@bitpaylife" target="_blank" rel="noopener">▶ YouTube kholo ↗</a><button class="s2-btn cyan" id="s2VideoPostBtn" type="button">YouTube link post karo</button></div>
         </div>
         <div id="s2VideoFeed"></div>
       </div>
@@ -2878,7 +2943,7 @@ html[data-theme="light"] .sai-down{color:#be123c}
             <button class="s2-chip" type="button" data-aiq="Meri photo ke liye caption banao">✦ Photo caption</button>
             <button class="s2-chip" type="button" data-aiq="Hashtags do mere post ke liye">＃ Hashtags</button>
             <button class="s2-chip" type="button" data-aiq="Aaj ka post idea do">💡 Post idea</button>
-            <button class="s2-chip" type="button" data-aiq="Video kaise share karu?">🎬 Video help</button>
+            <button class="s2-chip" type="button" data-aiq="YouTube video kaise share karu?">▶ YouTube help</button>
             <button class="s2-chip" type="button" data-aiq="Market brief banao">📰 Market brief</button>
           </div>
           <div class="s2-ai-chat" id="s2AiChat" aria-live="polite"></div>
@@ -2997,26 +3062,23 @@ html[data-theme="light"] .sai-down{color:#be123c}
         <div style="display:flex;gap:8px"><input class="s2-input" id="s2AiTopic" placeholder="e.g. BTC pump, hologram assistant…" style="flex:1;min-width:0"><button class="s2-btn violet" id="s2AiWrite" type="button" style="flex:none">✦ Draft</button></div>
         <div class="s2-grid2" style="margin-top:6px">
           <div><label class="s2-label" for="s2Category">Category</label>
-            <select class="s2-select" id="s2Category"><option>General</option><option>Photo</option><option>Video</option><option>Life</option><option>Crypto Signal</option><option>Vision 2030</option><option>News</option></select></div>
+            <select class="s2-select" id="s2Category"><option>General</option><option>Photo</option><option>YouTube</option><option>Life</option><option>Crypto Signal</option><option>Vision 2030</option><option>News</option></select></div>
           <div><label class="s2-label" for="s2AttachTicker">Attach live price</label>
             <select class="s2-select" id="s2AttachTicker"><option value="">No price card</option><option value="BTCUSDT">Live $BTC price</option><option value="ETHUSDT">Live $ETH price</option><option value="SOLUSDT">Live $SOL price</option><option value="BNBUSDT">Live $BNB price</option></select></div>
         </div>
         <div class="s2-snap" id="s2TickerPreview" hidden><span id="s2TickerPreviewText"></span><button class="s2-chip" id="s2RemoveTicker" type="button">Remove ✕</button></div>
         <label class="s2-label" for="socPostText">Your post</label>
-        <textarea class="s2-textarea" id="socPostText" rows="4" maxlength="1000" placeholder="What's happening in the Vision 2030 ecosystem? Use #hashtags and $BTC…"></textarea>
+        <textarea class="s2-textarea" id="socPostText" rows="7" placeholder="Apni baat likho — 500 words tak. #hashtags aur $BTC bhi chalega…"></textarea>
+        <div class="word-count" id="socWordCount"><span>Post limit: <b>500 words</b> · photo bhi add kar sakte ho</span><span><b id="socWordNum">0</b> / 500 words</span></div>
         <img class="s2-photo" id="socPostPreview" alt="Photo preview for your post" hidden>
-        <video class="s2-video" id="socVideoPreview" controls playsinline hidden></video>
         <div class="s2-row">
           <label class="s2-btn" for="socPostPhoto" style="cursor:pointer">📷 Photo</label>
           <input id="socPostPhoto" type="file" accept="image/*" hidden>
-          <label class="s2-btn" for="socPostVideo" style="cursor:pointer">🎬 Video</label>
-          <input id="socPostVideo" type="file" accept="video/*" hidden>
           <button class="s2-btn" id="socClearPhoto" type="button" hidden>Remove Photo</button>
-          <button class="s2-btn" id="socClearVideo" type="button" hidden>Remove Video</button>
         </div>
-        <label class="s2-label" for="socVideoUrl">…or paste a YouTube / video link</label>
-        <input class="s2-input" id="socVideoUrl" type="url" placeholder="https://youtube.com/watch?v=… (plays inside your post)">
-        <p class="hint" style="color:#93aec4;font-size:.8rem;margin:6px 0 0">Phone video: short clip rakho (lagbhag 5–8 second, 600KB tak) — free cloud me sabke liye fast chalega. Badi video ke liye YouTube link best hai.</p>
+        <label class="s2-label" for="socVideoUrl">▶ YouTube link (video YouTube par upload karke link paste karo)</label>
+        <input class="s2-input" id="socVideoUrl" type="url" placeholder="https://youtube.com/watch?v=… (post ke andar chalega)">
+        <p class="hint" style="color:#93aec4;font-size:.8rem;margin:6px 0 0">Yahan sirf <b>500 words tak ka text post + photo</b> hota hai, video upload nahi. Video ke liye <a href="https://www.youtube.com/@bitpaylife" target="_blank" rel="noopener" style="color:#7ceaff;font-weight:700">YouTube kholo ↗</a>, wahan upload karo aur link upar paste kar do.</p>
         <p class="soc-msg" id="socPostMsg" role="status"></p>
         <button class="s2-btn grad wide" id="socPublish" type="button" style="margin-top:8px;min-height:54px;font-size:1rem">Publish to Feed</button>
       </div>
@@ -3181,6 +3243,18 @@ html[data-theme="light"] .sai-down{color:#be123c}
         </form>
         <div class="sai-chips" id="saiChips" aria-label="Quick build commands"></div>
         <p class="muted" id="saiCmdMsg" role="status" style="margin:12px 0 0"></p>
+      </div>
+
+      <div class="sai-guess" id="saiGuess" aria-label="BPL-01 AI guess — what you may need">
+        <h3>🤖 AI Guess — aapko ye chahiye hoga</h3>
+        <p class="muted" style="margin:0">BPL-01 aapki is website par ki gayi search aur clicks se guess karta hai ki aapko kya chahiye. Kuch naya dhundho jo yahan nahi hai — AI usi waqt uska page bana ke de dega.</p>
+        <form class="sai-cmd-form" id="saiGuessForm">
+          <input id="saiGuessInput" type="text" maxlength="120" placeholder="Kuch bhi dhundho — jo nahi milega, AI page bana dega…" aria-label="Search anything — AI builds a page if it is new" autocomplete="off">
+          <button class="btn primary" type="submit">AI, Page Banao</button>
+        </form>
+        <div class="sai-guess-list" id="saiGuessList"></div>
+        <p class="muted" style="margin:14px 0 0;font-size:.86rem">Privacy: guess sirf is device par hota hai — aapki search/clicks isi browser me rehti hain, kahin bheji nahi jati. <button class="sai-chip" id="saiGuessClear" type="button" style="margin-left:6px">Meri guess history saaf karo</button></p>
+        <p class="muted" id="saiGuessMsg" role="status" style="margin:10px 0 0"></p>
       </div>
 
       <div class="sai-workspace" id="superaiWorkspace" hidden>
@@ -5363,7 +5437,7 @@ html[data-theme="light"] .sai-down{color:#be123c}
   var KEY="bpl_social_v1";
   var PALETTE=["#00f0ff","#34d399","#f2c66d","#fb7185","#a78bfa","#38bdf8","#ffb26d"];
   var PAIRS=["BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT","XRPUSDT","DOGEUSDT"];
-  var markets={},activeFilter="all",tagFilter="",activeCommentId=null,pendingPhoto="",pendingVideo="",attachedTicker=null,activeThread="official";
+  var markets={},activeFilter="all",tagFilter="",activeCommentId=null,pendingPhoto="",attachedTicker=null,activeThread="official";
   /* cloud state: mode = "connecting" | "cloud" | "local" (labelled fallback) */
   var mode="connecting",fbAuth=null,fbDb=null,cloudUser=null,cloudProfile=null,cloudPosts=[],pendingSignupName="",cloudReady=false;
   var cloudPeople=[],cloudMessages=[],peopleState="idle",messagesState="idle",peopleUnsub=null,messagesUnsub=null,messagesUid="";
@@ -5524,6 +5598,25 @@ html[data-theme="light"] .sai-down{color:#be123c}
       var c=(err&&err.code)||"";
       if(c==="auth/popup-blocked"||c==="auth/operation-not-supported-in-this-environment"||c==="auth/cancelled-popup-request"){
         authMsg("Popup blocked — redirecting to Google…",true);
+        fbAuth.signInWithRedirect(provider).catch(function(e2){authMsg(friendlyAuthError(e2))});
+      }else authMsg(friendlyAuthError(err));
+    });
+  });
+  $("s2FacebookBtn").addEventListener("click",function(){
+    if(mode!=="cloud"||!fbAuth){authMsg("Facebook login ke liye BitPayLife cloud chahiye, jo abhi unreachable hai. Google ya email se sign in karo, ya online hokar reload karo.");return}
+    var provider=new firebase.auth.FacebookAuthProvider();
+    provider.addScope("email");provider.addScope("public_profile");
+    authMsg("Opening Facebook sign-in…",true);
+    fbAuth.signInWithPopup(provider).then(function(){
+      authMsg("",true);toast("Welcome! Facebook se sign in ho gaya 🎉");
+    }).catch(function(err){
+      var c=(err&&err.code)||"";
+      if(c==="auth/operation-not-allowed"||c==="auth/configuration-not-found"){
+        authMsg("Facebook login abhi ON nahi hai — owner ko ek baar Meta developer app jodna hai (upar “Owner ke liye” steps dekho). Tab tak Google ya email se sign in karo.");
+      }else if(c==="auth/account-exists-with-different-credential"){
+        authMsg("Is email se pehle Google/email account bana hai — usi se sign in karo.");
+      }else if(c==="auth/popup-blocked"||c==="auth/operation-not-supported-in-this-environment"||c==="auth/cancelled-popup-request"){
+        authMsg("Popup blocked — redirecting to Facebook…",true);
         fbAuth.signInWithRedirect(provider).catch(function(e2){authMsg(friendlyAuthError(e2))});
       }else authMsg(friendlyAuthError(err));
     });
@@ -5733,7 +5826,7 @@ html[data-theme="light"] .sai-down{color:#be123c}
       list=list.filter(function(p){return fol.indexOf(p.userId)>=0||(curF&&p.userId===curF.id)});
     }
     else if(activeFilter==="photo")list=list.filter(function(p){return !!p.photo});
-    else if(activeFilter==="video")list=list.filter(function(p){return !!(p.video||p.videoUrl||youtubeId(p.text))});
+    else if(activeFilter==="video")list=list.filter(function(p){return !!(youtubeId(p.videoUrl)||youtubeId(p.text))});
     else if(activeFilter!=="all")list=list.filter(function(p){return p.category===activeFilter});
     if(tagFilter){var q=tagFilter.toLowerCase();list=list.filter(function(p){return (p.text||"").toLowerCase().indexOf(q)>=0})}
     if(!list.length){
@@ -5741,7 +5834,8 @@ html[data-theme="light"] .sai-down{color:#be123c}
       else if(activeFilter==="saved"&&mode==="cloud"&&!me())feed.appendChild(emptyState("Sign in to see saved posts","Your saved posts live on your cloud profile, on every device.","Sign In",goSignIn));
       else if(activeFilter==="saved")feed.appendChild(emptyState("No saved posts yet","Tap ☆ Save on any post and it will wait for you here."));
       else if(activeFilter==="following")feed.appendChild(emptyState("No posts from people you follow yet","Follow members from People and their posts will fill this feed.","👥 See People",function(){switchTab("profile")}));
-      else if(activeFilter==="photo"||activeFilter==="video")feed.appendChild(emptyState("No "+activeFilter+" posts yet","Share the first "+activeFilter+" with the community!","✦ Create a Post",function(){openComposer()}));
+      else if(activeFilter==="photo")feed.appendChild(emptyState("No photo posts yet","Share the first photo with the community!","📷 Photo Post Karo",function(){openComposer({category:"Photo"})}));
+      else if(activeFilter==="video")feed.appendChild(emptyState("No YouTube posts yet","Video YouTube par upload karke link post karo — yahin chalega.","▶ YouTube Link Post Karo",function(){openComposer({category:"YouTube"})}));
       else if(tagFilter)feed.appendChild(emptyState("Nothing for "+tagFilter+" yet","Be the first builder to post about it.","✦ Publish a Post",function(){openComposer()}));
       else if(mode==="cloud"&&!me())feed.appendChild(emptyState("No posts yet — start the conversation","Sign in with Google or email and publish the first post for the whole community.","Sign In to Post",goSignIn));
       else feed.appendChild(emptyState("No posts yet","The shared feed is live and ready. Be the first builder to post!","✦ Publish a Post",function(){openComposer()}));
@@ -5791,6 +5885,14 @@ html[data-theme="light"] .sai-down{color:#be123c}
     post.comments.push({id:uid(),userId:me().id,text:text,ts:Date.now()});
     save();$("s2CommentInput").value="";renderComments();renderFeed();
   });
+  function countWords(t){var m=String(t||"").trim().match(/\S+/g);return m?m.length:0}
+  function updateWordCount(){
+    var n=countWords($("socPostText").value);
+    $("socWordNum").textContent=n;
+    $("socWordCount").classList.toggle("over",n>500);
+    return n;
+  }
+  $("socPostText").addEventListener("input",updateWordCount);
   function openComposer(opts){
     opts=opts||{};
     if(opts.category)$("s2Category").value=opts.category;
@@ -5798,6 +5900,7 @@ html[data-theme="light"] .sai-down{color:#be123c}
     $("s2AttachTicker").value=opts.tickerSym||"";
     setAttachedTicker(opts.tickerSym||"");
     $("socPostMsg").textContent="";
+    updateWordCount();
     $("s2Composer").hidden=false;
     setTimeout(function(){$("socPostText").focus()},60);
   }
@@ -5843,34 +5946,16 @@ html[data-theme="light"] .sai-down{color:#be123c}
   $("socClearPhoto").addEventListener("click",function(){
     pendingPhoto="";$("socPostPreview").hidden=true;$("socPostPreview").removeAttribute("src");$("socClearPhoto").hidden=true;
   });
-  $("socPostVideo").addEventListener("change",function(e){
-    var f=e.target.files[0];e.target.value="";if(!f)return;
-    if(f.size>620000){
-      $("socPostMsg").textContent="Ye video bada hai ("+Math.round(f.size/1024)+"KB). Short clip (600KB tak) chuno, ya YouTube link paste karo — dono feed me chalega.";
-      return;
-    }
-    var reader=new FileReader();
-    reader.onload=function(){
-      pendingVideo=String(reader.result||"");
-      var prev=$("socVideoPreview");prev.src=pendingVideo;prev.hidden=false;
-      $("socClearVideo").hidden=false;$("s2Category").value="Video";
-      toast("Video attached 🎬 Publish dabao!");
-    };
-    reader.onerror=function(){$("socPostMsg").textContent="Video read nahi hua — dusra clip try karo."};
-    reader.readAsDataURL(f);
-  });
-  $("socClearVideo").addEventListener("click",function(){
-    pendingVideo="";var prev=$("socVideoPreview");prev.hidden=true;prev.removeAttribute("src");$("socClearVideo").hidden=true;
-  });
   var videoPostBtn=$("s2VideoPostBtn");
-  if(videoPostBtn)videoPostBtn.addEventListener("click",function(){openComposer({category:"Video"})});
+  if(videoPostBtn)videoPostBtn.addEventListener("click",function(){openComposer({category:"YouTube"});setTimeout(function(){$("socVideoUrl").focus()},120)});
   $("socPublish").addEventListener("click",function(){
     var msg=$("socPostMsg");msg.className="soc-msg";
     if(!me()){closeComposer();needLogin();return}
     var text=$("socPostText").value.trim();
     var videoUrl=$("socVideoUrl").value.trim();
-    if(videoUrl&&!/^https?:\/\//i.test(videoUrl)){msg.textContent="Video link https:// se shuru hona chahiye.";return}
-    if(!text&&!pendingPhoto&&!pendingVideo&&!videoUrl){msg.textContent="Write something, or add a photo / video first.";return}
+    if(countWords(text)>500){msg.textContent="Post 500 words se bada hai ("+countWords(text)+" words). Thoda chhota karo — limit 500 words hai.";updateWordCount();return}
+    if(videoUrl&&!youtubeId(videoUrl)){msg.textContent="Sirf YouTube link chalega — video YouTube par upload karke uska link paste karo.";return}
+    if(!text&&!pendingPhoto&&!videoUrl){msg.textContent="Kuch likho (500 words tak), photo add karo, ya YouTube link paste karo.";return}
     if(mode==="cloud"){
       var u=me(),btn=$("socPublish");
       btn.disabled=true;btn.textContent="Publishing to the shared feed…";
@@ -5878,31 +5963,31 @@ html[data-theme="light"] .sai-down{color:#be123c}
         authorId:u.id,authorName:u.name,authorHandle:u.handle,authorPhoto:u.photo||"",
         authorWallet:u.wallet||"",text:text,category:$("s2Category").value,
         ticker:attachedTicker||null,imageDataUrl:pendingPhoto||"",
-        videoDataUrl:pendingVideo||"",videoUrl:videoUrl||"",
+        videoDataUrl:"",videoUrl:videoUrl||"",
         likedBy:[],comments:[],reposts:0,tips:0,
         createdAt:firebase.firestore.FieldValue.serverTimestamp(),ts:Date.now()
       }).then(function(){
-        $("socPostText").value="";$("socClearPhoto").click();$("socClearVideo").click();$("socVideoUrl").value="";attachedTicker=null;
+        $("socPostText").value="";$("socClearPhoto").click();$("socVideoUrl").value="";attachedTicker=null;
         $("s2AttachTicker").value="";$("s2TickerPreview").hidden=true;
         closeComposer();activeFilter="all";tagFilter="";$("s2TagBar").hidden=true;
         Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(x){x.classList.toggle("on",x.getAttribute("data-filter")==="all")});
-        switchTab(pendingVideo||videoUrl?"video":"feed");
-        toast("Published to the shared BitPayLife feed 🎉 Everyone can see it now.");
+        switchTab(videoUrl?"video":"feed");
+        updateWordCount();toast("Published to the shared BitPayLife feed 🎉 Everyone can see it now.");
       }).catch(function(err){
         msg.textContent="Publish failed"+(err&&err.code?" ("+err.code+")":"")+" — check your connection and try again.";
       }).then(function(){btn.disabled=false;btn.textContent="Publish to Feed"});
       return;
     }
-    var post={id:uid(),userId:me().id,text:text,photo:pendingPhoto,video:pendingVideo,videoUrl:videoUrl,category:$("s2Category").value,
+    var post={id:uid(),userId:me().id,text:text,photo:pendingPhoto,video:"",videoUrl:videoUrl,category:$("s2Category").value,
       ticker:attachedTicker,likes:[],comments:[],reposts:0,tips:0,ts:Date.now()};
     store.posts.unshift(post);
     if(!save()){store.posts.shift();msg.textContent="Browser storage is full — try a smaller photo.";return}
-    $("socPostText").value="";$("socClearPhoto").click();$("socClearVideo").click();$("socVideoUrl").value="";attachedTicker=null;
+    $("socPostText").value="";$("socClearPhoto").click();$("socVideoUrl").value="";attachedTicker=null;
     $("s2AttachTicker").value="";$("s2TickerPreview").hidden=true;
     closeComposer();activeFilter="all";tagFilter="";$("s2TagBar").hidden=true;
     Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(x){x.classList.toggle("on",x.getAttribute("data-filter")==="all")});
     switchTab("feed");renderFeed();renderProfile();
-    toast("Published to BitPayLife Social (local mode) 🎉");
+    updateWordCount();toast("Published to BitPayLife Social (local mode) 🎉");
   });
   function detectCoin(text){
     var t=text.toLowerCase();
@@ -5928,7 +6013,7 @@ html[data-theme="light"] .sai-down{color:#be123c}
       draft="🚀 "+topic.charAt(0).toUpperCase()+topic.slice(1)+" — this is how we build the future, one step at a time.\n\nYour Life. Your Pay. What do you think, builders? 👇\n#BitPayLife #Vision2030 #DigitalHolograms";
       $("s2Category").value="Vision 2030";
     }
-    $("socPostText").value=draft;
+    $("socPostText").value=draft;updateWordCount();
     toast("Smart Draft ready — edit it, then Publish.");
   });
   function fetchMarkets(){
@@ -6430,47 +6515,35 @@ html[data-theme="light"] .sai-down{color:#be123c}
     input.value="";save();renderThreads();renderChat();
   });
 
-  /* ===== dashboard: stories, reels, notifications, profile viewer, BPL-01 AI ===== */
+  /* ===== dashboard: photo stories, YouTube posts, notifications, profile viewer, BPL-01 AI ===== */
   function youtubeId(text){
     var m=String(text||"").match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,20})/);
     return m?m[1]:"";
   }
   function videoElFor(post){
-    if(post.video){
-      var v=el("video","s2-video");v.src=post.video;v.controls=true;v.playsInline=true;v.preload="metadata";
-      return v;
-    }
     var yt=youtubeId(post.videoUrl)||youtubeId(post.text);
     if(yt){
       var wrap=el("div","s2-embed");
       var frame=document.createElement("iframe");
       frame.src="https://www.youtube-nocookie.com/embed/"+yt;
-      frame.title="Video shared on BitPayLife Social";
+      frame.title="YouTube video shared on BitPayLife Social";
       frame.loading="lazy";frame.allowFullscreen=true;
       frame.setAttribute("allow","accelerometer; autoplay; encrypted-media; picture-in-picture");
       wrap.appendChild(frame);return wrap;
-    }
-    if(post.videoUrl&&/^https?:\/\//i.test(post.videoUrl)){
-      if(/\.(mp4|webm|mov)(\?|$)/i.test(post.videoUrl)){
-        var v2=el("video","s2-video");v2.src=post.videoUrl;v2.controls=true;v2.playsInline=true;v2.preload="metadata";
-        return v2;
-      }
-      var a=el("a","s2-btn violet","🎬 Watch video ↗");a.href=post.videoUrl;a.target="_blank";a.rel="noopener";
-      a.style.marginTop="12px";return a;
     }
     return null;
   }
   function renderStories(){
     var box=$("s2Stories");if(!box)return;box.textContent="";
     var add=el("button","s2-story");add.type="button";
-    add.setAttribute("aria-label","Add your story — share a photo or video");
+    add.setAttribute("aria-label","Add your story — share a photo");
     var ring=el("span","ring");ring.appendChild(el("span",null,"+"));
     add.appendChild(ring);add.appendChild(el("small",null,"Your story"));
     add.addEventListener("click",function(){openComposer({category:"Photo"})});
     box.appendChild(add);
     var seen={},stories=[];
     postsList().forEach(function(p){
-      if(!(p.photo||p.video||p.videoUrl))return;
+      if(!p.photo)return;
       if(Date.now()-p.ts>48*3600000)return;
       if(seen[p.userId])return;seen[p.userId]=1;stories.push(p);
     });
@@ -6492,11 +6565,11 @@ html[data-theme="light"] .sai-down{color:#be123c}
   }
   function renderVideoFeed(){
     var box=$("s2VideoFeed");if(!box)return;box.textContent="";
-    var list=postsList().filter(function(p){return !!(p.video||p.videoUrl||youtubeId(p.text))});
+    var list=postsList().filter(function(p){return !!(youtubeId(p.videoUrl)||youtubeId(p.text))});
     if(!list.length){
-      box.appendChild(emptyState("No videos yet — first reel tumhari ho sakti hai 🎬",
-        "Share a short phone clip or paste a YouTube link. It plays right here for every member.",
-        "🎬 Share a Video",function(){openComposer({category:"Video"})}));
+      box.appendChild(emptyState("Abhi koi YouTube post nahi hai ▶",
+        "Video YouTube par upload karo, link yahan post karo — sab members ke liye yahin chalega.",
+        "▶ YouTube Link Post Karo",function(){openComposer({category:"YouTube"})}));
       return;
     }
     list.forEach(function(p){box.appendChild(postCard(p))});
@@ -6507,7 +6580,7 @@ html[data-theme="light"] .sai-down{color:#be123c}
     postsList().filter(function(p){return p.userId===cur.id}).forEach(function(p){
       if(p.likes.length)out.push({icon:"♥",ts:p.ts,
         title:p.likes.length+(p.likes.length===1?" like":" likes")+" on your post",
-        sub:"“"+(p.text||"(photo/video post)").slice(0,90)+"”"});
+        sub:"“"+(p.text||"(photo post)").slice(0,90)+"”"});
       (p.comments||[]).forEach(function(c){
         if(c.userId===cur.id)return;
         var ca=c.author||userById(c.userId);
@@ -6625,9 +6698,8 @@ html[data-theme="light"] .sai-down{color:#be123c}
     if(/hashtag|tag/.test(t)){
       return {text:"Tumhare post ke hashtags ＃\n\n#BitPayLife #Vision2030 #DigitalHolograms #NewWorld #PayGrowLive #FutureTech\n\nCrypto post ho to $BTC $ETH bhi jodo — feed me price card ban jata hai."};
     }
-    if(/video|reel/.test(t)){
-      return {text:"Video share karna easy hai 🎬\n\n1) Neeche + button ya Reels tab me “Share a Video” dabao\n2) Phone se short clip chuno (600KB tak, 5–8 second) — ya YouTube link paste karo\n3) Caption likho aur Publish dabao\n\nVideo feed aur Reels dono me chalega, sab members dekhenge.",
-        action:{label:"🎬 Video share karo",fn:function(){openComposer({category:"Video"})}}};
+    if(/video|reel|youtube/.test(t)){
+      return {text:"Video yahan upload nahi hota ▶\n\n1) Video pehle YouTube par upload karo\n2) Uska link copy karo\n3) Yahan + Post dabao, link “YouTube link” wale box me paste karo aur Publish karo\n\nVideo feed me yahin chalega. Post me 500 words tak text aur photo bhi add kar sakte ho."};
     }
     if(/market|brief|btc|bitcoin|crypto|price/.test(t)){
       var lines=PAIRS.filter(function(sym){return markets[sym]}).map(function(sym){
@@ -10773,5 +10845,187 @@ html[data-theme="light"] .sai-down{color:#be123c}
 })();
 </script>
 
+
+<script>
+/* ===== Clean news channel tabs + BPL-01 AI Guess (local-only) ===== */
+(function(){
+  "use strict";
+  function $(id){return document.getElementById(id)}
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+
+  /* ----- News: one clean section at a time, like a professional channel ----- */
+  function initNewsTabs(){
+    var news=$("news");if(!news||$("chanTabs"))return;
+    var wrap=news.querySelector(".wrap");if(!wrap)return;
+    var groups={
+      top:[news.querySelector(".breaking"),news.querySelector(".flash-hero"),
+           news.querySelector(".news-bar"),$("newsHealth"),$("newsFilters"),$("newsSearch"),$("newsGrid"),
+           news.querySelector("p.note")],
+      area:[$("newsDesk")],
+      live:[$("newsroom"),news.querySelector(".video-shell")]
+    };
+    Object.keys(groups).forEach(function(k){
+      groups[k].forEach(function(n){if(n)n.setAttribute("data-news-group",k)});
+    });
+    /* fold secondary desks so My Area stays clean */
+    [[".ai-editor","🤖 BPL-01 AI News Editor — activity & voice bulletin"],
+     [".publish-room","🗞 BPL-01 AI News Room — auto-published verified stories"]].forEach(function(pair){
+      var node=news.querySelector(pair[0]);if(!node||node.parentNode.classList.contains("clean-fold"))return;
+      var d=el("details","clean-fold");var sum=el("summary",null,pair[1]);
+      node.parentNode.insertBefore(d,node);d.appendChild(sum);d.appendChild(node);
+    });
+    var tabs=el("div","chan-tabs");tabs.id="chanTabs";tabs.setAttribute("role","tablist");
+    tabs.setAttribute("aria-label","News sections");
+    [["top","📰 Top Stories","Breaking + headlines"],
+     ["area","📍 My Area","Country → district akhbaar"],
+     ["live","📺 Live Room","Anchor desk + video briefing"]].forEach(function(t){
+      var b=el("button","chan-tab");b.type="button";b.setAttribute("role","tab");
+      b.setAttribute("data-chan",t[0]);b.setAttribute("aria-selected","false");
+      b.appendChild(document.createTextNode(t[1]));b.appendChild(el("small",null,t[2]));
+      b.addEventListener("click",function(){show(t[0],true)});
+      tabs.appendChild(b);
+    });
+    var lead=wrap.querySelector("p.lead");
+    if(lead&&lead.nextSibling)wrap.insertBefore(tabs,lead.nextSibling);else wrap.appendChild(tabs);
+    function show(name,scroll){
+      Object.keys(groups).forEach(function(k){
+        groups[k].forEach(function(n){if(n)n.style.display=(k===name?"":"none")});
+      });
+      Array.prototype.forEach.call(tabs.querySelectorAll("[data-chan]"),function(b){
+        b.setAttribute("aria-selected",b.getAttribute("data-chan")===name?"true":"false");
+      });
+      if(scroll)tabs.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+    function fromHash(){show(/newsroom/.test(location.hash)?"live":"top",false)}
+    window.addEventListener("hashchange",function(){if(/news/.test(location.hash))fromHash()});
+    fromHash();
+    window.BPLNewsTabs={show:show};
+  }
+
+  /* ----- AI Guess: local-only search/click memory + instant page building ----- */
+  var GKEY="bpl_guess_v1";
+  var guess={searches:[],clicks:{}};
+  try{var g=JSON.parse(localStorage.getItem(GKEY)||"null");if(g&&g.clicks)guess=g}catch(e){}
+  if(!guess.searches)guess.searches=[];if(!guess.clicks)guess.clicks={};
+  function saveGuess(){try{localStorage.setItem(GKEY,JSON.stringify(guess))}catch(e){}}
+  function trackSearch(q){
+    q=String(q||"").trim().slice(0,80);if(q.length<3)return;
+    guess.searches=guess.searches.filter(function(x){return x.toLowerCase()!==q.toLowerCase()});
+    guess.searches.unshift(q);guess.searches=guess.searches.slice(0,12);
+    saveGuess();renderGuess();
+  }
+  function trackClick(name){
+    if(!name)return;guess.clicks[name]=(guess.clicks[name]||0)+1;saveGuess();renderGuess();
+  }
+  function guessBuild(q){
+    q=String(q||"").trim();if(q.length<3)return;
+    trackSearch(q);
+    var msg=$("saiGuessMsg");
+    if(msg)msg.textContent="🤖 BPL-01 guess kar raha hai — “"+q+"” ka page bana raha hai…";
+    var go=function(){
+      if(window.BPLSuperAI&&BPLSuperAI.command)BPLSuperAI.command(q);
+      if(msg)msg.textContent="✅ Ho gaya — “"+q+"” ka page neeche ban gaya hai. Edit karke save bhi kar sakte ho.";
+    };
+    if(window.BPLRouter&&!BPLRouter.is("superai")){
+      BPLRouter.go("superai");setTimeout(go,450);
+    }else if(!/superai/.test(location.hash)){location.hash="#/superai";setTimeout(go,450)}
+    else go();
+    var ws=$("superaiWorkspace");
+    if(ws)setTimeout(function(){ws.scrollIntoView({behavior:"smooth",block:"start"})},900);
+  }
+  var SUGGEST={
+    news:[["Mere district ka akhbaar","Country → state → district, meri bhasha me","#/news"],
+          ["Aaj ki top news page banao","Live wire se fresh edition","cmd:Aaj ki news page"]],
+    market:[["BTC market brief banao","Live price ke saath fresh brief","cmd:BTC market brief"],
+            ["Crypto converter banao","BTC/ETH ko paiso me badlo","cmd:Crypto converter"]],
+    social:[["Social post banao","500 words tak, photo ke saath ready draft","cmd:Social post banao"],
+            ["Photo post karo","BitPayLife Social par photo share karo","#/social"]],
+    map:[["World clock banao","Riyadh, Delhi, London — sab time ek saath","cmd:World clock"],
+         ["Live map kholo","Route aur ETA ke saath","#/map"]],
+    superai:[["EMI calculator banao","Loan ki kist turant nikalo","cmd:EMI calculator banao"],
+             ["Currency converter","Rupee, Riyal, Dollar — live rate","cmd:Currency converter"]],
+    mall:[["Shopping mall kholo","India, Saudi aur world ke stores","#/mall"],
+          ["Currency converter","Shopping se pehle rate check karo","cmd:Currency converter"]]
+  };
+  function renderGuess(){
+    var box=$("saiGuessList");if(!box)return;box.textContent="";
+    var picks=[],seen={};
+    function add(list,why){(list||[]).forEach(function(it){
+      if(seen[it[0]]||picks.length>=4)return;seen[it[0]]=1;
+      picks.push({title:it[0],sub:it[1]+(why?" · "+why:""),act:it[2]});
+    })}
+    var top=Object.keys(guess.clicks).sort(function(a,b){return guess.clicks[b]-guess.clicks[a]});
+    top.forEach(function(k){add(SUGGEST[k],"aap aksar yahan jate ho")});
+    guess.searches.slice(0,3).forEach(function(q){
+      if(picks.length<4&&!seen[q]){seen[q]=1;
+        picks.push({title:"“"+q+"” ka page banao",sub:"Aapne ye dhundha tha — AI abhi bana dega",act:"cmd:"+q});}
+    });
+    ["news","market","superai","social"].forEach(function(k){add(SUGGEST[k],"")});
+    picks.slice(0,4).forEach(function(p){
+      var b=el("button");b.type="button";
+      b.appendChild(document.createTextNode(p.title));
+      b.appendChild(el("small",null,p.sub));
+      b.addEventListener("click",function(){
+        if(p.act.indexOf("cmd:")===0)guessBuild(p.act.slice(4));
+        else location.hash=p.act;
+      });
+      box.appendChild(b);
+    });
+  }
+  function initGuess(){
+    renderGuess();
+    var form=$("saiGuessForm");
+    if(form)form.addEventListener("submit",function(e){
+      e.preventDefault();var v=$("saiGuessInput").value;$("saiGuessInput").value="";guessBuild(v);
+    });
+    var clear=$("saiGuessClear");
+    if(clear)clear.addEventListener("click",function(){
+      guess={searches:[],clicks:{}};saveGuess();renderGuess();
+      var msg=$("saiGuessMsg");if(msg)msg.textContent="Guess history saaf ho gayi — sab kuch is device se hata diya.";
+    });
+    document.addEventListener("click",function(e){
+      var a=e.target.closest?e.target.closest("[data-nav]"):null;
+      if(a)trackClick(a.getAttribute("data-nav"));
+      var d=e.target.closest?e.target.closest("[data-dash]"):null;
+      if(d)trackClick("social");
+    },true);
+    ["newsSearch","placeSearchInput","mallSearch","coinSearch","s2Search","mapSearchInput"].forEach(function(id){
+      var input=$(id);if(!input)return;
+      input.addEventListener("change",function(){trackSearch(input.value)});
+      input.addEventListener("keydown",function(e){if(e.key==="Enter")trackSearch(input.value)});
+    });
+    /* Menu search: kuch naya mila jo system me nahi hai -> AI page bana ke de */
+    var menuSearch=$("menuSearch"),menuTree=$("menuTree");
+    if(menuSearch&&menuTree){
+      function paintBuildBtn(){
+        var q=menuSearch.value.trim();
+        var empty=menuTree.querySelector(".menu-empty");
+        if(!empty||q.length<3||menuTree.querySelector(".guess-build-btn"))return;
+        empty.textContent="“"+q+"” abhi BitPayLife me nahi hai — koi baat nahi, BPL-01 AI abhi iska page bana ke de dega.";
+        var b=el("button","guess-build-btn","🤖 BPL-01, “"+q+"” ka page banao");b.type="button";
+        b.addEventListener("click",function(){
+          var close=$("drawerClose");if(close)close.click();
+          setTimeout(function(){guessBuild(q)},380);
+        });
+        menuTree.appendChild(b);
+      }
+      new MutationObserver(paintBuildBtn).observe(menuTree,{childList:true});
+      menuSearch.addEventListener("keydown",function(e){
+        if(e.key!=="Enter")return;
+        var q=menuSearch.value.trim();
+        if(q.length>=3&&menuTree.querySelector(".menu-empty")){
+          e.preventDefault();
+          var close=$("drawerClose");if(close)close.click();
+          setTimeout(function(){guessBuild(q)},380);
+        }else trackSearch(q);
+      });
+    }
+    window.BPLGuess={build:guessBuild,trackSearch:trackSearch};
+  }
+  function boot(){initNewsTabs();initGuess()}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);
+  else boot();
+})();
+</script>
 </body>
 </html>
