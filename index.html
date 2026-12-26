@@ -171,6 +171,63 @@ header{position:sticky;top:0;z-index:50;background:rgba(2,9,20,.88);backdrop-fil
 .phase ul{margin:0;padding-left:18px;color:var(--muted);font-size:.94rem}
 .phase li{margin:5px 0}
 
+
+/* roadmap & structure pages */
+.rm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+@media(max-width:860px){.rm-stats{grid-template-columns:1fr 1fr}}
+.rm-stat{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--panel)}
+.rm-stat b{font-family:"Chakra Petch";font-size:1.7rem;display:block;color:var(--cyan2);line-height:1.1}
+.rm-stat span{color:var(--muted);font-size:.9rem}
+.rm-timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:36px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
+@media(max-width:860px){.rm-timeline{grid-template-columns:1fr}}
+.rm-tl{padding:22px;border-right:1px solid var(--line);position:relative}
+.rm-tl:last-child{border-right:0}
+@media(max-width:860px){.rm-tl{border-right:0;border-bottom:1px solid var(--line)}.rm-tl:last-child{border-bottom:0}}
+.rm-tl .months{font-family:"Chakra Petch";font-weight:700;color:var(--gold);letter-spacing:.08em;font-size:.85rem;text-transform:uppercase}
+.rm-tl b{display:block;font-family:"Chakra Petch";font-size:1.12rem;margin:6px 0 4px}
+.rm-tl p{margin:0;color:var(--muted);font-size:.92rem}
+.rm-tl.now{background:var(--panel2)}
+.rm-phases{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+@media(max-width:760px){.rm-phases{grid-template-columns:1fr}}
+.rm-card{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:20px;padding:26px;background:var(--panel);color:var(--ink);text-decoration:none}
+.rm-card:hover{border-color:var(--cyan)}
+.rm-card .rm-k{font-family:"Chakra Petch";font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+.rm-card b{font-family:"Chakra Petch";font-size:1.35rem;line-height:1.25}
+.rm-card p{margin:0;color:var(--muted)}
+.rm-card ul{margin:2px 0 0;padding-left:18px;color:var(--muted);font-size:.93rem}
+.rm-card li{margin:4px 0}
+.rm-card .rm-go{margin-top:auto;padding-top:14px;color:var(--cyan2);font-weight:700}
+.rm-status{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:999px;padding:6px 14px;font-family:"Chakra Petch";font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan2)}
+.rm-status i{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.rm-status.plan i{background:var(--gold)}
+.rm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+@media(max-width:900px){.rm-grid{grid-template-columns:1fr}}
+.rm-box{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--panel)}
+.rm-box h3{margin:0 0 8px;font-size:1.18rem}
+.rm-box p{margin:0;color:var(--muted);font-size:.95rem}
+.rm-box ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:.94rem}
+.rm-box li{margin:5px 0}
+.rm-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:900px){.rm-two{grid-template-columns:1fr}}
+.rm-check{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px;color:var(--muted)}
+.rm-check li{padding-left:30px;position:relative}
+.rm-check li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(62,230,168,.14);border:1px solid rgba(62,230,168,.45);color:var(--green);font-size:.75rem;font-weight:800}
+.rm-note{margin-top:26px;border:1px solid var(--line2);background:var(--panel2);border-radius:16px;padding:20px 24px;color:var(--muted)}
+.rm-note strong{color:var(--ink)}
+.rm-nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.rm-nav .btn{flex:1;min-width:min(240px,100%)}
+.rm-layer{display:grid;grid-template-columns:190px 1fr;gap:20px;border:1px solid var(--line);border-radius:20px;padding:26px;background:var(--panel);margin-top:14px}
+@media(max-width:700px){.rm-layer{grid-template-columns:1fr;gap:10px}}
+.rm-layer .rm-lk{font-family:"Chakra Petch";font-weight:700;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase;font-size:.85rem}
+.rm-layer h3{margin:0 0 6px;font-size:1.3rem}
+.rm-layer p{margin:0;color:var(--muted)}
+.rm-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.rm-links a{border:1px solid var(--line2);border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:700;font-size:.9rem;color:var(--cyan2);background:var(--bg2)}
+.rm-links a:hover{border-color:var(--cyan)}
+.rm-flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:30px;border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--panel)}
+.rm-flow span{font-family:"Chakra Petch";font-weight:700;border:1px solid var(--line2);border-radius:12px;padding:10px 16px;background:var(--bg2)}
+.rm-flow i{color:var(--cyan);font-style:normal;font-weight:800}
+
 /* foundation */
 .found-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
 @media(max-width:860px){.found-grid{grid-template-columns:1fr}}
@@ -2156,6 +2213,7 @@ a.s2-dash-btn{text-decoration:none}
       <a href="#/vision" data-nav="vision">AI Vision</a>
       <a href="#/superai" data-nav="superai">Super AI</a>
       <a href="#/whitepapers" data-nav="whitepapers">Whitepapers</a>
+      <a href="#/roadmap" data-nav="roadmap">Roadmap</a>
     </nav>
     <div class="theme-toggle" role="group" aria-label="Website theme">
       <button type="button" data-theme-set="white" aria-pressed="false" title="White theme">☀<span>White</span></button>
@@ -2193,6 +2251,8 @@ a.s2-dash-btn{text-decoration:none}
       <a href="#/whitepapers" data-nav="whitepapers" data-close-menu><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8L19 7.5v14H6z"/><path d="M14 2.5v5h5"/><path d="M9 12h6M9 16h6"/></svg></span><span><b>Papers</b><span>Whitepapers &amp; blueprint</span></span></a>
       <a href="#/join" data-nav="join" data-close-menu><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="M5 13l7-7 7 7"/><path d="M5 21h14"/></svg></span><span><b>Join</b><span>Join Vision 2030</span></span></a>
       <a href="#/vision" data-nav="vision" data-close-menu><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19"/></svg></span><span><b>AI Vision</b><span>11 AI software folders</span></span></a>
+      <a href="#/roadmap" data-nav="roadmap" data-close-menu><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span><b>Roadmap</b><span>12 months · 4 phases, alag page</span></span></a>
+      <a href="#/structure" data-nav="structure" data-close-menu><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span><span><b>Structure</b><span>Poora system, layer by layer</span></span></a>
     </nav>
     <input class="drawer-search" id="menuSearch" type="search" placeholder="Search every system — news, bot, mall, district…" aria-label="Search all BitPayLife systems">
     <div class="menu-crumbs" id="menuCrumbs" aria-label="Menu path"></div>
@@ -2387,7 +2447,8 @@ a.s2-dash-btn{text-decoration:none}
         <a class="gateway-card flash-strip" href="#/news/newsroom"><span class="g-kicker"><i></i>LIVE ON AIR · WORLD NEWS ROOM</span><b>World News Room</b><span id="homeNewsRoomStrip">BPL-01 anchor desk · world clock · rundown queue — real photo news, auto-refresh every 60 seconds.</span><span class="g-go">Enter News Room →</span></a>
         <a class="gateway-card flash-strip" href="#/vision"><span class="g-kicker"><i></i>LIVE · AI VISION</span><b>AI Vision Software</b><span>Face Scan · Emotion · Happiness · Blink · Head Pose · Hands · Pose · Color · QR · OCR — each its own real software page.</span><span class="g-go">Open AI Vision folder →</span></a>
         <a class="gateway-card flash-strip" href="#/whitepapers"><span class="g-kicker"><i></i>OFFICIAL DOCUMENTS</span><b>Whitepapers</b><span>Vision 2030 + BPL Global Whitepaper.</span><span class="g-go">Open Whitepapers →</span></a>
-        <a class="gateway-card flash-strip" href="#/about"><span class="g-kicker"><i></i>VISION · FOUNDER</span><b>Blueprint &amp; Founder</b><span>Vision, four pillars, BPL token, roadmap and Mahfooz's story.</span><span class="g-go">Open Blueprint →</span></a>
+        <a class="gateway-card flash-strip" href="#/roadmap"><span class="g-kicker"><i></i>ROADMAP · 12 MONTHS · 4 PHASES</span><b>Roadmap &amp; Structure</b><span>Har phase ka alag page — foundation se utility aur DAO tak. Supply ek hi: 21 Billion BPL.</span><span class="g-go">Open Roadmap →</span></a>
+        <a class="gateway-card flash-strip" href="#/about"><span class="g-kicker"><i></i>VISION · FOUNDER</span><b>Blueprint &amp; Founder</b><span>Vision, four pillars, BPL token and Mahfooz's story.</span><span class="g-go">Open Blueprint →</span></a>
       </div>
     </div>
   </section>
@@ -3632,37 +3693,148 @@ a.s2-dash-btn{text-decoration:none}
     </div>
   </section>
 
-  <!-- ROADMAP -->
-  <section id="roadmap" class="alt" data-page="about">
+
+  <!-- ROADMAP FOLDER (landing) -->
+  <section id="roadmapHome" data-page="roadmap">
     <div class="wrap">
-      <p class="eyebrow">Roadmap</p>
-      <h2>The road to 2030 — and beyond</h2>
-      <p class="lead">Phase 1 first: real working products and a real community, before any big promises.</p>
-      <div class="road">
-        <article class="phase current">
-          <span class="tag">Phase 1 · Now</span>
-          <h3>Foundation</h3>
-          <p class="when">Architecture &amp; community</p>
-          <ul><li>Master blueprint &amp; whitepaper</li><li>AI Vision 478-point Face Mesh scanner and the Bot desk live on this site</li><li>Community build-up on X, YouTube &amp; Threads (@bitpaylife)</li><li>bitpaylife.com goes live</li></ul>
-        </article>
-        <article class="phase">
-          <span class="tag">Phase 2</span>
-          <h3>Core Chain</h3>
-          <p class="when">Blockchain &amp; wallet</p>
-          <ul><li>Core blockchain development</li><li>DID digital identity</li><li>BPL wallet launch</li><li>Smart contract &amp; staking groundwork</li></ul>
-        </article>
-        <article class="phase">
-          <span class="tag">Phase 3</span>
-          <h3>Utility Hub</h3>
-          <p class="when">Browser &amp; daily life</p>
-          <ul><li>Web3 browser with .bpl domains</li><li>Private AI search</li><li>Daily-life utility hub beta</li><li>Payment network &amp; mobile apps</li></ul>
-        </article>
-        <article class="phase">
-          <span class="tag">Phase 4 · 2030</span>
-          <h3>Global Mainnet</h3>
-          <p class="when">Target 2030 → 2050</p>
-          <ul><li>Global mainnet launch</li><li>Satellite node sync</li><li>Full DAO governance</li><li>2050: space tech &amp; treasury unlock</li></ul>
-        </article>
+      <p class="eyebrow">BitPayLife Roadmap · 12 Months · 4 Phases</p>
+      <h2>Roadmap — har phase,<br>apne alag page par</h2>
+      <p class="lead">Ye 12 mahine ka execution plan hai, Vision 2030 ke bade sapne ke andar. Ek jagah sab bharne ke bajaye har phase ka apna page hai — jo padhna hai, wahi kholo.</p>
+      <div class="rm-stats">
+        <div class="rm-stat"><b>12</b><span>Mahine ka plan, mahina-dar-mahina</span></div>
+        <div class="rm-stat"><b>4</b><span>Phases — har ek ka alag page</span></div>
+        <div class="rm-stat"><b>21 Billion</b><span>BPL fixed supply — ek hi number, har jagah</span></div>
+        <div class="rm-stat"><b>2030</b><span>Global mainnet ka bada target</span></div>
+      </div>
+      <div class="rm-timeline" aria-label="Roadmap timeline"><div class="rm-tl now"><span class="months">Months 1–2</span><b>Phase 1 · Foundation & Fair Launch</b><p>Neenv mazboot, launch saaf.</p></div><div class="rm-tl"><span class="months">Months 3–4</span><b>Phase 2 · Community & Liquidity</b><p>Log pehle, liquidity samajh ke saath.</p></div><div class="rm-tl"><span class="months">Months 5–8</span><b>Phase 3 · Utility — Payments, Card & Gifts</b><p>Coin tabhi kaam ka, jab roz kaam aaye.</p></div><div class="rm-tl"><span class="months">Months 9–12</span><b>Phase 4 · CEX, Mobile App & DAO</b><p>Bada darwaza, par rule ke saath.</p></div></div>
+      <div class="rm-phases"><a class="rm-card" href="#/roadmap/phase-1"><span class="rm-k">Phase 1 · Months 1–2 · Now building</span><b>Foundation & Fair Launch</b><p>Neenv mazboot, launch saaf. Ek hi sach har jagah: 21 Billion BPL fixed supply, official links ki list, aur launch se pehle likhe hue fair rules. Aaj koi official BPL sale live nahi hai.</p><ul><li>Token design lock</li><li>Security first</li><li>Fair launch rules</li></ul><span class="rm-go">Phase 1 ka alag page kholo →</span></a><a class="rm-card" href="#/roadmap/phase-2"><span class="rm-k">Phase 2 · Months 3–4 · Planned goal</span><b>Community & Liquidity</b><p>Log pehle, liquidity samajh ke saath. Ek samajhdar community jo BitPayLife ko use kare, sirf price na dekhe. Liquidity jo bhi ho, uske rules pehle publish honge.</p><ul><li>Community growth</li><li>Education</li><li>Liquidity design</li></ul><span class="rm-go">Phase 2 ka alag page kholo →</span></a><a class="rm-card" href="#/roadmap/phase-3"><span class="rm-k">Phase 3 · Months 5–8 · Planned goal</span><b>Utility — Payments, Card & Gifts</b><p>Coin tabhi kaam ka, jab roz kaam aaye. Chhote pilot se shuruaat: pehle kuch partners, asli use, asli feedback — phir dheere-dheere bada network.</p><ul><li>Payment gateway pilot</li><li>Gift utility</li><li>Card exploration</li></ul><span class="rm-go">Phase 3 ka alag page kholo →</span></a><a class="rm-card" href="#/roadmap/phase-4"><span class="rm-k">Phase 4 · Months 9–12 · Planned goal</span><b>CEX, Mobile App & DAO</b><p>Bada darwaza, par rule ke saath. Listing ki koshish imaandari se, app har phone par, aur DAO se community ki awaaz system ke andar.</p><ul><li>CEX listing tayyari</li><li>Mobile app</li><li>DAO & burn design</li></ul><span class="rm-go">Phase 4 ka alag page kholo →</span></a></div>
+      <div class="rm-two">
+        <article class="rm-box"><h3>Teen samay, ek kahani</h3><ul>
+          <li><strong style="color:var(--ink)">12 months</strong> — ye roadmap: foundation, community, utility, DAO.</li>
+          <li><strong style="color:var(--ink)">Vision 2030</strong> — global mainnet aur poora ecosystem.</li>
+          <li><strong style="color:var(--ink)">2050</strong> — treasury reserve ka lamba lock, agli peedhi ke liye.</li></ul></article>
+        <article class="rm-box"><h3>Hamare teen rule</h3><ul>
+          <li>Supply ek hi rahegi — <strong style="color:var(--ink)">21 Billion BPL</strong>, whitepaper ke hisab se.</li>
+          <li>Price, liquidity ya listing ka <strong style="color:var(--ink)">koi vaada nahi</strong> — sirf plan aur mehnat.</li>
+          <li>Har phase ka result <strong style="color:var(--ink)">public update</strong> ke saath, accha ho ya bura.</li></ul></article>
+      </div>
+      <p class="rm-note"><strong>Saaf baat:</strong> ye roadmap ek plan hai, guarantee nahi. Samay aage-peeche ho sakta hai; jab hoga, yahin update milega. Aaj koi official BPL sale live nahi hai, aur ye page investment ki salah nahi hai. Poora system kaise juda hai, wo <a href="#/structure">Structure page</a> par dekho; asli documents <a href="#/whitepapers">Whitepapers</a> me hain.</p>
+      <div class="rm-nav"><a class="btn primary" href="#/roadmap/phase-1">Phase 1 se shuru karo →</a><a class="btn" href="#/structure">Poori Structure dekho</a></div>
+    </div>
+  </section>
+
+  <section data-page="roadmap1">
+    <div class="wrap">
+      <nav class="ai-crumb" aria-label="Breadcrumb"><a href="#/roadmap">← Roadmap folder</a><span>/</span><span>Months 1–2</span><span>/</span><span aria-current="page">Phase 1</span></nav>
+      <p class="eyebrow">Roadmap · Phase 1 of 4 · Months 1–2</p>
+      <h2>Foundation & Fair Launch</h2>
+      <p class="lead">Pehle neenv. Token design, security aur launch ke rules itne saaf ki koi confusion na rahe — phir hi aage ka kadam.</p>
+      <p style="margin-top:20px"><span class="rm-status"><i></i>Now building · Target, guarantee nahi</span></p>
+      <div class="rm-note"><strong>Is phase ka goal:</strong> Ek hi sach har jagah: 21 Billion BPL fixed supply, official links ki list, aur launch se pehle likhe hue fair rules. Aaj koi official BPL sale live nahi hai.</div>
+      <div class="rm-grid"><article class="rm-box"><h3>Token design lock</h3><p>Whitepaper wala design final aur har jagah ek jaisa.</p><ul><li>21,000,000,000 BPL fixed supply — website, whitepaper, roadmap sab me ek hi number</li><li>Allocation aur treasury lock (2050) ke rules document me saaf</li><li>Contract design review — mint, pause aur owner powers par khuli report</li></ul></article><article class="rm-box"><h3>Security first</h3><p>Launch se pehle jaanch, baad me afsos nahi.</p><ul><li>Smart-contract audit ki planning aur checklist</li><li>Official website, X, YouTube, Threads — verified links ki ek list</li><li>Anti-scam notice: jo link yahan nahi, wo hum nahi</li></ul></article><article class="rm-box"><h3>Fair launch rules</h3><p>Sabke liye ek rule, chhupa kuch nahi.</p><ul><li>Launch ka tareeka, samay aur shartein pehle se publish</li><li>Team/founder allocation ke vesting rules khule me</li><li>Koi price ya return ka vaada nahi — kabhi nahi</li></ul></article></div>
+      <div class="rm-two">
+        <article class="rm-box"><h3>Phase khatm kab mana jayega</h3><ul class="rm-check"><li>Supply aur allocation har document me ek jaisa (21 Billion)</li><li>Security checklist aur audit plan publish</li><li>Official links page live, anti-scam warning har jagah</li><li>Fair-launch rules likhit me tayyar</li></ul></article>
+        <article class="rm-box"><h3>Saboot aur suraksha</h3><p>Phase 1 tab poora mana jayega jab upar ki chaar cheezein public me dikhengi — sirf bolne se nahi, link ke saath.</p><p style="margin-top:12px"><strong style="color:var(--ink)">Rule:</strong> Is phase me koi coin bechna, price batana ya liquidity ka vaada karna mana hai. Pehle bharosa, phir bazaar.</p></article>
+      </div>
+      <div class="rm-nav"><a class="btn" href="#/roadmap">← Roadmap folder</a><a class="btn" href="#/roadmap">Saare phases</a><a class="btn primary" href="#/roadmap/phase-2">Phase 2 →</a></div>
+    </div>
+  </section>
+  <section data-page="roadmap2">
+    <div class="wrap">
+      <nav class="ai-crumb" aria-label="Breadcrumb"><a href="#/roadmap">← Roadmap folder</a><span>/</span><span>Months 3–4</span><span>/</span><span aria-current="page">Phase 2</span></nav>
+      <p class="eyebrow">Roadmap · Phase 2 of 4 · Months 3–4</p>
+      <h2>Community & Liquidity</h2>
+      <p class="lead">Community hi asli taakat hai. Pehle logon ko samjhao, jodo aur sikhao — liquidity ka design uske baad, khule rules ke saath.</p>
+      <p style="margin-top:20px"><span class="rm-status plan"><i></i>Planned goal · Target, guarantee nahi</span></p>
+      <div class="rm-note"><strong>Is phase ka goal:</strong> Ek samajhdar community jo BitPayLife ko use kare, sirf price na dekhe. Liquidity jo bhi ho, uske rules pehle publish honge.</div>
+      <div class="rm-grid"><article class="rm-box"><h3>Community growth</h3><p>Roz ka kaam, roz ki baat.</p><ul><li>Daily English posts, Shorts aur Social par asli members ki baatcheet</li><li>Ambassador aur builder program ka design</li><li>Sawal-jawab sessions — roadmap par khuli charcha</li></ul></article><article class="rm-box"><h3>Education</h3><p>Samajh pehle, paisa baad me.</p><ul><li>Wallet safety, scam pehchan aur seed-phrase suraksha guides</li><li>Hindi/Urdu aur English me simple explainer series</li><li>Har naye feature ka demo pehle, daava baad me</li></ul></article><article class="rm-box"><h3>Liquidity design</h3><p>Bazaar ki neenv, bina jhoothe vaade.</p><ul><li>Liquidity ka structure aur lock rules pehle publish</li><li>Security aur legal jaanch ke baad hi koi kadam</li><li>Koi fixed price ya guaranteed liquidity ka daava nahi</li></ul></article></div>
+      <div class="rm-two">
+        <article class="rm-box"><h3>Phase khatm kab mana jayega</h3><ul class="rm-check"><li>Community channels par regular, asli engagement</li><li>Safety aur education guides live</li><li>Liquidity rules ka public document</li><li>Har bade faisle ki public update</li></ul></article>
+        <article class="rm-box"><h3>Saboot aur suraksha</h3><p>Phase 2 ka saboot numbers ka shor nahi — asli members, unke sawal, aur publish hue liquidity rules honge.</p><p style="margin-top:12px"><strong style="color:var(--ink)">Rule:</strong> Followers kharidna, fake volume ya price pump wali baatein is roadmap ka hissa nahi hain.</p></article>
+      </div>
+      <div class="rm-nav"><a class="btn" href="#/roadmap/phase-1">← Phase 1</a><a class="btn" href="#/roadmap">Saare phases</a><a class="btn primary" href="#/roadmap/phase-3">Phase 3 →</a></div>
+    </div>
+  </section>
+  <section data-page="roadmap3">
+    <div class="wrap">
+      <nav class="ai-crumb" aria-label="Breadcrumb"><a href="#/roadmap">← Roadmap folder</a><span>/</span><span>Months 5–8</span><span>/</span><span aria-current="page">Phase 3</span></nav>
+      <p class="eyebrow">Roadmap · Phase 3 of 4 · Months 5–8</p>
+      <h2>Utility — Payments, Card & Gifts</h2>
+      <p class="lead">Asli utility ka phase: payment gateway, gift utility aur card ki khoj — taaki BPL sirf chart par nahi, roz ki zindagi me chale.</p>
+      <p style="margin-top:20px"><span class="rm-status plan"><i></i>Planned goal · Target, guarantee nahi</span></p>
+      <div class="rm-note"><strong>Is phase ka goal:</strong> Chhote pilot se shuruaat: pehle kuch partners, asli use, asli feedback — phir dheere-dheere bada network.</div>
+      <div class="rm-grid"><article class="rm-box"><h3>Payment gateway pilot</h3><p>Dukaan aur online payment ka pehla kadam.</p><ul><li>Chune hue partners ke saath chhota pilot</li><li>Merchant ke liye simple dashboard aur settlement report</li><li>Fees aur limits pehle se saaf, chhupa charge nahi</li></ul></article><article class="rm-box"><h3>Gift utility</h3><p>Gift card aur gifting ka asaan tareeka.</p><ul><li>Gift bhejna aur redeem karna — simple flow</li><li>Partner gift options ki khoj, desh ke hisab se</li><li>Har offer ki shartein pehle page par saaf</li></ul></article><article class="rm-box"><h3>Card exploration</h3><p>Card sirf licensed partner ke saath.</p><ul><li>Licensed card partner ki khoj aur baatcheet</li><li>KYC aur desh ke kanoon ka poora palan</li><li>Jahan permission nahi, wahan launch nahi</li></ul></article></div>
+      <div class="rm-two">
+        <article class="rm-box"><h3>Phase khatm kab mana jayega</h3><ul class="rm-check"><li>Payment pilot live, asli transactions ke saath</li><li>Gift utility ka pehla version</li><li>Card partner par saaf public update — haan ya na, wajah ke saath</li><li>User feedback par sudhaar ki report</li></ul></article>
+        <article class="rm-box"><h3>Saboot aur suraksha</h3><p>Utility ka saboot screenshot nahi hoga — asli pilot, asli user aur unka feedback hoga.</p><p style="margin-top:12px"><strong style="color:var(--ink)">Rule:</strong> Payment aur card regulated kaam hain. Ye sirf licensed partners aur kanoon ke andar honge — bina permission koi launch nahi.</p></article>
+      </div>
+      <div class="rm-nav"><a class="btn" href="#/roadmap/phase-2">← Phase 2</a><a class="btn" href="#/roadmap">Saare phases</a><a class="btn primary" href="#/roadmap/phase-4">Phase 4 →</a></div>
+    </div>
+  </section>
+  <section data-page="roadmap4">
+    <div class="wrap">
+      <nav class="ai-crumb" aria-label="Breadcrumb"><a href="#/roadmap">← Roadmap folder</a><span>/</span><span>Months 9–12</span><span>/</span><span aria-current="page">Phase 4</span></nav>
+      <p class="eyebrow">Roadmap · Phase 4 of 4 · Months 9–12</p>
+      <h2>CEX, Mobile App & DAO</h2>
+      <p class="lead">Saal ka aakhri phase: bade exchange ke liye tayyari, phone app ko aur mazboot karna, aur faisle community ke haath me dena shuru karna.</p>
+      <p style="margin-top:20px"><span class="rm-status plan"><i></i>Planned goal · Target, guarantee nahi</span></p>
+      <div class="rm-note"><strong>Is phase ka goal:</strong> Listing ki koshish imaandari se, app har phone par, aur DAO se community ki awaaz system ke andar.</div>
+      <div class="rm-grid"><article class="rm-box"><h3>CEX listing tayyari</h3><p>Application hum karenge, faisla exchange ka hoga.</p><ul><li>Compliance, audit aur documents ki tayyari</li><li>Chhote se bade exchange tak step-by-step approach</li><li>Listing ki guarantee koi nahi de sakta — hum bhi nahi</li></ul></article><article class="rm-box"><h3>Mobile app</h3><p>Website se install wala app pehle se live hai.</p><ul><li>Android aur iPhone par install experience aur behtar</li><li>Store release ka goal — developer account aur review ke baad</li><li>App me wahi sab: Social, Messenger, AI Vision, Market</li></ul></article><article class="rm-box"><h3>DAO & burn design</h3><p>Faisla community ka, hisaab sabke saamne.</p><ul><li>Proposal aur voting ka pehla version</li><li>Burn mechanism sirf governance ke rule se — manmani nahi</li><li>Har burn aur treasury movement ki public report</li></ul></article></div>
+      <div class="rm-two">
+        <article class="rm-box"><h3>Phase khatm kab mana jayega</h3><ul class="rm-check"><li>CEX applications aur unki sthiti ki public update</li><li>Mobile app ka behtar version, store goal par report</li><li>DAO voting ka pehla live round</li><li>Treasury aur burn rules ki transparent report</li></ul></article>
+        <article class="rm-box"><h3>Saboot aur suraksha</h3><p>Phase 4 ka matlab vaada poora hone ka daava nahi — matlab hai har koshish ka khula hisaab, jo bhi result aaye.</p><p style="margin-top:12px"><strong style="color:var(--ink)">Rule:</strong> Exchange listing, price ya burn se munafe ka koi vaada nahi. DAO ka matlab hai faisle khule me, hisaab khule me.</p></article>
+      </div>
+      <div class="rm-nav"><a class="btn" href="#/roadmap/phase-3">← Phase 3</a><a class="btn" href="#/roadmap">Saare phases</a><a class="btn primary" href="#/structure">Poori Structure dekho →</a></div>
+    </div>
+  </section>
+  <!-- STRUCTURE (own page) -->
+  <section id="structureHome" data-page="structure">
+    <div class="wrap">
+      <nav class="ai-crumb" aria-label="Breadcrumb"><a href="#/roadmap">← Roadmap folder</a><span>/</span><span aria-current="page">Structure</span></nav>
+      <p class="eyebrow">BitPayLife Structure · Poora System</p>
+      <h2>Structure — sab kuch<br>kaise juda hai</h2>
+      <p class="lead">BitPayLife ek coin ka naam nahi, ek poora system hai. Neeche har layer alag hai — kya aaj live hai, kya ban raha hai, aur kya aane wala goal hai, sab saaf likha hai.</p>
+      <div class="rm-flow" aria-label="How BitPayLife connects"><span>Log</span><i>→</i><span>App &amp; Website</span><i>→</i><span>AI Systems</span><i>→</i><span>Utility &amp; Payments</span><i>→</i><span>BPL Token</span><i>→</i><span>DAO Governance</span></div>
+
+      <article class="rm-layer"><div><span class="rm-lk">Layer 1 · Live</span><h3>Logon ka darwaza</h3></div>
+        <div><p>Website, phone app, Social, Messenger, News, Mall aur Live Map — jahan log roz aate hain. Ye sab aaj chal raha hai, free.</p>
+        <div class="rm-links"><a href="#/appstore">App Store</a><a href="#/social">Social</a><a href="#/messenger">Messenger</a><a href="#/news">News</a><a href="#/mall">Mall</a><a href="#/map">Live Map</a><a href="#/install">App Install</a></div></div></article>
+
+      <article class="rm-layer"><div><span class="rm-lk">Layer 2 · Live</span><h3>AI systems</h3></div>
+        <div><p>BPL-01 Super AI, AI Vision ke alag-alag software, Video Studio aur Market Bot desk. Camera wala kaam phone par hi hota hai; Bot sirf paper money se khelta hai, asli paisa nahi lagta.</p>
+        <div class="rm-links"><a href="#/superai">Super AI</a><a href="#/vision">AI Vision</a><a href="#/videostudio">Video Studio</a><a href="#/market">Market &amp; Bot</a></div></div></article>
+
+      <article class="rm-layer"><div><span class="rm-lk">Layer 3 · Live + Building</span><h3>Bharosa aur pehchan</h3></div>
+        <div><p>Social par Google/email sign-in, member profiles aur private messages live hain. Aage ka goal: aur mazboot pehchan aur suraksha — par AI Vision kabhi government KYC nahi hoga, ye saaf hai.</p>
+        <div class="rm-links"><a href="#/social">Member Login</a><a href="#/vision">AI Vision Rules</a></div></div></article>
+
+      <article class="rm-layer"><div><span class="rm-lk">Layer 4 · Planned Goal</span><h3>Utility aur payments</h3></div>
+        <div><p>Roadmap Phase 3 ka kaam: payment gateway pilot, gift utility aur licensed partner ke saath card ki khoj. Regulated kaam sirf kanoon aur permission ke andar hoga.</p>
+        <div class="rm-links"><a href="#/roadmap/phase-3">Phase 3 · Utility</a><a href="#/market/exchange">Exchange Calculator</a></div></div></article>
+
+      <article class="rm-layer"><div><span class="rm-lk">Layer 5 · Planned Goal</span><h3>BPL token aur blockchain</h3></div>
+        <div><p>Whitepaper ke hisab se 21 Billion BPL fixed supply, aadha treasury me 2050 tak lock. Token aur mainnet abhi live nahi hain — ye Vision 2030 ka plan hai, aaj ka daava nahi.</p>
+        <div class="rm-links"><a href="#/about/token">BPL Token</a><a href="#/whitepapers">Whitepapers</a><a href="#/roadmap/phase-1">Phase 1 · Foundation</a></div></div></article>
+
+      <article class="rm-layer"><div><span class="rm-lk">Layer 6 · Planned Goal</span><h3>DAO aur Foundation</h3></div>
+        <div><p>Aakhir me faisle community ke: proposal, voting aur khula hisaab. Saath me Foundation — education, paani, ilaaj aur insaaniyat ke kaam, pehle din se design me.</p>
+        <div class="rm-links"><a href="#/roadmap/phase-4">Phase 4 · DAO</a><a href="#/about/foundation">Foundation</a><a href="#/about/founder">Founder Story</a></div></div></article>
+
+      <p class="rm-note"><strong>Status ka matlab:</strong> <strong>Live</strong> = aaj kholo aur use karo. <strong>Building</strong> = kaam chal raha hai. <strong>Planned Goal</strong> = roadmap ka target hai, guarantee nahi. Jo live nahi hai, use hum live nahi kehte — yahi BitPayLife ka rule hai.</p>
+      <div class="rm-nav"><a class="btn primary" href="#/roadmap">Roadmap ke 4 phases dekho →</a><a class="btn" href="#/join">Vision 2030 se judo</a></div>
+    </div>
+  </section>
+
+  <!-- ROADMAP TEASER (full roadmap lives on its own pages) -->
+  <section id="roadmapTeaser" class="alt" data-page="about">
+    <div class="wrap">
+      <p class="eyebrow">Roadmap &amp; Structure</p>
+      <h2>12 mahine, 4 phases —<br>har phase apne page par</h2>
+      <p class="lead">Foundation se community, utility se DAO tak. Supply ek hi: 21 Billion BPL. Price ka koi vaada nahi, sirf plan aur khula hisaab.</p>
+      <div class="page-gateway">
+        <a class="gateway-card" href="#/roadmap"><span class="g-kicker">ROADMAP FOLDER</span><b>Roadmap</b><span>Chaaron phases, timeline aur teen rule.</span><span class="g-go">Open Roadmap →</span></a>
+        <a class="gateway-card" href="#/structure"><span class="g-kicker">POORA SYSTEM</span><b>Structure</b><span>6 layers — kya live hai, kya goal hai.</span><span class="g-go">Open Structure →</span></a>
+        <a class="gateway-card" href="#/whitepapers"><span class="g-kicker">OFFICIAL DOCUMENTS</span><b>Whitepapers</b><span>Vision 2030 + BPL Global Whitepaper.</span><span class="g-go">Read the papers →</span></a>
       </div>
     </div>
   </section>
@@ -4552,7 +4724,7 @@ a.s2-dash-btn{text-decoration:none}
   <div class="wrap foot">
     <span class="display">BITPAYLIFE</span>
     <nav class="foot-nav" aria-label="Pages">
-      <a href="#/home" data-nav="home">Home</a><a href="#/news" data-nav="news">News</a><a href="#/social" data-nav="social">Social</a><a href="#/market" data-nav="market">Market</a><a href="#/map" data-nav="map">Live Map</a><a href="#/vision" data-nav="vision">AI Vision</a><a href="#/superai" data-nav="superai">Super AI</a><a href="#/whitepapers" data-nav="whitepapers">Whitepapers</a><a href="#/about" data-nav="about">Founder</a><a href="#/mall" data-nav="mall">Mall</a><a href="#/join" data-nav="join">Join</a>
+      <a href="#/home" data-nav="home">Home</a><a href="#/news" data-nav="news">News</a><a href="#/social" data-nav="social">Social</a><a href="#/market" data-nav="market">Market</a><a href="#/map" data-nav="map">Live Map</a><a href="#/vision" data-nav="vision">AI Vision</a><a href="#/superai" data-nav="superai">Super AI</a><a href="#/whitepapers" data-nav="whitepapers">Whitepapers</a><a href="#/roadmap" data-nav="roadmap">Roadmap</a><a href="#/structure" data-nav="structure">Structure</a><a href="#/about" data-nav="about">Founder</a><a href="#/mall" data-nav="mall">Mall</a><a href="#/join" data-nav="join">Join</a>
     </nav>
     <span>Digital Holograms · New World — Pay, Grow, Live.</span>
     <span class="foot-visitor">Visitors <b data-visitor-count>—</b></span>
@@ -4594,13 +4766,19 @@ a.s2-dash-btn{text-decoration:none}
     qr:"QR Scanner · BitPayLife",
     ocr:"Text Reader (OCR) · BitPayLife",
     whitepapers:"Whitepapers · BitPayLife",
+    roadmap:"Roadmap — 12 Months, 4 Phases · BitPayLife",
+    roadmap1:"Phase 1 · Foundation & Fair Launch · BitPayLife Roadmap",
+    roadmap2:"Phase 2 · Community & Liquidity · BitPayLife Roadmap",
+    roadmap3:"Phase 3 · Utility — Payments, Card & Gifts · BitPayLife Roadmap",
+    roadmap4:"Phase 4 · CEX, Mobile App & DAO · BitPayLife Roadmap",
+    structure:"Structure — Poora System · BitPayLife",
     about:"Founder · BitPayLife",
     social:"BitPayLife Social — Community Feed",
     join:"Join Vision 2030 · BitPayLife",
     mall:"Shopping Mall · BitPayLife",
     superai:"BPL-01 Super AI Builder Core · BitPayLife"
   };
-  var LEGACY={top:"home",vision:"vision",pillars:"about",token:"about",roadmap:"about",foundation:"about",
+  var LEGACY={top:"home",vision:"vision",pillars:"about",token:"about",roadmap:"roadmap",structure:"structure",foundation:"about",
     demos:"vision",facemesh:"facescan",facescan:"facescan",emotion:"emotion",happiness:"happiness",blink:"blink",headpose:"headpose",agegender:"agegender",videostudio:"videostudio",messenger:"messenger",install:"install",appstore:"appstore",hands:"hands",pose:"pose",color:"color",qr:"qr",ocr:"ocr",market:"market",trading:"market",exchange:"market",map:"map",livemap:"map",news:"news",
     whitepapers:"whitepapers",superai:"superai",builder:"superai",founder:"about",mall:"mall",shopping:"mall",faq:"about",social:"social",join:"join",newsroom:"news"};
   var current="home";
@@ -4612,6 +4790,10 @@ a.s2-dash-btn{text-decoration:none}
       if(parts[0]==="demos")parts[0]="vision"; /* old #/demos links land on AI Vision */
       var ALIAS={"face-scan":"facescan","face":"facescan","emotion-detection":"emotion","happiness-detection":"happiness","eye":"blink","head-pose":"headpose","age":"agegender","biometric":"agegender","video":"videostudio","studio":"videostudio","video-studio":"videostudio","quantum-video":"videostudio","chat":"messenger","call":"messenger","live-messenger":"messenger","app":"install","download-app":"install","store":"appstore","playstore":"appstore","app-store":"appstore","hand":"hands","body":"pose","colour":"color","text":"ocr"};
       if(ALIAS[parts[0]])parts[0]=ALIAS[parts[0]];
+      if(parts[0]==="roadmap"&&parts[1]){ /* #/roadmap/phase-1 .. phase-4: each phase its own page */
+        var PH={"phase-1":"roadmap1","phase1":"roadmap1","1":"roadmap1","phase-2":"roadmap2","phase2":"roadmap2","2":"roadmap2","phase-3":"roadmap3","phase3":"roadmap3","3":"roadmap3","phase-4":"roadmap4","phase4":"roadmap4","4":"roadmap4","structure":"structure"};
+        if(PH[parts[1]])return{page:PH[parts[1]],section:""};
+      }
       if(parts[0]==="vision"&&parts[1]){ /* old #/vision/<tool> links land on that tool's own page */
         var SUB={facemesh:"facescan",facescan:"facescan",face:"facescan",emotion:"emotion",happiness:"happiness",blink:"blink",headpose:"headpose",agegender:"agegender",hands:"hands",pose:"pose",color:"color",qr:"qr",ocr:"ocr"};
         if(SUB[parts[1]])return{page:SUB[parts[1]],section:""};
@@ -4629,7 +4811,8 @@ a.s2-dash-btn{text-decoration:none}
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"),function(a){
       var VISION_PAGES=["vision","facescan","emotion","happiness","blink","headpose","agegender","hands","pose","color","qr","ocr"];
-      var on=a.getAttribute("data-nav")===r.page||(a.getAttribute("data-nav")==="vision"&&VISION_PAGES.indexOf(r.page)>=0);
+      var ROADMAP_PAGES=["roadmap","roadmap1","roadmap2","roadmap3","roadmap4"];
+      var on=a.getAttribute("data-nav")===r.page||(a.getAttribute("data-nav")==="vision"&&VISION_PAGES.indexOf(r.page)>=0)||(a.getAttribute("data-nav")==="roadmap"&&ROADMAP_PAGES.indexOf(r.page)>=0);
       a.classList.toggle("active",on);
       if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
     });
@@ -8300,6 +8483,12 @@ a.s2-dash-btn{text-decoration:none}
     ocr:["Text Reader. Upload a photo of printed text — English, Hindi or Urdu.","view --ocr"],
     social:["BitPayLife Social page. Log in, post a photo, like, comment and message the community.","view --social"],
     whitepapers:["Whitepapers page. Official documents — no sign-up, no paywall.","view --whitepapers"],
+    roadmap:["Roadmap folder. 12 months, 4 phases — har phase ka alag page. Supply ek hi: 21 Billion BPL.","view --roadmap"],
+    roadmap1:["Phase 1: Foundation and Fair Launch, months 1 to 2. Security pehle, vaada kabhi nahi.","view --phase-1"],
+    roadmap2:["Phase 2: Community and Liquidity, months 3 to 4. Log pehle, liquidity samajh ke saath.","view --phase-2"],
+    roadmap3:["Phase 3: Utility, months 5 to 8. Payment gateway, gifts aur card — sirf licensed partner ke saath.","view --phase-3"],
+    roadmap4:["Phase 4: CEX, Mobile App and DAO, months 9 to 12. Listing ki koshish, guarantee nahi.","view --phase-4"],
+    structure:["Structure page. Poora BitPayLife system, 6 layers — kya live hai, kya goal hai, sab saaf.","view --structure"],
     about:["Founder page: Mahfooz Alam Khan. Built at night, dreamed for 2030.","view --founder"],
     join:["Join page. Final command: be part of Vision 2030.","view --join"],
     superai:["Super AI Core. I am building new tools, pages and editions inside BitPayLife right now — watch the log, or command me: EMI calculator banao.","build --super-ai … OK"]
@@ -8372,7 +8561,7 @@ a.s2-dash-btn{text-decoration:none}
     var input=document.getElementById("botAskInput"),q=input.value.trim().toLowerCase();input.value="";
     if(!q)return;
     expand();
-    if(/^(help|commands|menu)/.test(q)){say("Try: super ai · build · EMI calculator banao · news · market · social · map · vision · face scan · emotion · happiness · blink · head pose · age · hand · pose · color · qr · ocr · whitepaper · founder · join · BTC price · start bot · white theme · black theme · auto theme.","help … OK");return}
+    if(/^(help|commands|menu)/.test(q)){say("Try: super ai · build · EMI calculator banao · news · market · social · map · vision · face scan · emotion · happiness · blink · head pose · age · hand · pose · color · qr · ocr · roadmap · structure · whitepaper · founder · join · BTC price · start bot · white theme · black theme · auto theme.","help … OK");return}
     if(/white theme|light theme|theme white/.test(q)){var b=document.querySelector('[data-theme-set="white"]');if(b)b.click();say("White theme on.","theme --white … OK");return}
     if(/black theme|dark theme|theme black/.test(q)){var b2=document.querySelector('[data-theme-set="black"]');if(b2)b2.click();say("Black theme on.","theme --black … OK");return}
     if(/auto theme|automatic theme|theme auto/.test(q)){var b3=document.querySelector('[data-theme-set="auto"]');if(b3)b3.click();say("Automatic theme on — I follow your device light/dark setting.","theme --auto … OK");return}
@@ -8406,6 +8595,8 @@ a.s2-dash-btn{text-decoration:none}
     if(/ocr|read text|text reader/.test(q)){goPage("ocr","TEXT READER");return}
     if(/face scan|face mesh|scan|camera/.test(q)){goPage("facescan","FACE SCAN");return}
     if(/vision/.test(q)){goPage("vision","AI VISION FOLDER");return}
+    if(/roadmap|phase|12 month|baarah/.test(q)){goPage("roadmap","ROADMAP — 4 PHASES");return}
+    if(/structure|istecture|system kaise|layers/.test(q)){goPage("structure","STRUCTURE — POORA SYSTEM");return}
     if(/whitepaper|paper|document/.test(q)){goPage("whitepapers","WHITEPAPERS");return}
     if(/founder|mahfooz|about|blueprint|vision 2030/.test(q)){goPage("about","FOUNDER + BLUEPRINT");return}
     if(/join|follow|youtube|twitter/.test(q)){goPage("join","JOIN VISION 2030");return}
@@ -12083,12 +12274,21 @@ a.s2-dash-btn{text-decoration:none}
         leaf("Text Reader (OCR)","Read English, Hindi and Urdu text","eye",{go:"ocr"})
       ])
     ]),
+    folder("Roadmap & Structure","12 months, 4 phases — har phase alag page","chart",[
+      leaf("Roadmap Folder","Timeline, chaaron phases aur teen rule","chart",{go:"roadmap"}),
+      leaf("Phase 1 · Foundation","Months 1–2 · fair launch, security, 21B supply","rocket",{go:"roadmap1"}),
+      leaf("Phase 2 · Community","Months 3–4 · community aur liquidity design","users",{go:"roadmap2"}),
+      leaf("Phase 3 · Utility","Months 5–8 · payment gateway, card, gifts","coin",{go:"roadmap3"}),
+      leaf("Phase 4 · CEX & DAO","Months 9–12 · exchange tayyari, app, DAO","globe",{go:"roadmap4"}),
+      leaf("Structure","Poora system — 6 layers, live vs goal","folder",{go:"structure"})
+    ]),
     folder("Whitepapers & Blueprint","Vision 2030, token, founder","doc",[
       leaf("Whitepapers","Official documents, read and download","doc",{go:"whitepapers"}),
       leaf("Vision & Mission","Redefining technology for humanity","rocket",{go:"about/vision"}),
       leaf("Four Pillars","AI · Blockchain · Web3 Browser · Daily Life","folder",{go:"about/pillars"}),
       leaf("BPL Token","21 billion BPL, fixed forever","coin",{go:"about/token"}),
-      leaf("Roadmap","Phase 1 MVP to 2030 global mainnet","chart",{go:"about/roadmap"}),
+      leaf("Roadmap","12 months, 4 phases — har phase alag page","chart",{go:"roadmap"}),
+      leaf("Structure","Poora system layer by layer","folder",{go:"structure"}),
       leaf("Foundation","Technology for humanity, not just profit","users",{go:"about/foundation"}),
       leaf("Founder Story","Mahfooz Alam Khan — building at night","users",{go:"about/founder"}),
       leaf("FAQ","Answers about BitPayLife","doc",{go:"about/faq"})
@@ -14961,6 +15161,7 @@ a.s2-dash-btn{text-decoration:none}
     {name:"BPL-01 Super AI",cat:"Super AI",route:"superai",hue:"linear-gradient(135deg,#8b5cf6,#00f0ff)",ini:"01",desc:"Website ke andar rehne wala Super AI — khud tools, pages aur editions banata rehta hai."},
     {name:"Live Map",cat:"Daily Life",route:"map",hue:"linear-gradient(135deg,#34d399,#0ea5d6)",ini:"◎",desc:"Sadak, GPS, jagah khojo aur route ke saath safar ka samay."},
     {name:"Shopping Mall",cat:"Daily Life",route:"mall",hue:"linear-gradient(135deg,#fb923c,#f43f5e)",ini:"M",desc:"India, Saudi, Gulf aur duniya ke official store — ek mall me."},
+    {name:"Roadmap & Structure",cat:"Daily Life",route:"roadmap",hue:"linear-gradient(135deg,#38d6ff,#3ee6a8)",ini:"R",desc:"12 mahine ka roadmap, 4 phases alag-alag page par, aur poori Structure — supply ek hi, 21 Billion BPL."},
     {name:"Whitepapers",cat:"Daily Life",route:"whitepapers",hue:"linear-gradient(135deg,#e2e8f0,#7dd3fc)",ini:"W",desc:"Vision 2030 aur BPL Global whitepaper — muft padho aur download karo."},
     {name:"Install BitPayLife App",cat:"Super AI",route:"install",hue:"linear-gradient(135deg,#00f0ff,#8b5cf6)",ini:"⬇",desc:"Poori BitPayLife phone par install karo — Android button se, iPhone Safari se."}
   ];
