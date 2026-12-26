@@ -1008,6 +1008,52 @@ html[data-theme="light"] .hs-zoom output{color:#0369a1}
 html[data-theme="light"] .hs-panel h5 b{color:#0369a1}
 @media(prefers-reduced-motion:reduce){.hs-badge i{animation:none}.hs-zoomwrap{transition:none}.hs-ring .val{transition:none}}
 
+
+/* ===== AI Vision software folder + separate tool pages ===== */
+.ai-folder-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+@media(max-width:980px){.ai-folder-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.ai-folder-grid{grid-template-columns:1fr}}
+.ai-group{margin-top:38px}
+.ai-group h3{font-family:"Chakra Petch";font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin:0}
+.ai-group p{color:var(--muted);margin:6px 0 0;font-size:.95rem}
+.ai-card{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--panel);color:var(--ink);text-decoration:none}
+.ai-card:hover{border-color:var(--cyan)}
+.ai-card .ai-ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:rgba(56,214,255,.1);color:var(--cyan2);border:1px solid var(--line2)}
+.ai-card .ai-ic svg{width:26px;height:26px}
+.ai-card.gold .ai-ic{background:rgba(242,198,109,.12);color:var(--gold)}
+.ai-card.green .ai-ic{background:rgba(62,230,168,.1);color:var(--green)}
+.ai-card .ai-k{font-family:"Chakra Petch";font-size:.68rem;font-weight:700;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+.ai-card b{font-family:"Chakra Petch";font-size:1.18rem;line-height:1.25}
+.ai-card p{margin:0;color:var(--muted);font-size:.93rem}
+.ai-card ul{margin:2px 0 0;padding-left:17px;color:var(--muted);font-size:.87rem}
+.ai-card li{margin:3px 0}
+.ai-card .ai-go{margin-top:auto;padding-top:10px;color:var(--cyan2);font-weight:700;font-size:.92rem}
+.ai-crumb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;font-size:.92rem}
+.ai-crumb a{font-weight:700;text-decoration:none}
+.ai-crumb span{color:var(--dim)}
+.ai-tool-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;margin-top:20px;align-items:start}
+@media(max-width:900px){.ai-tool-grid{grid-template-columns:1fr}}
+.ai-shell{margin-top:26px}
+.ai-big{font-family:"Chakra Petch";font-size:clamp(2rem,6vw,3rem);line-height:1.05;margin:0}
+.ai-label{color:var(--muted);margin:6px 0 16px}
+.hap-score{display:flex;gap:16px;align-items:center;border:1px solid var(--line2);border-radius:16px;padding:16px;background:linear-gradient(130deg,rgba(242,198,109,.13),var(--bg2) 62%);margin-bottom:14px}
+.hap-ring{position:relative;width:104px;height:104px;flex:none}
+.hap-ring svg{width:104px;height:104px;transform:rotate(-90deg)}
+.hap-ring .track{fill:none;stroke:rgba(242,198,109,.2);stroke-width:9}
+.hap-ring .val{fill:none;stroke:var(--gold);stroke-width:9;stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset .4s ease}
+.hap-ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:"Chakra Petch";font-size:1.45rem}
+#hapTrend{width:100%;display:block;border-radius:10px;background:#01060f;border:1px solid var(--line);height:92px;margin-top:12px}
+.swatch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.swatch{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2);text-align:left;color:var(--ink);cursor:pointer;padding:0;font:inherit}
+.swatch i{display:block;height:44px}
+.swatch span{display:block;padding:7px 10px;font-family:"Chakra Petch";font-size:.8rem;font-weight:700}
+.swatch small{display:block;padding:0 10px 8px;color:var(--muted);font-size:.75rem}
+.qr-result{border:1px solid var(--line2);border-radius:14px;padding:16px;background:var(--bg2);word-break:break-word}
+.qr-result b{font-family:"Chakra Petch";display:block;margin-bottom:6px}
+.ocr-text{width:100%;min-height:190px;background:var(--bg2);border:1px solid var(--line2);border-radius:14px;color:var(--ink);padding:14px;font:inherit;line-height:1.55;resize:vertical}
+.ai-select{background:var(--bg2);border:1px solid var(--line2);border-radius:999px;color:var(--ink);padding:9px 14px;min-height:44px;font-weight:700}
+@media(prefers-reduced-motion:reduce){.hap-ring .val{transition:none}}
+
 /* ===== theme system: White / Black / Automatic ===== */
 .news-card,.gateway-card,.live-shell,.soc-card,.s2-glass{transition:background-color .25s ease,border-color .25s ease}
 .theme-toggle{display:flex;gap:2px;margin-left:auto;border:1px solid var(--line2);border-radius:999px;padding:3px;background:var(--panel);flex:none}
@@ -1836,7 +1882,7 @@ a.s2-dash-btn{text-decoration:none}
       <a href="#/map" data-nav="map" data-close-menu><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg></span><span><b>Live Map</b><span>Streets, GPS, routes</span></span></a>
       <a href="#/whitepapers" data-nav="whitepapers" data-close-menu><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8L19 7.5v14H6z"/><path d="M14 2.5v5h5"/><path d="M9 12h6M9 16h6"/></svg></span><span><b>Papers</b><span>Whitepapers &amp; blueprint</span></span></a>
       <a href="#/join" data-nav="join" data-close-menu><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="M5 13l7-7 7 7"/><path d="M5 21h14"/></svg></span><span><b>Join</b><span>Join Vision 2030</span></span></a>
-      <a href="#/vision" data-nav="vision" data-close-menu><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19"/></svg></span><span><b>AI Vision</b><span>Face mesh scanner</span></span></a>
+      <a href="#/vision" data-nav="vision" data-close-menu><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19"/></svg></span><span><b>AI Vision</b><span>11 AI software folders</span></span></a>
     </nav>
     <input class="drawer-search" id="menuSearch" type="search" placeholder="Search every system — news, bot, mall, district…" aria-label="Search all BitPayLife systems">
     <div class="menu-crumbs" id="menuCrumbs" aria-label="Menu path"></div>
@@ -1912,7 +1958,7 @@ a.s2-dash-btn{text-decoration:none}
         <a class="live-card" href="#/social"><span class="lc-top"><i></i>LIVE · SOCIAL</span><b>BitPayLife Social</b><p>Sign in with Google or email, post up to 500 words with a photo, follow people and message them. Real members, shared feed.</p><span class="lc-go">Join Social →</span></a>
         <a class="live-card" href="#/market"><span class="lc-top"><i></i>LIVE · MARKET</span><b>Live Prices + Bot Desk</b><p>20 cryptocurrencies at live prices, plus 10 AI agents paper-trading a $1,000 session. Paper only — no real money moves.</p><span class="lc-go">Open Market →</span></a>
         <a class="live-card" href="#/superai"><span class="lc-top"><i></i>LIVE · SUPER AI</span><b>BPL-01 Super AI Builder</b><p>The AI inside this site keeps building tools, pages and news editions on its own. Give it a command — it builds for you.</p><span class="lc-go">Watch it build →</span></a>
-        <a class="live-card" href="#/vision"><span class="lc-top"><i></i>LIVE · AI VISION</span><b>AI Vision Scanner</b><p>478-point face mesh and emotion reading from your camera, processed on your device. A liveness check, not government KYC.</p><span class="lc-go">Try AI Vision →</span></a>
+        <a class="live-card" href="#/vision"><span class="lc-top"><i></i>LIVE · AI VISION</span><b>AI Vision Software</b><p>Face scan, emotion, happiness, hands, pose, QR, OCR and more — each its own page, processed on your device. Not government KYC.</p><span class="lc-go">Open AI Vision folder →</span></a>
         <a class="live-card" href="#/map"><span class="lc-top"><i></i>LIVE · MAP</span><b>Live Map</b><p>Search any place, locate yourself by GPS and get a route with travel time.</p><span class="lc-go">Open Live Map →</span></a>
         <div class="live-card"><span class="lc-top"><i></i>LIVE · VISITORS</span><span class="lc-num" data-visitor-count>—</span><p>People who have visited bitpaylife.com. The counter updates for every new visitor, on every page.</p><span class="lc-go">You are counted too ✓</span></div>
         <a class="live-card" href="#/whitepapers"><span class="lc-top"><i></i>DOCUMENTS</span><b>Whitepapers</b><p>Vision 2030 and the BPL Global Whitepaper — the full plan, open to read and download.</p><span class="lc-go">Read the papers →</span></a>
@@ -2029,23 +2075,35 @@ a.s2-dash-btn{text-decoration:none}
         <a class="gateway-card flash-strip" href="#/map"><span class="g-kicker"><i></i>LIVE · MAP + ROUTES</span><b>Live Map</b><span>Street, dark and mono layers, GPS locate-me, place search and route ETA.</span><span class="g-go">Open Live Map →</span></a>
         <a class="gateway-card flash-strip" href="#/social"><span class="g-kicker"><i></i>LIVE · COMMUNITY</span><b>BitPayLife Social</b><span>Real members, posts, follows and messages.</span><span class="g-go">Open Social →</span></a>
         <a class="gateway-card flash-strip" href="#/news/newsroom"><span class="g-kicker"><i></i>LIVE ON AIR · WORLD NEWS ROOM</span><b>World News Room</b><span id="homeNewsRoomStrip">BPL-01 anchor desk · world clock · rundown queue — real photo news, auto-refresh every 60 seconds.</span><span class="g-go">Enter News Room →</span></a>
-        <a class="gateway-card flash-strip" href="#/vision"><span class="g-kicker"><i></i>LIVE · AI VISION</span><b>AI Vision Scanner</b><span>478-point Face Mesh Humanity Scanner + Emotion analysis — real camera analysis on your device.</span><span class="g-go">Open AI Vision →</span></a>
+        <a class="gateway-card flash-strip" href="#/vision"><span class="g-kicker"><i></i>LIVE · AI VISION</span><b>AI Vision Software</b><span>Face Scan · Emotion · Happiness · Blink · Head Pose · Hands · Pose · Color · QR · OCR — each its own real software page.</span><span class="g-go">Open AI Vision folder →</span></a>
         <a class="gateway-card flash-strip" href="#/whitepapers"><span class="g-kicker"><i></i>OFFICIAL DOCUMENTS</span><b>Whitepapers</b><span>Vision 2030 + BPL Global Whitepaper.</span><span class="g-go">Open Whitepapers →</span></a>
         <a class="gateway-card flash-strip" href="#/about"><span class="g-kicker"><i></i>VISION · FOUNDER</span><b>Blueprint &amp; Founder</b><span>Vision, four pillars, BPL token, roadmap and Mahfooz's story.</span><span class="g-go">Open Blueprint →</span></a>
       </div>
     </div>
   </section>
 
-  <!-- AI VISION -->
+  <!-- AI VISION FOLDER (landing dashboard) -->
   <section id="aivision" data-page="vision">
     <div class="wrap">
       <p class="eyebrow">BitPayLife AI Vision</p>
-      <h2>AI Vision — see what the machine sees</h2>
-      <p class="lead">Real on-device camera analysis from BitPayLife: the 478-point Face Mesh Humanity Scanner and live Emotion &amp; Stress analysis, running entirely on your device. For live Bitcoin prices and the Bot desk, open the <a href="#/market">Live Market page</a>.</p>
+      <h2>AI Vision — every software in its own folder</h2>
+      <p class="lead">Real AI software from BitPayLife, each in its own page: face scan, emotion, happiness, blink and head-pose tracking, age estimate, hand and body tracking, color, QR and text reading. Everything runs <strong style="color:var(--ink)">on your device</strong> — camera frames are never uploaded. Open a folder below and start its camera.</p>
+      <div class="ai-group"><h3>Face software</h3><p>Six separate face tools — each opens its own page and runs its own camera session.</p><div class="ai-folder-grid"><a class="ai-card " href="#/facescan"><span class="ai-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3.2"/></svg></span><span class="ai-k">Face software · Live software</span><b>Face Scan</b><p>478-point Face Mesh Humanity Scanner with blink, pupil and head-pose telemetry.</p><ul><li>478 landmarks live</li><li>Humanity Score</li><li>Record + export</li></ul><span class="ai-go">Open Face Scan →</span></a><a class="ai-card green" href="#/emotion"><span class="ai-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3.5 15.5 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.9-8.5 10.9-8.5 10.9z"/></svg></span><span class="ai-k">Face software · Live software</span><b>Emotion Detection</b><p>Live expression reading — happy, calm, surprised, sad, angry, tired — plus a stress index.</p><ul><li>6 emotion bars</li><li>Stress index</li><li>Blink rate</li></ul><span class="ai-go">Open Emotion Detection →</span></a><a class="ai-card gold" href="#/happiness"><span class="ai-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19"/></svg></span><span class="ai-k">Face software · Live software</span><b>Happiness Detection</b><p>Smile and happiness score from your face geometry, with peak, average and happy-time.</p><ul><li>Happiness score</li><li>Smile signals</li><li>Session trend</li></ul><span class="ai-go">Open Happiness Detection →</span></a><a class="ai-card " href="#/blink"><span class="ai-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c2.5-3 5.5-4.5 9-4.5S18.5 6 21 9"/><path d="M4 14c2 2.6 4.8 4 8 4s6-1.4 8-4"/><path d="M7 19.5l-1 2M12 20v2.5M17 19.5l1 2"/></svg></span><span class="ai-k">Face software · Live software</span><b>Blink & Eye Tracker</b><p>Blink counter, blink rate, eye openness and gaze direction from iris landmarks.</p><ul><li>Blink count + rate</li><li>Eye openness</li><li>Gaze direction</li></ul><span class="ai-go">Open Blink & Eye Tracker →</span></a><a class="ai-card " href="#/headpose"><span class="ai-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span class="ai-k">Face software · Live software</span><b>Head Pose Tracker</b><p>Yaw, pitch and roll of your head in degrees, with range-of-motion and stability.</p><ul><li>3D head angles</li><li>Range of motion</li><li>Stability score</li></ul><span class="ai-go">Open Head Pose Tracker →</span></a><a class="ai-card gold" href="#/agegender"><span class="ai-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4-5.5 7.5-5.5s6.1 1.9 7.5 5.5"/></svg></span><span class="ai-k">Face software · Live software</span><b>Age & Gender Estimate</b><p>A neural-network estimate of age and gender presentation from a photo or camera frame.</p><ul><li>Estimate only</li><li>Photo or camera</li><li>Confidence shown</li></ul><span class="ai-go">Open Age & Gender Estimate →</span></a></div></div><div class="ai-group"><h3>Body & hands</h3><p>Hand and full-body tracking, each as its own software page.</p><div class="ai-folder-grid"><a class="ai-card green" href="#/hands"><span class="ai-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11m0-6.5v-1a1.5 1.5 0 0 1 3 0V11m0-6a1.5 1.5 0 0 1 3 0v7m0-4a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7h-1c-2.8 0-4.6-1.2-6-3.6L4.6 14c-.5-1 .8-2 1.7-1.3L8 14"/></svg></span><span class="ai-k">Body & hands · Live software</span><b>Hand & Finger Tracker</b><p>21-point hand tracking — fingers up, pinch distance and simple gesture reading.</p><ul><li>21 hand landmarks</li><li>Finger counter</li><li>Gesture reading</li></ul><span class="ai-go">Open Hand & Finger Tracker →</span></a><a class="ai-card " href="#/pose"><span class="ai-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="2.2"/><path d="M13 7l-1 6 3.5 3 1 5M12 13l-3.5 2.5L6 20M12.5 9L8 11l-3-1M12.5 9l4 1.5L20 8"/></svg></span><span class="ai-k">Body & hands · Live software</span><b>Pose & Body Tracker</b><p>33-point body pose — shoulder tilt, elbow and knee angles, arm-raise detection.</p><ul><li>33 body landmarks</li><li>Joint angles</li><li>Posture reading</li></ul><span class="ai-go">Open Pose & Body Tracker →</span></a></div></div><div class="ai-group"><h3>World scanners</h3><p>Point the camera at the world — colors, QR codes and printed text.</p><div class="ai-folder-grid"><a class="ai-card gold" href="#/color"><span class="ai-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-2 0-1.2 1-2 2.2-2H18a3.5 3.5 0 0 0 3.5-3.5C21.5 7.6 17.2 3 12 3z"/><circle cx="7.5" cy="10.5" r="1.1"/><circle cx="12" cy="7.5" r="1.1"/><circle cx="16.5" cy="10.5" r="1.1"/></svg></span><span class="ai-k">World scanners · Live software</span><b>Color Detector</b><p>Point the camera at anything — dominant colors, palette and exact hex codes.</p><ul><li>Live palette</li><li>Tap to sample</li><li>Copy hex codes</li></ul><span class="ai-go">Open Color Detector →</span></a><a class="ai-card " href="#/qr"><span class="ai-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M13.5 13.5h3v3h-3zM20.5 13.5v.01M13.5 20.5v.01M17 17h3.5v3.5H17z"/></svg></span><span class="ai-k">World scanners · Live software</span><b>QR Scanner</b><p>Scan QR codes with the camera or a photo — result, copy and open-link, on-device.</p><ul><li>Camera + photo</li><li>Copy result</li><li>Scan history</li></ul><span class="ai-go">Open QR Scanner →</span></a><a class="ai-card green" href="#/ocr"><span class="ai-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></span><span class="ai-k">World scanners · Live software</span><b>Text Reader (OCR)</b><p>Read printed text from a photo or camera frame — English, Hindi and Urdu.</p><ul><li>Photo or camera</li><li>3 languages</li><li>Copy / download text</li></ul><span class="ai-go">Open Text Reader (OCR) →</span></a></div></div>
+      <p class="privacy" style="margin-top:30px"><strong>Private by design:</strong> every AI Vision tool processes camera and photos on this device only. Nothing is uploaded, recorded or stored unless you press Record, Snapshot or Export — and those files save only to your own device. These are liveness and expression readings, not government KYC, identity proof, lie detection or medical readings.</p>
+    </div>
+  </section>
+
+  <!-- FACE SCAN (own page) -->
+  <section data-page="facescan">
+    <div class="wrap">
+      <nav class="ai-crumb" aria-label="Breadcrumb"><a href="#/vision">← AI Vision folder</a><span>/</span><span>Face software</span><span>/</span><span aria-current="page">Face Scan</span></nav>
+      <p class="eyebrow">AI Vision · Face software</p>
+      <h2>Face Scan</h2>
+      <p class="lead">The 478-point Face Mesh Humanity Scanner as its own software — start the camera, blink, turn your head, and watch the Humanity Score climb.</p>
 
       <!-- 478-POINT HUMANITY SCANNER -->
       <div class="live-shell hs-shell" id="facemesh">
-        <h3>478-Point Face Mesh Humanity Scanner <span class="live-badge">AI Vision · Live</span></h3>
+        <h3>478-Point Face Mesh Humanity Scanner <span class="live-badge">Face Scan · Live</span></h3>
         <p class="muted" style="margin:0;max-width:820px">BitPayLife's on-device face engine: <strong style="color:var(--ink)">478 landmarks</strong> (468 face + 10 iris points) tracked live on your device — blink and pupil reading, head-pose telemetry, motion scan and a 5-channel signal trace. Start the camera, blink, turn your head, and watch the Humanity Score climb.</p>
         <div class="hs-top">
           <span class="hs-badge" id="hsBadge"><i></i><span id="hsBadgeText">STANDBY</span></span>
@@ -2136,11 +2194,20 @@ a.s2-dash-btn{text-decoration:none}
       </div>
 
 
-      <!-- EMOTION & STRESS ANALYSIS (AI Vision) -->
-      <div class="live-shell" id="emotion">
-        <h3>Emotion &amp; Stress Analysis <span class="live-badge">AI Vision · Live</span></h3>
+    </div>
+  </section>
+
+  <!-- EMOTION DETECTION (own page) -->
+  <section data-page="emotion">
+    <div class="wrap">
+      <nav class="ai-crumb" aria-label="Breadcrumb"><a href="#/vision">← AI Vision folder</a><span>/</span><span>Face software</span><span>/</span><span aria-current="page">Emotion Detection</span></nav>
+      <p class="eyebrow">AI Vision · Face software</p>
+      <h2>Emotion Detection</h2>
+      <p class="lead">Its own software page: live emotion bars and a stress index read from your expression geometry, on this device.</p>
+      <div class="live-shell ai-shell" id="emotion">
+        <h3>Emotion &amp; Stress Analysis <span class="live-badge">Emotion · Live</span></h3>
         <p class="muted" style="margin:0;max-width:780px">Smile, frown, raise your eyebrows — the same 478-point Face Mesh engine reads your expression geometry live on this device and turns it into real-time emotion bars and a stress index. <span class="muted">Expression analysis only: not lie detection and not a medical reading.</span></p>
-        <div class="live-grid">
+        <div class="ai-tool-grid">
           <div>
             <div class="stage">
               <video id="emoVideo" playsinline muted></video>
@@ -2152,6 +2219,8 @@ a.s2-dash-btn{text-decoration:none}
               <button class="btn small" id="emoStop" type="button" disabled>Stop</button>
               <label class="btn small" for="emoFile" style="cursor:pointer">Load Video File</label>
               <input id="emoFile" type="file" accept="video/*" hidden>
+              <button class="btn small" id="emoSnap" type="button">Snapshot PNG</button>
+              <button class="btn small" id="emoJson" type="button">⬇ Export JSON</button>
             </div>
             <p class="privacy"><strong>Private by design:</strong> expression reading happens on this device only. No video, photo or score is uploaded, recorded or stored.</p>
           </div>
@@ -2169,6 +2238,367 @@ a.s2-dash-btn{text-decoration:none}
               <div class="metric"><b id="emoBlinkRate">—</b><span>Blinks / minute</span></div>
             </div>
             <div class="log" id="emoLog" aria-label="Emotion analysis event log"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HAPPINESS DETECTION (own page) -->
+  <section data-page="happiness">
+    <div class="wrap">
+      <nav class="ai-crumb" aria-label="Breadcrumb"><a href="#/vision">← AI Vision folder</a><span>/</span><span>Face software</span><span>/</span><span aria-current="page">Happiness Detection</span></nav>
+      <p class="eyebrow">AI Vision · Face software</p>
+      <h2>Happiness Detection</h2>
+      <p class="lead">Its own software page: a live happiness score from your smile — mouth-corner lift, smile width and cheek raise — measured on this device. Smile wide and watch it climb.</p>
+      <div class="live-shell ai-shell">
+        <h3>Smile &amp; Happiness Score <span class="live-badge">Happiness · Live</span></h3>
+        <p class="muted" style="margin:0;max-width:820px">The 478-point Face Mesh engine reads smile geometry live: how far your mouth corners lift, how wide the smile stretches, and whether your cheeks rise with it (a real Duchenne smile). Expression reading only — not a mood or medical diagnosis.</p>
+        <div class="ai-tool-grid">
+          <div>
+            <div class="stage" id="hapStage">
+              <video id="hapVideo" playsinline muted></video>
+              <canvas id="hapCanvas" width="880" height="660"></canvas>
+              <span class="stage-tag" id="hapTag">CAMERA OFF</span>
+            </div>
+            <div class="controls">
+              <button class="btn primary small" id="hapStart" type="button">Start Live Camera</button>
+              <button class="btn small" id="hapStop" type="button" disabled>Stop</button>
+              <label class="btn small" for="hapFile" style="cursor:pointer">Load Video File</label>
+              <input id="hapFile" type="file" accept="video/*" hidden>
+              
+              <button class="btn small" id="hapSnap" type="button">Snapshot PNG</button>
+              <button class="btn small" id="hapJson" type="button">⬇ Export JSON</button>
+              <button class="btn small" id="hapReset" type="button">↺ Reset</button>
+            </div>
+            <p class="privacy"><strong>Your consent, your device:</strong> Private by design: analysis happens on this device only. No video, photo or score is uploaded, recorded or stored — Snapshot and Export save only to your own device, only when you press them.</p>
+          </div>
+          <div>
+            <div class="hap-score">
+              <div class="hap-ring" aria-label="Happiness score"><svg viewBox="0 0 104 104" aria-hidden="true"><circle class="track" cx="52" cy="52" r="42"></circle><circle class="val" id="hapRingVal" cx="52" cy="52" r="42"></circle></svg><b id="hapScore">0%</b></div>
+              <div><h4 style="margin:0 0 4px;font-family:'Chakra Petch'">HAPPINESS SCORE</h4><p class="muted" style="margin:0;font-size:.9rem" id="hapLabel">Waiting for a face — start the camera and smile.</p></div>
+            </div>
+            <div class="emo-bars" id="hapBars" aria-label="Smile signal bars"></div>
+            <div class="metrics" style="margin-top:12px"><div class="metric"><b id="hapPeak">—</b><span>Session peak</span></div><div class="metric"><b id="hapAvg">—</b><span>Session average</span></div><div class="metric"><b id="hapTime">—</b><span>Happy time (score 60+)</span></div><div class="metric"><b id="hapStreak">—</b><span>Current smile streak</span></div></div><canvas id="hapTrend" width="640" height="184" aria-label="Happiness score trend this session"></canvas>
+            <div class="log" id="hapLog" aria-label="Happiness Detection event log"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLINK &AMP; EYE TRACKER (own page) -->
+  <section data-page="blink">
+    <div class="wrap">
+      <nav class="ai-crumb" aria-label="Breadcrumb"><a href="#/vision">← AI Vision folder</a><span>/</span><span>Face software</span><span>/</span><span aria-current="page">Blink &amp; Eye Tracker</span></nav>
+      <p class="eyebrow">AI Vision · Face software</p>
+      <h2>Blink &amp; Eye Tracker</h2>
+      <p class="lead">Its own software page: blink counting, blink rate, eye openness and gaze direction from iris landmarks — all on this device.</p>
+      <div class="live-shell ai-shell">
+        <h3>Blink &amp; Eye Tracking <span class="live-badge">Eyes · Live</span></h3>
+        <p class="muted" style="margin:0;max-width:820px">Eye-aspect-ratio tracking counts every blink, measures how open each eye is, and reads gaze direction from iris position inside the eye. A long-closure counter flags eyes shut for over a second. Wellness signal only — not a medical or drowsiness diagnosis.</p>
+        <div class="ai-tool-grid">
+          <div>
+            <div class="stage" id="blkStage">
+              <video id="blkVideo" playsinline muted></video>
+              <canvas id="blkCanvas" width="880" height="660"></canvas>
+              <span class="stage-tag" id="blkTag">CAMERA OFF</span>
+            </div>
+            <div class="controls">
+              <button class="btn primary small" id="blkStart" type="button">Start Live Camera</button>
+              <button class="btn small" id="blkStop" type="button" disabled>Stop</button>
+              <label class="btn small" for="blkFile" style="cursor:pointer">Load Video File</label>
+              <input id="blkFile" type="file" accept="video/*" hidden>
+              
+              <button class="btn small" id="blkSnap" type="button">Snapshot PNG</button>
+              <button class="btn small" id="blkJson" type="button">⬇ Export JSON</button>
+              <button class="btn small" id="blkReset" type="button">↺ Reset</button>
+            </div>
+            <p class="privacy"><strong>Your consent, your device:</strong> Private by design: analysis happens on this device only. No video, photo or score is uploaded, recorded or stored — Snapshot and Export save only to your own device, only when you press them.</p>
+          </div>
+          <div>
+            <p class="ai-big" id="blkCount">0</p><p class="ai-label">blinks this session</p>
+            <div class="emo-bars" id="blkBars" aria-label="Eye openness bars"></div>
+            <div class="metrics" style="margin-top:12px"><div class="metric"><b id="blkRate">—</b><span>Blinks / minute</span></div><div class="metric"><b id="blkGaze">—</b><span>Gaze direction</span></div><div class="metric"><b id="blkLong">—</b><span>Long closures (1s+)</span></div><div class="metric"><b id="blkSession">—</b><span>Session time</span></div></div>
+            <div class="log" id="blkLog" aria-label="Blink &amp; Eye Tracker event log"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEAD POSE TRACKER (own page) -->
+  <section data-page="headpose">
+    <div class="wrap">
+      <nav class="ai-crumb" aria-label="Breadcrumb"><a href="#/vision">← AI Vision folder</a><span>/</span><span>Face software</span><span>/</span><span aria-current="page">Head Pose Tracker</span></nav>
+      <p class="eyebrow">AI Vision · Face software</p>
+      <h2>Head Pose Tracker</h2>
+      <p class="lead">Its own software page: the 3D angle of your head — yaw, pitch and roll in degrees — with range-of-motion and stability, on this device.</p>
+      <div class="live-shell ai-shell">
+        <h3>Head Pose — Yaw · Pitch · Roll <span class="live-badge">Head Pose · Live</span></h3>
+        <p class="muted" style="margin:0;max-width:820px">Turn left and right, nod, tilt — the Face Mesh geometry converts nose, eye and chin landmarks into live head angles. Range-of-motion remembers your furthest turn each way; stability scores how steady you hold still.</p>
+        <div class="ai-tool-grid">
+          <div>
+            <div class="stage" id="pose3dStage">
+              <video id="pose3dVideo" playsinline muted></video>
+              <canvas id="pose3dCanvas" width="880" height="660"></canvas>
+              <span class="stage-tag" id="pose3dTag">CAMERA OFF</span>
+            </div>
+            <div class="controls">
+              <button class="btn primary small" id="pose3dStart" type="button">Start Live Camera</button>
+              <button class="btn small" id="pose3dStop" type="button" disabled>Stop</button>
+              <label class="btn small" for="pose3dFile" style="cursor:pointer">Load Video File</label>
+              <input id="pose3dFile" type="file" accept="video/*" hidden>
+              
+              <button class="btn small" id="pose3dSnap" type="button">Snapshot PNG</button>
+              <button class="btn small" id="pose3dJson" type="button">⬇ Export JSON</button>
+              <button class="btn small" id="pose3dReset" type="button">↺ Reset</button>
+            </div>
+            <p class="privacy"><strong>Your consent, your device:</strong> Private by design: analysis happens on this device only. No video, photo or score is uploaded, recorded or stored — Snapshot and Export save only to your own device, only when you press them.</p>
+          </div>
+          <div>
+            <p class="ai-big" id="pose3dDir">—</p><p class="ai-label" id="pose3dHint">Start the camera, then turn and nod your head.</p>
+            <div class="metrics" style="margin-top:12px"><div class="metric"><b id="pose3dYaw">—</b><span>Yaw (left / right)</span></div><div class="metric"><b id="pose3dPitch">—</b><span>Pitch (up / down)</span></div><div class="metric"><b id="pose3dRoll">—</b><span>Roll (tilt)</span></div><div class="metric"><b id="pose3dStab">—</b><span>Stability</span></div></div><div class="metrics" style="margin-top:12px"><div class="metric"><b id="pose3dMaxL">—</b><span>Furthest left</span></div><div class="metric"><b id="pose3dMaxR">—</b><span>Furthest right</span></div><div class="metric"><b id="pose3dMaxU">—</b><span>Furthest up</span></div><div class="metric"><b id="pose3dMaxD">—</b><span>Furthest down</span></div></div>
+            <div class="log" id="pose3dLog" aria-label="Head Pose Tracker event log"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGE &AMP; GENDER ESTIMATE (own page) -->
+  <section data-page="agegender">
+    <div class="wrap">
+      <nav class="ai-crumb" aria-label="Breadcrumb"><a href="#/vision">← AI Vision folder</a><span>/</span><span>Face software</span><span>/</span><span aria-current="page">Age &amp; Gender Estimate</span></nav>
+      <p class="eyebrow">AI Vision · Face software</p>
+      <h2>Age &amp; Gender Estimate</h2>
+      <p class="lead">Its own software page: a neural network estimates age and gender presentation from a photo or camera frame. An estimate only — it can be wrong, and it is not identity proof.</p>
+      <div class="live-shell ai-shell">
+        <h3>Age &amp; Gender — Neural Estimate <span class="live-badge">Estimate · Live</span></h3>
+        <p class="muted" style="margin:0;max-width:820px">Upload a photo or start the camera, then press Analyze. A face-detection and age/gender neural network runs in your browser; the photo never leaves this device. Treat the result as a rough guess — lighting, angle and expression change it. Not KYC, not identity verification.</p>
+        <div class="ai-tool-grid">
+          <div>
+            <div class="stage" id="agStage">
+              <video id="agVideo" playsinline muted></video>
+              <canvas id="agCanvas" width="880" height="660"></canvas>
+              <span class="stage-tag" id="agTag">CAMERA OFF</span>
+            </div>
+            <div class="controls">
+              <button class="btn primary small" id="agStart" type="button">Start Live Camera</button>
+              <button class="btn small" id="agStop" type="button" disabled>Stop</button>
+              <label class="btn small" for="agFile" style="cursor:pointer">Upload Photo</label>
+              <input id="agFile" type="file" accept="image/*" hidden>
+              <button class="btn primary small" id="agAnalyze" type="button">Analyze</button>
+              <button class="btn small" id="agSnap" type="button">Snapshot PNG</button>
+              <button class="btn small" id="agJson" type="button">⬇ Export JSON</button>
+              <button class="btn small" id="agReset" type="button">↺ Reset</button>
+            </div>
+            <p class="privacy"><strong>Your consent, your device:</strong> the photo and camera frame are analyzed on this device only and never uploaded. The age and gender result is a machine estimate that can be wrong — not identity proof or KYC.</p>
+          </div>
+          <div>
+            <p class="ai-big" id="agAge">—</p><p class="ai-label" id="agHint">Upload a photo or start the camera, then press Analyze.</p>
+            <div class="metrics" style="margin-top:12px"><div class="metric"><b id="agGender">—</b><span>Gender presentation estimate</span></div><div class="metric"><b id="agConf">—</b><span>Estimate confidence</span></div><div class="metric"><b id="agFaces">—</b><span>Faces found</span></div><div class="metric"><b id="agBox">—</b><span>Face size</span></div></div>
+            <div class="log" id="agLog" aria-label="Age &amp; Gender Estimate event log"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HAND &AMP; FINGER TRACKER (own page) -->
+  <section data-page="hands">
+    <div class="wrap">
+      <nav class="ai-crumb" aria-label="Breadcrumb"><a href="#/vision">← AI Vision folder</a><span>/</span><span>Body &amp; hands</span><span>/</span><span aria-current="page">Hand &amp; Finger Tracker</span></nav>
+      <p class="eyebrow">AI Vision · Body &amp; hands</p>
+      <h2>Hand &amp; Finger Tracker</h2>
+      <p class="lead">Its own software page: 21-point hand tracking with finger counting, pinch distance and gesture reading — on this device.</p>
+      <div class="live-shell ai-shell">
+        <h3>Hand &amp; Finger Tracking <span class="live-badge">Hands · Live</span></h3>
+        <p class="muted" style="margin:0;max-width:820px">Show one hand to the camera. The engine tracks 21 landmarks, counts raised fingers, measures thumb-to-index pinch, and reads simple gestures: open palm, fist, point, peace and thumbs-up.</p>
+        <div class="ai-tool-grid">
+          <div>
+            <div class="stage" id="hndStage">
+              <video id="hndVideo" playsinline muted></video>
+              <canvas id="hndCanvas" width="880" height="660"></canvas>
+              <span class="stage-tag" id="hndTag">CAMERA OFF</span>
+            </div>
+            <div class="controls">
+              <button class="btn primary small" id="hndStart" type="button">Start Live Camera</button>
+              <button class="btn small" id="hndStop" type="button" disabled>Stop</button>
+              <label class="btn small" for="hndFile" style="cursor:pointer">Load Video File</label>
+              <input id="hndFile" type="file" accept="video/*" hidden>
+              
+              <button class="btn small" id="hndSnap" type="button">Snapshot PNG</button>
+              <button class="btn small" id="hndJson" type="button">⬇ Export JSON</button>
+              <button class="btn small" id="hndReset" type="button">↺ Reset</button>
+            </div>
+            <p class="privacy"><strong>Your consent, your device:</strong> Private by design: analysis happens on this device only. No video, photo or score is uploaded, recorded or stored — Snapshot and Export save only to your own device, only when you press them.</p>
+          </div>
+          <div>
+            <p class="ai-big" id="hndGesture">—</p><p class="ai-label" id="hndHint">Start the camera and show one hand.</p>
+            <div class="metrics" style="margin-top:12px"><div class="metric"><b id="hndFingers">—</b><span>Fingers up</span></div><div class="metric"><b id="hndHand">—</b><span>Hand</span></div><div class="metric"><b id="hndPinch">—</b><span>Pinch (thumb–index)</span></div><div class="metric"><b id="hndSpread">—</b><span>Hand spread</span></div></div>
+            <div class="log" id="hndLog" aria-label="Hand &amp; Finger Tracker event log"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POSE &AMP; BODY TRACKER (own page) -->
+  <section data-page="pose">
+    <div class="wrap">
+      <nav class="ai-crumb" aria-label="Breadcrumb"><a href="#/vision">← AI Vision folder</a><span>/</span><span>Body &amp; hands</span><span>/</span><span aria-current="page">Pose &amp; Body Tracker</span></nav>
+      <p class="eyebrow">AI Vision · Body &amp; hands</p>
+      <h2>Pose &amp; Body Tracker</h2>
+      <p class="lead">Its own software page: 33-point body pose with joint angles and posture reading. Step back so your body fits the frame.</p>
+      <div class="live-shell ai-shell">
+        <h3>Pose &amp; Body Tracking <span class="live-badge">Pose · Live</span></h3>
+        <p class="muted" style="margin:0;max-width:820px">The engine tracks 33 body landmarks and converts them into shoulder tilt, elbow and knee angles, and arm-raise detection. Posture reading is a rough guide from camera geometry — not a medical or physiotherapy assessment.</p>
+        <div class="ai-tool-grid">
+          <div>
+            <div class="stage" id="bodStage">
+              <video id="bodVideo" playsinline muted></video>
+              <canvas id="bodCanvas" width="880" height="660"></canvas>
+              <span class="stage-tag" id="bodTag">CAMERA OFF</span>
+            </div>
+            <div class="controls">
+              <button class="btn primary small" id="bodStart" type="button">Start Live Camera</button>
+              <button class="btn small" id="bodStop" type="button" disabled>Stop</button>
+              <label class="btn small" for="bodFile" style="cursor:pointer">Load Video File</label>
+              <input id="bodFile" type="file" accept="video/*" hidden>
+              
+              <button class="btn small" id="bodSnap" type="button">Snapshot PNG</button>
+              <button class="btn small" id="bodJson" type="button">⬇ Export JSON</button>
+              <button class="btn small" id="bodReset" type="button">↺ Reset</button>
+            </div>
+            <p class="privacy"><strong>Your consent, your device:</strong> Private by design: analysis happens on this device only. No video, photo or score is uploaded, recorded or stored — Snapshot and Export save only to your own device, only when you press them.</p>
+          </div>
+          <div>
+            <p class="ai-big" id="bodPosture">—</p><p class="ai-label" id="bodHint">Start the camera and step back into frame.</p>
+            <div class="metrics" style="margin-top:12px"><div class="metric"><b id="bodShoulder">—</b><span>Shoulder tilt</span></div><div class="metric"><b id="bodElbowL">—</b><span>Left elbow angle</span></div><div class="metric"><b id="bodElbowR">—</b><span>Right elbow angle</span></div><div class="metric"><b id="bodKnee">—</b><span>Knee angle (avg)</span></div></div><div class="metrics" style="margin-top:12px"><div class="metric"><b id="bodArmL">—</b><span>Left arm</span></div><div class="metric"><b id="bodArmR">—</b><span>Right arm</span></div><div class="metric"><b id="bodPoints">—</b><span>Landmarks tracked</span></div><div class="metric"><b id="bodLean">—</b><span>Body lean</span></div></div>
+            <div class="log" id="bodLog" aria-label="Pose &amp; Body Tracker event log"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR DETECTOR (own page) -->
+  <section data-page="color">
+    <div class="wrap">
+      <nav class="ai-crumb" aria-label="Breadcrumb"><a href="#/vision">← AI Vision folder</a><span>/</span><span>World scanners</span><span>/</span><span aria-current="page">Color Detector</span></nav>
+      <p class="eyebrow">AI Vision · World scanners</p>
+      <h2>Color Detector</h2>
+      <p class="lead">Its own software page: point the camera at anything and get its dominant colors, a live palette and exact hex codes. Tap the picture to sample a point.</p>
+      <div class="live-shell ai-shell">
+        <h3>Color Detector &amp; Palette <span class="live-badge">Color · Live</span></h3>
+        <p class="muted" style="margin:0;max-width:820px">Colors are sampled from real camera pixels on this device: the center region average, the six dominant colors as a palette, and tap-to-sample for any point. Tap a swatch to copy its hex code.</p>
+        <div class="ai-tool-grid">
+          <div>
+            <div class="stage" id="colStage">
+              <video id="colVideo" playsinline muted></video>
+              <canvas id="colCanvas" width="880" height="660"></canvas>
+              <span class="stage-tag" id="colTag">CAMERA OFF</span>
+            </div>
+            <div class="controls">
+              <button class="btn primary small" id="colStart" type="button">Start Live Camera</button>
+              <button class="btn small" id="colStop" type="button" disabled>Stop</button>
+              <label class="btn small" for="colFile" style="cursor:pointer">Upload Photo</label>
+              <input id="colFile" type="file" accept="image/*" hidden>
+              
+              <button class="btn small" id="colSnap" type="button">Snapshot PNG</button>
+              <button class="btn small" id="colJson" type="button">⬇ Export JSON</button>
+              <button class="btn small" id="colReset" type="button">↺ Reset</button>
+            </div>
+            <p class="privacy"><strong>Your consent, your device:</strong> Private by design: analysis happens on this device only. No video, photo or score is uploaded, recorded or stored — Snapshot and Export save only to your own device, only when you press them.</p>
+          </div>
+          <div>
+            <div class="qr-result"><b id="colName">No color yet</b><span id="colHex" class="muted">Start the camera or upload a photo.</span></div>
+            <div class="swatch-grid" id="colPalette" aria-label="Dominant color palette"></div>
+            <div class="metrics" style="margin-top:12px"><div class="metric"><b id="colRgb">—</b><span>RGB</span></div><div class="metric"><b id="colHsl">—</b><span>HSL</span></div></div>
+            <div class="log" id="colLog" aria-label="Color Detector event log"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QR SCANNER (own page) -->
+  <section data-page="qr">
+    <div class="wrap">
+      <nav class="ai-crumb" aria-label="Breadcrumb"><a href="#/vision">← AI Vision folder</a><span>/</span><span>World scanners</span><span>/</span><span aria-current="page">QR Scanner</span></nav>
+      <p class="eyebrow">AI Vision · World scanners</p>
+      <h2>QR Scanner</h2>
+      <p class="lead">Its own software page: scan QR codes with the camera or from a photo. Decoding happens on this device — copy the result or open it if it is a link.</p>
+      <div class="live-shell ai-shell">
+        <h3>QR Code Scanner <span class="live-badge">QR · Live</span></h3>
+        <p class="muted" style="margin:0;max-width:820px">Hold a QR code in front of the camera, or upload a photo containing one. The decoded text appears here with copy and open-link actions, plus a session history. Check any link before opening it.</p>
+        <div class="ai-tool-grid">
+          <div>
+            <div class="stage" id="qrStage">
+              <video id="qrVideo" playsinline muted></video>
+              <canvas id="qrCanvas" width="880" height="660"></canvas>
+              <span class="stage-tag" id="qrTag">CAMERA OFF</span>
+            </div>
+            <div class="controls">
+              <button class="btn primary small" id="qrStart" type="button">Start Live Camera</button>
+              <button class="btn small" id="qrStop" type="button" disabled>Stop</button>
+              <label class="btn small" for="qrFile" style="cursor:pointer">Upload Photo</label>
+              <input id="qrFile" type="file" accept="image/*" hidden>
+              
+              <button class="btn small" id="qrSnap" type="button">Snapshot PNG</button>
+              <button class="btn small" id="qrJson" type="button">⬇ Export JSON</button>
+              <button class="btn small" id="qrReset" type="button">↺ Reset</button>
+            </div>
+            <p class="privacy"><strong>Your consent, your device:</strong> Private by design: analysis happens on this device only. No video, photo or score is uploaded, recorded or stored — Snapshot and Export save only to your own device, only when you press them.</p>
+          </div>
+          <div>
+            <div class="qr-result"><b>Scan result</b><span id="qrText" class="muted">Waiting for a QR code…</span>
+              <div class="controls" style="margin-top:12px"><button class="btn small" id="qrCopy" type="button">Copy result</button><a class="btn small" id="qrOpen" href="#" target="_blank" rel="noopener" hidden>Open link ↗</a></div></div>
+            <div class="metrics" style="margin-top:12px"><div class="metric"><b id="qrCount">—</b><span>Codes scanned</span></div><div class="metric"><b id="qrLast">—</b><span>Last scan</span></div></div>
+            <div class="log" id="qrLog" aria-label="QR Scanner event log"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEXT READER (OCR) (own page) -->
+  <section data-page="ocr">
+    <div class="wrap">
+      <nav class="ai-crumb" aria-label="Breadcrumb"><a href="#/vision">← AI Vision folder</a><span>/</span><span>World scanners</span><span>/</span><span aria-current="page">Text Reader (OCR)</span></nav>
+      <p class="eyebrow">AI Vision · World scanners</p>
+      <h2>Text Reader (OCR)</h2>
+      <p class="lead">Its own software page: read printed text from a photo or camera frame — English, Hindi and Urdu — with copy and download. Reading runs on this device.</p>
+      <div class="live-shell ai-shell">
+        <h3>Text Reader — OCR <span class="live-badge">OCR · Live</span></h3>
+        <p class="muted" style="margin:0;max-width:820px">Upload a photo of printed text, or start the camera, aim at text and press Read Text. The OCR engine downloads its language data once, then reads on this device. Clear, straight, well-lit text reads best; handwriting is hit-or-miss.</p>
+        <div class="ai-tool-grid">
+          <div>
+            <div class="stage" id="ocrStage">
+              <video id="ocrVideo" playsinline muted></video>
+              <canvas id="ocrCanvas" width="880" height="660"></canvas>
+              <span class="stage-tag" id="ocrTag">CAMERA OFF</span>
+            </div>
+            <div class="controls">
+              <button class="btn primary small" id="ocrStart" type="button">Start Live Camera</button>
+              <button class="btn small" id="ocrStop" type="button" disabled>Stop</button>
+              <label class="btn small" for="ocrFile" style="cursor:pointer">Upload Photo</label>
+              <input id="ocrFile" type="file" accept="image/*" hidden>
+              <select class="ai-select" id="ocrLang" aria-label="OCR language"><option value="eng">English</option><option value="hin">हिन्दी Hindi</option><option value="urd">اردو Urdu</option></select>
+              <button class="btn primary small" id="ocrRead" type="button">Read Text</button>
+              <button class="btn small" id="ocrSnap" type="button">Snapshot PNG</button>
+              <button class="btn small" id="ocrJson" type="button">⬇ Export JSON</button>
+              <button class="btn small" id="ocrReset" type="button">↺ Reset</button>
+            </div>
+            <p class="privacy"><strong>Your consent, your device:</strong> Private by design: analysis happens on this device only. No video, photo or score is uploaded, recorded or stored — Snapshot and Export save only to your own device, only when you press them.</p>
+          </div>
+          <div>
+            <label class="muted" for="ocrText" style="font-weight:700;font-size:.9rem">Recognized text</label>
+            <textarea class="ocr-text" id="ocrText" placeholder="Recognized text will appear here — you can edit it before copying." style="margin-top:8px"></textarea>
+            <div class="controls"><button class="btn small" id="ocrCopy" type="button">Copy text</button><button class="btn small" id="ocrDownload" type="button">⬇ Download .txt</button></div>
+            <div class="metrics" style="margin-top:12px"><div class="metric"><b id="ocrWords">—</b><span>Words read</span></div><div class="metric"><b id="ocrConf">—</b><span>Reading confidence</span></div></div>
+            <div class="log" id="ocrLog" aria-label="Text Reader (OCR) event log"></div>
           </div>
         </div>
       </div>
@@ -3467,7 +3897,18 @@ a.s2-dash-btn{text-decoration:none}
     market:"BitPayLife Bot — Autonomous Super Artificial Intelligence · Live Market",
     map:"Live Map · BitPayLife",
     news:"World News Room · BitPayLife",
-    vision:"AI Vision · 478-Point Face Mesh Scanner · BitPayLife",
+    vision:"AI Vision Folder · BitPayLife",
+    facescan:"Face Scan · 478-Point Face Mesh · BitPayLife",
+    emotion:"Emotion Detection · BitPayLife",
+    happiness:"Happiness Detection · BitPayLife",
+    blink:"Blink & Eye Tracker · BitPayLife",
+    headpose:"Head Pose Tracker · BitPayLife",
+    agegender:"Age & Gender Estimate · BitPayLife",
+    hands:"Hand & Finger Tracker · BitPayLife",
+    pose:"Pose & Body Tracker · BitPayLife",
+    color:"Color Detector · BitPayLife",
+    qr:"QR Scanner · BitPayLife",
+    ocr:"Text Reader (OCR) · BitPayLife",
     whitepapers:"Whitepapers · BitPayLife",
     about:"Founder · BitPayLife",
     social:"BitPayLife Social — Community Feed",
@@ -3476,7 +3917,7 @@ a.s2-dash-btn{text-decoration:none}
     superai:"BPL-01 Super AI Builder Core · BitPayLife"
   };
   var LEGACY={top:"home",vision:"vision",pillars:"about",token:"about",roadmap:"about",foundation:"about",
-    demos:"vision",facemesh:"vision",emotion:"vision",market:"market",trading:"market",exchange:"market",map:"map",livemap:"map",news:"news",
+    demos:"vision",facemesh:"facescan",facescan:"facescan",emotion:"emotion",happiness:"happiness",blink:"blink",headpose:"headpose",agegender:"agegender",hands:"hands",pose:"pose",color:"color",qr:"qr",ocr:"ocr",market:"market",trading:"market",exchange:"market",map:"map",livemap:"map",news:"news",
     whitepapers:"whitepapers",superai:"superai",builder:"superai",founder:"about",mall:"mall",shopping:"mall",faq:"about",social:"social",join:"join",newsroom:"news"};
   var current="home";
   function parse(){
@@ -3485,6 +3926,12 @@ a.s2-dash-btn{text-decoration:none}
     if(h.charAt(0)==="/"){
       var parts=h.split("/").filter(Boolean);
       if(parts[0]==="demos")parts[0]="vision"; /* old #/demos links land on AI Vision */
+      var ALIAS={"face-scan":"facescan","face":"facescan","emotion-detection":"emotion","happiness-detection":"happiness","eye":"blink","head-pose":"headpose","age":"agegender","hand":"hands","body":"pose","colour":"color","text":"ocr"};
+      if(ALIAS[parts[0]])parts[0]=ALIAS[parts[0]];
+      if(parts[0]==="vision"&&parts[1]){ /* old #/vision/<tool> links land on that tool's own page */
+        var SUB={facemesh:"facescan",facescan:"facescan",face:"facescan",emotion:"emotion",happiness:"happiness",blink:"blink",headpose:"headpose",agegender:"agegender",hands:"hands",pose:"pose",color:"color",qr:"qr",ocr:"ocr"};
+        if(SUB[parts[1]])return{page:SUB[parts[1]],section:""};
+      }
       var page=PAGES[parts[0]]?parts[0]:"home";
       return{page:page,section:parts[1]||""};
     }
@@ -3497,7 +3944,8 @@ a.s2-dash-btn{text-decoration:none}
       el.classList.toggle("page-active",el.getAttribute("data-page")===r.page);
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"),function(a){
-      var on=a.getAttribute("data-nav")===r.page;
+      var VISION_PAGES=["vision","facescan","emotion","happiness","blink","headpose","agegender","hands","pose","color","qr","ocr"];
+      var on=a.getAttribute("data-nav")===r.page||(a.getAttribute("data-nav")==="vision"&&VISION_PAGES.indexOf(r.page)>=0);
       a.classList.toggle("active",on);
       if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
     });
@@ -3752,12 +4200,12 @@ a.s2-dash-btn{text-decoration:none}
   }
   function previewLoop(t){
     if(fmMode!=="preview")return;
-    if(window.BPLRouter&&!BPLRouter.is("vision"))return;
+    if(window.BPLRouter&&!BPLRouter.is("facescan"))return;
     drawPreview(t||0);requestAnimationFrame(previewLoop);
   }
   window.addEventListener("bpl:page",function(e){
-    if(e.detail.page==="vision"){if(fmMode==="preview")requestAnimationFrame(previewLoop)}
-    else if(fmMode==="live"){$("fmStop").click();evt("CAMERA","Left AI Vision — camera released automatically.")}
+    if(e.detail.page==="facescan"){if(fmMode==="preview")requestAnimationFrame(previewLoop)}
+    else if(fmMode==="live"){$("fmStop").click();evt("CAMERA","Left Face Scan — camera released automatically.")}
   });
 
   function dist(a,b){var dx=a.x-b.x,dy=a.y-b.y;return Math.sqrt(dx*dx+dy*dy)}
@@ -7150,7 +7598,18 @@ a.s2-dash-btn{text-decoration:none}
     market:["Live Market page: Bitcoin trending, 20 coins streaming. Press START ROBOT and I paper-trade for you.","scan --live-market … OK"],
     map:["Live Map page. Search any place, locate yourself, and get a route with ETA.","scan --live-map … OK"],
     news:["Global News page. The live wire refreshes every 60 seconds while you are here.","scan --live-wire … OK"],
-    vision:["AI Vision page. Start the camera and pass the 478-point Face Mesh humanity check.","view --vision"],
+    vision:["AI Vision folder. Eleven AI softwares, each its own page — pick one and start its camera.","view --vision"],
+    facescan:["Face Scan page. Start the camera and pass the 478-point Face Mesh humanity check.","view --facescan"],
+    emotion:["Emotion Detection page. Smile, frown, raise your eyebrows — I read the expression live.","view --emotion"],
+    happiness:["Happiness Detection page. Smile wide and watch your happiness score climb.","view --happiness"],
+    blink:["Blink and Eye Tracker. I count every blink and read your gaze direction.","view --blink"],
+    headpose:["Head Pose Tracker. Turn, nod and tilt — I measure yaw, pitch and roll.","view --headpose"],
+    agegender:["Age and Gender Estimate. Upload a photo or use the camera — estimate only, builder.","view --agegender"],
+    hands:["Hand and Finger Tracker. Show one hand — fingers, pinch and gestures, live.","view --hands"],
+    pose:["Pose and Body Tracker. Step back into frame for joint angles and posture.","view --pose"],
+    color:["Color Detector. Point the camera at anything for its palette and hex codes.","view --color"],
+    qr:["QR Scanner. Hold a code up to the camera and I decode it on-device.","view --qr"],
+    ocr:["Text Reader. Upload a photo of printed text — English, Hindi or Urdu.","view --ocr"],
     social:["BitPayLife Social page. Log in, post a photo, like, comment and message the community.","view --social"],
     whitepapers:["Whitepapers page. Official documents — no sign-up, no paywall.","view --whitepapers"],
     about:["Founder page: Mahfooz Alam Khan. Built at night, dreamed for 2030.","view --founder"],
@@ -7225,7 +7684,7 @@ a.s2-dash-btn{text-decoration:none}
     var input=document.getElementById("botAskInput"),q=input.value.trim().toLowerCase();input.value="";
     if(!q)return;
     expand();
-    if(/^(help|commands|menu)/.test(q)){say("Try: super ai · build · EMI calculator banao · news · market · social · map · vision · whitepaper · founder · join · BTC price · start bot · white theme · black theme · auto theme.","help … OK");return}
+    if(/^(help|commands|menu)/.test(q)){say("Try: super ai · build · EMI calculator banao · news · market · social · map · vision · face scan · emotion · happiness · blink · head pose · age · hand · pose · color · qr · ocr · whitepaper · founder · join · BTC price · start bot · white theme · black theme · auto theme.","help … OK");return}
     if(/white theme|light theme|theme white/.test(q)){var b=document.querySelector('[data-theme-set="white"]');if(b)b.click();say("White theme on.","theme --white … OK");return}
     if(/black theme|dark theme|theme black/.test(q)){var b2=document.querySelector('[data-theme-set="black"]');if(b2)b2.click();say("Black theme on.","theme --black … OK");return}
     if(/auto theme|automatic theme|theme auto/.test(q)){var b3=document.querySelector('[data-theme-set="auto"]');if(b3)b3.click();say("Automatic theme on — I follow your device light/dark setting.","theme --auto … OK");return}
@@ -7243,7 +7702,18 @@ a.s2-dash-btn{text-decoration:none}
     if(/market|coin|price|bot|trade|exchange/.test(q)){goPage("market","LIVE MARKET + BOT");return}
     if(/map|route|gps|location/.test(q)){goPage("map","LIVE MAP");return}
     if(/vision 2030/.test(q)){goPage("about","FOUNDER + BLUEPRINT");return}
-    if(/vision|face|scan|camera|emotion/.test(q)){goPage("vision","AI VISION");return}
+    if(/happiness|happy|smile/.test(q)){goPage("happiness","HAPPINESS DETECTION");return}
+    if(/emotion|stress|feeling/.test(q)){goPage("emotion","EMOTION DETECTION");return}
+    if(/blink|eye track|gaze/.test(q)){goPage("blink","BLINK & EYE TRACKER");return}
+    if(/head pose|yaw|pitch/.test(q)){goPage("headpose","HEAD POSE TRACKER");return}
+    if(/age|gender/.test(q)){goPage("agegender","AGE & GENDER ESTIMATE");return}
+    if(/hand|finger|gesture/.test(q)){goPage("hands","HAND & FINGER TRACKER");return}
+    if(/pose|body track|posture/.test(q)){goPage("pose","POSE & BODY TRACKER");return}
+    if(/colou?r|palette|hex/.test(q)){goPage("color","COLOR DETECTOR");return}
+    if(/qr/.test(q)){goPage("qr","QR SCANNER");return}
+    if(/ocr|read text|text reader/.test(q)){goPage("ocr","TEXT READER");return}
+    if(/face scan|face mesh|scan|camera/.test(q)){goPage("facescan","FACE SCAN");return}
+    if(/vision/.test(q)){goPage("vision","AI VISION FOLDER");return}
     if(/whitepaper|paper|document/.test(q)){goPage("whitepapers","WHITEPAPERS");return}
     if(/founder|mahfooz|about|blueprint|vision 2030/.test(q)){goPage("about","FOUNDER + BLUEPRINT");return}
     if(/join|follow|youtube|twitter/.test(q)){goPage("join","JOIN VISION 2030");return}
@@ -7728,7 +8198,7 @@ a.s2-dash-btn{text-decoration:none}
       logEl.insertBefore(d,logEl.firstChild);
       while(logEl.children.length>30)logEl.removeChild(logEl.lastChild);
     }
-    log("AI Vision emotion analysis ready. Start the camera and make some faces.");
+    log("Emotion Detection ready. Start the camera and make some faces.");
     log("Not lie detection. Not medical. Everything stays on this device.");
 
     var mode="idle",stream=null,engine=null,busy=false;
@@ -7760,7 +8230,7 @@ a.s2-dash-btn{text-decoration:none}
     }
     function idleLoop(t){
       if(mode!=="idle")return;
-      if(window.BPLRouter&&!BPLRouter.is("vision"))return;
+      if(window.BPLRouter&&!BPLRouter.is("emotion"))return;
       drawIdle(t||0);requestAnimationFrame(idleLoop);
     }
     requestAnimationFrame(idleLoop);
@@ -7923,12 +8393,935 @@ a.s2-dash-btn{text-decoration:none}
     }
     $("emoStop").addEventListener("click",function(){stop(false)});
     window.addEventListener("bpl:page",function(e){
-      if(e.detail.page==="vision"){if(mode==="idle")requestAnimationFrame(idleLoop)}
-      else if(mode==="live"){stop(true);log("Left AI Vision — camera released automatically.")}
+      if(e.detail.page==="emotion"){if(mode==="idle")requestAnimationFrame(idleLoop)}
+      else if(mode==="live"){stop(true);log("Left Emotion Detection — camera released automatically.")}
     });
   })();
 })();
 </script>
+<script>
+/* ===== AI Vision separate softwares: Happiness · Blink · Head Pose · Age/Gender ·
+   Hands · Pose · Color · QR · OCR — each own page, all on-device ===== */
+(function(){
+  "use strict";
+  function $(id){return document.getElementById(id)}
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+  function c01(v){return clamp(v,0,1)}
+  function dist(a,b){var dx=a.x-b.x,dy=a.y-b.y;return Math.sqrt(dx*dx+dy*dy)}
+  function stamp(){return new Date().toLocaleTimeString("en-GB")}
+  function download(name,blob){var a=document.createElement("a");a.download=name;a.href=URL.createObjectURL(blob);a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+  function copyText(t,log,what){
+    function done(){log(what+" copied to clipboard.")}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){log("Copy blocked by browser — select and copy manually.")})}
+    else log("Copy not available in this browser — select and copy manually.");
+  }
+  var scriptCache={};
+  function loadScript(src,globalName,cb,onErr){
+    if(window[globalName]){cb();return}
+    if(scriptCache[src]){scriptCache[src].push([cb,onErr]);return}
+    scriptCache[src]=[[cb,onErr]];
+    var s=document.createElement("script");s.src=src;
+    s.onload=function(){var q=scriptCache[src];delete scriptCache[src];q.forEach(function(p){p[0]()})};
+    s.onerror=function(){var q=scriptCache[src];delete scriptCache[src];q.forEach(function(p){if(p[1])p[1]()})};
+    document.head.appendChild(s);
+  }
+  var ENGINES={
+    facemesh:{src:"https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/face_mesh.js",global:"FaceMesh",
+      base:"https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/",
+      make:function(onRes,base){var e=new FaceMesh({locateFile:function(f){return base+f}});
+        e.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:.5,minTrackingConfidence:.5});
+        e.onResults(onRes);return e}},
+    hands:{src:"https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js",global:"Hands",
+      base:"https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/",
+      make:function(onRes,base){var e=new Hands({locateFile:function(f){return base+f}});
+        e.setOptions({maxNumHands:1,modelComplexity:1,minDetectionConfidence:.5,minTrackingConfidence:.5});
+        e.onResults(onRes);return e}},
+    pose:{src:"https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js",global:"Pose",
+      base:"https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/",
+      make:function(onRes,base){var e=new Pose({locateFile:function(f){return base+f}});
+        e.setOptions({modelComplexity:1,smoothLandmarks:true,minDetectionConfidence:.5,minTrackingConfidence:.5});
+        e.onResults(onRes);return e}}
+  };
+
+  function makeTool(cfg){
+    var P=cfg.prefix,video=$(P+"Video"),canvas=$(P+"Canvas"),logEl=$(P+"Log");
+    if(!video||!canvas||!logEl)return null;
+    var ctx=canvas.getContext("2d");
+    var mode="idle",stream=null,engine=null,busy=false,imgEl=null,lastFrame=0;
+    var mirror=cfg.mirror!==false;
+    if(!mirror)video.style.transform="none";
+    function log(msg){
+      var d=document.createElement("div");d.textContent="["+stamp()+"] "+msg;
+      logEl.insertBefore(d,logEl.firstChild);
+      while(logEl.children.length>30)logEl.removeChild(logEl.lastChild);
+    }
+    function tag(t){$(P+"Tag").textContent=t}
+    function mx(x){return mirror?1-x:x}
+    function drawCover(src,sw,sh,c,w,h){
+      var scale=Math.max(w/sw,h/sh),dw=sw*scale,dh=sh*scale;
+      c.drawImage(src,(w-dw)/2,(h-dh)/2,dw,dh);
+    }
+    var api={video:video,canvas:canvas,ctx:ctx,log:log,tag:tag,mx:mx,
+      mode:function(){return mode},
+      isLive:function(){return mode==="live"&&video.readyState>=2},
+      hasImage:function(){return !!imgEl},
+      capture:function(w,h){
+        var c=document.createElement("canvas");c.width=w;c.height=h;var g=c.getContext("2d");
+        if(mode==="live"&&video.readyState>=2){
+          if(mirror){g.translate(w,0);g.scale(-1,1)}
+          drawCover(video,video.videoWidth||w,video.videoHeight||h,g,w,h);
+        }else if(imgEl){drawCover(imgEl,imgEl.naturalWidth,imgEl.naturalHeight,g,w,h)}
+        return c;
+      },
+      redrawImage:function(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        if(imgEl)drawCover(imgEl,imgEl.naturalWidth,imgEl.naturalHeight,ctx,canvas.width,canvas.height);
+      },
+      points:function(lm,step,color,size){
+        ctx.fillStyle=color||"rgba(124,234,255,.6)";
+        for(var i=0;i<lm.length;i+=(step||1))
+          ctx.fillRect(mx(lm[i].x)*canvas.width-1.2,lm[i].y*canvas.height-1.2,size||2.4,size||2.4);
+      },
+      lines:function(lm,pairs,color,width){
+        ctx.strokeStyle=color;ctx.lineWidth=width||2.4;ctx.lineCap="round";ctx.beginPath();
+        pairs.forEach(function(pr){
+          if(!lm[pr[0]]||!lm[pr[1]])return;
+          ctx.moveTo(mx(lm[pr[0]].x)*canvas.width,lm[pr[0]].y*canvas.height);
+          ctx.lineTo(mx(lm[pr[1]].x)*canvas.width,lm[pr[1]].y*canvas.height);
+        });ctx.stroke();
+      }
+    };
+    function drawIdle(t){
+      var w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
+      var g=ctx.createRadialGradient(w/2,h/2,60,w/2,h/2,w/1.4);
+      g.addColorStop(0,"#06233f");g.addColorStop(1,"#01060f");
+      ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+      var cx=w/2+Math.sin(t/1500)*22,cy=h/2-16+Math.cos(t/1800)*10;
+      ctx.strokeStyle=cfg.accent||"rgba(56,214,255,.45)";ctx.lineWidth=1.4;
+      for(var r=0;r<5;r++){ctx.beginPath();ctx.ellipse(cx,cy,80+r*36,100+r*42,0,0,Math.PI*2);ctx.stroke()}
+      ctx.fillStyle="#eaf6ff";ctx.font="600 27px 'Chakra Petch',sans-serif";ctx.textAlign="center";
+      ctx.fillText(cfg.idleTitle,cx,h-70);
+      ctx.font="18px 'Public Sans',sans-serif";ctx.fillStyle="#9db8cc";
+      ctx.fillText(cfg.idleSub,cx,h-40);
+    }
+    function idleLoop(t){
+      if(mode!=="idle")return;
+      if(window.BPLRouter&&!BPLRouter.is(cfg.page))return;
+      drawIdle(t||0);requestAnimationFrame(idleLoop);
+    }
+    function ensureEngine(cb){
+      if(!cfg.engine){cb();return}
+      if(engine){cb();return}
+      var E=ENGINES[cfg.engine];tag("LOADING ENGINE…");
+      loadScript(E.src,E.global,function(){
+        try{engine=E.make(function(res){cfg.onResults(res,api)},E.base);cb()}
+        catch(e){log("Engine failed to start: "+e.message);tag("ENGINE FAILED")}
+      },function(){log("Could not load the engine (network?). Check connection and retry.");tag("ENGINE LOAD FAILED")});
+    }
+    function pump(){
+      if(mode!=="live")return;
+      var now=performance.now();
+      if(cfg.engine){
+        if(video.readyState>=2&&engine&&!busy){
+          busy=true;
+          engine.send({image:video}).then(function(){busy=false}).catch(function(){busy=false});
+        }
+      }else if(cfg.onFrame&&now-lastFrame>=(cfg.interval||300)){
+        lastFrame=now;cfg.onFrame(api);
+      }
+      requestAnimationFrame(pump);
+    }
+    function goLive(label){
+      mode="live";imgEl=null;
+      $(P+"Stop").disabled=false;$(P+"Start").disabled=true;
+      tag(label);requestAnimationFrame(pump);
+    }
+    function stop(silent){
+      if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}
+      video.pause();video.removeAttribute("src");video.srcObject=null;
+      mode="idle";imgEl=null;
+      $(P+"Stop").disabled=true;$(P+"Start").disabled=false;
+      tag("CAMERA OFF");
+      if(cfg.onStop)cfg.onStop(api);
+      if(!silent)log("Stopped. Camera released — nothing was recorded or sent anywhere.");
+      requestAnimationFrame(idleLoop);
+    }
+    api.stop=stop;
+    $(P+"Start").addEventListener("click",function(){
+      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+        log("Camera API not available in this browser. Use the upload option instead.");return;
+      }
+      var pre=cfg.preload?function(cb){loadScript(cfg.preload.src,cfg.preload.global,cb,function(){log("Could not load the library (network?). Check connection and retry.")})}:function(cb){cb()};
+      pre(function(){ensureEngine(function(){
+        navigator.mediaDevices.getUserMedia({video:{facingMode:cfg.facing||"user"},audio:false})
+        .then(function(s){
+          stream=s;video.srcObject=s;video.removeAttribute("src");video.play();
+          log(cfg.startLog||"Camera live — analysis running on this device.");
+          goLive("CAMERA LIVE");
+          if(cfg.onLive)cfg.onLive(api);
+        }).catch(function(e){
+          log("Camera blocked ("+e.name+"). Allow camera permission, or use the upload option.");
+          tag("CAMERA BLOCKED");
+        });
+      })});
+    });
+    $(P+"File").addEventListener("change",function(ev){
+      var f=ev.target.files[0];if(!f)return;
+      if(cfg.fileKind==="image"){
+        var pre=cfg.preload?function(cb){loadScript(cfg.preload.src,cfg.preload.global,cb,function(){log("Could not load the library (network?).")})}:function(cb){cb()};
+        pre(function(){
+          if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}
+          video.pause();video.srcObject=null;
+          var img=new Image();
+          img.onload=function(){
+            imgEl=img;mode="image";
+            $(P+"Stop").disabled=false;$(P+"Start").disabled=false;
+            api.redrawImage();tag("PHOTO LOADED");
+            log("Photo loaded: "+f.name+" — analyzed locally, never uploaded.");
+            if(cfg.onImage)cfg.onImage(api);
+          };
+          img.onerror=function(){log("Could not read that photo file.")};
+          img.src=URL.createObjectURL(f);
+        });
+      }else{
+        ensureEngine(function(){
+          if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}
+          video.srcObject=null;video.src=URL.createObjectURL(f);video.loop=true;video.play();
+          log("Video file loaded: "+f.name+" — analysis running locally.");
+          goLive("VIDEO FILE");
+        });
+      }
+      ev.target.value="";
+    });
+    $(P+"Stop").addEventListener("click",function(){stop(false)});
+    $(P+"Snap").addEventListener("click",function(){
+      var out=document.createElement("canvas");out.width=canvas.width;out.height=canvas.height;
+      var g=out.getContext("2d");
+      if(mode==="live"&&video.readyState>=2){
+        if(mirror){g.translate(out.width,0);g.scale(-1,1)}
+        drawCover(video,video.videoWidth,video.videoHeight,g,out.width,out.height);
+        g.setTransform(1,0,0,1,0,0);
+      }
+      g.drawImage(canvas,0,0);
+      g.fillStyle="rgba(2,12,24,.85)";g.fillRect(0,out.height-44,out.width,44);
+      g.fillStyle="#7ceaff";g.font="700 19px 'Chakra Petch',sans-serif";g.textAlign="left";
+      g.fillText("BITPAYLIFE AI VISION · "+cfg.idleTitle+" · ON-DEVICE",18,out.height-16);
+      out.toBlob(function(b){if(b){download("bitpaylife-"+cfg.page+".png",b);log("Snapshot saved to your device.")}},"image/png");
+    });
+    $(P+"Json").addEventListener("click",function(){
+      var data={product:"BitPayLife AI Vision — "+cfg.title,exportedAt:new Date().toISOString(),
+        note:"Processed on-device. Expression/liveness reading only — not KYC, identity proof or a medical reading."};
+      var extra=cfg.getData?cfg.getData():{};
+      Object.keys(extra).forEach(function(k){data[k]=extra[k]});
+      download("bitpaylife-"+cfg.page+"-session.json",
+        new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+      log("Session JSON exported to your device.");
+    });
+    $(P+"Reset").addEventListener("click",function(){
+      if(cfg.onReset)cfg.onReset(api);
+      log("Reset. Session counters cleared.");
+    });
+    window.addEventListener("bpl:page",function(e){
+      if(e.detail.page===cfg.page){if(mode==="idle")requestAnimationFrame(idleLoop)}
+      else if(mode==="live"){stop(true);log("Left "+cfg.title+" — camera released automatically.")}
+    });
+    log(cfg.readyLog||(cfg.title+" ready. Start the camera to begin."));
+    requestAnimationFrame(idleLoop);
+    return api;
+  }
+  function makeBars(elId,defs){
+    var el=$(elId),out={};
+    defs.forEach(function(d){
+      var row=document.createElement("div");row.className="emo-row";
+      row.innerHTML="<b>"+d[0]+'</b><div class="meter"><i style="width:0%;background:'+d[1]+'"></i></div><output>0%</output>';
+      el.appendChild(row);
+      out[d[0]]={fill:row.querySelector("i"),out:row.querySelector("output")};
+    });
+    return {set:function(name,v){var pct=Math.round(c01(v)*100);
+      out[name].fill.style.width=pct+"%";out[name].out.textContent=pct+"%"}};
+  }
+  function faceGeom(lm){
+    var faceW=Math.max(dist(lm[234],lm[454]),.0001);
+    var faceH=Math.max(dist(lm[10],lm[152]),.0001);
+    var mouthW=Math.max(dist(lm[61],lm[291]),.0001);
+    var mouthOpen=dist(lm[13],lm[14])/mouthW;
+    var lipMidY=(lm[13].y+lm[14].y)/2,cornerY=(lm[61].y+lm[291].y)/2;
+    var earL=dist(lm[159],lm[145])/Math.max(dist(lm[33],lm[133]),.0001);
+    var earR=dist(lm[386],lm[374])/Math.max(dist(lm[362],lm[263]),.0001);
+    return {faceW:faceW,faceH:faceH,mouthW:mouthW,mouthOpen:mouthOpen,
+      cornerLift:(lipMidY-cornerY)/faceH,earL:earL,earR:earR,ear:(earL+earR)/2};
+  }
+
+  /* ================= HAPPINESS DETECTION ================= */
+  (function(){
+    var bars=makeBars("hapBars",[["Smile width","#f2c66d"],["Corner lift","#3ee6a8"],
+      ["Cheek raise","#ff8fb2"],["Open smile","#38d6ff"]]);
+    var smooth=0,peak=0,sum=0,samples=0,happyMs=0,streakMs=0,lastT=0,lastLogAt=0,history=[],lastHist=0;
+    var trend=$("hapTrend"),tctx=trend.getContext("2d");
+    function drawTrend(){
+      var w=trend.width,h=trend.height;tctx.clearRect(0,0,w,h);
+      tctx.strokeStyle="rgba(242,198,109,.25)";tctx.setLineDash([6,6]);tctx.beginPath();
+      tctx.moveTo(0,h*.4);tctx.lineTo(w,h*.4);tctx.stroke();tctx.setLineDash([]);
+      if(history.length<2){
+        tctx.fillStyle="#6f8ca3";tctx.font="600 20px 'Chakra Petch',sans-serif";tctx.textAlign="center";
+        tctx.fillText("HAPPINESS TREND — SMILE TO BEGIN",w/2,h/2+7);return;
+      }
+      tctx.strokeStyle="#f2c66d";tctx.lineWidth=3;tctx.beginPath();
+      history.forEach(function(v,i){
+        var x=i/(119)*w,y=h-8-v/100*(h-16);
+        if(i===0)tctx.moveTo(x,y);else tctx.lineTo(x,y);
+      });tctx.stroke();
+    }
+    drawTrend();
+    function fmtSec(ms){var s=Math.floor(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+    function reset(){
+      smooth=0;peak=0;sum=0;samples=0;happyMs=0;streakMs=0;history=[];drawTrend();
+      $("hapScore").textContent="0%";$("hapRingVal").style.strokeDashoffset=264;
+      $("hapLabel").textContent="Waiting for a face — start the camera and smile.";
+      ["hapPeak","hapAvg","hapTime","hapStreak"].forEach(function(id){$(id).textContent="—"});
+      ["Smile width","Corner lift","Cheek raise","Open smile"].forEach(function(n){bars.set(n,0)});
+    }
+    makeTool({page:"happiness",prefix:"hap",title:"Happiness Detection",engine:"facemesh",
+      idleTitle:"HAPPINESS DETECTION",idleSub:"Press “Start Live Camera” and smile",
+      accent:"rgba(242,198,109,.5)",
+      readyLog:"Happiness Detection ready. Start the camera and smile wide.",
+      startLog:"Camera live. Smile — corner lift, smile width and cheek raise are being measured.",
+      onReset:reset,
+      getData:function(){return {happinessScore:Math.round(smooth*100),sessionPeak:Math.round(peak),
+        sessionAverage:samples?Math.round(sum/samples):0,happySeconds:Math.round(happyMs/1000),samples:samples}},
+      onResults:function(res,api){
+        var ctx=api.ctx,w=api.canvas.width,h=api.canvas.height;
+        ctx.clearRect(0,0,w,h);
+        if(!res.multiFaceLandmarks||!res.multiFaceLandmarks.length){
+          api.tag("NO FACE — LOOK AT CAMERA");$("hapLabel").textContent="No face found — look at the camera and smile.";lastT=0;return;
+        }
+        var lm=res.multiFaceLandmarks[0],g=faceGeom(lm),now=performance.now();
+        api.tag("READING SMILE · LIVE");
+        api.points(lm,2,"rgba(242,198,109,.55)");
+        /* smile arc through mouth corners */
+        ctx.strokeStyle="#3ee6a8";ctx.lineWidth=4;ctx.lineCap="round";ctx.beginPath();
+        [61,291].forEach(function(idx,i){
+          var x=api.mx(lm[idx].x)*w,y=lm[idx].y*h;
+          if(i===0)ctx.moveTo(x,y);else ctx.quadraticCurveTo(api.mx(lm[17].x)*w,lm[17].y*h+14,x,y);
+        });ctx.stroke();
+        var smileWidth=c01((g.mouthW/g.faceW-.40)*3.2);
+        var cornerLift=c01(g.cornerLift*7+.08);
+        var smile=c01(g.cornerLift*6.5+(g.mouthW/g.faceW-.42)*1.4);
+        var cheek=c01((.31-g.ear)*3.2)*smile;               /* Duchenne eye narrowing */
+        var openSmile=c01(g.mouthOpen*1.7)*smile;
+        var raw=c01(smile*.6+cheek*.22+openSmile*.18+cornerLift*.12);
+        smooth+=(raw-smooth)*.16;
+        var score=Math.round(smooth*100);
+        if(lastT){var dt=Math.min(now-lastT,500);
+          if(score>=60){happyMs+=dt;streakMs+=dt}else streakMs=0;
+        }
+        lastT=now;samples++;sum+=score;peak=Math.max(peak,score);
+        if(now-lastHist>200){lastHist=now;history.push(score);while(history.length>120)history.shift();drawTrend()}
+        $("hapScore").textContent=score+"%";
+        $("hapRingVal").style.strokeDashoffset=(264*(1-smooth)).toFixed(1);
+        $("hapLabel").textContent=
+          score<15?"Neutral face — try a smile, builder.":
+          score<35?"A gentle smile is forming.":
+          score<55?"Happy — that smile is reading clearly.":
+          score<75?"Very happy — cheeks are rising with it.":
+          "Radiant — a full Duchenne smile.";
+        bars.set("Smile width",smileWidth);bars.set("Corner lift",cornerLift);
+        bars.set("Cheek raise",cheek);bars.set("Open smile",openSmile);
+        $("hapPeak").textContent=Math.round(peak)+"%";
+        $("hapAvg").textContent=Math.round(sum/samples)+"%";
+        $("hapTime").textContent=fmtSec(happyMs);
+        $("hapStreak").textContent=fmtSec(streakMs);
+        if(score>=75&&now-lastLogAt>6000){lastLogAt=now;api.log("Radiant smile read: "+score+"% happiness.")}
+      }});
+  })();
+
+  /* ================= BLINK & EYE TRACKER ================= */
+  (function(){
+    var bars=makeBars("blkBars",[["Left eye","#38d6ff"],["Right eye","#3ee6a8"]]);
+    var blinks=0,closed=false,closedSince=0,longClosures=0,blinkTimes=[],startAt=0,lastData={};
+    function reset(){
+      blinks=0;closed=false;longClosures=0;blinkTimes=[];startAt=0;lastData={};
+      $("blkCount").textContent="0";
+      ["blkRate","blkGaze","blkLong","blkSession"].forEach(function(id){$(id).textContent="—"});
+      bars.set("Left eye",0);bars.set("Right eye",0);
+    }
+    makeTool({page:"blink",prefix:"blk",title:"Blink & Eye Tracker",engine:"facemesh",
+      idleTitle:"BLINK & EYE TRACKER",idleSub:"Press “Start Live Camera” and blink",
+      readyLog:"Blink & Eye Tracker ready. Start the camera — every blink will be counted.",
+      startLog:"Camera live. Blink naturally; gaze direction is read from your irises.",
+      onReset:reset,
+      getData:function(){return lastData},
+      onResults:function(res,api){
+        var ctx=api.ctx;ctx.clearRect(0,0,api.canvas.width,api.canvas.height);
+        if(!res.multiFaceLandmarks||!res.multiFaceLandmarks.length){
+          api.tag("NO FACE — LOOK AT CAMERA");return;
+        }
+        var lm=res.multiFaceLandmarks[0],g=faceGeom(lm),now=Date.now();
+        if(!startAt)startAt=now;
+        api.tag("TRACKING EYES · LIVE");
+        api.points(lm,3,"rgba(124,234,255,.4)");
+        if(lm.length>473){
+          ctx.fillStyle="#f2c66d";
+          [468,473].forEach(function(idx){ctx.beginPath();
+            ctx.arc(api.mx(lm[idx].x)*api.canvas.width,lm[idx].y*api.canvas.height,6,0,Math.PI*2);ctx.fill()});
+        }
+        if(g.ear<.15&&!closed){closed=true;closedSince=now}
+        if(g.ear>.21&&closed){
+          closed=false;blinks++;blinkTimes.push(now);
+          if(now-closedSince>1000){longClosures++;api.log("Long eye closure: "+((now-closedSince)/1000).toFixed(1)+"s.")}
+          $("blkCount").textContent=blinks;
+        }
+        blinkTimes=blinkTimes.filter(function(t){return t>now-60000});
+        bars.set("Left eye",c01(g.earL/.38));bars.set("Right eye",c01(g.earR/.38));
+        var gaze="Center";
+        if(lm.length>473){
+          var rL=(lm[468].x-lm[33].x)/Math.max(lm[133].x-lm[33].x,.0001);
+          var rR=(lm[473].x-lm[362].x)/Math.max(lm[263].x-lm[362].x,.0001);
+          var ratio=(rL+rR)/2; /* raw camera coords; screen is mirrored */
+          gaze=ratio<.38?"Looking right":ratio>.62?"Looking left":"Center";
+          var eyeY=(lm[159].y+lm[386].y)/2;
+          if(lm[468].y<eyeY-.012)gaze+=" · up";else if(lm[468].y>eyeY+.02)gaze+=" · down";
+        }
+        var sess=Math.floor((now-startAt)/1000);
+        $("blkRate").textContent=blinkTimes.length+" / min";
+        $("blkGaze").textContent=gaze;
+        $("blkLong").textContent=longClosures;
+        $("blkSession").textContent=Math.floor(sess/60)+":"+String(sess%60).padStart(2,"0");
+        lastData={blinks:blinks,blinksPerMinute:blinkTimes.length,gaze:gaze,
+          longClosures:longClosures,leftEyeOpenness:Math.round(c01(g.earL/.38)*100),
+          rightEyeOpenness:Math.round(c01(g.earR/.38)*100),sessionSeconds:sess};
+      }});
+  })();
+
+  /* ================= HEAD POSE TRACKER ================= */
+  (function(){
+    var maxL=0,maxR=0,maxU=0,maxD=0,prevNose=null,jitter=0,lastData={};
+    function reset(){
+      maxL=maxR=maxU=maxD=0;prevNose=null;jitter=0;lastData={};
+      $("pose3dDir").textContent="—";
+      $("pose3dHint").textContent="Start the camera, then turn and nod your head.";
+      ["pose3dYaw","pose3dPitch","pose3dRoll","pose3dStab","pose3dMaxL","pose3dMaxR","pose3dMaxU","pose3dMaxD"]
+        .forEach(function(id){$(id).textContent="—"});
+    }
+    makeTool({page:"headpose",prefix:"pose3d",title:"Head Pose Tracker",engine:"facemesh",
+      idleTitle:"HEAD POSE TRACKER",idleSub:"Press “Start Live Camera”, turn and nod",
+      readyLog:"Head Pose Tracker ready. Start the camera, then turn left, right, up and down.",
+      startLog:"Camera live. Yaw, pitch and roll are being measured in degrees.",
+      onReset:reset,
+      getData:function(){return lastData},
+      onResults:function(res,api){
+        var ctx=api.ctx,w=api.canvas.width,h=api.canvas.height;
+        ctx.clearRect(0,0,w,h);
+        if(!res.multiFaceLandmarks||!res.multiFaceLandmarks.length){
+          api.tag("NO FACE — LOOK AT CAMERA");return;
+        }
+        var lm=res.multiFaceLandmarks[0],g=faceGeom(lm);
+        api.tag("TRACKING HEAD POSE · LIVE");
+        api.points(lm,2,"rgba(124,234,255,.45)");
+        /* nose crosshair + eye line */
+        ctx.strokeStyle="#f2c66d";ctx.lineWidth=2.4;ctx.beginPath();
+        ctx.moveTo(api.mx(lm[33].x)*w,lm[33].y*h);ctx.lineTo(api.mx(lm[263].x)*w,lm[263].y*h);ctx.stroke();
+        ctx.strokeStyle="#3ee6a8";ctx.beginPath();
+        ctx.arc(api.mx(lm[1].x)*w,lm[1].y*h,12,0,Math.PI*2);ctx.stroke();
+        var centerX=(lm[234].x+lm[454].x)/2;
+        var yaw=clamp((centerX-lm[1].x)/(g.faceW/2),-1,1)*55; /* + = screen right */
+        var eyeY=(lm[33].y+lm[263].y)/2;
+        var pitch=clamp(((lm[1].y-eyeY)/Math.max(lm[152].y-eyeY,.0001)-.46)*95,-45,45); /* + = down */
+        var roll=Math.atan2(lm[263].y-lm[33].y,api.mx(lm[263].x)-api.mx(lm[33].x))*180/Math.PI;
+        if(roll>90)roll-=180;if(roll<-90)roll+=180;
+        maxL=Math.max(maxL,-yaw);maxR=Math.max(maxR,yaw);
+        maxU=Math.max(maxU,-pitch);maxD=Math.max(maxD,pitch);
+        if(prevNose){var mv=dist(lm[1],prevNose)/g.faceW;jitter=jitter*.92+Math.min(mv*7,1)*.08}
+        prevNose={x:lm[1].x,y:lm[1].y};
+        var stab=Math.round(c01(1-jitter*1.6)*100);
+        var dir=Math.abs(yaw)<8&&Math.abs(pitch)<8?"Facing camera":
+          (Math.abs(yaw)>=Math.abs(pitch)?(yaw>0?"Turning right":"Turning left"):(pitch>0?"Looking down":"Looking up"));
+        $("pose3dDir").textContent=dir;
+        $("pose3dHint").textContent="Yaw "+Math.round(yaw)+"° · Pitch "+Math.round(pitch)+"° · Roll "+Math.round(roll)+"°";
+        $("pose3dYaw").textContent=Math.round(yaw)+"°";
+        $("pose3dPitch").textContent=Math.round(pitch)+"°";
+        $("pose3dRoll").textContent=Math.round(roll)+"°";
+        $("pose3dStab").textContent=stab+"%";
+        $("pose3dMaxL").textContent=Math.round(maxL)+"°";
+        $("pose3dMaxR").textContent=Math.round(maxR)+"°";
+        $("pose3dMaxU").textContent=Math.round(maxU)+"°";
+        $("pose3dMaxD").textContent=Math.round(maxD)+"°";
+        lastData={yawDeg:Math.round(yaw),pitchDeg:Math.round(pitch),rollDeg:Math.round(roll),
+          stability:stab,rangeOfMotion:{left:Math.round(maxL),right:Math.round(maxR),
+          up:Math.round(maxU),down:Math.round(maxD)}};
+      }});
+  })();
+
+  /* ================= AGE & GENDER ESTIMATE ================= */
+  (function(){
+    var modelsReady=false,loading=false,lastData={},apiRef=null;
+    var MODEL_URL="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model";
+    function reset(){
+      lastData={};$("agAge").textContent="—";
+      $("agHint").textContent="Upload a photo or start the camera, then press Analyze.";
+      ["agGender","agConf","agFaces","agBox"].forEach(function(id){$(id).textContent="—"});
+    }
+    var api=makeTool({page:"agegender",prefix:"ag",title:"Age & Gender Estimate",
+      idleTitle:"AGE & GENDER ESTIMATE",idleSub:"Upload a photo or start the camera",
+      accent:"rgba(242,198,109,.5)",fileKind:"image",mirror:false,facing:"user",
+      readyLog:"Age & Gender Estimate ready. Upload a photo or start the camera, then press Analyze. Estimate only — it can be wrong.",
+      startLog:"Camera live. Face the camera, then press Analyze.",
+      onReset:reset,
+      getData:function(){return lastData},
+      onImage:function(a){$("agHint").textContent="Photo loaded — press Analyze."},
+      onStop:reset});
+    apiRef=api;
+    function ensureModels(cb){
+      if(modelsReady){cb();return}
+      if(loading)return;loading=true;
+      api.tag("LOADING NEURAL NETWORK…");
+      api.log("Loading the age/gender neural network (first time only)…");
+      loadScript("https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js","faceapi",function(){
+        Promise.all([
+          faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
+          faceapi.nets.ageGenderNet.loadFromUri(MODEL_URL)
+        ]).then(function(){
+          modelsReady=true;loading=false;api.tag("MODEL READY");
+          api.log("Neural network ready — running fully in this browser.");
+          cb();
+        }).catch(function(e){
+          loading=false;api.tag("MODEL LOAD FAILED");
+          api.log("Model failed to load ("+e.message+"). Check connection and retry.");
+        });
+      },function(){loading=false;api.tag("LOAD FAILED");api.log("Could not load the library (network?). Check connection and retry.")});
+    }
+    $("agAnalyze").addEventListener("click",function(){
+      if(!api.isLive()&&!api.hasImage()){
+        api.log("First upload a photo or start the camera, then press Analyze.");return;
+      }
+      ensureModels(function(){
+        api.tag("ANALYZING…");
+        var input=api.isLive()?api.video:api.canvas;
+        faceapi.detectSingleFace(input,new faceapi.TinyFaceDetectorOptions({inputSize:416,scoreThreshold:.5}))
+          .withAgeAndGender()
+          .then(function(res){
+            if(api.hasImage()&&!api.isLive())api.redrawImage();
+            else api.ctx.clearRect(0,0,api.canvas.width,api.canvas.height);
+            if(!res){
+              api.tag("NO FACE FOUND");
+              $("agAge").textContent="—";
+              $("agHint").textContent="No face found — use a clearer, front-facing photo or better light.";
+              api.log("No face found in that frame/photo.");
+              return;
+            }
+            var box=res.detection.box;
+            var iw=api.isLive()?api.video.videoWidth:api.canvas.width;
+            var ih=api.isLive()?api.video.videoHeight:api.canvas.height;
+            var sx=api.canvas.width/iw,sy=api.canvas.height/ih;
+            api.ctx.strokeStyle="#f2c66d";api.ctx.lineWidth=3;
+            api.ctx.strokeRect(box.x*sx,box.y*sy,box.width*sx,box.height*sy);
+            var age=Math.round(res.age),conf=Math.round(res.genderProbability*100);
+            $("agAge").textContent="≈ "+age+" years";
+            $("agHint").textContent="Machine estimate only — lighting, angle and expression change it. Not identity proof.";
+            $("agGender").textContent=res.gender==="male"?"Male-presenting":"Female-presenting";
+            $("agConf").textContent=conf+"%";
+            $("agFaces").textContent="1";
+            $("agBox").textContent=Math.round(box.width/iw*100)+"% of frame";
+            api.tag("ESTIMATE READY");
+            api.log("Estimate: about "+age+" years, "+res.gender+"-presenting ("+conf+"% model confidence). Estimate only.");
+            lastData={estimatedAgeYears:age,genderPresentation:res.gender,
+              genderProbability:res.genderProbability,note:"Neural-network estimate only; can be wrong. Not identity proof."};
+          })
+          .catch(function(e){api.tag("ANALYSIS FAILED");api.log("Analysis failed: "+e.message)});
+      });
+    });
+  })();
+
+  /* ================= HAND & FINGER TRACKER ================= */
+  (function(){
+    var CONN=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],
+      [9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+    var lastData={},lastGesture="";
+    function reset(){
+      lastData={};lastGesture="";$("hndGesture").textContent="—";
+      $("hndHint").textContent="Start the camera and show one hand.";
+      ["hndFingers","hndHand","hndPinch","hndSpread"].forEach(function(id){$(id).textContent="—"});
+    }
+    makeTool({page:"hands",prefix:"hnd",title:"Hand & Finger Tracker",engine:"hands",
+      idleTitle:"HAND & FINGER TRACKER",idleSub:"Press “Start Live Camera”, show one hand",
+      accent:"rgba(62,230,168,.5)",
+      readyLog:"Hand & Finger Tracker ready. Start the camera and show one hand.",
+      startLog:"Camera live. Open palm, fist, point, peace sign, pinch — try them all.",
+      onReset:reset,
+      getData:function(){return lastData},
+      onResults:function(res,api){
+        var ctx=api.ctx;ctx.clearRect(0,0,api.canvas.width,api.canvas.height);
+        if(!res.multiHandLandmarks||!res.multiHandLandmarks.length){
+          api.tag("NO HAND — SHOW ONE HAND");return;
+        }
+        var lm=res.multiHandLandmarks[0];
+        api.tag("TRACKING HAND · LIVE");
+        api.lines(lm,CONN,"rgba(62,230,168,.85)",3);
+        api.points(lm,1,"#f2c66d",5);
+        var wrist=lm[0];
+        function extended(tip,pip){return dist(lm[tip],wrist)>dist(lm[pip],wrist)*1.12}
+        var fingers={
+          thumb:dist(lm[4],lm[17])>dist(lm[3],lm[17])*1.08&&dist(lm[4],wrist)>dist(lm[2],wrist),
+          index:extended(8,6),middle:extended(12,10),ring:extended(16,14),pinky:extended(20,18)};
+        var up=Object.keys(fingers).filter(function(k){return fingers[k]}).length;
+        var handSize=Math.max(dist(lm[0],lm[9]),.0001);
+        var pinch=dist(lm[4],lm[8])/handSize;
+        var spread=dist(lm[4],lm[20])/handSize;
+        var gesture;
+        if(pinch<.32&&fingers.middle&&fingers.ring)gesture="Pinch / OK sign";
+        else if(up===5)gesture="Open palm";
+        else if(up===0)gesture="Fist";
+        else if(fingers.index&&!fingers.middle&&!fingers.ring&&!fingers.pinky&&!fingers.thumb)gesture="Pointing";
+        else if(fingers.index&&fingers.middle&&!fingers.ring&&!fingers.pinky)gesture="Peace / victory";
+        else if(fingers.thumb&&!fingers.index&&!fingers.middle&&!fingers.ring&&!fingers.pinky)
+          gesture=lm[4].y<lm[2].y?"Thumbs up":"Thumbs down";
+        else if(fingers.index&&fingers.pinky&&!fingers.middle&&!fingers.ring)gesture="Rock on";
+        else gesture=up+" finger"+(up===1?"":"s")+" up";
+        var handed=(res.multiHandedness&&res.multiHandedness[0])?res.multiHandedness[0].label:"—";
+        /* MediaPipe handedness assumes mirrored selfie input; flip for display */
+        handed=handed==="Left"?"Right hand":handed==="Right"?"Left hand":handed;
+        $("hndGesture").textContent=gesture;
+        $("hndHint").textContent=up+" of 5 fingers raised · pinch "+Math.round(c01(1-pinch/1.4)*100)+"% closed";
+        $("hndFingers").textContent=up+" / 5";
+        $("hndHand").textContent=handed;
+        $("hndPinch").textContent=pinch.toFixed(2)+" × hand";
+        $("hndSpread").textContent=spread.toFixed(2)+" × hand";
+        if(gesture!==lastGesture){lastGesture=gesture;api.log("Gesture read: "+gesture+".")}
+        lastData={gesture:gesture,fingersUp:up,fingers:fingers,hand:handed,
+          pinchRatio:+pinch.toFixed(3),spreadRatio:+spread.toFixed(3)};
+      }});
+  })();
+
+  /* ================= POSE & BODY TRACKER ================= */
+  (function(){
+    var CONN=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],
+      [23,25],[25,27],[24,26],[26,28],[27,29],[28,30],[15,17],[16,18],[0,11],[0,12]];
+    var lastData={};
+    function angle(a,b,c){
+      var v1={x:a.x-b.x,y:a.y-b.y},v2={x:c.x-b.x,y:c.y-b.y};
+      var d=(v1.x*v2.x+v1.y*v2.y)/Math.max(Math.hypot(v1.x,v1.y)*Math.hypot(v2.x,v2.y),.000001);
+      return Math.round(Math.acos(clamp(d,-1,1))*180/Math.PI);
+    }
+    function reset(){
+      lastData={};$("bodPosture").textContent="—";
+      $("bodHint").textContent="Start the camera and step back into frame.";
+      ["bodShoulder","bodElbowL","bodElbowR","bodKnee","bodArmL","bodArmR","bodPoints","bodLean"]
+        .forEach(function(id){$(id).textContent="—"});
+    }
+    makeTool({page:"pose",prefix:"bod",title:"Pose & Body Tracker",engine:"pose",
+      idleTitle:"POSE & BODY TRACKER",idleSub:"Press “Start Live Camera”, step back",
+      readyLog:"Pose & Body Tracker ready. Start the camera and step back so your body fits the frame.",
+      startLog:"Camera live. Raise your arms, bend elbows and knees — angles update live.",
+      onReset:reset,
+      getData:function(){return lastData},
+      onResults:function(res,api){
+        var ctx=api.ctx;ctx.clearRect(0,0,api.canvas.width,api.canvas.height);
+        if(!res.poseLandmarks){api.tag("NO BODY — STEP INTO FRAME");return}
+        var lm=res.poseLandmarks;
+        api.tag("TRACKING POSE · LIVE");
+        api.lines(lm,CONN,"rgba(56,214,255,.85)",3.4);
+        api.points(lm,1,"#3ee6a8",5);
+        var shoulderTilt=Math.round(Math.atan2(lm[12].y-lm[11].y,Math.abs(lm[12].x-lm[11].x))*180/Math.PI);
+        var elbowL=angle(lm[11],lm[13],lm[15]),elbowR=angle(lm[12],lm[14],lm[16]);
+        var kneeL=angle(lm[23],lm[25],lm[27]),kneeR=angle(lm[24],lm[26],lm[28]);
+        var knee=Math.round((kneeL+kneeR)/2);
+        var armL=lm[15].y<lm[11].y-.08?"Raised up":lm[15].y<lm[23].y?"Out / forward":"Down";
+        var armR=lm[16].y<lm[12].y-.08?"Raised up":lm[16].y<lm[24].y?"Out / forward":"Down";
+        var hipMid={x:(lm[23].x+lm[24].x)/2,y:(lm[23].y+lm[24].y)/2};
+        var shoMid={x:(lm[11].x+lm[12].x)/2,y:(lm[11].y+lm[12].y)/2};
+        var lean=Math.round(Math.atan2(shoMid.x-hipMid.x,Math.max(hipMid.y-shoMid.y,.0001))*180/Math.PI);
+        var visible=lm.filter(function(p){return (p.visibility||0)>.5}).length;
+        var posture=Math.abs(shoulderTilt)<=6&&Math.abs(lean)<=8?"Upright & level":
+          Math.abs(lean)>16?"Leaning "+(lean>0?"left":"right"):
+          "Shoulders tilted "+Math.abs(shoulderTilt)+"°";
+        if(knee<120)posture="Knees bent — squat depth";
+        $("bodPosture").textContent=posture;
+        $("bodHint").textContent="Shoulder tilt "+shoulderTilt+"° · body lean "+lean+"° · knees "+knee+"°";
+        $("bodShoulder").textContent=shoulderTilt+"°";
+        $("bodElbowL").textContent=elbowL+"°";
+        $("bodElbowR").textContent=elbowR+"°";
+        $("bodKnee").textContent=knee+"°";
+        $("bodArmL").textContent=armL;
+        $("bodArmR").textContent=armR;
+        $("bodPoints").textContent=visible+" / 33";
+        $("bodLean").textContent=lean+"°";
+        lastData={posture:posture,shoulderTiltDeg:shoulderTilt,bodyLeanDeg:lean,
+          elbowLeftDeg:elbowL,elbowRightDeg:elbowR,kneeAvgDeg:knee,
+          leftArm:armL,rightArm:armR,visibleLandmarks:visible};
+      }});
+  })();
+
+  /* ================= COLOR DETECTOR ================= */
+  (function(){
+    var lastData={},sampled=null,apiRef=null;
+    function hex(r,g,b){return "#"+[r,g,b].map(function(v){
+      return Math.round(clamp(v,0,255)).toString(16).padStart(2,"0")}).join("").toUpperCase()}
+    function hsl(r,g,b){
+      r/=255;g/=255;b/=255;
+      var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,h=0,s=0,d=mx-mn;
+      if(d){s=l>.5?d/(2-mx-mn):d/(mx+mn);
+        if(mx===r)h=((g-b)/d+(g<b?6:0))*60;else if(mx===g)h=((b-r)/d+2)*60;else h=((r-g)/d+4)*60}
+      return {h:Math.round(h),s:Math.round(s*100),l:Math.round(l*100)};
+    }
+    function colorName(r,g,b){
+      var c=hsl(r,g,b);
+      if(c.l<8)return "Black";if(c.l>94)return "White";
+      if(c.s<12)return c.l<35?"Dark gray":c.l>70?"Light gray":"Gray";
+      var names=[[15,"Red"],[45,"Orange"],[70,"Yellow"],[95,"Lime green"],[150,"Green"],
+        [185,"Teal"],[215,"Sky blue"],[255,"Blue"],[290,"Purple"],[330,"Pink"],[361,"Red"]];
+      var name="Red";
+      for(var i=0;i<names.length;i++){if(c.h<names[i][0]){name=names[i][1];break}}
+      if(c.l<28)name="Dark "+name.toLowerCase();
+      else if(c.l>72)name="Light "+name.toLowerCase();
+      return name;
+    }
+    function showColor(r,g,b,source){
+      var hx=hex(r,g,b),c=hsl(r,g,b),name=colorName(r,g,b);
+      $("colName").textContent=name+" · "+hx;
+      $("colName").style.color=hx;
+      $("colHex").textContent=source+" — tap a palette swatch to copy its hex.";
+      $("colRgb").textContent=Math.round(r)+", "+Math.round(g)+", "+Math.round(b);
+      $("colHsl").textContent=c.h+"°, "+c.s+"%, "+c.l+"%";
+      lastData.centerColor={name:name,hex:hx,rgb:[Math.round(r),Math.round(g),Math.round(b)],hsl:c};
+    }
+    function analyze(api){
+      if(!api.isLive()&&!api.hasImage())return;
+      var cap=api.capture(160,120),g=cap.getContext("2d");
+      var data;
+      try{data=g.getImageData(0,0,160,120).data}catch(e){return}
+      var buckets={},total=0;
+      for(var i=0;i<data.length;i+=16){
+        var r=data[i],gg=data[i+1],b=data[i+2];
+        var key=(r>>5)+","+(gg>>5)+","+(b>>5);
+        if(!buckets[key])buckets[key]={n:0,r:0,g:0,b:0};
+        buckets[key].n++;buckets[key].r+=r;buckets[key].g+=gg;buckets[key].b+=b;total++;
+      }
+      var top=Object.keys(buckets).map(function(k){return buckets[k]})
+        .sort(function(a,b){return b.n-a.n}).slice(0,6);
+      var pal=$("colPalette");pal.innerHTML="";
+      lastData.palette=top.map(function(t){
+        var r=t.r/t.n,gg=t.g/t.n,b=t.b/t.n,hx=hex(r,gg,b);
+        var btn=document.createElement("button");btn.type="button";btn.className="swatch";
+        btn.innerHTML='<i style="background:'+hx+'"></i><span>'+hx+"</span><small>"+
+          colorName(r,gg,b)+" · "+Math.round(t.n/total*100)+"%</small>";
+        btn.addEventListener("click",function(){copyText(hx,api.log,"Hex "+hx)});
+        pal.appendChild(btn);
+        return {hex:hx,name:colorName(r,gg,b),sharePct:Math.round(t.n/total*100)};
+      });
+      if(!sampled){
+        var cr=0,cg=0,cb=0,n=0;
+        for(var y=48;y<72;y++)for(var x=64;x<96;x++){
+          var j=(y*160+x)*4;cr+=data[j];cg+=data[j+1];cb+=data[j+2];n++;
+        }
+        showColor(cr/n,cg/n,cb/n,"Center of frame");
+      }
+      api.tag(api.isLive()?"READING COLORS · LIVE":"PHOTO COLORS READ");
+    }
+    function reset(){
+      sampled=null;lastData={};
+      $("colName").textContent="No color yet";$("colName").style.color="";
+      $("colHex").textContent="Start the camera or upload a photo.";
+      $("colPalette").innerHTML="";
+      $("colRgb").textContent="—";$("colHsl").textContent="—";
+    }
+    var api=makeTool({page:"color",prefix:"col",title:"Color Detector",
+      idleTitle:"COLOR DETECTOR",idleSub:"Press “Start Live Camera”, point at a color",
+      accent:"rgba(242,198,109,.5)",fileKind:"image",mirror:false,facing:"environment",
+      interval:450,
+      readyLog:"Color Detector ready. Start the camera and point it at anything colorful.",
+      startLog:"Camera live. Dominant colors update live — tap the picture to sample a point.",
+      onReset:reset,
+      getData:function(){return lastData},
+      onFrame:analyze,
+      onImage:function(a){sampled=null;analyze(a)},
+      onLive:function(){sampled=null},
+      onStop:reset});
+    apiRef=api;
+    $("colStage").addEventListener("click",function(ev){
+      if(!api.isLive()&&!api.hasImage())return;
+      var rect=api.canvas.getBoundingClientRect();
+      var rx=(ev.clientX-rect.left)/rect.width,ry=(ev.clientY-rect.top)/rect.height;
+      var cap=api.capture(320,240),g=cap.getContext("2d");
+      var px=clamp(Math.floor(rx*320),4,315),py=clamp(Math.floor(ry*240),4,235);
+      var d=g.getImageData(px-4,py-4,9,9).data,r=0,gg=0,b=0,n=0;
+      for(var i=0;i<d.length;i+=4){r+=d[i];gg+=d[i+1];b+=d[i+2];n++}
+      sampled={r:r/n,g:gg/n,b:b/n};
+      showColor(sampled.r,sampled.g,sampled.b,"Tapped point");
+      api.log("Sampled "+hex(sampled.r,sampled.g,sampled.b)+" ("+colorName(sampled.r,sampled.g,sampled.b)+") at tapped point. Reset returns to center reading.");
+    });
+  })();
+
+  /* ================= QR SCANNER ================= */
+  (function(){
+    var lastText="",count=0,history=[],apiRef=null;
+    function reset(){
+      lastText="";count=0;history=[];
+      $("qrText").textContent="Waiting for a QR code…";
+      $("qrOpen").hidden=true;
+      $("qrCount").textContent="0";$("qrLast").textContent="—";
+    }
+    function handleResult(text,api){
+      if(!text||text===lastText)return;
+      lastText=text;count++;history.push({text:text,at:new Date().toISOString()});
+      $("qrText").textContent=text;
+      $("qrCount").textContent=count;
+      $("qrLast").textContent=stamp();
+      var open=$("qrOpen");
+      if(/^https?:\/\//i.test(text)){open.href=text;open.hidden=false}
+      else open.hidden=true;
+      api.tag("QR CODE DECODED");
+      api.log("QR decoded: "+(text.length>90?text.slice(0,90)+"…":text));
+      if(navigator.vibrate)navigator.vibrate(60);
+    }
+    function decodeCanvas(cap,api,drawBox){
+      if(!window.jsQR)return false;
+      var g=cap.getContext("2d"),img;
+      try{img=g.getImageData(0,0,cap.width,cap.height)}catch(e){return false}
+      var res=jsQR(img.data,cap.width,cap.height,{inversionAttempts:"attemptBoth"});
+      if(res&&res.data){
+        if(drawBox&&res.location){
+          var sx=api.canvas.width/cap.width,sy=api.canvas.height/cap.height;
+          var pts=[res.location.topLeftCorner,res.location.topRightCorner,
+                   res.location.bottomRightCorner,res.location.bottomLeftCorner];
+          api.ctx.strokeStyle="#3ee6a8";api.ctx.lineWidth=4;api.ctx.beginPath();
+          pts.forEach(function(pt,i){
+            if(i===0)api.ctx.moveTo(pt.x*sx,pt.y*sy);else api.ctx.lineTo(pt.x*sx,pt.y*sy);
+          });api.ctx.closePath();api.ctx.stroke();
+        }
+        handleResult(res.data,api);
+        return true;
+      }
+      return false;
+    }
+    var api=makeTool({page:"qr",prefix:"qr",title:"QR Scanner",
+      idleTitle:"QR SCANNER",idleSub:"Press “Start Live Camera”, aim at a QR code",
+      accent:"rgba(62,230,168,.5)",fileKind:"image",mirror:false,facing:"environment",
+      interval:280,
+      preload:{src:"https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js",global:"jsQR"},
+      readyLog:"QR Scanner ready. Start the camera and aim at a QR code, or upload a photo of one.",
+      startLog:"Camera live. Hold a QR code steady inside the frame.",
+      onReset:reset,
+      getData:function(){return {codesScanned:count,history:history}},
+      onFrame:function(a){
+        a.ctx.clearRect(0,0,a.canvas.width,a.canvas.height);
+        if(!decodeCanvas(a.capture(640,480),a,true))a.tag("SCANNING FOR QR CODE…");
+      },
+      onImage:function(a){
+        a.redrawImage();
+        if(!decodeCanvas(a.capture(880,660),a,true)){
+          a.tag("NO QR CODE IN PHOTO");
+          a.log("No QR code found in that photo — try a sharper, straighter image.");
+        }
+      }});
+    apiRef=api;
+    $("qrCopy").addEventListener("click",function(){
+      if(!lastText){api.log("Nothing scanned yet — scan a QR code first.");return}
+      copyText(lastText,api.log,"QR result");
+    });
+  })();
+
+  /* ================= TEXT READER (OCR) ================= */
+  (function(){
+    var lastData={},apiRef=null;
+    function reset(){
+      lastData={};$("ocrText").value="";
+      $("ocrWords").textContent="—";$("ocrConf").textContent="—";
+    }
+    var api=makeTool({page:"ocr",prefix:"ocr",title:"Text Reader (OCR)",
+      idleTitle:"TEXT READER · OCR",idleSub:"Upload a photo of text, or start camera",
+      accent:"rgba(62,230,168,.5)",fileKind:"image",mirror:false,facing:"environment",
+      readyLog:"Text Reader ready. Upload a photo of printed text, or start the camera and press Read Text.",
+      startLog:"Camera live. Aim straight at printed text, hold steady, then press Read Text.",
+      onReset:reset,
+      getData:function(){
+        var t=$("ocrText").value;
+        return {language:$("ocrLang").value,text:t,
+          words:t.trim()?t.trim().split(/\s+/).length:0,
+          confidence:lastData.confidence||null};
+      },
+      onImage:function(){api.log("Photo loaded — press Read Text.")}});
+    apiRef=api;
+    $("ocrRead").addEventListener("click",function(){
+      if(!api.isLive()&&!api.hasImage()){
+        api.log("First upload a photo or start the camera, then press Read Text.");return;
+      }
+      var lang=$("ocrLang").value;
+      api.tag("LOADING OCR ENGINE…");
+      loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js","Tesseract",function(){
+        var cap=api.capture(1280,960);
+        api.tag("READING TEXT…");
+        api.log("Reading text ("+lang+") on this device — first read downloads language data, give it a moment.");
+        Tesseract.recognize(cap.toDataURL("image/png"),lang,{
+          logger:function(m){
+            if(m.status==="recognizing text")
+              api.tag("READING TEXT · "+Math.round(m.progress*100)+"%");
+          }
+        }).then(function(res){
+          var text=(res.data.text||"").trim();
+          $("ocrText").value=text;
+          var words=text?text.split(/\s+/).length:0;
+          $("ocrWords").textContent=words;
+          $("ocrConf").textContent=Math.round(res.data.confidence||0)+"%";
+          lastData={confidence:Math.round(res.data.confidence||0)};
+          api.tag(text?"TEXT READ":"NO TEXT FOUND");
+          api.log(text?("Read "+words+" words at "+Math.round(res.data.confidence||0)+"% confidence. Edit, copy or download below.")
+                      :"No readable text found — try straighter, closer, better-lit text.");
+        }).catch(function(e){
+          api.tag("OCR FAILED");
+          api.log("OCR failed: "+e.message+" — check connection (language data downloads once) and retry.");
+        });
+      },function(){api.tag("LOAD FAILED");api.log("Could not load the OCR engine (network?). Check connection and retry.")});
+    });
+    $("ocrCopy").addEventListener("click",function(){
+      var t=$("ocrText").value.trim();
+      if(!t){api.log("No text yet — press Read Text first.");return}
+      copyText(t,api.log,"Recognized text");
+    });
+    $("ocrDownload").addEventListener("click",function(){
+      var t=$("ocrText").value.trim();
+      if(!t){api.log("No text yet — press Read Text first.");return}
+      download("bitpaylife-ocr-text.txt",new Blob([t],{type:"text/plain"}));
+      api.log("Text downloaded to your device.");
+    });
+  })();
+
+  /* ================= EMOTION EXPORT (own page) ================= */
+  (function(){
+    var snap=$("emoSnap"),json=$("emoJson"),video=$("emoVideo"),canvas=$("emoCanvas");
+    if(!snap||!json||!video||!canvas)return;
+    snap.addEventListener("click",function(){
+      var out=document.createElement("canvas");out.width=canvas.width;out.height=canvas.height;
+      var g=out.getContext("2d");
+      if(video.readyState>=2){
+        g.translate(out.width,0);g.scale(-1,1);
+        var scale=Math.max(out.width/video.videoWidth,out.height/video.videoHeight);
+        var dw=video.videoWidth*scale,dh=video.videoHeight*scale;
+        g.drawImage(video,(out.width-dw)/2,(out.height-dh)/2,dw,dh);
+        g.setTransform(1,0,0,1,0,0);
+      }
+      g.drawImage(canvas,0,0);
+      g.fillStyle="rgba(2,12,24,.85)";g.fillRect(0,out.height-44,out.width,44);
+      g.fillStyle="#7ceaff";g.font="700 19px 'Chakra Petch',sans-serif";
+      g.fillText("BITPAYLIFE AI VISION · EMOTION DETECTION · ON-DEVICE",18,out.height-16);
+      out.toBlob(function(b){if(b)download("bitpaylife-emotion.png",b)},"image/png");
+    });
+    json.addEventListener("click",function(){
+      var names=["Happy","Calm","Surprised","Sad","Angry","Tired"],emotions={};
+      var outs=document.querySelectorAll("#emoBars output");
+      names.forEach(function(n,i){emotions[n]=outs[i]?outs[i].textContent:"0%"});
+      var data={product:"BitPayLife AI Vision — Emotion Detection",
+        exportedAt:new Date().toISOString(),emotions:emotions,
+        dominant:$("emoDominant").textContent,
+        stressIndex:$("emoStressVal").textContent,
+        blinks:$("emoBlinks").textContent,
+        note:"Processed on-device. Expression reading only — not lie detection or a medical reading."};
+      download("bitpaylife-emotion-session.json",
+        new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+    });
+  })();
+})();
+</script>
+
 <script>
 /* ===== Theme: White / Black / Automatic (device scheme + time fallback), saved preference ===== */
 (function(){
@@ -9450,10 +10843,25 @@ a.s2-dash-btn{text-decoration:none}
          "Bengaluru","Hyderabad","Karachi","Lahore","Dhaka","London","New York","Houston","Toronto","Sydney"]
         .map(function(c){return leaf(c,"Open "+c+" on the live map","map",{mapCity:c})}))
     ]),
-    folder("AI Vision","Camera intelligence on your device","eye",[
-      leaf("478-Point Face Mesh Scanner","Humanity scanner, real camera analysis","eye",{go:"vision/facemesh"}),
-      leaf("Emotion & Stress Analysis","Live emotion reading on-device","eye",{go:"vision/emotion"}),
-      leaf("Open AI Vision","Both scanners in one place","eye",{go:"vision"})
+    folder("AI Vision","11 AI softwares, each its own page","eye",[
+      leaf("AI Vision Folder","All AI software in one dashboard","eye",{go:"vision"}),
+      folder("Face Software","Face scan, emotion, happiness and more","eye",[
+        leaf("Face Scan","478-point Face Mesh Humanity Scanner","eye",{go:"facescan"}),
+        leaf("Emotion Detection","Live emotion + stress reading","eye",{go:"emotion"}),
+        leaf("Happiness Detection","Smile and happiness score","eye",{go:"happiness"}),
+        leaf("Blink & Eye Tracker","Blink count, rate and gaze","eye",{go:"blink"}),
+        leaf("Head Pose Tracker","Yaw, pitch and roll in degrees","eye",{go:"headpose"}),
+        leaf("Age & Gender Estimate","Neural estimate, photo or camera","eye",{go:"agegender"})
+      ]),
+      folder("Body & Hands","Hand and body tracking","eye",[
+        leaf("Hand & Finger Tracker","21-point hand, fingers and gestures","eye",{go:"hands"}),
+        leaf("Pose & Body Tracker","33-point pose and joint angles","eye",{go:"pose"})
+      ]),
+      folder("World Scanners","Color, QR codes and printed text","eye",[
+        leaf("Color Detector","Dominant colors and hex codes","eye",{go:"color"}),
+        leaf("QR Scanner","Scan QR codes on-device","eye",{go:"qr"}),
+        leaf("Text Reader (OCR)","Read English, Hindi and Urdu text","eye",{go:"ocr"})
+      ])
     ]),
     folder("Whitepapers & Blueprint","Vision 2030, token, founder","doc",[
       leaf("Whitepapers","Official documents, read and download","doc",{go:"whitepapers"}),
