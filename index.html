@@ -2357,6 +2357,23 @@ a.bp-card:hover{border-color:var(--cyan);background:var(--panel2)}
 .foot-legal{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center}
 .foot-legal a{color:var(--muted);font-weight:600;text-decoration:none;padding:6px 2px}
 .foot-legal a:hover{color:var(--ink)}
+/* Start Here / Progress / Academy learning cards */
+.steps{display:grid;gap:12px;margin-top:28px;max-width:860px}
+.step{display:flex;gap:16px;border:1px solid var(--line);border-radius:18px;padding:20px 22px;background:var(--panel);color:var(--ink);text-decoration:none}
+a.step:hover{border-color:var(--cyan);background:var(--panel2)}
+.step .n{font-family:"Chakra Petch";font-weight:700;color:#02121f;background:linear-gradient(135deg,#0ea5d6,#3ee6a8);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
+.step b{font-family:"Chakra Petch";font-size:1.12rem;display:block;margin-bottom:4px}
+.step p{margin:0;color:var(--muted);font-size:.95rem}
+.step .go{color:var(--cyan2);font-weight:700;font-size:.92rem;display:block;margin-top:8px}
+.log{max-width:860px;margin-top:28px;display:grid;gap:14px}
+.log-entry{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--panel)}
+.log-entry h3{margin:10px 0 8px;font-size:1.2rem}
+.log-entry ul{margin:0;padding-left:20px;color:var(--muted)}
+.log-entry li{margin:6px 0}
+.learn-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+@media(max-width:760px){.learn-grid{grid-template-columns:1fr}}
+.learn-grid details p a{color:var(--cyan2);font-weight:700}
+.report-btn{display:inline-flex;align-items:center;gap:8px}
 
 /* ===== Site language (English default + manual picker) ===== */
 .site-lang{display:flex;align-items:center;gap:6px;flex:none;border:1px solid var(--line2);border-radius:999px;padding:3px 6px 3px 10px;background:var(--panel);color:var(--muted);font-weight:700;font-size:.82rem}
@@ -2534,6 +2551,8 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
     </div>
     <p class="menu-quick-label">More pages</p>
     <nav class="menu-quick" aria-label="More pages">
+      <a href="#/start" data-nav="start" data-close-menu><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg></span><span><b>Start Here</b><span>60-second guide for new visitors</span></span></a>
+      <a href="#/progress" data-nav="progress" data-close-menu><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span><b>Progress</b><span>What was built, with dates</span></span></a>
       <a href="#/map" data-nav="map" data-close-menu><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg></span><span><b>Live Map</b><span>Streets, GPS, routes</span></span></a>
       <a href="#/whitepapers" data-nav="whitepapers" data-close-menu><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8L19 7.5v14H6z"/><path d="M14 2.5v5h5"/><path d="M9 12h6M9 16h6"/></svg></span><span><b>Papers</b><span>Whitepapers &amp; blueprint</span></span></a>
       <a href="#/join" data-nav="join" data-close-menu><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="M5 13l7-7 7 7"/><path d="M5 21h14"/></svg></span><span><b>Join</b><span>Join Vision 2030</span></span></a>
@@ -2618,7 +2637,7 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
     <div class="trust-strip" aria-label="Trust and safety">
       <span data-en="Free service. No investment, no token sale, nothing to buy here. BitPayLife is not affiliated with BitPay." data-hi="मुफ़्त सेवा। कोई निवेश नहीं, कोई टोकन बिक्री नहीं, यहाँ कुछ खरीदना नहीं है। BitPayLife का BitPay से कोई संबंध नहीं है।" data-ar="خدمة مجانية. لا استثمار، لا بيع توكن، لا شيء للشراء هنا. BitPayLife ليست تابعة لـ BitPay."><b>Free service.</b> No investment, no token sale, nothing to buy here. BitPayLife is <b>not affiliated with BitPay</b>.</span>
       <nav class="trust-links" aria-label="Trust pages">
-        <a href="#/about">About</a><a href="#/contact">Contact on X</a><a href="#/token">BPL Token</a><a href="#/faq">FAQ</a><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><a href="#/cookie">Cookies</a><a href="#/disclaimer">Disclaimer</a>
+        <a href="#/start">Start Here</a><a href="#/progress">Progress</a><a href="#/about">About</a><a href="#/contact">Contact on X</a><a href="#/token">BPL Token</a><a href="#/faq">FAQ</a><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><a href="#/cookie">Cookies</a><a href="#/disclaimer">Disclaimer</a>
       </nav>
     </div>
   </div>
@@ -2647,7 +2666,7 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
         <div class="sixty-card"><span class="sixty-num">04 · DAILY LIFE</span><b data-en="For farmer, worker, student" data-hi="किसान, मज़दूर, विद्यार्थी के लिए" data-ar="للفلاح والعامل والطالب">For farmer, worker, student</b><p data-en="District news in English by default, learning pages and tools for real life — free for everyone." data-hi="आपकी भाषा में ज़िला समाचार, सीखने के पेज और असली ज़िंदगी के साधन — सबके लिए मुफ़्त।" data-ar="أخبار المنطقة بلغتك وصفحات تعليم وأدوات للحياة الحقيقية — مجاناً للجميع.">District news in English by default, learning pages and tools for real life — free for everyone.</p></div>
       </div>
       <p class="muted" style="margin-top:18px" data-en="Vision: Vision 2030 mainnet target · 2050 treasury-lock blueprint. Live now: news, social, market prices, AI vision, map. Contact: X @bitpaylife only." data-hi="दृष्टि: Vision 2030 मेननेट लक्ष्य · 2050 ट्रेज़री-लॉक ब्लूप्रिंट। अभी लाइव: समाचार, सोशल, बाज़ार भाव, AI vision, नक्शा। संपर्क: केवल X @bitpaylife।" data-ar="الرؤية: هدف شبكة Vision 2030 · مخطط قفل الخزانة 2050. مباشر الآن: الأخبار والاجتماعي وأسعار السوق ورؤية الذكاء والخريطة. التواصل: X @bitpaylife فقط.">Vision: Vision 2030 mainnet target · 2050 treasury-lock blueprint. Live now: news, social, market prices, AI vision, map. Contact: X @bitpaylife only.</p>
-      <div class="join-actions"><a class="btn primary" href="#/token">BPL Token one-pager</a><a class="btn" href="#/about">About &amp; Founder</a><a class="btn" href="#/disclaimer">Disclaimer</a></div>
+      <div class="join-actions"><a class="btn primary" href="#/start">Start Here — 60-second guide</a><a class="btn" href="#/progress">See our Progress</a><a class="btn" href="#/token">BPL Token one-pager</a><a class="btn" href="#/about">About &amp; Founder</a><a class="btn" href="#/disclaimer">Disclaimer</a></div>
     </div>
   </section>
 
@@ -5231,6 +5250,17 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
       <p class="eyebrow">BitPayLife Academy · <span class="bp-pill live"><i></i>Live</span></p>
       <h2>AI Learning &amp; Skill Academy</h2>
       <p class="lead">Real learning, right here: pick a course, read lessons, take quizzes and download a certificate. All free; progress saves in this phone/browser. This certificate is BitPayLife Academy's own — no claim of a government degree.</p>
+      <h3 style="margin-top:34px;font-family:'Chakra Petch';font-size:1.4rem">Quick learning cards — 2 minutes each</h3>
+      <p class="lead" style="font-size:1rem">Plain English for farmers, workers and students. Tap a card to open it.</p>
+      <div class="learn-grid">
+        <details><summary>What is blockchain?</summary><p>A blockchain is a shared record book that many computers keep together. Once a line is written, nobody can quietly change it — everyone can check it. That is why it is used for money records without one boss. BitPayLife's BPL chain is still a <a href="#/token">future goal</a>, not live yet.</p></details>
+        <details><summary>How do I use AI safely?</summary><p>Ask clearly: what you want, who it is for, and in which language. Check important answers at a real source — AI can be confidently wrong. Never type your password, OTP, bank detail or seed phrase into any AI. Try it in <a href="#/superai">Super AI</a>.</p></details>
+        <details><summary>Crypto risks — read before any money</summary><p>Crypto prices can fall fast and money can be lost fully. Nobody can promise profit. Never borrow to trade, never trust “double your money”, and practise first with the free <a href="#/market">paper-trading desk</a> — pretend money, real prices.</p></details>
+        <details><summary>Spot a scam in 10 seconds</summary><p>“Guaranteed profit”, “today only”, “send money to unlock” — stop. Check the exact website name and official handle (@bitpaylife). Real projects never rush you and never ask for codes or keys. Report fakes on <a href="https://x.com/bitpaylife" target="_blank" rel="noopener">X @bitpaylife</a>.</p></details>
+        <details><summary>Wallet and seed phrase, simply</summary><p>A wallet holds your crypto keys. The seed phrase (12 or 24 words) is the master key — whoever has it, has the money. Write it on paper, keep it safe, and give it to nobody. BitPayLife has no live wallet yet and will never ask for your phrase.</p></details>
+        <details><summary>Check news before you share</summary><p>Read past the headline, check the publisher and the date, and see if another trusted source says the same. Old photos with new captions are a common trick. Our <a href="#/news">News page</a> shows the publisher on every story.</p></details>
+      </div>
+      <h3 style="margin-top:38px;font-family:'Chakra Petch';font-size:1.4rem">Full courses — lessons, quiz, certificate</h3>
       <div class="bp-grid" id="acCourses"></div>
       <div id="acStage"></div>
     </div>
@@ -5289,7 +5319,7 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
         <div class="bp-box">
           <h3>Vesting calculator (plan math)</h3>
           <p>The launch date is not fixed yet. Enter a date you imagine and see how much founder reserve would release by then under the plan. This is only arithmetic, not a promise.</p>
-          <label class="bp-label" for="treStart">Maan lo launch tareekh</label>
+          <label class="bp-label" for="treStart">Imagined launch date</label>
           <input class="bp-input" id="treStart" type="date">
           <label class="bp-label" for="treCheck">Date to check</label>
           <input class="bp-input" id="treCheck" type="date">
@@ -5330,7 +5360,7 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
         <p>Write coin names to build your list — live prices are on the Market page. This list stays only in this browser.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <input class="bp-input" id="wlInput" type="text" placeholder="Type a coin — BTC, ETH, SOL…" style="flex:1;min-width:180px" aria-label="Coin symbol">
-          <button type="button" class="btn primary" id="wlAdd">List Me Jodo</button>
+          <button type="button" class="btn primary" id="wlAdd">Add to List</button>
         </div>
         <div id="wlList" style="display:flex;flex-wrap:wrap;gap:9px;margin-top:14px"></div>
       </div>
@@ -5545,6 +5575,80 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
   </section>
 
   <!-- JOIN -->
+  <!-- START HERE: 60-second guide -->
+  <section id="start" data-page="start" style="padding:64px 0 84px">
+    <div class="wrap">
+      <p class="eyebrow">Start Here · 60 Seconds</p>
+      <h2>New here? Start in one minute</h2>
+      <p class="lead">BitPayLife is a free community project by Mahfooz Alam Khan — live tools today, a Vision 2030 plan for tomorrow, and nothing to buy. Follow these five steps and you will understand the whole website.</p>
+      <div class="steps">
+        <a class="step" href="#/news"><span class="n">1</span><span><b>Try what is live today</b><p>District and world news, live market prices, AI Vision camera tools and the Live Map — all free, no sign-up needed to look.</p><span class="go">Open News →</span></span></a>
+        <a class="step" href="#/social"><span class="n">2</span><span><b>Join the community</b><p>Sign in to BitPayLife Social with Google or email, post, follow people and message them. Real members, shared feed.</p><span class="go">Join Social →</span></span></a>
+        <a class="step" href="#/academy"><span class="n">3</span><span><b>Learn in 2 minutes</b><p>Simple Academy cards — what blockchain is, how to use AI safely, and how to spot a crypto scam — then free courses with quizzes.</p><span class="go">Open Academy →</span></span></a>
+        <a class="step" href="#/whitepapers"><span class="n">4</span><span><b>Read the plan, honestly labelled</b><p>The whitepapers explain Vision 2030 and the planned 21 billion BPL supply. The token is <strong>not live</strong> and there is <strong>no sale</strong> — anyone selling BPL today is not us.</p><span class="go">Read the Whitepapers →</span></span></a>
+        <a class="step" href="#/faq"><span class="n">5</span><span><b>Check the straight answers</b><p>Is it free? Is this BitPay? When does the token come? The FAQ answers every common doubt in plain words.</p><span class="go">Read the FAQ →</span></span></a>
+      </div>
+      <div class="bp-two" style="max-width:860px">
+        <div class="bp-box"><span class="bp-pill live"><i></i>Live today</span><h3 style="margin-top:12px">Works right now</h3><p>News, Social, live market prices with a paper-trading bot desk, AI Vision, Live Map, Academy, Hologram World and Super AI.</p></div>
+        <div class="bp-box"><span class="bp-pill goal"><i></i>Future Goal</span><h3 style="margin-top:12px">Planned, not live</h3><p>BPL token and mainnet (Vision 2030 target), wallet, humanoid robots and smart hubs. We never call a goal "live".</p></div>
+      </div>
+      <div class="join-actions">
+        <a class="btn primary" href="https://x.com/bitpaylife" target="_blank" rel="noopener">Follow @bitpaylife on X ↗</a>
+        <a class="btn" href="#/progress">See our Progress</a>
+        <a class="btn report-btn" href="https://x.com/bitpaylife" target="_blank" rel="noopener">⚠ Report a problem on X @bitpaylife ↗</a>
+      </div>
+      <p class="muted" style="margin-top:18px;max-width:860px">Found a broken page, a wrong word or a fake account using our name? Tap “Report a problem” and message us on X — that is our one contact channel. We will never ask for money, a password, an OTP or a seed phrase.</p>
+    </div>
+  </section>
+
+  <!-- PROGRESS / CHANGELOG -->
+  <section id="progress" data-page="progress" style="padding:64px 0 84px">
+    <div class="wrap">
+      <p class="eyebrow">Progress · Changelog</p>
+      <h2>Built in the open, day by day</h2>
+      <p class="lead">Real updates with real dates — what actually shipped on bitpaylife.com. Last updated 26 December 2026.</p>
+      <div class="log">
+        <article class="log-entry">
+          <span class="bp-pill live"><i></i>26 December 2026</span>
+          <h3>Clearer, lighter, English first</h3>
+          <ul>
+            <li><strong>Start Here guide</strong> — a 60-second path for new visitors, plus this Progress page.</li>
+            <li><strong>Academy learning cards</strong> — 2-minute plain-English lessons: blockchain, safe AI, crypto risks and scam-spotting.</li>
+            <li><strong>Report a problem</strong> button added — one tap to message @bitpaylife on X.</li>
+            <li>Every word on the website is <strong>English by default</strong>; another language appears only when you pick it in the menu.</li>
+            <li>Page made much lighter and the home page cleaner — live systems and headlines first, detail on each section's own page.</li>
+            <li>Privacy, Terms, Cookie and Disclaimer pages strengthened in plain words.</li>
+          </ul>
+        </article>
+        <article class="log-entry">
+          <span class="bp-pill live"><i></i>25 December 2026</span>
+          <h3>bitpaylife.com went live</h3>
+          <ul>
+            <li>Website launched on its own domain, <strong>bitpaylife.com</strong>, with the Vision 2030 and BPL Global whitepapers open to read.</li>
+            <li><strong>Social became real</strong> — Google/email sign-in, shared posts, follows and private messages.</li>
+            <li><strong>World News Room</strong> — live publisher headlines refreshing automatically, with district newspapers.</li>
+            <li><strong>Market + Bot Desk</strong> — 20 cryptocurrencies at live prices; 10 AI agents paper-trading a $1,000 session. Paper only, no real orders.</li>
+            <li><strong>AI Vision</strong> — face mesh, emotion and stress tools running on your device. Not KYC.</li>
+            <li><strong>Hologram World, Live Map, Academy and Super AI</strong> opened as their own pages.</li>
+          </ul>
+        </article>
+        <article class="log-entry">
+          <span class="bp-pill goal"><i></i>Coming next · Honest goals</span>
+          <h3>What we are building towards</h3>
+          <ul>
+            <li>More Academy lessons and community growth on Social and X.</li>
+            <li>BPL token, wallet, robots and smart hubs stay <strong>Future Goals</strong> on the roadmap — no launch date is promised and nothing is for sale.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="join-actions">
+        <a class="btn primary" href="#/start">Start Here — 60-second guide</a>
+        <a class="btn" href="#/roadmap">See the Roadmap</a>
+        <a class="btn report-btn" href="https://x.com/bitpaylife" target="_blank" rel="noopener">⚠ Report a problem on X @bitpaylife ↗</a>
+      </div>
+    </div>
+  </section>
+
   <section id="join" data-page="join" style="padding:64px 0 84px">
     <div class="wrap">
       <div class="join">
@@ -5575,6 +5679,7 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
         <span class="xmark" aria-hidden="true">𝕏</span>
         <div style="flex:1;min-width:200px"><b>X · @bitpaylife</b><span>Questions, ideas, partnership talk, or reporting a fake account — message here.</span></div>
         <a class="btn primary" href="https://x.com/bitpaylife" target="_blank" rel="noopener">Open X @bitpaylife ↗</a>
+        <a class="btn report-btn" href="https://x.com/bitpaylife" target="_blank" rel="noopener">⚠ Report a problem on X @bitpaylife ↗</a>
       </div>
       <div class="warn-note" style="max-width:760px"><strong>Safety first:</strong> BitPayLife will never ask you for money, a password, an OTP, a seed phrase or a private key — on X or anywhere else. If someone does, it is not us. Report them and warn others.</div>
       <p class="muted" style="margin-top:22px;max-width:760px">You can also follow the journey on <a href="https://www.youtube.com/@bitpaylife" target="_blank" rel="noopener">YouTube @bitpaylife</a> and <a href="https://www.threads.com/@bitpaylife" target="_blank" rel="noopener">Threads @bitpaylife</a>, and talk with members inside <a href="#/social">BitPayLife Social</a>. For direct contact, X is the channel.</p>
@@ -5717,10 +5822,10 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
   <div class="wrap foot">
     <span class="display">BITPAYLIFE</span>
     <nav class="foot-nav" aria-label="Pages">
-      <a href="#/home" data-nav="home">Home</a><a href="#/news" data-nav="news">News</a><a href="#/social" data-nav="social">Social</a><a href="#/market" data-nav="market">Market</a><a href="#/map" data-nav="map">Live Map</a><a href="#/vision" data-nav="vision">AI Vision</a><a href="#/superai" data-nav="superai">Super AI</a><a href="#/whitepapers" data-nav="whitepapers">Whitepapers</a><a href="#/roadmap" data-nav="roadmap">Roadmap</a><a href="#/structure" data-nav="structure">Structure</a><a href="#/hologram" data-nav="hologram" data-t="nav_hologram">Hologram World</a><a href="#/about" data-nav="about">About</a><a href="#/contact" data-nav="contact">Contact</a><a href="#/faq" data-nav="faq">FAQ</a><a href="#/token" data-nav="token">BPL Token</a><a href="#/mall" data-nav="mall">Mall</a><a href="#/join" data-nav="join">Join</a>
+      <a href="#/home" data-nav="home">Home</a><a href="#/news" data-nav="news">News</a><a href="#/social" data-nav="social">Social</a><a href="#/market" data-nav="market">Market</a><a href="#/map" data-nav="map">Live Map</a><a href="#/vision" data-nav="vision">AI Vision</a><a href="#/superai" data-nav="superai">Super AI</a><a href="#/whitepapers" data-nav="whitepapers">Whitepapers</a><a href="#/roadmap" data-nav="roadmap">Roadmap</a><a href="#/structure" data-nav="structure">Structure</a><a href="#/hologram" data-nav="hologram" data-t="nav_hologram">Hologram World</a><a href="#/about" data-nav="about">About</a><a href="#/contact" data-nav="contact">Contact</a><a href="#/faq" data-nav="faq">FAQ</a><a href="#/token" data-nav="token">BPL Token</a><a href="#/mall" data-nav="mall">Mall</a><a href="#/start" data-nav="start">Start Here</a><a href="#/progress" data-nav="progress">Progress</a><a href="#/join" data-nav="join">Join</a>
     </nav>
     <nav class="foot-legal" aria-label="Legal pages">
-      <a href="#/about">About</a><a href="#/contact">Contact (X only)</a><a href="#/privacy">Privacy Policy</a><a href="#/terms">Terms of Service</a><a href="#/cookie">Cookie Policy</a><a href="#/disclaimer">Disclaimer</a><a href="#/faq">FAQ</a>
+      <a href="#/about">About</a><a href="#/contact">Contact (X only)</a><a href="#/privacy">Privacy Policy</a><a href="#/terms">Terms of Service</a><a href="#/cookie">Cookie Policy</a><a href="#/disclaimer">Disclaimer</a><a href="#/faq">FAQ</a><a href="https://x.com/bitpaylife" target="_blank" rel="noopener">⚠ Report a problem (X)</a>
     </nav>
     <span>Digital Holograms · New World — Pay, Grow, Live.</span>
     <span class="foot-visitor">Visitors <b data-visitor-count>—</b></span>
@@ -5779,6 +5884,8 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
     token:"BPL Token — 21 Billion Fixed Supply, Not Live, No Sale · BitPayLife",
     social:"BitPayLife Social — Community Feed",
     join:"Join Vision 2030 · BitPayLife",
+    start:"Start Here — 60-Second Guide · BitPayLife",
+    progress:"Progress & Changelog · BitPayLife",
     mall:"Shopping Mall · BitPayLife",
     superai:"BPL-01 Super AI Builder Core · BitPayLife",
     blueprint:"Blueprint — 10 Activities, Honest Status · BitPayLife",
@@ -5816,6 +5923,8 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
     disclaimer:"BitPayLife Disclaimer — no investment, no token sale, BPL is not live, and how to stay safe from fake accounts.",
     contact:"Contact BitPayLife on X @bitpaylife — the one contact channel. We never ask for money, passwords, OTPs or seed phrases.",
     join:"Join Vision 2030 — follow @bitpaylife on X, YouTube and Threads and join the free Social community.",
+    start:"New to BitPayLife? A 60-second guide: try the live tools, join Social, learn in the Academy, read the whitepaper and check the FAQ.",
+    progress:"BitPayLife progress and changelog — real dated updates on what shipped at bitpaylife.com, built in the open.",
     mall:"BitPayLife Shopping Mall — a directory of doors to external stores. You buy on the store's own site, not here.",
     academy:"AI Learning and Skill Academy — free lessons and learning pages from BitPayLife.",
     tube:"BPL Tube — the latest @bitpaylife videos from YouTube, in one place.",
@@ -5842,7 +5951,7 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
     if(h.charAt(0)==="/"){
       var parts=h.split("/").filter(Boolean);
       if(parts[0]==="demos")parts[0]="vision"; /* old #/demos links land on AI Vision */
-      var ALIAS={"face-scan":"facescan","face":"facescan","emotion-detection":"emotion","happiness-detection":"happiness","eye":"blink","head-pose":"headpose","age":"agegender","biometric":"agegender","video":"videostudio","studio":"videostudio","video-studio":"videostudio","quantum-video":"videostudio","chat":"messenger","call":"messenger","live-messenger":"messenger","app":"install","download-app":"install","store":"appstore","playstore":"appstore","app-store":"appstore","hand":"hands","body":"pose","colour":"color","text":"ocr","learn":"academy","course":"academy","bpltube":"tube","videos":"tube","staking":"treasury","supply":"treasury","farm":"agriculture","farming":"agriculture","kheti":"agriculture","hubs":"smarthubs","villages":"smarthubs","robot":"robotzone","robots":"robotzone","vote":"governance","voting":"governance","dao":"governance","content":"blueprint","architecture":"hologram","city2050":"hologram","2050":"hologram","holo":"hologram","hologram-city":"hologram","about-us":"about","faqs":"faq","privacy-policy":"privacy","terms-of-service":"terms","contact-us":"contact","cookie-policy":"cookie","cookies":"cookie","bpl":"token","bpl-token":"token","legal":"disclaimer"};
+      var ALIAS={"face-scan":"facescan","face":"facescan","emotion-detection":"emotion","happiness-detection":"happiness","eye":"blink","head-pose":"headpose","age":"agegender","biometric":"agegender","video":"videostudio","studio":"videostudio","video-studio":"videostudio","quantum-video":"videostudio","chat":"messenger","call":"messenger","live-messenger":"messenger","app":"install","download-app":"install","store":"appstore","playstore":"appstore","app-store":"appstore","hand":"hands","body":"pose","colour":"color","text":"ocr","learn":"academy","course":"academy","bpltube":"tube","videos":"tube","staking":"treasury","supply":"treasury","farm":"agriculture","farming":"agriculture","kheti":"agriculture","hubs":"smarthubs","villages":"smarthubs","robot":"robotzone","robots":"robotzone","vote":"governance","voting":"governance","dao":"governance","content":"blueprint","architecture":"hologram","city2050":"hologram","2050":"hologram","holo":"hologram","hologram-city":"hologram","about-us":"about","faqs":"faq","privacy-policy":"privacy","terms-of-service":"terms","contact-us":"contact","cookie-policy":"cookie","cookies":"cookie","bpl":"token","bpl-token":"token","legal":"disclaimer","start-here":"start","guide":"start","changelog":"progress","updates":"progress"};
       if(ALIAS[parts[0]])parts[0]=ALIAS[parts[0]];
       if(parts[0]==="roadmap"&&parts[1]){ /* #/roadmap/phase-1 .. phase-4: each phase its own page */
         var PH={"phase-1":"roadmap1","phase1":"roadmap1","1":"roadmap1","phase-2":"roadmap2","phase2":"roadmap2","2":"roadmap2","phase-3":"roadmap3","phase3":"roadmap3","3":"roadmap3","phase-4":"roadmap4","phase4":"roadmap4","4":"roadmap4","structure":"structure"};
@@ -16520,7 +16629,7 @@ window.BPLLoadMaps=function(cb,onErr){
       ["A little daily, consistently","One small video every day beats one big video a week. Make an animated video in Video Studio, post it on YouTube Shorts and Social, and reply to comments."]],
      quiz:[
       ["The most important part of a video?",["The last second","The first-2-seconds hook","Only the music"],1],
-      ["Ek video me kitne topic?",["Paanch","Ek","Jitne ho sakein"],1],
+      ["How many topics in one video?",["Five","One","As many as possible"],1],
       ["The real way to grow a channel?",["Buying views","Posting consistently + replying to comments","One video, then stopping"],1]]},
     {id:"farm",icon:"🌱",name:"Smart Farming",desc:"Improving farming with weather, soil and technology.",
      lessons:[
