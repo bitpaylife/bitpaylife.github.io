@@ -7376,6 +7376,147 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
     </div>
   </section>
 
+
+  <!-- VISITORS -->
+  <style>
+  #visPlaces,#visPages,#visActivity,#visDevice{scroll-margin-top:96px}
+  .vis-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 8px}
+  @media(max-width:860px){.vis-kpis{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:420px){.vis-kpis{grid-template-columns:1fr 1fr}}
+  .vis-kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .vis-kpi b{font-family:"Chakra Petch";font-size:2rem;display:block;color:var(--cyan2);line-height:1.1}
+  .vis-kpi span{display:block;font-weight:700;margin-top:4px}
+  .vis-kpi small{display:block;color:var(--muted);margin-top:2px}
+  .vis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+  .vis-grid.two{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:960px){.vis-grid,.vis-grid.two{grid-template-columns:1fr}}
+  .vis-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-width:0}
+  .vis-card h3{margin:0 0 4px}
+  .vis-card .sub{color:var(--muted);margin:0 0 14px;font-size:.92rem}
+  .vis-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:7px 0;border-bottom:1px solid var(--line)}
+  .vis-row:last-child{border-bottom:0}
+  .vis-row .nm{font-weight:600;overflow-wrap:anywhere}
+  .vis-row .ct{font-family:"Chakra Petch";font-weight:700;color:var(--cyan2)}
+  .vis-bar{grid-column:1/-1;height:8px;border-radius:99px;background:var(--bg2);overflow:hidden}
+  .vis-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--green))}
+  .vis-empty{color:var(--muted);margin:0}
+  .vis-hours{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;align-items:end;height:130px;margin-top:10px}
+  .vis-hours .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px;min-width:0}
+  .vis-hours .col i{display:block;width:100%;max-width:22px;border-radius:5px 5px 0 0;background:linear-gradient(180deg,var(--cyan),var(--green));min-height:3px}
+  .vis-hours .col span{font-size:.62rem;color:var(--dim);font-family:"Chakra Petch"}
+  .vis-days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:140px;margin-top:10px}
+  .vis-days .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px;min-width:0}
+  .vis-days .col i{display:block;width:100%;max-width:44px;border-radius:7px 7px 0 0;background:linear-gradient(180deg,var(--gold),var(--cyan));min-height:3px}
+  .vis-days .col b{font-family:"Chakra Petch";color:var(--cyan2);font-size:.9rem}
+  .vis-days .col span{font-size:.72rem;color:var(--dim);text-align:center}
+  .vis-act{list-style:none;margin:0;padding:0}
+  .vis-act li{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+  .vis-act li:last-child{border-bottom:0}
+  .vis-act time{font-family:"Chakra Petch";color:var(--cyan2);font-weight:700;white-space:nowrap}
+  .vis-act .dur{color:var(--muted);white-space:nowrap}
+  .vis-mode{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line2);border-radius:999px;padding:8px 16px;font-weight:700;font-size:.92rem;margin-top:16px}
+  .vis-mode i{width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none}
+  .vis-mode.shared i{background:var(--green);box-shadow:0 0 10px var(--green)}
+  .vis-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .vis-rules{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;font-size:.8rem;line-height:1.55;white-space:pre}
+  .vis-you{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 22px;margin-top:8px}
+  @media(max-width:640px){.vis-you{grid-template-columns:1fr}}
+  .vis-you div{border-bottom:1px solid var(--line);padding:8px 0}
+  .vis-you small{display:block;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:700}
+  .vis-you b{font-size:1.02rem;overflow-wrap:anywhere}
+  </style>
+  <section id="visitorsPage" data-page="visitors" style="padding:64px 0 84px" aria-label="BitPayLife Visitors">
+    <div class="wrap">
+      <p class="eyebrow">Visitors · Live Counts</p>
+      <h2>Who is visiting BitPayLife?</h2>
+      <p class="lead">Total visits, visits today, who is here now (approx), which country, state and city visitors come from, which pages they open, and at what time — counted in the open, like everything on BitPayLife.</p>
+      <p><span class="vis-mode" id="visMode"><i></i><span id="visModeText">Checking shared counting…</span></span></p>
+
+      <div class="vis-kpis">
+        <div class="vis-kpi"><b id="visTotal">–</b><span>Total visits</span><small id="visTotalSub">since counting started</small></div>
+        <div class="vis-kpi"><b id="visToday">–</b><span>Visits today</span><small id="visTodaySub">today, visitor's local day</small></div>
+        <div class="vis-kpi"><b id="visLive">–</b><span>Live now (approx)</span><small id="visLiveSub">active in the last few minutes</small></div>
+        <div class="vis-kpi"><b id="visPageViews">–</b><span>Page views</span><small>every page opened counts</small></div>
+        <div class="vis-kpi"><b id="visCountryCount">–</b><span>Countries</span><small>places visitors came from</small></div>
+        <div class="vis-kpi"><b id="visAvgTime">–</b><span>Avg time / visit</span><small>how long visitors stay</small></div>
+      </div>
+
+      <div class="vis-card" style="margin-top:14px">
+        <h3>Your visit right now</h3>
+        <p class="sub">This is how your own visit is counted — place is approximate, from the same lookup that opens your news edition. Your IP address itself is never stored.</p>
+        <div class="vis-you">
+          <div><small>Country</small><b id="visYouCountry">Finding…</b></div>
+          <div><small>State / Region</small><b id="visYouState">Finding…</b></div>
+          <div><small>City (approx)</small><b id="visYouCity">Finding…</b></div>
+          <div><small>Device · Browser</small><b id="visYouDevice">–</b></div>
+          <div><small>Browser language</small><b id="visYouLang">–</b></div>
+          <div><small>Came from</small><b id="visYouRef">Direct</b></div>
+          <div><small>Pages you opened this visit</small><b id="visYouPages">1</b></div>
+          <div><small>Time on site this visit</small><b id="visYouTime">0:00</b></div>
+        </div>
+      </div>
+
+      <div id="visPlaces" class="vis-grid">
+        <div class="vis-card"><h3>Countries</h3><p class="sub">Visits by country</p><div id="visCountriesList"><p class="vis-empty">Counting…</p></div></div>
+        <div class="vis-card"><h3>States / Regions</h3><p class="sub">Visits by state or region</p><div id="visStatesList"><p class="vis-empty">Counting…</p></div></div>
+        <div class="vis-card"><h3>Cities</h3><p class="sub">Visits by city (approx)</p><div id="visCitiesList"><p class="vis-empty">Counting…</p></div></div>
+      </div>
+
+      <div id="visPages" class="vis-grid two">
+        <div class="vis-card"><h3>Pages viewed</h3><p class="sub">What visitors open most on the site</p><div id="visPagesList"><p class="vis-empty">Counting…</p></div></div>
+        <div class="vis-card"><h3>Today's pages</h3><p class="sub">Pages opened today</p><div id="visTodayPagesList"><p class="vis-empty">Counting…</p></div></div>
+      </div>
+
+      <div id="visActivity" class="vis-grid two">
+        <div class="vis-card"><h3>Busy hours today</h3><p class="sub">Visits by hour (0–23, visitor's local time)</p><div class="vis-hours" id="visHours" role="img" aria-label="Bar chart of visits by hour today"></div></div>
+        <div class="vis-card"><h3>Last 7 days</h3><p class="sub">Visits per day</p><div class="vis-days" id="visDays" role="img" aria-label="Bar chart of visits in the last 7 days"></div></div>
+      </div>
+
+      <div class="vis-grid two">
+        <div class="vis-card"><h3>Recent activity on this device</h3><p class="sub">Pages opened here, with timing — this list never leaves your device</p><ul class="vis-act" id="visActivityList"><li><span>No activity yet.</span></li></ul></div>
+        <div class="vis-card" id="visDevice"><h3>Device &amp; language</h3><p class="sub">How visitors arrive</p>
+          <div id="visDevicesList"></div>
+          <h3 style="margin-top:20px">Browser language</h3><p class="sub">Language visitors' browsers report</p>
+          <div id="visLangsList"></div>
+          <h3 style="margin-top:20px">Came from</h3><p class="sub">Referring site, or direct</p>
+          <div id="visRefsList"></div>
+        </div>
+      </div>
+
+      <div class="vis-card" style="margin-top:14px">
+        <h3>Privacy — counts only, no people tracked</h3>
+        <p class="sub" style="margin-bottom:0">This page counts visits, not identities. No name, no email, no IP address and no exact location is stored — only totals like “India: 12 visits”, “Uttar Pradesh: 5”, “News page opened 30 times”. Country, state and city are approximate, from the same IP-location lookup that opens your news edition. “Live now” is approximate too: for that one number, a temporary anonymous session record (random session id, current page, country, device type and last-active time — no name, no IP address) is kept only while you browse, deleted when you leave, and ignored after a few minutes if it goes stale. Full detail is in the <a href="#/privacy">Privacy Policy</a>.</p>
+        <div class="vis-actions">
+          <button class="btn primary" type="button" id="visRefresh">Refresh counts</button>
+          <button class="btn" type="button" id="visClear">Clear this device's counts</button>
+        </div>
+        <p class="muted" id="visNote" style="margin:14px 0 0"></p>
+      </div>
+
+      <details style="margin-top:14px">
+        <summary>For the site owner: switch on shared counting (free)</summary>
+        <p>Shared counting uses the existing free Firebase (Firestore) project — anonymous aggregate totals only, no personal data. It starts working for every visitor as soon as these rules are added inside the existing Firestore rules (Firebase Console → Firestore Database → Rules → Publish). Until then, this page honestly shows this-device counts only.</p>
+        <pre class="vis-rules" id="visRules">    // BitPayLife Visitors — anonymous aggregate counts only
+    match /visitorStats/{doc} {
+      allow read: if true;
+      allow create, update: if request.resource.data.keys()
+        .hasOnly(['visits','pageViews','seconds','countries','states',
+                  'cities','pages','devices','browsers','langs','refs',
+                  'hours','date','updatedAt']);
+      allow delete: if false;
+    }
+    match /visitorPresence/{sid} {
+      allow read: if true;
+      allow create, update: if request.resource.data.keys()
+        .hasOnly(['lastSeen','page','country','device']);
+      allow delete: if true;
+    }</pre>
+        <div class="vis-actions"><button class="btn" type="button" id="visCopyRules">Copy these rules</button></div>
+        <p class="muted" id="visCopyMsg" style="margin:10px 0 0"></p>
+      </details>
+    </div>
+  </section>
+
   <!-- PROGRESS / CHANGELOG -->
   <section id="progress" data-page="progress" style="padding:64px 0 84px">
     <div class="wrap">
@@ -7838,6 +7979,8 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
       <p>Messenger chat, voice and video calls connect directly browser-to-browser (peer-to-peer) and are not saved on a BitPayLife server. Because the connection is direct, the person you connect with can see your IP address, and you can see theirs — this is how peer-to-peer calls work. Only share your BPL ID with people you trust, and use Block if a stranger bothers you.</p>
       <h3>Outside services this site loads</h3>
       <p>To show live content, your browser connects directly to outside services, which can see your IP address and basic browser information under their own privacy policies: news publishers and feeds, Binance public prices, map and place-search services (OpenStreetMap, Nominatim, Photon, OSRM), weather and currency-rate services, YouTube embeds, Google Fonts and Firebase. Your GPS position is used only when you press Locate Me, Search or Get Route, and is sent to the map service to calculate your result.</p>
+      <h3>Visitors counting</h3>
+      <p>The <a href="#/visitors">Visitors page</a> counts visits in aggregate only: total visits, visits today, approximate country, state and city (from the same IP-location lookup that opens your news edition), pages viewed, busy hours, device type and browser language. For the “live now” number only, a temporary anonymous session record (random session id, current page, country, device type and last-active time) exists while you browse; it is deleted when you leave and ignored after a few minutes if stale. We do <strong>not</strong> store your IP address, name, email or exact location, and there is no advertising profile. Until shared counting is switched on in our database rules, the page honestly shows this-device counts only, saved in your own browser; you can clear them on the Visitors page or by clearing browser data.</p>
       <h3>What we never collect</h3>
       <ul>
         <li>We never ask for or store your password, OTP, seed phrase, private key, bank details or card numbers. Anyone asking for these in our name is a scammer — report them.</li>
@@ -8421,6 +8564,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
     join:"Join Vision 2030 · BitPayLife",
     start:"Start Here — 60-Second Guide · BitPayLife",
     progress:"Progress & Changelog · BitPayLife",
+    visitors:"Visitors — Count, Country, State, Pages & Activity · BitPayLife",
     mall:"Shopping Mall · BitPayLife",
     superai:"BPL-01 Super AI Builder Core · BitPayLife",
     assistant:"BPL-01 AI Assistant — Hindi & English Chat · BitPayLife",
@@ -8500,6 +8644,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
     join:"Join Vision 2030 — follow @bitpaylife on X, YouTube and Threads and join the free Social community.",
     start:"New to BitPayLife? A 60-second guide: try the live tools, join Social, learn in the Academy, read the whitepaper and check the FAQ.",
     progress:"BitPayLife progress and changelog — real dated updates on what shipped at bitpaylife.com, built in the open.",
+    visitors:"BitPayLife Visitors — total visits, visits today, live now (approx), country, state and city counts, pages viewed, activity timing, device and language. Counts only, no names, no IP addresses stored.",
     mall:"BitPayLife Shopping Mall — a directory of doors to external stores. You buy on the store's own site, not here.",
     academy:"AI Learning and Skill Academy — free lessons and learning pages from BitPayLife.",
     tube:"BPL Tube — the latest @bitpaylife videos from YouTube, in one place.",
@@ -16581,6 +16726,13 @@ window.BPLLoadMaps=function(cb,onErr){
       leaf("Robot Zone","Test AI Vision tools, no pre-booking","bot",{go:"robotzone"}),
       leaf("Governance Voting","Choose the next big project — vote","users",{go:"governance"})
     ]),
+    folder("Visitors","Visitor count, country, state, city, pages and activity timing","users",[
+      leaf("Visitors Dashboard","Total visits, today, live now (approx)","chart",{go:"visitors"}),
+      leaf("Countries, States & Cities","Where visitors come from — counts only","globe",{go:"visitors/visPlaces"}),
+      leaf("Pages Viewed","Which pages visitors open most","doc",{go:"visitors/visPages"}),
+      leaf("Activity & Timing","Busy hours, time on site, recent activity","bolt",{go:"visitors/visActivity"}),
+      leaf("Device & Language","Mobile or desktop, browser language counts","eye",{go:"visitors/visDevice"})
+    ]),
     folder("Home","Start here, progress, today's headlines","home",[
       leaf("Home Page","Live headlines and the five main doors","home",{go:"home"}),
       leaf("Start Here","60-second guide for new visitors","rocket",{go:"start"}),
@@ -22233,9 +22385,10 @@ window.BPLLoadMaps=function(cb,onErr){
     }
     if(/visitor|kitne log|how many people|कितने लोग/.test(q)){
       return {text:L(lang,
-        "BitPayLife does not show a visitor count — no counter runs on this site.",
-        "BitPayLife विज़िटर संख्या नहीं दिखाता — इस साइट पर कोई काउंटर नहीं चलता।",
-        "BitPayLife visitor count nahi dikhata — is site par koi counter nahi chalta.")};
+        "Yes — open the Visitors page: total visits, visits today, live now (approx), country, state and city counts, pages viewed and activity timing. Counts only — no names and no IP addresses are stored.",
+        "हाँ — Visitors पेज खोलिए: कुल विज़िट, आज की विज़िट, अभी लाइव (लगभग), देश, राज्य और शहर की गिनती, देखे गए पेज और गतिविधि का समय। सिर्फ़ गिनती — कोई नाम या IP पता नहीं रखा जाता।",
+        "Haan — Visitors page kholo: total visits, aaj ki visits, live now (approx), country, state aur city counts, pages viewed aur activity timing. Sirf counts — koi naam ya IP address store nahi hota."),
+        links:[["Open Visitors","#/visitors"]]};
     }
     if(/caption|hashtag/.test(q)){
       return {text:L(lang,
@@ -24286,7 +24439,8 @@ window.BPLMega={open:openMega,close:closeMega};
     ["Academy","Free AI lessons","academy","academy learn course"],
     ["BPL Tube","Latest @bitpaylife videos","tube","tube youtube videos"],
     ["Marketplace","Community buying and selling plan","marketplace","marketplace buy sell"],
-    ["Start Here","60-second guide for new visitors","start","start guide new"]
+    ["Start Here","60-second guide for new visitors","start","start guide new"],
+    ["Visitors","Visitor count, country, state, city, pages viewed, activity timing","visitors","visitors count traffic country state city pages activity live"]
   ];
   var POPULAR=["Bitcoin price today","India news today","Saudi Arabia news","Artificial intelligence","Cricket score","Weather in Riyadh","BitPayLife","Hologram city 2050"];
   var state={q:"",tab:"all",cache:{},trend:[],seq:0};
@@ -24604,6 +24758,363 @@ window.BPLMega={open:openMega,close:closeMega};
     fromHash();
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+
+<script>
+/* ===== BitPayLife Visitors — aggregate counts only (no name, no IP stored).
+   Shared totals live in the free Firebase Firestore project when its rules
+   allow anonymous aggregate writes; until then this page honestly shows
+   this-device counts saved in the visitor's own browser. ===== */
+(function(){
+  "use strict";
+  function $(id){return document.getElementById(id)}
+  if(!$("visitorsPage"))return;
+  function pad(n){return String(n).padStart(2,"0")}
+  function dayKey(d){d=d||new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+  function fmtNum(n){return (Number(n)||0).toLocaleString("en-US")}
+  function fmtDur(sec){sec=Math.max(0,Math.round(sec||0));if(sec<60)return sec+"s";var m=Math.floor(sec/60),s=sec%60;if(m<60)return m+":"+pad(s);return Math.floor(m/60)+"h "+pad(m%60)+"m"}
+  var PAGE_LABELS={home:"Home",news:"News",social:"Social",market:"Market",vision:"AI Vision",superai:"Super AI",assistant:"BPL-01 Assistant",hologram:"Hologram World",map:"Live Map",mall:"Shopping Mall",messenger:"Messenger",videostudio:"Video Studio",academy:"Academy",tube:"BPL Tube",search:"BPL Search",languages:"Multiple Languages",companion:"Language Companion","voice-bpl01":"Voice BPL-01","camera-translator":"Camera Translator","audio-news":"Daily Audio News","hologram-rooms":"Hologram Rooms","worker-saathi":"Global Worker Saathi",botdesk:"Bot Desk",autonomous:"Autonomous Mode",agents:"10 AI Agents",portfolio:"Paper Portfolio",positions:"Open Positions",history:"Trade History",manualtrade:"Manual Trade",fxcalc:"Exchange Calculator",quantdesk:"Quant Desk",facescan:"Face Scan",emotion:"Emotion Detection",happiness:"Happiness Detection",blink:"Blink Tracker",headpose:"Head Pose",agegender:"Age & Mood Analyzer",hands:"Hand Tracker",pose:"Pose Tracker",color:"Color Detector",qr:"QR Scanner",ocr:"Text Reader (OCR)",token:"BPL Token",whitepapers:"Whitepapers",roadmap:"Roadmap",structure:"Structure",blueprint:"Blueprint",about:"About",faq:"FAQ",join:"Join Vision 2030",start:"Start Here",progress:"Progress",visitors:"Visitors",install:"Install App",apphub:"App Hub",appstore:"App Store",marketplace:"Marketplace",treasury:"Treasury",wallet:"Wallet",exchange:"Exchange",agriculture:"Robotic Agriculture",smarthubs:"Smart Hubs",robotzone:"Robot Zone",governance:"Governance",contact:"Contact",support:"Support",privacy:"Privacy Policy",terms:"Terms",cookie:"Cookie Policy",disclaimer:"Disclaimer"};
+  function pageLabel(id){return PAGE_LABELS[id]||id}
+
+  /* ---- this visitor (anonymous) ---- */
+  var sessionId="",isNewSession=false;
+  try{
+    sessionId=sessionStorage.getItem("bpl_vis_sid")||"";
+    if(!sessionId){sessionId="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);sessionStorage.setItem("bpl_vis_sid",sessionId)}
+    isNewSession=!sessionStorage.getItem("bpl_vis_counted");
+  }catch(e){sessionId="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);isNewSession=true}
+  var ua=navigator.userAgent||"";
+  var deviceType=/iPad|Tablet/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua))?"Tablet":(/Mobi|Android|iPhone/i.test(ua)?"Mobile":"Desktop");
+  var browser=/Edg\//.test(ua)?"Edge":/OPR\/|Opera/.test(ua)?"Opera":/SamsungBrowser/.test(ua)?"Samsung Internet":/Firefox\//.test(ua)?"Firefox":/Chrome\//.test(ua)?"Chrome":/Safari\//.test(ua)?"Safari":"Other browser";
+  var langName="English";
+  try{var dn=new Intl.DisplayNames(["en"],{type:"language"});langName=dn.of((navigator.language||"en").slice(0,2))||navigator.language||"English"}catch(e){langName=navigator.language||"English"}
+  var referrer="Direct";
+  try{if(document.referrer){var rh=new URL(document.referrer).hostname.replace(/^www\./,"");if(rh&&rh!==location.hostname)referrer=rh}}catch(e){}
+  var geo=null,geoCounted=false;
+  try{var cached=JSON.parse(sessionStorage.getItem("bpl_vis_geo")||"null");if(cached&&cached.country)geo=cached}catch(e){}
+
+  /* ---- this-device store ---- */
+  var KEY="bpl_visitors_v1";
+  function blankAgg(){return{visits:0,pageViews:0,seconds:0,countries:{},states:{},cities:{},pages:{},devices:{},browsers:{},langs:{},refs:{},hours:{}}}
+  var store=null;
+  try{store=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+  if(!store||!store.all||!store.days)store={all:blankAgg(),days:{},activity:[],firstVisit:Date.now()};
+  if(!Array.isArray(store.activity))store.activity=[];
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+  function todayAgg(){var k=dayKey();if(!store.days[k])store.days[k]=blankAgg();return store.days[k]}
+  function bumpMap(map,key){if(!key)return;map[key]=(map[key]||0)+1}
+  function localVisit(){
+    [store.all,todayAgg()].forEach(function(a){
+      a.visits++;bumpMap(a.devices,deviceType);bumpMap(a.browsers,browser);
+      bumpMap(a.langs,langName);bumpMap(a.refs,referrer);
+      bumpMap(a.hours,"h"+new Date().getHours());
+    });
+    store.lastVisit=Date.now();save();
+  }
+  function localGeo(){
+    if(!geo||geoCounted)return;geoCounted=true;
+    [store.all,todayAgg()].forEach(function(a){
+      bumpMap(a.countries,geo.country);bumpMap(a.states,geo.region);bumpMap(a.cities,geo.city);
+    });
+    save();
+  }
+  function localPage(page){
+    [store.all,todayAgg()].forEach(function(a){a.pageViews++;bumpMap(a.pages,pageLabel(page))});
+    save();
+  }
+  function localSeconds(sec){
+    if(sec<=0)return;store.all.seconds+=sec;todayAgg().seconds+=sec;save();
+  }
+
+  /* ---- shared Firestore aggregate ---- */
+  var FIREBASE_CONFIG={apiKey:"AIzaSyAVsxaN_owIcrU1qrAVKh3fIW890ELySkA",authDomain:"bitpaylife-c4c11.firebaseapp.com",projectId:"bitpaylife-c4c11",storageBucket:"bitpaylife-c4c11.firebasestorage.app",messagingSenderId:"626219956619",appId:"1:626219956619:web:293290b52b7879f351178e"};
+  var fbState="checking",db=null,shared=null,pending=[],presenceTimer=null;
+  function safeKey(v){return String(v||"").replace(/[.#$\[\]\/]/g," ").replace(/\s+/g," ").trim().slice(0,60)}
+  function inc(){return firebase.firestore.FieldValue.increment(1)}
+  function aggPayload(kind,page,sec){
+    var p={updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+    if(kind==="visit"){
+      p.visits=inc();p.devices={};p.devices[deviceType]=inc();
+      p.browsers={};p.browsers[browser]=inc();
+      p.langs={};p.langs[safeKey(langName)]=inc();
+      p.refs={};p.refs[safeKey(referrer)]=inc();
+      p.hours={};p.hours["h"+new Date().getHours()]=inc();
+      if(geo){p.countries={};p.countries[safeKey(geo.country)]=inc();
+        if(geo.region){p.states={};p.states[safeKey(geo.region)]=inc()}
+        if(geo.city){p.cities={};p.cities[safeKey(geo.city)]=inc()}}
+    }else if(kind==="geo"&&geo){
+      p.countries={};p.countries[safeKey(geo.country)]=inc();
+      if(geo.region){p.states={};p.states[safeKey(geo.region)]=inc()}
+      if(geo.city){p.cities={};p.cities[safeKey(geo.city)]=inc()}
+    }else if(kind==="page"){
+      p.pageViews=inc();p.pages={};p.pages[safeKey(pageLabel(page))]=inc();
+    }else if(kind==="seconds"&&sec>0){
+      p.seconds=firebase.firestore.FieldValue.increment(Math.round(sec));
+    }
+    return p;
+  }
+  function sharedBump(kind,page,sec){
+    if(fbState==="device")return;
+    if(!db){if(pending.length<30)pending.push([kind,page,sec]);return}
+    var payload=aggPayload(kind,page,sec);
+    var day=Object.assign({date:dayKey()},payload);
+    var col=db.collection("visitorStats");
+    Promise.all([col.doc("global").set(payload,{merge:true}),col.doc("day-"+dayKey()).set(day,{merge:true})])
+      .then(function(){if(fbState!=="shared"){fbState="shared";readShared()}})
+      .catch(function(err){if(err&&err.code==="permission-denied"){fbState="device";render()}});
+  }
+  function presence(){
+    if(!db||fbState==="device")return;
+    db.collection("visitorPresence").doc(sessionId).set({
+      lastSeen:firebase.firestore.FieldValue.serverTimestamp(),
+      page:pageLabel(currentPage),country:geo?safeKey(geo.country):"",device:deviceType
+    }).then(function(){if(fbState!=="shared"){fbState="shared";readShared()}})
+      .catch(function(err){if(err&&err.code==="permission-denied"){fbState="device";render()}});
+  }
+  function readShared(){
+    if(!db)return Promise.resolve();
+    var col=db.collection("visitorStats");
+    var dayIds=[];for(var i=6;i>=0;i--){var d=new Date(Date.now()-i*86400000);dayIds.push("day-"+dayKey(d))}
+    var cutoff=firebase.firestore.Timestamp.fromMillis(Date.now()-150000);
+    return Promise.all([
+      col.doc("global").get(),
+      col.doc("day-"+dayKey()).get(),
+      Promise.all(dayIds.map(function(id){return col.doc(id).get()})),
+      db.collection("visitorPresence").where("lastSeen",">",cutoff).limit(300).get()
+    ]).then(function(r){
+      fbState="shared";
+      shared={
+        all:r[0].exists?r[0].data():blankAgg(),
+        today:r[1].exists?r[1].data():blankAgg(),
+        days:r[2].map(function(snap,i){return{key:dayIds[i].slice(4),visits:snap.exists?(snap.data().visits||0):0}}),
+        live:r[3].size
+      };
+      render();
+    }).catch(function(err){
+      if(err&&err.code==="permission-denied"){fbState="device";shared=null}
+      render();
+    });
+  }
+  function initFirebase(){
+    if(typeof firebase==="undefined"||!firebase.initializeApp){fbState="device";render();return}
+    try{
+      if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+      db=firebase.firestore();
+    }catch(e){fbState="device";render();return}
+    var q=pending;pending=[];
+    q.forEach(function(item){sharedBump(item[0],item[1],item[2])});
+    presence();
+    if(presenceTimer)clearInterval(presenceTimer);
+    presenceTimer=setInterval(function(){if(!document.hidden)presence()},60000);
+    readShared();
+  }
+  function loadShared(){
+    if(window.BPLLoadFirebase)BPLLoadFirebase(initFirebase,function(){fbState="device";render()});
+    else{fbState="device";render()}
+  }
+
+  /* ---- geo (approx country/state/city; IP itself never stored) ---- */
+  function setGeo(g){
+    if(!g||!g.country||geo)return;
+    geo={country:g.country,region:g.region||"",city:g.city||""};
+    try{sessionStorage.setItem("bpl_vis_geo",JSON.stringify(geo))}catch(e){}
+    if(isNewSession){localGeo();if(visitCounted)sharedBump("geo")}
+    presence();render();
+  }
+  window.addEventListener("bpl:geo",function(e){
+    if(e.detail)setGeo({country:e.detail.country,region:e.detail.region,city:e.detail.city});
+  });
+  function fetchGeo(){
+    if(geo)return;
+    function tryUrl(url,map){
+      return fetch(url).then(function(r){if(!r.ok)throw new Error("geo");return r.json()}).then(function(d){
+        var g=map(d);if(!g.country)throw new Error("geo");setGeo(g);
+      });
+    }
+    tryUrl("https://ipwho.is/",function(d){return{country:d&&d.success!==false?d.country:"",region:d&&d.region,city:d&&d.city}})
+      .catch(function(){return tryUrl("https://ipapi.co/json/",function(d){return{country:d&&d.country_name,region:d&&d.region,city:d&&d.city}})})
+      .catch(function(){render()});
+  }
+
+  /* ---- session / activity tracking ---- */
+  var visitCounted=false,sessionStart=Date.now(),sessionPages=0;
+  var currentPage=(window.BPLRouter&&BPLRouter.current())||"home";
+  var pageStart=Date.now(),activityEntry=null,pendingSeconds=0;
+  function countVisit(){
+    if(visitCounted)return;visitCounted=true;
+    if(isNewSession){
+      localVisit();localGeo();sharedBump("visit");
+      try{sessionStorage.setItem("bpl_vis_counted","1")}catch(e){}
+    }
+    render();
+  }
+  function finalizePage(){
+    var sec=Math.min(1800,Math.round((Date.now()-pageStart)/1000));
+    if(sec>0){
+      localSeconds(sec);pendingSeconds+=sec;
+      if(activityEntry){activityEntry.secs=(activityEntry.secs||0)+sec;save()}
+    }
+    pageStart=Date.now();
+  }
+  function flushSeconds(){
+    if(pendingSeconds>=3){sharedBump("seconds",null,pendingSeconds);pendingSeconds=0}
+  }
+  function recordPage(page){
+    var last=store.activity[0];
+    if(last&&last.page===page&&Date.now()-last.t<3000){currentPage=page;return}
+    currentPage=page;sessionPages++;
+    localPage(page);sharedBump("page",page);
+    activityEntry={t:Date.now(),page:page,secs:0};
+    store.activity.unshift(activityEntry);
+    store.activity=store.activity.slice(0,60);save();
+    render();
+  }
+  window.addEventListener("bpl:page",function(e){
+    var page=e.detail&&e.detail.page;if(!page||page===currentPage&&sessionPages>0&&page!=="visitors")return;
+    if(page===currentPage){if(page==="visitors"){readShared();render()}return}
+    finalizePage();flushSeconds();recordPage(page);presence();
+    if(page==="visitors")readShared();
+  });
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden){finalizePage();flushSeconds()}
+    else{pageStart=Date.now();presence()}
+  });
+  window.addEventListener("pagehide",function(){
+    finalizePage();flushSeconds();
+    if(db&&fbState==="shared"){try{db.collection("visitorPresence").doc(sessionId).delete()}catch(e){}}
+  });
+
+  /* ---- rendering ---- */
+  function sorted(map){return Object.keys(map||{}).map(function(k){return[k,Number(map[k])||0]}).sort(function(a,b){return b[1]-a[1]})}
+  function barList(boxId,map,emptyText,limit){
+    var box=$(boxId);if(!box)return;box.textContent="";
+    var rows=sorted(map).slice(0,limit||8);
+    if(!rows.length){box.appendChild(el("p","vis-empty",emptyText));return}
+    var max=rows[0][1]||1;
+    rows.forEach(function(r){
+      var row=el("div","vis-row");
+      row.appendChild(el("span","nm",r[0]));
+      row.appendChild(el("span","ct",fmtNum(r[1])));
+      var bar=el("span","vis-bar"),fill=el("i");
+      fill.style.width=Math.max(3,Math.round(r[1]/max*100))+"%";
+      bar.appendChild(fill);row.appendChild(bar);box.appendChild(row);
+    });
+  }
+  function render(){
+    var mode=$("visMode"),modeText=$("visModeText"),note=$("visNote");
+    var useShared=fbState==="shared"&&shared;
+    if(mode){
+      mode.classList.toggle("shared",!!useShared);
+      modeText.textContent=useShared?"Shared counting is ON — all visitors together, updating live":
+        fbState==="checking"?"Checking shared counting…":
+        "Shared counting is not switched on yet — showing this device only";
+    }
+    var all=useShared?shared.all:store.all;
+    var today=useShared?shared.today:todayAgg();
+    $("visTotal").textContent=fmtNum(all.visits);
+    $("visTotalSub").textContent=useShared?"all visitors, since counting started":"visits from this device";
+    $("visToday").textContent=fmtNum(today.visits);
+    $("visTodaySub").textContent=useShared?"all visitors today":"from this device today";
+    $("visLive").textContent=useShared?fmtNum(Math.max(1,shared.live)):"1";
+    $("visLiveSub").textContent=useShared?"active in the last few minutes (approx)":"you — shared live count needs the owner step below";
+    $("visPageViews").textContent=fmtNum(all.pageViews);
+    $("visCountryCount").textContent=fmtNum(Object.keys(all.countries||{}).length);
+    $("visAvgTime").textContent=all.visits?fmtDur((all.seconds||0)/all.visits):"–";
+    barList("visCountriesList",all.countries,"No country counted yet — yours appears once your place is found.",10);
+    barList("visStatesList",all.states,"No state or region counted yet.",10);
+    barList("visCitiesList",all.cities,"No city counted yet.",10);
+    barList("visPagesList",all.pages,"No page views counted yet.",10);
+    barList("visTodayPagesList",today.pages,"No pages opened today yet.",10);
+    barList("visDevicesList",all.devices,"No device counted yet.",5);
+    barList("visLangsList",all.langs,"No language counted yet.",6);
+    barList("visRefsList",all.refs,"No referrer counted yet.",6);
+    /* busy hours */
+    var hoursBox=$("visHours");hoursBox.textContent="";
+    var hourVals=[];for(var h=0;h<24;h++)hourVals.push(Number((today.hours||{})["h"+h])||0);
+    var hMax=Math.max.apply(null,hourVals.concat([1]));
+    hourVals.forEach(function(v,h){
+      var col=el("div","col");col.title=pad(h)+":00 — "+fmtNum(v)+" visits";
+      var bar=el("i");bar.style.height=Math.max(3,Math.round(v/hMax*88))+"px";
+      col.appendChild(bar);col.appendChild(el("span",null,h%3===0?String(h):""));
+      hoursBox.appendChild(col);
+    });
+    /* last 7 days */
+    var daysBox=$("visDays");daysBox.textContent="";
+    var dayRows=[];
+    if(useShared&&shared.days)dayRows=shared.days;
+    else for(var i=6;i>=0;i--){var k=dayKey(new Date(Date.now()-i*86400000));dayRows.push({key:k,visits:store.days[k]?store.days[k].visits:0})}
+    var dMax=1;dayRows.forEach(function(d){dMax=Math.max(dMax,d.visits||0)});
+    dayRows.forEach(function(d){
+      var col=el("div","col");
+      col.appendChild(el("b",null,fmtNum(d.visits)));
+      var bar=el("i");bar.style.height=Math.max(3,Math.round((d.visits||0)/dMax*78))+"px";
+      col.appendChild(bar);
+      var dt=new Date(d.key+"T12:00:00");
+      col.appendChild(el("span",null,dt.toLocaleDateString("en-GB",{weekday:"short"})+" "+dt.getDate()));
+      daysBox.appendChild(col);
+    });
+    /* recent activity (this device) */
+    var act=$("visActivityList");act.textContent="";
+    if(!store.activity.length){var li0=el("li");li0.appendChild(el("span",null,"No activity yet."));act.appendChild(li0)}
+    store.activity.slice(0,12).forEach(function(a,idx){
+      var li=el("li");
+      li.appendChild(el("time",null,new Date(a.t).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})));
+      li.appendChild(el("span",null,pageLabel(a.page)));
+      li.appendChild(el("span","dur",a.secs?fmtDur(a.secs):(idx===0?"open now":"—")));
+      act.appendChild(li);
+    });
+    /* your visit */
+    $("visYouCountry").textContent=geo?geo.country:"Not found yet";
+    $("visYouState").textContent=geo?(geo.region||"—"):"Not found yet";
+    $("visYouCity").textContent=geo?(geo.city||"—"):"Not found yet";
+    $("visYouDevice").textContent=deviceType+" · "+browser;
+    $("visYouLang").textContent=langName;
+    $("visYouRef").textContent=referrer;
+    $("visYouPages").textContent=fmtNum(Math.max(1,sessionPages));
+    if(note)note.textContent=useShared?
+      "Shared totals update automatically as visitors browse. Counts only — no names, no IP addresses, no exact locations.":
+      "Right now these numbers are only from this device, saved in your browser. The site owner can switch on shared counting for all visitors with the free step below — after that, this same page shows everyone's totals together.";
+  }
+  setInterval(function(){
+    if(window.BPLRouter&&BPLRouter.is("visitors")){
+      $("visYouTime").textContent=fmtDur((Date.now()-sessionStart)/1000);
+    }
+  },1000);
+  setInterval(function(){
+    if(window.BPLRouter&&BPLRouter.is("visitors")&&fbState==="shared")readShared();
+  },45000);
+
+  var refresh=$("visRefresh");
+  if(refresh)refresh.addEventListener("click",function(){
+    if(db){fbState="checking";render();presence();readShared()}
+    else{fbState="checking";render();loadShared()}
+    fetchGeo();
+  });
+  var clear=$("visClear");
+  if(clear)clear.addEventListener("click",function(){
+    store={all:blankAgg(),days:{},activity:[],firstVisit:Date.now()};
+    try{localStorage.removeItem(KEY)}catch(e){}
+    activityEntry=null;save();render();
+    $("visNote").textContent="This device's counts were cleared. Shared totals (when switched on) are not affected.";
+  });
+  var copyBtn=$("visCopyRules");
+  if(copyBtn)copyBtn.addEventListener("click",function(){
+    var txt=$("visRules").textContent;
+    function done(){$("visCopyMsg").textContent="Copied — paste it inside the existing Firestore rules and press Publish."}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,function(){$("visCopyMsg").textContent="Copy failed — select the text above and copy it manually."});
+    else $("visCopyMsg").textContent="Select the text above and copy it manually.";
+  });
+
+  /* ---- start: count this visit, load shared counting quietly ---- */
+  recordPage(currentPage);
+  if(geo||!isNewSession)countVisit();
+  else setTimeout(countVisit,3500); /* give the place lookup a moment so country counts with the visit */
+  setTimeout(fetchGeo,1200);
+  if("requestIdleCallback" in window)requestIdleCallback(loadShared,{timeout:4000});
+  else setTimeout(loadShared,2500);
+  render();
 })();
 </script>
 </body>
