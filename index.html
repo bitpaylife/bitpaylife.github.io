@@ -820,6 +820,10 @@ html{scroll-padding-top:84px}
 .nr-current h5 a:hover{color:var(--cyan2)}
 .nr-current p{margin:0;color:var(--muted);font-size:.93rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .nr-voice{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.nr-lang{display:flex;gap:9px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.nr-lang label{font-family:"Chakra Petch";font-weight:700;letter-spacing:.08em;font-size:.8rem;text-transform:uppercase;color:var(--muted)}
+.nr-lang select{flex:1;min-width:210px;min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);padding:9px 12px;font-weight:600}
+.nr-voice-note{margin:10px 0 0;color:var(--muted);font-size:.9rem;line-height:1.45}
 .nr-share{margin-top:18px;border-top:1px dashed var(--line2);padding-top:16px}
 .nr-share .nr-share-label{font-family:"Chakra Petch";font-weight:700;letter-spacing:.14em;font-size:.76rem;text-transform:uppercase;color:var(--muted)}
 .nr-share-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -5424,12 +5428,17 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
               <h5>Connecting to BBC World, Cointelegraph, Spaceflight News and Hacker News…</h5>
               <p>The first real headline will appear here with its photo, publisher and time.</p>
             </div>
+            <div class="nr-lang">
+              <label for="nrLang">🌐 Anchor voice language</label>
+              <select id="nrLang" aria-label="Anchor voice language — manual pick or Auto IP country language"></select>
+            </div>
             <div class="nr-voice">
               <button class="btn primary small" id="nrPlay" type="button">▶ Voice Briefing</button>
               <button class="btn small" id="nrListen" type="button">Listen: Top Headlines</button>
               <button class="btn small" id="nrNext" type="button">Next Story →</button>
               <button class="btn small" id="nrStop" type="button" disabled>Stop Voice</button>
             </div>
+            <p class="nr-voice-note" id="nrVoiceNote" role="status">BPL-01 reads in English by default — pick हिन्दी, اردو, العربية, বাংলা or any language, or 🌐 Auto (IP) for your country language, and the anchor translates every headline before reading it.</p>
             <div class="nr-share">
               <span class="nr-share-label">Publish this story to Social</span>
               <div class="nr-share-btns">
@@ -7370,6 +7379,15 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
       <p class="lead">Real updates with real dates — what actually shipped on bitpaylife.com. Last updated 27 December 2026.</p>
       <div class="log">
         <article class="log-entry">
+          <span class="bp-pill live"><i></i>27 December 2026 · News anchor languages</span>
+          <h3>BPL-01 anchor now reads the news in your language</h3>
+          <ul>
+            <li><strong>Multiple languages at the anchor desk:</strong> the <a href="#/news">News Live Room</a> anchor follows the website language picker — pick हिन्दी, اردو, العربية, বাংলা or any of 52 languages manually, or 🌐 Auto (IP) and BPL-01 reads in your country language. Manual choice always wins; English stays the default until you pick.</li>
+            <li><strong>Translated before speaking:</strong> each headline and summary is translated first, then read aloud with a matching device voice — Voice Briefing, Listen: Top Headlines, the video briefing and every card's Listen button. No English needed to follow the news.</li>
+            <li><strong>Honest limits:</strong> translation uses the same free service as the News desk, so if its limit is reached the anchor says so and reads the original headline; if your device has no voice for your language, the note at the desk tells you.</li>
+          </ul>
+        </article>
+        <article class="log-entry">
           <span class="bp-pill live"><i></i>27 December 2026 · BPL Search</span>
           <h3>BPL Search is live — search everything from the main page</h3>
           <ul>
@@ -8340,7 +8358,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
     <span>Digital Holograms · New World — Pay, Grow, Live.</span>
     <span data-t="foot_free">Free community project by Mahfooz Alam Khan · No investment · No token sale · Not affiliated with BitPay</span>
     <span>© 2026 BitPayLife · bitpaylife.com</span>
-    <span>Updated 27 December 2026 · Site version 49 · <a href="#/progress">What changed</a></span>
+    <span>Updated 27 December 2026 · Site version 50 · <a href="#/progress">What changed</a></span>
   </div>
 </footer>
 
@@ -9946,6 +9964,135 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
     },8000);
   }
   function flashGo(i){var top=topStories();if(!top.length)return;flashIdx=((i%top.length)+top.length)%top.length;renderFlash();scheduleFlash()}
+  /* ===== BPL-01 anchor voice language =====
+     The anchor follows the website language picker: a manual pick
+     (Hindi, Urdu, Arabic, Bengali and 48 more) is read in that
+     language, and Auto (IP) reads in the visitor's country language.
+     English stays the default until the reader picks. Headline +
+     summary are translated first (free MyMemory, same as the News
+     desk), then spoken with a matching device voice. */
+  var ANCHOR_LANGS={en:["English","en-US"],hi:["हिन्दी Hindi","hi-IN"],ar:["العربية Arabic","ar-SA"],ur:["اردو Urdu","ur-PK"],bn:["বাংলা Bengali","bn-IN"],ta:["தமிழ் Tamil","ta-IN"],te:["తెలుగు Telugu","te-IN"],mr:["मराठी Marathi","mr-IN"],gu:["ગુજરાતી Gujarati","gu-IN"],pa:["ਪੰਜਾਬੀ Punjabi","pa-IN"],ml:["മലയാളം Malayalam","ml-IN"],kn:["ಕನ್ನಡ Kannada","kn-IN"],ne:["नेपाली Nepali","ne-NP"],si:["සිංහල Sinhala","si-LK"],es:["Español","es-ES"],fr:["Français","fr-FR"],de:["Deutsch","de-DE"],pt:["Português","pt-BR"],it:["Italiano","it-IT"],nl:["Nederlands","nl-NL"],ru:["Русский","ru-RU"],uk:["Українська","uk-UA"],pl:["Polski","pl-PL"],sv:["Svenska","sv-SE"],no:["Norsk","nb-NO"],da:["Dansk","da-DK"],fi:["Suomi","fi-FI"],el:["Ελληνικά","el-GR"],cs:["Čeština","cs-CZ"],hu:["Magyar","hu-HU"],ro:["Română","ro-RO"],zh:["中文 Chinese","zh-CN"],ja:["日本語 Japanese","ja-JP"],ko:["한국어 Korean","ko-KR"],tr:["Türkçe","tr-TR"],id:["Bahasa Indonesia","id-ID"],ms:["Bahasa Melayu","ms-MY"],vi:["Tiếng Việt","vi-VN"],th:["ไทย Thai","th-TH"],fa:["فارسی Persian","fa-IR"],ps:["پښتو Pashto","ps-AF"],he:["עברית Hebrew","he-IL"],sw:["Kiswahili","sw-KE"],am:["አማርኛ Amharic","am-ET"],my:["မြန်မာ Burmese","my-MM"],km:["ខ្មែរ Khmer","km-KH"],lo:["ລາວ Lao","lo-LA"],ka:["ქართული Georgian","ka-GE"],az:["Azərbaycan","az-AZ"],kk:["Қазақша Kazakh","kk-KZ"],uz:["Oʻzbek Uzbek","uz-UZ"],mn:["Монгол Mongolian","mn-MN"]};
+  var anchorTrCache={},anchorSeq=0;
+  try{anchorTrCache=JSON.parse(localStorage.getItem("bpl_anchor_tr")||"{}")||{}}catch(e){anchorTrCache={}}
+  function anchorLang(){
+    try{if(window.BPLLang&&window.BPLLang.get){var c=window.BPLLang.get();if(ANCHOR_LANGS[c])return c}}catch(e){}
+    try{var v=localStorage.getItem("bpl_site_lang");if(v&&ANCHOR_LANGS[v])return v}catch(e){}
+    return "en";
+  }
+  function anchorMode(){
+    try{if(window.BPLLang){if(window.BPLLang.isAuto())return "auto";if(window.BPLLang.isManual())return "manual"}}catch(e){}
+    try{if(localStorage.getItem("bpl_site_lang")==="auto")return "auto"}catch(e){}
+    return anchorLang()==="en"?"default":"manual";
+  }
+  function anchorLangName(code){return (ANCHOR_LANGS[code]||ANCHOR_LANGS.en)[0]}
+  function anchorVoice(code){
+    if(!("speechSynthesis" in window))return null;
+    var locale=(ANCHOR_LANGS[code]||ANCHOR_LANGS.en)[1],voices=[];
+    try{voices=window.speechSynthesis.getVoices()||[]}catch(e){}
+    var pref=code.toLowerCase(),match=null;
+    for(var i=0;i<voices.length;i++){
+      var vl=String(voices[i].lang||"").replace("_","-").toLowerCase();
+      if(vl===locale.toLowerCase())return voices[i];
+      if(!match&&vl.slice(0,2)===pref)match=voices[i];
+    }
+    return match;
+  }
+  function anchorNote(extra){
+    var note=document.getElementById("nrVoiceNote");if(!note)return;
+    var code=anchorLang(),mode=anchorMode(),name=anchorLangName(code),msg;
+    if(extra)msg=extra;
+    else if(mode==="auto")msg="🌐 Auto (IP): BPL-01 translates and reads the news in "+name+", your country language. Pick another language anytime — a manual choice always wins.";
+    else if(mode==="manual")msg="🎙 BPL-01 translates each headline and reads it in "+name+" — your manual choice. 🌐 Auto (IP) switches to your country language.";
+    else msg="🎙 BPL-01 reads in English. Pick हिन्दी, اردو, العربية, বাংলা or any language above — or 🌐 Auto (IP) for your country language — and the anchor translates every headline before reading it, so no English is needed to follow the news.";
+    if(!extra&&code!=="en"&&"speechSynthesis" in window&&window.speechSynthesis.getVoices().length&&!anchorVoice(code))
+      msg+=" Note: this device has no "+name+" voice installed, so the words are translated but may sound English — add the "+name+" voice in your device speech settings for a true "+name+" voice.";
+    note.textContent=msg;
+  }
+  function anchorChunks(text){
+    var parts=[],rest=text;
+    while(rest.length>440){
+      var cut=rest.lastIndexOf(". ",440);
+      if(cut<200)cut=rest.lastIndexOf(" ",440);
+      if(cut<200)cut=440;
+      parts.push(rest.slice(0,cut+1).trim());rest=rest.slice(cut+1).trim();
+    }
+    if(rest)parts.push(rest);
+    return parts;
+  }
+  function anchorTranslateChunk(chunk,code){
+    var key=code+"|"+chunk;
+    if(anchorTrCache[key])return Promise.resolve(anchorTrCache[key]);
+    return fetchJson("https://api.mymemory.translated.net/get?q="+encodeURIComponent(chunk.slice(0,450))+"&langpair=en|"+code,12000)
+    .then(function(d){
+      var txt=d&&d.responseData&&d.responseData.translatedText;
+      if(!txt||txt.indexOf("MYMEMORY WARNING")===0||txt.indexOf("QUERY LENGTH")>=0||txt.indexOf("INVALID")===0)throw new Error("quota");
+      anchorTrCache[key]=txt;
+      try{var keys=Object.keys(anchorTrCache);
+        if(keys.length>160)keys.slice(0,keys.length-160).forEach(function(k){delete anchorTrCache[k]});
+        localStorage.setItem("bpl_anchor_tr",JSON.stringify(anchorTrCache))}catch(e){}
+      return txt;
+    });
+  }
+  function anchorTranslate(text,code){
+    text=String(text||"").replace(/\s+/g," ").trim();
+    if(!text||code==="en")return Promise.resolve({text:text,lang:"en",translated:false});
+    var chunks=anchorChunks(text),out=[];
+    return chunks.reduce(function(chain,chunk){
+      return chain.then(function(){return anchorTranslateChunk(chunk,code)}).then(function(txt){out.push(txt)});
+    },Promise.resolve()).then(function(){
+      return {text:out.join(" "),lang:code,translated:true};
+    }).catch(function(){return {text:text,lang:"en",translated:false,failed:true}});
+  }
+  /* Translate first (when the reader picked a language), then speak
+     with the matching voice. onDone(superseded,noVoice) fires when
+     speech ends, errors, or a newer story/language takes over. */
+  function anchorSpeak(text,seq,onDone){
+    var code=anchorLang();
+    if(code!=="en")anchorNote("🌐 Translating into "+anchorLangName(code)+"… BPL-01 will read this story in "+anchorLangName(code)+".");
+    return anchorTranslate(text,code).then(function(r){
+      if(seq!==anchorSeq){if(onDone)onDone(true);return r}
+      if(r.failed)anchorNote("Translation limit reached for now — reading the original English headline this time. The "+anchorLangName(code)+" voice returns when the free translation limit resets.");
+      else anchorNote();
+      if(!("speechSynthesis" in window)){if(onDone)onDone(false,true);return r}
+      window.speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(r.text);
+      var voice=anchorVoice(r.lang);
+      u.lang=voice?voice.lang:(ANCHOR_LANGS[r.lang]||ANCHOR_LANGS.en)[1];
+      if(voice)u.voice=voice;
+      u.rate=0.98;
+      var finished=false;
+      function done(){if(finished)return;finished=true;if(onDone)onDone(false)}
+      u.onend=done;u.onerror=done;
+      window.speechSynthesis.speak(u);
+      return r;
+    });
+  }
+  function anchorStop(){anchorSeq++;if("speechSynthesis" in window)window.speechSynthesis.cancel()}
+  function initAnchorLang(){
+    var sel=document.getElementById("nrLang");if(!sel)return;
+    if(!sel.options.length){
+      var auto=document.createElement("option");auto.value="auto";auto.textContent="🌐 Auto (IP) — my country language";sel.appendChild(auto);
+      Object.keys(ANCHOR_LANGS).forEach(function(code){
+        var o=document.createElement("option");o.value=code;o.textContent=ANCHOR_LANGS[code][0];sel.appendChild(o);
+      });
+      sel.addEventListener("change",function(){
+        /* Same choice as the website language picker at the top:
+           a manual pick wins, Auto (IP) follows the country. */
+        if(window.BPLLang&&window.BPLLang.set)window.BPLLang.set(sel.value);
+        else{try{localStorage.setItem("bpl_site_lang",sel.value)}catch(e){}initAnchorLang()}
+      });
+    }
+    sel.value=anchorMode()==="auto"?"auto":anchorLang();
+    anchorNote();
+  }
+  window.addEventListener("bpl:lang",function(){
+    initAnchorLang();
+    if(vsPlaying)vsSpeakCurrent();
+    else if("speechSynthesis" in window&&window.speechSynthesis.speaking){anchorStop();stopBtn.disabled=true}
+    renderNewsroom();
+  });
+  if("speechSynthesis" in window&&window.speechSynthesis.addEventListener)
+    window.speechSynthesis.addEventListener("voiceschanged",function(){anchorNote()});
   /* TV-style video briefing: animated real photo + lower-third + voice, auto-advancing. */
   function vsStories(){return topStories().slice(0,6)}
   function vsShow(){
@@ -9983,28 +10130,38 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
   function vsSpeakCurrent(){
     var list=vsStories();if(!list.length)return;
     var a=list[vsIdx],text=a.category+" news from "+a.source+". "+a.title+". "+a.summary;
-    vsStarted=Date.now();vsDur=Math.max(9000,Math.min(26000,text.length*78));
+    var seq=++anchorSeq;
+    vsStarted=Date.now();vsDur=Math.max(12000,Math.min(30000,text.length*95));
     if(vsTimer)clearTimeout(vsTimer);
-    vsTimer=setTimeout(function(){if(vsPlaying)vsAdvance()},vsDur+2500);
+    vsTimer=setTimeout(function(){if(vsPlaying&&seq===anchorSeq)vsAdvance()},vsDur+8000);
     vsProgressLoop();
-    if("speechSynthesis" in window){
-      window.speechSynthesis.cancel();
-      var u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=1;
-      u.onend=function(){if(vsPlaying){if(vsTimer)clearTimeout(vsTimer);vsTimer=setTimeout(function(){if(vsPlaying)vsAdvance()},700)}};
-      window.speechSynthesis.speak(u);
-    }
+    anchorSpeak(text,seq,function(superseded,noVoice){
+      if(superseded||noVoice||!vsPlaying||seq!==anchorSeq)return;
+      if(vsTimer)clearTimeout(vsTimer);
+      vsTimer=setTimeout(function(){if(vsPlaying)vsAdvance()},700);
+    }).then(function(r){
+      if(seq!==anchorSeq||!vsPlaying)return;
+      vsStarted=Date.now();vsDur=Math.max(9000,Math.min(30000,(r&&r.text?r.text.length:text.length)*95));
+      if(vsTimer)clearTimeout(vsTimer);
+      vsTimer=setTimeout(function(){if(vsPlaying&&seq===anchorSeq)vsAdvance()},vsDur+2500);
+      vsProgressLoop();
+    });
   }
   function vsPlay(){
     if(!vsStories().length){statusEl.textContent="Wait for headlines to load first.";return}
     vsPlaying=true;flashPaused=false;scheduleFlash();
     document.getElementById("vsPlay").textContent="▶ Playing briefing…";
     document.getElementById("vsPause").disabled=false;stopBtn.disabled=false;
+    var code=anchorLang();
+    if(code!=="en")vsStories().forEach(function(a){
+      anchorTranslate(a.category+" news from "+a.source+". "+a.title+". "+a.summary,code);
+    });
     vsShow();vsSpeakCurrent();
   }
   function vsStop(){
     vsPlaying=false;
     if(vsTimer)clearTimeout(vsTimer);
-    if("speechSynthesis" in window)window.speechSynthesis.cancel();
+    anchorStop();
     var p=document.getElementById("vsPlay");if(p)p.textContent="▶ Play Video Briefing";
     var pa=document.getElementById("vsPause");if(pa){pa.disabled=true;pa.textContent="Pause"}
     var bar=document.getElementById("vsProgress");if(bar)bar.style.width="0";
@@ -10289,7 +10446,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
       var b=el("b",null,vsPlaying?"● ON AIR — READING":"● ON AIR — STANDBY");
       st.appendChild(b);
       st.appendChild(document.createTextNode(a?
-        " · Now at the desk: "+a.category+" from "+a.source+" ("+ago(a.ts)+"). Press Voice Briefing and BPL-01 reads the rundown aloud.":
+        " · Now at the desk: "+a.category+" from "+a.source+" ("+ago(a.ts)+"). Press Voice Briefing and BPL-01 reads the rundown aloud in "+anchorLangName(anchorLang())+(anchorMode()==="auto"?" (Auto IP)":"")+".":
         " · Waiting for the live wire…"));
     }
     var nrStop=document.getElementById("nrStop");if(nrStop)nrStop.disabled=!vsPlaying&&!stopBtn.disabled?false:(!vsPlaying);
@@ -10468,11 +10625,23 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
   }
   function speak(text){
     if(!("speechSynthesis" in window)){statusEl.textContent="Voice reading is not supported in this browser.";return}
-    window.speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=1;
-    u.onend=u.onerror=function(){stopBtn.disabled=true};
+    var seq=++anchorSeq;
     stopBtn.disabled=false;
-    window.speechSynthesis.speak(u);
+    var nrStop=document.getElementById("nrStop");if(nrStop)nrStop.disabled=false;
+    anchorSpeak(text,seq,function(){
+      if(seq===anchorSeq){stopBtn.disabled=true;var n=document.getElementById("nrStop");if(n&&!vsPlaying)n.disabled=true}
+    });
+  }
+  function speakQueue(texts){
+    if(!("speechSynthesis" in window)){statusEl.textContent="Voice reading is not supported in this browser.";return}
+    var seq=++anchorSeq,i=0;
+    stopBtn.disabled=false;
+    var nrStop=document.getElementById("nrStop");if(nrStop)nrStop.disabled=false;
+    (function next(){
+      if(seq!==anchorSeq)return;
+      if(i>=texts.length){stopBtn.disabled=true;var n=document.getElementById("nrStop");if(n&&!vsPlaying)n.disabled=true;return}
+      anchorSpeak(texts[i++],seq,function(superseded){if(!superseded)next()});
+    })();
   }
   function render(){
     renderTicker();renderHealth();renderStatus();renderHome();renderFlash();if(!vsPlaying)vsShow();scheduleFlash();renderNewsroom();
@@ -10558,7 +10727,9 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
   listenAllBtn.addEventListener("click",function(){
     var top=filtered().slice(0,5);
     if(!top.length){statusEl.textContent="Wait for headlines to load first.";return}
-    speak("BitPayLife Global News. Top headlines. "+top.map(function(a,i){return "Story "+(i+1)+". "+a.title}).join(". "));
+    speakQueue(["BitPayLife Global News. Top headlines."].concat(top.map(function(a,i){
+      return "Story "+(i+1)+". "+a.title+".";
+    })));
   });
   stopBtn.addEventListener("click",function(){
     vsStop();
@@ -10622,7 +10793,8 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
       if(hsC)hsC.textContent="Showing last saved headlines from "+lastUpdated.toLocaleTimeString("en-GB")+" — refreshing the live wire…";
     }
   }catch(e){}
-  renderHealth();render();
+  renderHealth();render();initAnchorLang();
+  window.addEventListener("load",initAnchorLang);
   if(!window.BPLRouter||BPLRouter.is("news")||BPLRouter.is("home"))sync();
 })();
 </script>
