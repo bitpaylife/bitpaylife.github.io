@@ -1464,6 +1464,9 @@ html[data-theme="light"] .hs-panel h5 b{color:#0369a1}
 .qvs-download .bpa-btn{text-decoration:none}
 .qvs-download span{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;color:#94a3b8}
 .qvs-note{margin:14px 2px 0;color:#8fa6bb;font-size:.86rem}
+.qvs-error{margin-top:10px;border:1px solid rgba(251,113,133,.65);background:rgba(80,7,36,.55);color:#fecdd3;border-radius:12px;padding:11px 13px;font-size:.9rem;line-height:1.5}
+.qvs-error[hidden]{display:none}
+.qvs-download .bpa-btn{min-height:48px;font-size:1rem}
 .qvs-note strong{color:#e2e8f0}
 @media(max-width:560px){.qvs-shell{padding:12px}}
 @media(prefers-reduced-motion:reduce){.qvs-rec i{animation:none}.qvs-progress i{transition:none}}
@@ -6508,7 +6511,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
       <nav class="ai-crumb" aria-label="Breadcrumb"><a href="#/superai">← Super AI</a><span>/</span><span>Video Studio folder</span><span>/</span><span aria-current="page">BPL-01 Video Studio</span></nav>
       <p class="eyebrow">BPL-01 Super AI · Video Studio</p>
       <h2>BPL-01 Video Studio</h2>
-      <p class="lead">Write a prompt in any language — and BPL-01 immediately makes and records a 15-second to 5-minute animated video: auto storyboard, chapters, subtitles and ambient sound, right on your device.</p>
+      <p class="lead">Write a prompt in any language and press <strong>Generate Video Now</strong> — BPL-01 makes a real animated video with scenes from your words: the BPL-01 robot, a hologram city, a rotating hologram globe, chapter titles and subtitles. Watch it play here, then download it (MP4 where your phone supports it, WebM otherwise).</p>
 
       <div class="qvs-shell" id="qvsShell">
         <div class="qvs-grid">
@@ -6546,7 +6549,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
             </div>
 
             <div class="qvs-actions">
-              <button type="button" class="bpa-btn main" id="qvsGenerate">Generate &amp; Record Video</button>
+              <button type="button" class="bpa-btn main" id="qvsGenerate">▶ Generate Video Now</button>
               <button type="button" class="bpa-btn stop" id="qvsStop" disabled>Stop</button>
             </div>
             <div class="qvs-actions" style="margin-top:8px">
@@ -6563,13 +6566,15 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
                 <span class="qvs-rec" id="qvsRec"><i aria-hidden="true"></i>REC <span id="qvsRecTime">00:00</span></span>
               </div>
               <div class="qvs-progress" role="progressbar" aria-label="Video generation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="qvsProgressWrap"><i id="qvsProgress"></i></div>
-              <div class="qvs-status"><span id="qvsStatusText">Ready — write a prompt and press Generate.</span><b id="qvsClock">00:00 / 00:15</b></div>
+              <div class="qvs-status"><span id="qvsStatusText">Ready — write a prompt and press ▶ Generate Video Now.</span><b id="qvsClock">00:00 / 00:15</b></div>
+              <div class="qvs-error" id="qvsError" role="alert" hidden></div>
 
               <div class="qvs-playback" id="qvsPlayback" hidden>
                 <h4 style="margin-top:16px">3 · Your Video Is Ready</h4>
-                <video preload="none" id="qvsVideo" controls playsinline aria-label="Generated video playback"></video>
+                <video preload="auto" id="qvsVideo" controls playsinline aria-label="Generated video playback"></video>
                 <div class="qvs-download">
-                  <a class="bpa-btn green" id="qvsDownload" href="#" download="bitpaylife-video.webm">Download WebM</a>
+                  <button type="button" class="bpa-btn main" id="qvsPlayBtn">▶ Play My Video</button>
+                  <a class="bpa-btn green" id="qvsDownload" href="#" download="bitpaylife-video.mp4">⬇ Download Video</a>
                   <span id="qvsFileInfo">—</span>
                 </div>
               </div>
@@ -6589,7 +6594,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
           <div class="bpa-cell"><small>Theme · Audio</small><b class="sm" id="qvsTelTheme">Nebula · ON</b><span id="qvsTelStatus">idle</span></div>
         </div>
 
-        <p class="qvs-note"><strong>Honest status:</strong> this video is made on your device with procedural animation — particles, orbits, rings, chapter titles and subtitles are built from your prompt. It is not photoreal AI video. Recording is real-time (a 5-minute video = 5 minutes of recording), so keep the tab open; pressing Stop keeps what was made so far. Nothing is uploaded — the WebM file downloads straight to your device.</p>
+        <p class="qvs-note"><strong>Honest status:</strong> this video is made on your device with procedural animation — the robot, hologram city and globe scenes, chapter titles and subtitles are drawn from your prompt. It is animated video, not photoreal AI video. Recording is real-time (a 5-minute video = 5 minutes of recording), so keep this tab in front; pressing Stop keeps what was made so far. Nothing is uploaded — the MP4/WebM file downloads straight to your device.</p>
       </div>
     </div>
   </section>
@@ -18351,24 +18356,57 @@ window.BPLLoadMaps=function(cb,onErr){
     return /\b(hai|karo|karna|banao|mera|meri|sapna|mehnat|raat|bhar|ka|ki|ke|aur|nahi|hoga|chahiye|duniya|zindagi)\b/i.test(p);
   }
   function chapterCount(d){return d<=15?3:d<=60?4:d<=180?5:6}
+  var SCENES={
+    city:{label:"Hologram City"},
+    robot:{label:"BPL-01 Robot"},
+    hologram:{label:"Hologram Globe"},
+    builder:{label:"Night Builder"}
+  };
+  function sceneFor(text,i){
+    var t=String(text).toLowerCase();
+    if(/robot|bpl-01|assistant|ai\b/.test(t))return "robot";
+    if(/hologram|globe|world|earth|duniya|planet/.test(t))return "hologram";
+    if(/night|builder|working|raat|mehnat|desk|laptop|small/.test(t))return "builder";
+    if(/city|sheher|future|vision|2030|pay|grow|live|dream|sapna/.test(t))return "city";
+    return ["city","robot","hologram","builder","city","hologram"][i%6];
+  }
   function buildStoryboard(){
-    var p=videoText(),n=chapterCount(state.duration),hing=isHinglish(p);
-    var titles=hing
-      ?["The Beginning","The Journey","Courage & Craft","A New World","Vision 2030","Pay, Grow, Live"]
-      :["The Beginning","The Journey","Courage & Craft","A New World","Vision 2030","Pay, Grow, Live"];
-    var pieces=p.split(/(?<=[.!?।])\s+|[,;]\s+/).map(function(s){return s.trim()}).filter(Boolean);
-    if(pieces.length<2)pieces=p.split(/\s+/).reduce(function(acc,w,i){
-      var slot=Math.floor(i/Math.max(1,Math.ceil(p.split(/\s+/).length/n)));
-      acc[slot]=(acc[slot]?acc[slot]+" ":"")+w;return acc},[]);
-    var fallbacks=["Every big story begins with one small step.","The BitPayLife Super AI builds something new every day.",
-        "Dreams are seen by courage, not by means.","Technology for humanity, not just for profit.",
-        "Vision 2030: one ecosystem for the whole world.","Your Life. Your Pay. — Pay, Grow, Live."];
+    var p=videoText(),n=chapterCount(state.duration);
+    var titles=["The Beginning","The Journey","Courage & Craft","A New World","Vision 2030","Pay, Grow, Live"];
+    var fallbacks=["Every big story begins with one small step, taken tonight.",
+        "The BPL-01 robot walks through the hologram city, building every day.",
+        "Dreams are seen by courage, not by means — keep building.",
+        "Technology for humanity, not just for profit.",
+        "Vision 2030: one hologram ecosystem for the whole world.",
+        "Your Life. Your Pay. — Pay, Grow, Live!"];
+    /* whole sentences only — never one-word chapters */
+    var pieces=p.split(/(?<=[.!?\u0964])\s+/).map(function(x){return x.trim()}).filter(function(x){return x.split(/\s+/).length>=3});
+    if(!pieces.length)pieces=[p];
     state.chapters=[];
     var per=state.duration/n;
     for(var i=0;i<n;i++){
-      var text=pieces[i%Math.max(1,pieces.length)]||fallbacks[i];
-      if(i>=pieces.length)text=fallbacks[i];
-      state.chapters.push({title:titles[i],text:text,start:i*per,end:(i+1)*per});
+      var text=i<pieces.length?pieces[i]:fallbacks[i%fallbacks.length];
+      if(text.split(/\s+/).length<4)text=text+" — "+fallbacks[i%fallbacks.length];
+      state.chapters.push({title:titles[i],text:text,start:i*per,end:(i+1)*per,
+        scene:sceneFor(text+" "+titles[i],i)});
+    }
+    /* make sure the three hero scenes all appear in a short video */
+    if(n===3){
+      /* short video: the three hero scenes in story order */
+      state.chapters[0].scene="city";
+      state.chapters[1].scene="robot";
+      state.chapters[2].scene="hologram";
+    }else if(n>3){
+      var required=["city","robot","hologram"];
+      required.forEach(function(sc){
+        var seen=state.chapters.map(function(c){return c.scene});
+        if(seen.indexOf(sc)>=0)return;
+        /* replace a non-required or duplicated scene, never a unique required one */
+        var at=state.chapters.findIndex(function(c){return required.indexOf(c.scene)<0});
+        if(at<0)at=state.chapters.findIndex(function(c,i){return seen.indexOf(c.scene)!==i});
+        if(at<0)at=0;
+        state.chapters[at].scene=sc;
+      });
     }
     state.seed=hashCode(p+"|"+state.theme+"|"+state.duration);
     seedScene();
@@ -18376,15 +18414,24 @@ window.BPLLoadMaps=function(cb,onErr){
     return state.chapters;
   }
   function seedScene(){
-    var r=rng(state.seed);state.particles=[];state.stars=[];
-    for(var i=0;i<150;i++)state.particles.push({
+    var r=rng(state.seed);state.particles=[];state.stars=[];state.buildings=[];
+    for(var i=0;i<90;i++)state.particles.push({
       angle:r()*Math.PI*2,radius:90+r()*330,speed:(0.05+r()*0.35)*(r()>0.5?1:-1),
       size:1+r()*3.2,phase:r()*Math.PI*2,layer:i%3});
-    for(var j=0;j<220;j++)state.stars.push({x:r()*W,y:r()*H,size:r()*1.8+0.4,phase:r()*Math.PI*2});
+    for(var j=0;j<200;j++)state.stars.push({x:r()*W,y:r()*H*0.7,size:r()*1.8+0.4,phase:r()*Math.PI*2});
+    var bx=-40;
+    while(bx<W+60){
+      var bw=54+r()*86,bh=120+r()*300;
+      var wins=[];
+      for(var wy=0;wy<Math.floor(bh/26);wy++)for(var wx=0;wx<Math.floor(bw/20);wx++)
+        if(r()>0.45)wins.push([8+wx*20,12+wy*26,r()]);
+      state.buildings.push({x:bx,w:bw,h:bh,wins:wins,ant:r()>0.6});
+      bx+=bw+6+r()*18;
+    }
   }
   function renderBoard(active){
     $("qvsBoard").innerHTML=state.chapters.map(function(ch,i){
-      return '<div class="qvs-chapter'+(i===active?" active":"")+'"><small>Chapter '+(i+1)+" · "+
+      return '<div class="qvs-chapter'+(i===active?" active":"")+'"><small>Scene '+(i+1)+" · "+SCENES[ch.scene].label+" · "+
         fmt(ch.start)+"–"+fmt(ch.end)+"</small><b>"+escapeHtml(ch.title)+"</b><p>"+escapeHtml(ch.text)+"</p></div>";
     }).join("");
   }
@@ -18406,93 +18453,275 @@ window.BPLLoadMaps=function(cb,onErr){
     if(line)lines.push(line);
     return lines.slice(0,3);
   }
+  /* ---------- scenes: robot, hologram city, hologram globe, night builder ---------- */
+  function drawCity(t,th,horizon,dim){
+    /* planet / moon */
+    var mx=W*0.82,my=H*0.17;
+    var mg=ctx.createRadialGradient(mx-14,my-14,6,mx,my,58);
+    mg.addColorStop(0,"#ffffff");mg.addColorStop(0.55,th.a);mg.addColorStop(1,"rgba(0,0,0,0)");
+    ctx.globalAlpha=0.9;ctx.fillStyle=mg;
+    ctx.beginPath();ctx.arc(mx,my,58,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+    ctx.strokeStyle=th.c;ctx.lineWidth=2.5;ctx.globalAlpha=0.75;
+    ctx.beginPath();ctx.ellipse(mx,my,86,24,-0.35,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
+    /* buildings with lit windows */
+    state.buildings.forEach(function(b){
+      var top=horizon-b.h;
+      ctx.fillStyle=dim?"rgba(4,12,28,0.92)":"rgba(6,18,40,0.95)";
+      ctx.fillRect(b.x,top,b.w,b.h);
+      ctx.strokeStyle=th.a;ctx.globalAlpha=0.35;ctx.lineWidth=1.5;
+      ctx.strokeRect(b.x,top,b.w,b.h);ctx.globalAlpha=1;
+      if(b.ant){ctx.strokeStyle=th.b;ctx.beginPath();ctx.moveTo(b.x+b.w/2,top);
+        ctx.lineTo(b.x+b.w/2,top-30);ctx.stroke();
+        ctx.fillStyle=Math.sin(t*3+b.x)>0?"#fb7185":th.c;
+        ctx.beginPath();ctx.arc(b.x+b.w/2,top-34,4,0,Math.PI*2);ctx.fill();}
+      b.wins.forEach(function(w){
+        var on=Math.sin(t*0.7+w[2]*20)>-0.75;
+        ctx.fillStyle=on?(w[2]>0.8?th.c:th.a):"rgba(148,163,184,0.25)";
+        ctx.globalAlpha=on?0.55+w[2]*0.45:0.5;
+        ctx.fillRect(b.x+w[0],top+w[1],9,12);
+      });
+      ctx.globalAlpha=1;
+    });
+    /* flying drones / vehicles with light trails */
+    for(var d=0;d<5;d++){
+      var speed=60+d*26,dx=((t*speed+d*340)%(W+320))-160,dy=H*0.16+d*44+Math.sin(t*2+d)*7;
+      ctx.strokeStyle=th.a;ctx.globalAlpha=0.35;ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(dx-64,dy);ctx.lineTo(dx-8,dy);ctx.stroke();ctx.globalAlpha=1;
+      ctx.fillStyle="#0b1e3a";ctx.strokeStyle=th.c;ctx.lineWidth=2;
+      ctx.beginPath();ctx.ellipse(dx,dy,20,8,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+      ctx.fillStyle=th.c;ctx.beginPath();ctx.arc(dx+12,dy,3.4,0,Math.PI*2);ctx.fill();
+    }
+    /* ground hologram grid */
+    ctx.strokeStyle=th.a;ctx.globalAlpha=0.4;ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(0,horizon);ctx.lineTo(W,horizon);ctx.stroke();
+    for(var gx=-8;gx<=8;gx++){
+      ctx.beginPath();ctx.moveTo(W/2+gx*46,horizon);ctx.lineTo(W/2+gx*190,H);ctx.stroke();
+    }
+    for(var gy=0;gy<5;gy++){
+      var yy=horizon+Math.pow((gy+((t*0.55)%1))/5,1.7)*(H-horizon);
+      ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(W,yy);ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+  }
+  function drawRobot(x,groundY,s,t,th,wave){
+    var bob=Math.sin(t*2.4)*5*s;
+    var hipY=groundY-118*s+bob,shY=groundY-208*s+bob,headY=groundY-268*s+bob;
+    /* hologram rings at feet */
+    for(var ri=0;ri<3;ri++){
+      ctx.strokeStyle=ri===1?th.c:th.a;ctx.globalAlpha=0.65-ri*0.16;ctx.lineWidth=2.5;
+      var rr=(86+ri*30+Math.sin(t*3-ri)*6)*s;
+      ctx.beginPath();ctx.ellipse(x,groundY+8*s,rr,rr*0.26,0,0,Math.PI*2);ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+    ctx.fillStyle="rgba(0,0,0,0.45)";
+    ctx.beginPath();ctx.ellipse(x,groundY+6*s,74*s,15*s,0,0,Math.PI*2);ctx.fill();
+    ctx.lineCap="round";
+    /* legs + feet */
+    ctx.strokeStyle="#9fd8f2";ctx.lineWidth=17*s;
+    var step=Math.sin(t*2.4)*10*s;
+    ctx.beginPath();ctx.moveTo(x-26*s,hipY);ctx.lineTo(x-30*s,groundY-8*s+step*0.3);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x+26*s,hipY);ctx.lineTo(x+30*s,groundY-8*s-step*0.3);ctx.stroke();
+    ctx.fillStyle=th.a;
+    roundRect(x-52*s,groundY-14*s+step*0.3,46*s,13*s,6*s);ctx.fill();
+    roundRect(x+8*s,groundY-14*s-step*0.3,46*s,13*s,6*s);ctx.fill();
+    /* arms (right arm waves) */
+    ctx.strokeStyle="#c7ecff";ctx.lineWidth=15*s;
+    ctx.beginPath();ctx.moveTo(x-56*s,shY+14*s);
+    ctx.quadraticCurveTo(x-96*s,shY+62*s,x-88*s+Math.sin(t*2.4)*8*s,shY+112*s);ctx.stroke();
+    var hx,hy;
+    if(wave){hx=x+104*s+Math.sin(t*6)*20*s;hy=shY-72*s}
+    else{hx=x+88*s-Math.sin(t*2.4)*8*s;hy=shY+112*s}
+    ctx.beginPath();ctx.moveTo(x+56*s,shY+14*s);
+    ctx.quadraticCurveTo(x+96*s,shY+(wave?-6:62)*s,hx,hy);ctx.stroke();
+    ctx.fillStyle=th.c;
+    ctx.beginPath();ctx.arc(x-88*s+Math.sin(t*2.4)*8*s,shY+116*s,11*s,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(hx,hy,11*s,0,Math.PI*2);ctx.fill();
+    /* body */
+    var bg=ctx.createLinearGradient(x,shY,x,hipY+16*s);
+    bg.addColorStop(0,"#e8f7ff");bg.addColorStop(0.5,"#8fd4f5");bg.addColorStop(1,"#2b7fb8");
+    ctx.fillStyle=bg;ctx.strokeStyle=th.a;ctx.lineWidth=2.5;
+    roundRect(x-58*s,shY,116*s,hipY-shY+18*s,30*s);ctx.fill();ctx.stroke();
+    /* chest core */
+    var pulse=1+Math.sin(t*3.2)*0.12;
+    var cg=ctx.createRadialGradient(x,shY+52*s,2,x,shY+52*s,34*s*pulse);
+    cg.addColorStop(0,"#ffffff");cg.addColorStop(0.4,th.c);cg.addColorStop(1,"rgba(0,0,0,0)");
+    ctx.fillStyle=cg;ctx.beginPath();ctx.arc(x,shY+52*s,34*s*pulse,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#04263b";ctx.font="700 "+Math.round(19*s)+"px 'Chakra Petch',sans-serif";
+    ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("BPL",x,shY+53*s);
+    /* head */
+    ctx.strokeStyle="#9fd8f2";ctx.lineWidth=13*s;
+    ctx.beginPath();ctx.moveTo(x,shY);ctx.lineTo(x,headY+34*s);ctx.stroke();
+    var hg=ctx.createLinearGradient(x,headY-46*s,x,headY+40*s);
+    hg.addColorStop(0,"#f2fbff");hg.addColorStop(1,"#7cc6ec");
+    ctx.fillStyle=hg;ctx.strokeStyle=th.a;ctx.lineWidth=2.5;
+    roundRect(x-56*s,headY-46*s,112*s,88*s,34*s);ctx.fill();ctx.stroke();
+    /* visor + eyes (blink) */
+    ctx.fillStyle="#04121f";
+    roundRect(x-44*s,headY-30*s,88*s,46*s,22*s);ctx.fill();
+    var blink=(t%3.4)>3.22?0.12:1;
+    ctx.fillStyle=th.a;
+    [-20,20].forEach(function(ex){
+      ctx.beginPath();ctx.ellipse(x+ex*s,headY-8*s,8*s,10*s*blink,0,0,Math.PI*2);ctx.fill();
+    });
+    ctx.strokeStyle=th.c;ctx.lineWidth=3*s;
+    ctx.beginPath();ctx.arc(x,headY+2*s,15*s,0.25*Math.PI,0.75*Math.PI);ctx.stroke();
+    /* ears + antenna */
+    ctx.fillStyle=th.b;
+    roundRect(x-68*s,headY-16*s,12*s,34*s,6*s);ctx.fill();
+    roundRect(x+56*s,headY-16*s,12*s,34*s,6*s);ctx.fill();
+    ctx.strokeStyle="#c7ecff";ctx.lineWidth=5*s;
+    ctx.beginPath();ctx.moveTo(x,headY-46*s);ctx.lineTo(x,headY-76*s);ctx.stroke();
+    ctx.fillStyle=Math.sin(t*4)>0?th.c:"#ffffff";
+    ctx.beginPath();ctx.arc(x,headY-84*s,9*s,0,Math.PI*2);ctx.fill();
+    ctx.textBaseline="alphabetic";
+  }
+  function drawHologram(cx,cy,t,th){
+    /* projector cone */
+    var cone=ctx.createLinearGradient(0,cy+190,0,cy-170);
+    cone.addColorStop(0,"rgba(0,240,255,0.30)");cone.addColorStop(1,"rgba(0,240,255,0.02)");
+    ctx.fillStyle=cone;
+    ctx.beginPath();ctx.moveTo(cx-40,cy+205);ctx.lineTo(cx+40,cy+205);
+    ctx.lineTo(cx+215,cy-165);ctx.lineTo(cx-215,cy-165);ctx.closePath();ctx.fill();
+    /* rotating wireframe globe */
+    var R=158;
+    ctx.strokeStyle=th.a;ctx.lineWidth=2;ctx.globalAlpha=0.9;
+    ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.stroke();
+    for(var i=0;i<6;i++){
+      var ph=t*0.55+i*Math.PI/6,rx=Math.abs(Math.cos(ph))*R;
+      ctx.globalAlpha=0.28+0.5*Math.abs(Math.sin(ph));
+      ctx.beginPath();ctx.ellipse(cx,cy,Math.max(rx,2),R,0,0,Math.PI*2);ctx.stroke();
+    }
+    for(var j=-2;j<=2;j++){
+      var ly=cy+j*R*0.42,lr=R*Math.sqrt(Math.max(0,1-Math.pow(j*0.42,2)));
+      ctx.globalAlpha=0.45;ctx.beginPath();ctx.ellipse(cx,ly,lr,lr*0.18,0,0,Math.PI*2);ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+    /* glowing land dots */
+    state.particles.slice(0,46).forEach(function(pn,k){
+      var a=pn.angle+t*0.55,rr=R*(0.35+((k*37)%60)/100);
+      var px=cx+Math.cos(a)*rr,py=cy+Math.sin(pn.phase)*R*0.78;
+      if(Math.cos(a)<-0.15)return;
+      ctx.fillStyle=k%3?th.c:th.b;ctx.globalAlpha=0.85;
+      ctx.beginPath();ctx.arc(px,py,3.2,0,Math.PI*2);ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    /* orbiting app cards */
+    var cards=[["PAY",th.c],["NEWS",th.a],["AI",th.b],["MAP",th.c]];
+    cards.forEach(function(card,k){
+      var a=t*0.45+k*Math.PI/2;
+      var px=cx+Math.cos(a)*268,py=cy+Math.sin(a)*104-6;
+      ctx.fillStyle="rgba(3,16,34,0.88)";ctx.strokeStyle=card[1];ctx.lineWidth=2;
+      roundRect(px-46,py-24,92,48,12);ctx.fill();ctx.stroke();
+      ctx.fillStyle=card[1];ctx.font="700 21px 'Chakra Petch',sans-serif";
+      ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(card[0],px,py+1);
+    });
+    ctx.textBaseline="alphabetic";
+    /* projector base */
+    ctx.fillStyle="#0b2547";ctx.strokeStyle=th.a;ctx.lineWidth=2;
+    ctx.beginPath();ctx.ellipse(cx,cy+212,120,24,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.fillStyle=th.c;ctx.beginPath();ctx.ellipse(cx,cy+206,52,11,0,0,Math.PI*2);ctx.fill();
+  }
   function drawFrame(elapsed){
     var th=THEMES[state.theme];
     var total=state.duration;
     var t=Math.min(elapsed,total);
     var per=total/Math.max(1,state.chapters.length);
     var idx=Math.min(state.chapters.length-1,Math.floor(t/per));
-    var ch=state.chapters[idx]||{title:"BitPayLife",text:videoText()};
+    var ch=state.chapters[idx]||{title:"BitPayLife",text:videoText(),scene:"city"};
     var chP=per>0?((t-idx*per)/per):0;
+    var sceneT=elapsed; /* continuous motion across scenes */
     /* background */
-    var g=ctx.createRadialGradient(W*0.5,H*0.42,80,W*0.5,H*0.5,W*0.75);
+    var g=ctx.createRadialGradient(W*0.5,H*0.36,80,W*0.5,H*0.5,W*0.78);
     g.addColorStop(0,th.bg1);g.addColorStop(1,th.bg0);
     ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-    /* grid */
-    ctx.strokeStyle="rgba(255,255,255,0.045)";ctx.lineWidth=1;
-    var gridOff=(elapsed*14)%44;
-    for(var x=-44+gridOff;x<W;x+=44){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
-    for(var y=0;y<H;y+=44){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
-    /* stars */
     state.stars.forEach(function(s){
       var tw=0.35+0.65*Math.abs(Math.sin(elapsed*0.9+s.phase));
-      ctx.globalAlpha=tw*0.8;ctx.fillStyle="#ffffff";
+      ctx.globalAlpha=tw*0.85;ctx.fillStyle="#ffffff";
       ctx.beginPath();ctx.arc(s.x,s.y,s.size,0,Math.PI*2);ctx.fill();
     });
     ctx.globalAlpha=1;
-    var cx=W/2,cy=H*0.40;
-    /* orbit rings */
-    [150,225,305].forEach(function(rad,i){
-      ctx.save();ctx.translate(cx,cy);ctx.rotate(elapsed*(0.05+i*0.03)*(i%2?-1:1));
-      ctx.strokeStyle=i===1?th.b:th.a;ctx.globalAlpha=0.5;ctx.lineWidth=2;
-      ctx.setLineDash([26,18]);ctx.beginPath();
-      ctx.ellipse(0,0,rad,rad*0.42,0,0,Math.PI*2);ctx.stroke();
-      ctx.restore();ctx.globalAlpha=1;ctx.setLineDash([]);
-    });
-    /* particles on orbits */
-    var cols=[th.a,th.b,th.c];
-    state.particles.forEach(function(p){
-      var ang=p.angle+elapsed*p.speed;
-      var px=cx+Math.cos(ang)*p.radius;
-      var py=cy+Math.sin(ang)*p.radius*0.42+Math.sin(elapsed*1.4+p.phase)*6;
-      ctx.globalAlpha=0.45+0.55*Math.abs(Math.sin(elapsed+p.phase));
-      ctx.fillStyle=cols[p.layer];
-      ctx.beginPath();ctx.arc(px,py,p.size,0,Math.PI*2);ctx.fill();
-    });
-    ctx.globalAlpha=1;
-    /* core */
-    var pulse=1+Math.sin(elapsed*2.2)*0.06;
-    var core=ctx.createRadialGradient(cx,cy,4,cx,cy,92*pulse);
-    core.addColorStop(0,"#ffffff");core.addColorStop(0.35,th.a);core.addColorStop(1,"rgba(0,0,0,0)");
-    ctx.fillStyle=core;ctx.beginPath();ctx.arc(cx,cy,92*pulse,0,Math.PI*2);ctx.fill();
-    ctx.strokeStyle=th.c;ctx.lineWidth=3;
-    ctx.beginPath();ctx.arc(cx,cy,54*pulse,elapsed*0.8,elapsed*0.8+Math.PI*1.5);ctx.stroke();
-    ctx.fillStyle="#050a14";ctx.font="700 30px 'Chakra Petch',sans-serif";
-    ctx.textAlign="center";ctx.textBaseline="middle";
-    ctx.fillText("BPL",cx,cy+1);
-    /* chapter fade */
-    var fade=Math.min(1,Math.min(chP,1-chP)*6+0.15);
-    ctx.globalAlpha=fade;
-    ctx.fillStyle=th.sub;ctx.font="700 21px ui-monospace,Menlo,monospace";
-    ctx.fillText("CHAPTER "+(idx+1)+" / "+state.chapters.length,cx,H*0.665);
-    ctx.fillStyle=th.text;ctx.font="700 54px 'Chakra Petch',sans-serif";
-    var titleLines=wrapText(ch.title,980,"700 54px 'Chakra Petch',sans-serif");
-    titleLines.forEach(function(line,i){ctx.fillText(line,cx,H*0.715+i*58)});
-    ctx.globalAlpha=1;
-    /* subtitle card */
+    /* slow camera push-in per scene */
+    ctx.save();
+    var zoom=1+chP*0.07;
+    ctx.translate(W/2,H*0.42);ctx.scale(zoom,zoom);ctx.translate(-W/2,-H*0.42);
+    var horizon=H*0.72;
+    if(ch.scene==="hologram"){
+      drawCity(sceneT,th,horizon,true);
+      drawHologram(W/2,H*0.36,sceneT,th);
+      drawRobot(W*0.14,horizon+34,0.52,sceneT,th,true);
+    }else if(ch.scene==="robot"){
+      drawCity(sceneT,th,horizon,false);
+      drawRobot(W/2+Math.sin(chP*Math.PI)*26,horizon+52,1.06,sceneT,th,chP>0.45);
+    }else if(ch.scene==="builder"){
+      drawCity(sceneT,th,horizon,false);
+      /* desk + glowing laptop, robot working through the night */
+      drawRobot(W*0.40,horizon+52,0.98,sceneT,th,false);
+      ctx.fillStyle="#0a1c36";ctx.strokeStyle=th.a;ctx.lineWidth=2;
+      roundRect(W*0.52,horizon-58,330,26,8);ctx.fill();ctx.stroke();
+      ctx.fillRect(W*0.52+18,horizon-32,20,84);ctx.fillRect(W*0.52+292,horizon-32,20,84);
+      ctx.fillStyle="#04121f";ctx.strokeStyle=th.c;
+      roundRect(W*0.575,horizon-196,196,132,10);ctx.fill();ctx.stroke();
+      ctx.fillStyle=th.a;ctx.font="700 25px ui-monospace,Menlo,monospace";ctx.textAlign="left";
+      ctx.fillText("BPL-01",W*0.575+22,horizon-152);
+      ctx.fillStyle=th.c;ctx.font="500 19px ui-monospace,Menlo,monospace";
+      var lines=["building…","city ✓","robot ✓","vision 2030"];
+      lines.forEach(function(ln,k){
+        if(chP*5>k)ctx.fillText(ln,W*0.575+22,horizon-118+k*27);
+      });
+      ctx.fillStyle="#0a1c36";ctx.strokeStyle=th.a;
+      roundRect(W*0.565,horizon-64,216,12,5);ctx.fill();ctx.stroke();
+      /* lamp glow */
+      var lg=ctx.createRadialGradient(W*0.83,horizon-210,4,W*0.83,horizon-210,150);
+      lg.addColorStop(0,"rgba(250,204,21,0.85)");lg.addColorStop(1,"rgba(250,204,21,0)");
+      ctx.fillStyle=lg;ctx.beginPath();ctx.arc(W*0.83,horizon-210,150,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle="#e2e8f0";ctx.lineWidth=6;ctx.lineCap="round";
+      ctx.beginPath();ctx.moveTo(W*0.86,horizon-58);ctx.lineTo(W*0.845,horizon-196);ctx.stroke();
+      ctx.fillStyle="#facc15";ctx.beginPath();ctx.arc(W*0.838,horizon-208,17,0,Math.PI*2);ctx.fill();
+    }else{ /* city */
+      drawCity(sceneT,th,horizon,false);
+      /* BPL hologram sign over the city */
+      var sx=W/2,sy=H*0.30+Math.sin(sceneT*1.6)*8;
+      ctx.strokeStyle=th.c;ctx.lineWidth=3;ctx.globalAlpha=0.9;
+      ctx.beginPath();ctx.ellipse(sx,sy+64,150,26,0,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
+      var sg=ctx.createRadialGradient(sx,sy,4,sx,sy,74);
+      sg.addColorStop(0,"#ffffff");sg.addColorStop(0.4,th.a);sg.addColorStop(1,"rgba(0,0,0,0)");
+      ctx.fillStyle=sg;ctx.beginPath();ctx.arc(sx,sy,74,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle="#04263b";ctx.font="700 40px 'Chakra Petch',sans-serif";
+      ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("BPL",sx,sy+2);
+      ctx.textBaseline="alphabetic";
+      drawRobot(W*0.82,horizon+48,0.66,sceneT,th,true);
+    }
+    ctx.restore();
+    /* subtitle card with the prompt's own words */
     var subLines=wrapText(ch.text,1020,"500 27px 'Public Sans',sans-serif");
-    var cardH=44+subLines.length*36,cardY=H-cardH-44;
-    ctx.fillStyle="rgba(2,8,20,0.78)";
+    var cardH=40+subLines.length*35,cardY=H-cardH-26;
+    /* chapter title, lower-left just above the subtitle card */
+    var fade=Math.min(1,Math.min(chP,1-chP)*7+0.2);
+    ctx.globalAlpha=fade;ctx.textAlign="left";
+    ctx.shadowColor="rgba(0,0,0,0.85)";ctx.shadowBlur=12;
+    ctx.fillStyle=th.c;ctx.font="700 20px ui-monospace,Menlo,monospace";
+    ctx.fillText("SCENE "+(idx+1)+" / "+state.chapters.length+" · "+SCENES[ch.scene].label.toUpperCase(),92,cardY-64);
+    ctx.fillStyle=th.text;ctx.font="700 48px 'Chakra Petch',sans-serif";
+    ctx.fillText(ch.title,90,cardY-16);
+    ctx.shadowBlur=0;ctx.globalAlpha=1;
+    ctx.fillStyle="rgba(2,8,20,0.82)";
     ctx.strokeStyle=th.a;ctx.lineWidth=1.5;
     roundRect(90,cardY,W-180,cardH,16);ctx.fill();ctx.stroke();
-    ctx.fillStyle="#f8fafc";ctx.font="500 27px 'Public Sans',sans-serif";
-    subLines.forEach(function(line,i){ctx.fillText(line,cx,cardY+38+i*36)});
+    ctx.fillStyle="#f8fafc";ctx.font="500 27px 'Public Sans',sans-serif";ctx.textAlign="center";
+    subLines.forEach(function(line,i){ctx.fillText(line,W/2,cardY+36+i*35)});
     /* HUD */
     ctx.textAlign="left";ctx.fillStyle=th.a;
     ctx.font="700 20px ui-monospace,Menlo,monospace";
     ctx.fillText("BITPAYLIFE · BPL-01 VIDEO STUDIO",34,42);
-    ctx.fillStyle="rgba(226,232,240,0.75)";ctx.font="500 17px ui-monospace,Menlo,monospace";
+    ctx.fillStyle="rgba(226,232,240,0.8)";ctx.font="500 17px ui-monospace,Menlo,monospace";
     ctx.fillText(THEMES[state.theme].name.toUpperCase()+" · "+state.fps+" FPS · 1280×720",34,70);
     ctx.textAlign="right";ctx.fillStyle="#f8fafc";
     ctx.font="700 22px ui-monospace,Menlo,monospace";
     ctx.fillText(fmt(t)+" / "+fmt(total),W-34,44);
-    /* chapter dots */
-    var dotY=76;
     state.chapters.forEach(function(_,i){
       ctx.fillStyle=i===idx?th.c:"rgba(255,255,255,0.3)";
-      ctx.beginPath();ctx.arc(W-40-(state.chapters.length-1-i)*22,dotY,i===idx?6:4,0,Math.PI*2);ctx.fill();
+      ctx.beginPath();ctx.arc(W-40-(state.chapters.length-1-i)*22,76,i===idx?6:4,0,Math.PI*2);ctx.fill();
     });
-    /* progress bar */
     ctx.fillStyle="rgba(255,255,255,0.16)";ctx.fillRect(0,H-10,W,10);
     ctx.fillStyle=th.a;ctx.fillRect(0,H-10,W*(total?t/total:0),10);
     ctx.textAlign="left";ctx.textBaseline="alphabetic";
@@ -18511,6 +18740,10 @@ window.BPLLoadMaps=function(cb,onErr){
     $("qvsRecTime").textContent=fmt(elapsed);
   }
   function status(msg){$("qvsStatusText").textContent=msg}
+  function showError(msg){
+    var box=$("qvsError");box.textContent="⚠ "+msg;box.hidden=false;status(msg);
+  }
+  function clearError(){$("qvsError").hidden=true;$("qvsError").textContent=""}
 
   /* preview loop (also drives recording frames) */
   function loop(now){
@@ -18531,7 +18764,13 @@ window.BPLLoadMaps=function(cb,onErr){
     }
     if(idx!==state.lastChapter){state.lastChapter=idx;renderBoard(idx);
       if(state.recording)shiftChord(idx)}
-    if(state.recording)setProgress(elapsed);
+    if(state.recording){setProgress(elapsed);
+      var sec=Math.floor(elapsed);
+      if(sec!==state.lastStatusSec){state.lastStatusSec=sec;
+        status("🎬 Making your video… "+fmt(elapsed)+" / "+fmt(state.duration)+
+          " ("+Math.round(elapsed/state.duration*100)+"%) · Scene "+(idx+1)+": "+
+          SCENES[state.chapters[idx].scene].label+" — keep this tab in front.");
+      }}
     state.raf=requestAnimationFrame(loop);
   }
   function startPreview(){
@@ -18554,6 +18793,7 @@ window.BPLLoadMaps=function(cb,onErr){
       var AC=window.AudioContext||window.webkitAudioContext;
       if(!AC)return null;
       var ac=new AC();state.audioCtx=ac;
+      if(ac.resume)ac.resume(); /* a suspended context can stall the recorder */
       var dest=ac.createMediaStreamDestination();
       var master=ac.createGain();master.gain.value=0.0;
       master.connect(dest);
@@ -18594,12 +18834,25 @@ window.BPLLoadMaps=function(cb,onErr){
     if(ac){try{ac.close()}catch(e){}}
   }
 
-  function pickMime(){
-    var candidates=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
-    if(!window.MediaRecorder||!MediaRecorder.isTypeSupported)return "";
-    for(var i=0;i<candidates.length;i++)
-      if(MediaRecorder.isTypeSupported(candidates[i]))return candidates[i];
-    return "";
+  function mimeCandidates(){
+    /* MP4 first: it plays in every phone gallery and on Facebook/X.
+       WebM is the fallback where MP4 recording is not supported. */
+    return ["video/mp4;codecs=avc1.640028,mp4a.40.2","video/mp4;codecs=avc1,mp4a.40.2",
+      "video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
+  }
+  function makeRecorder(stream,webmOnly){
+    var list=mimeCandidates().filter(function(m){return !webmOnly||m.indexOf("webm")>=0});
+    var lastErr=null;
+    for(var i=0;i<list.length;i++){
+      if(window.MediaRecorder&&MediaRecorder.isTypeSupported&&
+         !MediaRecorder.isTypeSupported(list[i]))continue;
+      try{
+        return new MediaRecorder(stream,{mimeType:list[i],
+          videoBitsPerSecond:8000000,audioBitsPerSecond:128000});
+      }catch(e){lastErr=e}
+    }
+    try{return new MediaRecorder(stream,{videoBitsPerSecond:8000000})}
+    catch(e){throw lastErr||e}
   }
   function setControlsEnabled(enabled){
     $("qvsGenerate").disabled=!enabled;
@@ -18612,36 +18865,33 @@ window.BPLLoadMaps=function(cb,onErr){
     $("qvsStoryboardBtn").disabled=!enabled;
     $("qvsPreviewBtn").disabled=!enabled;
   }
-  function startRecording(){
+  function startRecording(retry){
     if(state.recording)return;
+    clearError();
     if(!canvas.captureStream||!window.MediaRecorder){
-      status("This browser does not support video recording (MediaRecorder missing). Try Chrome, Edge or an Android browser — the preview still works here.");
+      showError("This browser cannot record video (MediaRecorder is missing). Open bitpaylife.com in Chrome on Android, then press Generate again. The preview below still plays here.");
       startPreview();return;
     }
     buildStoryboard();
     stopPreview();
     var stream;
-    try{stream=canvas.captureStream(0)}
-    catch(e){status("Canvas capture did not start: "+e.message);return}
+    try{stream=retry?canvas.captureStream(0):canvas.captureStream(state.fps)}
+    catch(e){showError("Video capture did not start ("+e.message+"). Reload the page and press Generate again.");return}
     state.captureTrack=stream.getVideoTracks()[0]||null;
     state.lastFramePush=0;
-    var ac=startAudio(stream);
-    if(state.audio&&!ac)status("Audio synth did not start — the video will record without sound.");
-    var mime=pickMime();
-    try{
-      state.recorder=new MediaRecorder(stream,mime?
-        {mimeType:mime,videoBitsPerSecond:8000000,audioBitsPerSecond:128000}:
-        {videoBitsPerSecond:8000000});
-    }catch(e){
+    var ac=retry?null:startAudio(stream);
+    if(state.audio&&!retry&&!ac)status("Audio synth did not start — the video will record without sound.");
+    try{state.recorder=makeRecorder(stream,retry)}
+    catch(e){
       stopAudio();
-      status("Recorder did not start: "+e.message+" — try another browser.");
+      showError("The recorder did not start ("+e.message+"). Try Chrome on Android, or turn Audio OFF and press Generate again.");
       return;
     }
     state.chunks=[];
     state.recorder.ondataavailable=function(e){if(e.data&&e.data.size)state.chunks.push(e.data)};
     state.recorder.onstop=onRecorderStop;
     state.recorder.onerror=function(e){
-      status("Recording error: "+(e.error&&e.error.message?e.error.message:"unknown")+" — please try again.");
+      showError("Recording stopped with an error ("+(e.error&&e.error.message?e.error.message:"unknown")+"). Press Generate again and keep this tab in front.");
       cleanupAfterRecord();
     };
     $("qvsPlayback").hidden=true;
@@ -18650,7 +18900,8 @@ window.BPLLoadMaps=function(cb,onErr){
     setControlsEnabled(false);
     $("qvsRec").classList.add("on");
     $("qvsTelStatus").textContent="recording";
-    status("Recording is running — a "+fmt(state.duration)+" video will be made in real time. Keep the tab open, or press Stop to save what is made so far.");
+    state.lastStatusSec=-1;
+    status("🎬 Making your video… 00:00 / "+fmt(state.duration)+" · Scene 1: "+SCENES[state.chapters[0].scene].label+" — keep this tab in front.");
     drawFrame(0);
     state.recorder.start(250);
     if(state.captureTrack&&state.captureTrack.requestFrame)try{state.captureTrack.requestFrame()}catch(e){}
@@ -18671,18 +18922,29 @@ window.BPLLoadMaps=function(cb,onErr){
     var blob=new Blob(state.chunks,{type:type});
     cleanupAfterRecord();
     if(!blob.size){
-      status("The recording was empty — no frames were captured. Press Generate again and keep the tab in front.");
+      if(!state.retried){
+        state.retried=true;
+        status("The first try produced no file in this browser — retrying automatically in WebM without sound. Keep this tab in front…");
+        setTimeout(function(){startRecording(true)},350);
+        return;
+      }
+      showError("The recording came out empty twice — this browser is not capturing the canvas. Open bitpaylife.com in Chrome, keep the tab in front, and press ▶ Generate Video Now again.");
       return;
     }
     if(state.blobUrl)URL.revokeObjectURL(state.blobUrl);
     state.blobUrl=URL.createObjectURL(blob);
     var video=$("qvsVideo");video.src=state.blobUrl;
+    var isMp4=type.indexOf("mp4")>=0,ext=isMp4?"mp4":"webm";
     var dl=$("qvsDownload");dl.href=state.blobUrl;
-    dl.download="bitpaylife-video-"+Date.now()+".webm";
-    $("qvsFileInfo").textContent="WebM · "+(blob.size/1048576).toFixed(2)+" MB · 1280×720 · "+state.fps+" fps"+(state.audio?" · with sound":" · without sound");
+    dl.download="bitpaylife-video-"+Date.now()+"."+ext;
+    dl.textContent="⬇ Download "+ext.toUpperCase();
+    $("qvsFileInfo").textContent=ext.toUpperCase()+" · "+(blob.size/1048576).toFixed(2)+" MB · 1280×720 · "+state.fps+" fps"+(state.audio?" · with sound":" · without sound");
     $("qvsPlayback").hidden=false;
     $("qvsTelStatus").textContent="ready";
-    status("Your video is ready — play it below or press Download WebM. The file goes straight to your device.");
+    clearError();
+    status("✅ Your video is ready — press ▶ Play My Video below, or ⬇ Download "+ext.toUpperCase()+" to save it on your phone.");
+    video.load();
+    setTimeout(function(){$("qvsPlayback").scrollIntoView({behavior:"smooth",block:"center"})},120);
     drawFrame(state.duration);
   }
   function cleanupAfterRecord(){
@@ -18714,7 +18976,7 @@ window.BPLLoadMaps=function(cb,onErr){
     this.setAttribute("aria-pressed",state.audio?"true":"false");
     updateTelemetry();
   });
-  $("qvsGenerate").addEventListener("click",startRecording);
+  $("qvsGenerate").addEventListener("click",function(){state.retried=false;startRecording(false)});
   $("qvsStop").addEventListener("click",function(){finishRecording(true)});
   $("qvsStoryboardBtn").addEventListener("click",function(){
     buildStoryboard();drawFrame(0);setProgress(0);
@@ -18742,6 +19004,16 @@ window.BPLLoadMaps=function(cb,onErr){
       var pv=$("qvsPreviewBtn");if(pv)pv.textContent="Play Preview";
     }
   });
+  $("qvsPlayBtn").addEventListener("click",function(){
+    var v=$("qvsVideo");
+    if(!state.blobUrl){showError("No video yet — press ▶ Generate Video Now first, wait for it to finish, then play it here.");return}
+    var pr=v.play();
+    if(pr&&pr.catch)pr.catch(function(e){
+      showError("The video could not play in this browser ("+e.message+"). Press ⬇ Download and open the file from your phone gallery.");
+    });
+  });
+  window.BPLVideoStudio={generate:function(){state.retried=false;startRecording(false)},preview:startPreview,
+    build:buildStoryboard,draw:drawFrame,state:state};
   buildStoryboard();drawFrame(0);setProgress(0);
 })();
 </script>
