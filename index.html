@@ -1869,7 +1869,7 @@ a.live-card:hover{border-color:var(--green)}
 .region-step>h4{margin:0 0 10px;font-family:"Chakra Petch";font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan)}
 .region-step>h4 .step-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--cyan);color:#02121f;font-size:.75rem;margin-right:8px;letter-spacing:0;vertical-align:-5px}
 .chip-row{display:flex;gap:8px;flex-wrap:wrap}
-.region-chip{border:1px solid var(--line2);background:var(--bg2);color:var(--muted);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;min-height:42px}
+.region-chip{border:1px solid var(--line2);background:var(--bg2);color:var(--muted);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;min-height:40px}
 .region-chip:hover{color:var(--ink);border-color:var(--cyan)}
 .region-chip[aria-pressed=true]{background:linear-gradient(135deg,#0ea5d6,#38d6ff);color:#02121f;border-color:transparent}
 html[data-theme="light"] .region-chip[aria-pressed=true]{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff}
@@ -2859,32 +2859,38 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
 .mega.on{display:block}
 #megaCanvas{position:absolute;inset:0;width:100%;height:100%}
 #megaCanvas canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
-.mega-scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(34,211,238,.025) 4px)}
-.mega-panel{background:rgba(4,14,34,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(34,211,238,.42);border-radius:16px;box-shadow:0 0 22px rgba(34,211,238,.16)}
-.mega-btn{background:linear-gradient(135deg,rgba(6,182,212,.26),rgba(59,130,246,.26));border:1px solid rgba(34,211,238,.52);color:#e0f2fe;border-radius:11px;padding:8px 11px;font:700 .78rem "Chakra Petch",sans-serif;cursor:pointer;min-height:38px}
-.mega-btn:hover,.mega-btn:active{border-color:#67e8f9;background:linear-gradient(135deg,rgba(6,182,212,.55),rgba(168,85,247,.45))}
-.mega-btn.active{background:linear-gradient(135deg,rgba(16,185,129,.6),rgba(6,182,212,.6));border-color:#34d399}
-.mega-hud{position:absolute;top:12px;left:12px;z-index:5;max-width:min(430px,calc(100% - 150px))}
-.mega-hud .mega-panel{padding:10px 14px}
-.mega-kicker{font:700 .66rem "Chakra Petch",sans-serif;letter-spacing:.14em;color:#67e8f9;text-transform:uppercase;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mega-scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(34,211,238,.02) 4px)}
+.mega-panel{background:rgba(3,12,28,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(34,211,238,.45);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(103,232,249,.08),0 0 34px rgba(34,211,238,.18)}
+.mega-btn{background:linear-gradient(135deg,rgba(6,182,212,.22),rgba(59,130,246,.22));border:1px solid rgba(34,211,238,.45);color:#e0f2fe;border-radius:12px;padding:8px 10px;font:700 .8rem "Chakra Petch",sans-serif;cursor:pointer;min-height:42px;line-height:1.25}
+.mega-btn:hover,.mega-btn:active{border-color:#67e8f9;background:linear-gradient(135deg,rgba(6,182,212,.5),rgba(168,85,247,.4))}
+.mega-btn.active{background:linear-gradient(135deg,rgba(16,185,129,.55),rgba(6,182,212,.55));border-color:#34d399}
+.mega-btn:focus-visible,.mega-folder-btn:focus-visible,.mega-close:focus-visible{outline:2px solid #67e8f9;outline-offset:2px}
+/* One folder holds every text control — the city itself stays fully visible */
+.mega-folder-btn{position:absolute;top:14px;right:14px;z-index:8;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;border:1px solid rgba(103,232,249,.65);background:rgba(3,16,36,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#e0f2fe;font:700 .88rem "Chakra Petch",sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 22px rgba(34,211,238,.35)}
+.mega-folder-btn .mf-chev{display:inline-block;transition:transform .25s}
+.mega-folder-btn[aria-expanded="true"] .mf-chev{transform:rotate(180deg)}
+.mega-folder{position:absolute;top:66px;right:14px;z-index:8;width:min(348px,calc(100% - 28px));max-height:calc(100% - 82px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto;overscroll-behavior:contain;padding:16px;scrollbar-width:thin}
+.mega-folder[hidden]{display:none}
+.mega-folder-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.mega-folder-head b{font:700 1rem "Chakra Petch",sans-serif;color:#fff}
+.mega-folder .mega-close{position:static;flex:0 0 auto}
+.mega-kicker{font:700 .64rem "Chakra Petch",sans-serif;letter-spacing:.13em;color:#67e8f9;text-transform:uppercase;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .mega-goal{border:1px solid rgba(242,198,109,.65);color:#ffe3a3;border-radius:999px;padding:2px 8px;letter-spacing:.05em}
-.mega-hud h3{margin:4px 0 2px;font-size:clamp(.95rem,2.4vw,1.25rem);color:#fff;line-height:1.2}
-.mega-hud p{margin:0;font-size:.8rem;color:rgba(207,238,255,.88)}
+.mega-folder h3{margin:6px 0 3px;font-size:1.12rem;color:#fff;line-height:1.25}
+.mega-folder .mega-zone-sub{margin:0 0 4px;font-size:.82rem;line-height:1.5;color:rgba(207,238,255,.9)}
 .mega-coords{font-family:ui-monospace,monospace;color:#67e8f9}
-.mega-quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.mega-radar{position:absolute;top:12px;right:12px;z-index:5;padding:8px;text-align:center}
-.mega-radar b{display:block;font:700 .62rem "Chakra Petch",sans-serif;letter-spacing:.16em;color:#67e8f9;margin-bottom:5px}
-#megaMap{width:118px;height:118px;border-radius:10px;background:rgba(2,6,18,.92);border:1px solid rgba(34,211,238,.35)}
-.mega-tp{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:5;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px;max-width:min(880px,calc(100% - 16px))}
-.mega-joy{position:absolute;left:16px;bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:5;width:108px;height:108px;border-radius:50%;border:2px solid rgba(34,211,238,.52);background:radial-gradient(circle,rgba(6,182,212,.12),rgba(6,182,212,.28));display:flex;align-items:center;justify-content:center;touch-action:none}
-.mega-joy i{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#67e8f9,#0284c7);border:2px solid #cffafe;box-shadow:0 0 14px rgba(34,211,238,.85);pointer-events:none}
-.mega-robot{position:absolute;left:12px;top:178px;z-index:6;width:min(258px,calc(100% - 24px));padding:12px}
-.mega-robot[hidden]{display:none}
-.mega-robot h4{margin:0 0 9px;font-size:.85rem;color:#67e8f9}
-.mega-robot .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.mega-robot .wide{width:100%;margin-top:6px}
-.mega-toast{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:7;padding:8px 16px;border-radius:999px;font:700 .78rem "Chakra Petch",sans-serif;color:#cffafe;opacity:0;transition:opacity .3s;pointer-events:none;max-width:92%;text-align:center}
-.mega-info{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,18,.62);backdrop-filter:blur(3px)}
+.mega-sec{margin-top:13px}
+.mega-sec>h4{margin:0 0 8px;font:700 .68rem "Chakra Petch",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#67e8f9}
+.mega-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.mega-grid .wide{grid-column:1/-1;width:100%}
+.mega-radar-row{display:flex;gap:12px;align-items:center}
+#megaMap{width:96px;height:96px;flex:0 0 auto;border-radius:12px;background:rgba(2,6,18,.92);border:1px solid rgba(34,211,238,.35)}
+.mega-hint{margin:0;font-size:.8rem;line-height:1.55;color:rgba(207,238,255,.88)}
+/* Small joystick only — bottom-left corner, city stays clear */
+.mega-joy{position:absolute;left:16px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:6;width:68px;height:68px;border-radius:50%;border:2px solid rgba(34,211,238,.5);background:radial-gradient(circle,rgba(6,182,212,.1),rgba(6,182,212,.26));display:flex;align-items:center;justify-content:center;touch-action:none;opacity:.92}
+.mega-joy i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#67e8f9,#0284c7);border:2px solid #cffafe;box-shadow:0 0 12px rgba(34,211,238,.8);pointer-events:none}
+.mega-toast{position:absolute;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:calc(50% + 36px);transform:translateX(-50%);z-index:9;padding:9px 16px;border-radius:16px;font:700 .78rem "Chakra Petch",sans-serif;color:#cffafe;opacity:0;transition:opacity .3s;pointer-events:none;width:max-content;max-width:calc(100% - 124px);text-align:center}
+.mega-info{position:absolute;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,18,.62);backdrop-filter:blur(3px)}
 .mega-info.on{display:flex}
 .mega-info .card{max-width:440px;width:100%;padding:20px;position:relative}
 .mega-info h3{margin:4px 34px 8px 0;color:#fff;font-size:1.25rem}
@@ -2894,9 +2900,8 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
 .mega-stats small{display:block;color:#67e8f9;text-transform:uppercase;letter-spacing:.08em;font-size:.64rem}
 .mega-stats b{color:#fff;font-size:.9rem}
 .mega-close{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(103,232,249,.55);background:rgba(6,182,212,.2);color:#e0f2fe;cursor:pointer}
-.mega-hint{position:absolute;right:16px;bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:4;padding:7px 12px;font-size:.74rem;color:rgba(207,238,255,.85)}
-@media(max-width:760px){.mega-hud{max-width:calc(100% - 128px)}.mega-hud p{display:none}#megaMap{width:86px;height:86px}.mega-joy{width:96px;height:96px;bottom:calc(238px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}.mega-tp{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}.mega-hint{display:none}.mega-tp{display:grid;grid-template-columns:repeat(3,1fr);width:calc(100% - 16px);gap:5px;padding:7px}.mega-btn{padding:7px 8px;font-size:.7rem;min-height:36px}.mega-robot{top:150px}}
-@media(prefers-reduced-motion:reduce){.mega-toast{transition:none}}
+@media(max-width:860px){.mega-folder-btn{top:10px;right:10px;padding:10px 16px;font-size:.84rem}.mega-folder{top:60px;right:10px;width:calc(100% - 20px);max-height:calc(100% - 152px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:14px}.mega-joy{left:12px;width:64px;height:64px;bottom:calc(98px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}.mega-toast{left:calc(50% + 32px);max-width:calc(100% - 112px);bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+@media(prefers-reduced-motion:reduce){.mega-toast,.mega-folder-btn .mf-chev{transition:none}}
 /* ===== Multiple Languages menu (inside MENU only — Home stays clean) ===== */
 .ml-page{padding:56px 0 88px}
 .ml-hub{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
@@ -7121,43 +7126,53 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
       <div class="mega" id="megaCity" aria-label="BitPayLife Futuristic Hologram Megacity 3D">
         <div id="megaCanvas" aria-label="3D megacity. Drag to look around, joystick or WASD to move, tap a district to learn more."></div>
         <div class="mega-scan" aria-hidden="true"></div>
-        <div class="mega-hud">
-          <div class="mega-panel">
-            <div class="mega-kicker"><span>● BitPayLife — Megacity 3D</span><span class="mega-goal">Future Goal · Vision Model</span></div>
-            <h3 id="megaZone">BPL Grand Plaza &amp; Spiral Eco-Garden</h3>
-            <p><span class="mega-coords" id="megaCoords">X: 0 | Z: 36</span> · <span id="megaZoneSub">Live circular traffic, sky-bridges &amp; hovering shuttles</span></p>
+        <button class="mega-folder-btn" type="button" id="megaFolderBtn" aria-expanded="false" aria-controls="megaFolder" title="All Megacity controls in one folder — districts, robot, radar, tour">📁 City Folder <span class="mf-chev" aria-hidden="true">▾</span></button>
+        <div class="mega-panel mega-folder" id="megaFolder" hidden aria-label="City folder — all Megacity controls">
+          <div class="mega-folder-head"><b>📁 City Folder</b><button class="mega-close" type="button" id="megaFolderClose" aria-label="Close city folder">✕</button></div>
+          <div class="mega-kicker"><span>● BitPayLife — Megacity 3D</span><span class="mega-goal">Future Goal · Vision Model</span></div>
+          <h3 id="megaZone">BPL Grand Plaza &amp; Spiral Eco-Garden</h3>
+          <p class="mega-zone-sub"><span class="mega-coords" id="megaCoords">X: 0 | Z: 76</span> · <span id="megaZoneSub">Live circular traffic, sky-bridges &amp; hovering shuttles</span></p>
+          <div class="mega-sec">
+            <h4>Go to a District</h4>
+            <nav class="mega-grid" aria-label="Teleport to a district">
+              <button class="mega-btn" type="button" data-mega-tp="plaza">1. Plaza</button>
+              <button class="mega-btn" type="button" data-mega-tp="quantum">2. Quantum Lab</button>
+              <button class="mega-btn" type="button" data-mega-tp="community">3. Global Hub</button>
+              <button class="mega-btn" type="button" data-mega-tp="museum">4. AI Museum</button>
+              <button class="mega-btn" type="button" data-mega-tp="farm">5. Robo-Farm</button>
+              <button class="mega-btn" type="button" data-mega-tp="academy">6. AI Academy</button>
+              <button class="mega-btn" type="button" data-mega-tp="hall2050">7. 2050 Hall</button>
+              <button class="mega-btn" type="button" data-mega-tp="zoo">8. Holo-Zoo</button>
+              <button class="mega-btn active wide" type="button" id="megaCall">📡 Call My Robot</button>
+            </nav>
           </div>
-          <div class="mega-quick">
-            <button class="mega-btn" type="button" id="megaExit">← Hologram World</button>
-            <button class="mega-btn" type="button" id="megaSky">🌙 Cyber Night</button>
-            <button class="mega-btn" type="button" id="megaTour">▶ Auto Tour</button>
-            <button class="mega-btn" type="button" id="megaRobotBtn" aria-expanded="false">🤖 BPL-01 Menu</button>
+          <div class="mega-sec">
+            <h4>City Controls</h4>
+            <div class="mega-grid">
+              <button class="mega-btn" type="button" id="megaSky">🌙 Cyber Night</button>
+              <button class="mega-btn" type="button" id="megaTour">▶ Auto Tour</button>
+              <button class="mega-btn wide" type="button" id="megaExit">← Hologram World</button>
+            </div>
+          </div>
+          <div class="mega-sec" id="megaRobotPanel">
+            <h4>🤖 My Robot — BPL-01</h4>
+            <div class="mega-grid">
+              <button class="mega-btn active" type="button" id="megaFollow">Follow Me</button>
+              <button class="mega-btn" type="button" id="megaPatrol">Patrol City</button>
+              <button class="mega-btn" type="button" id="megaWave">👋 Wave</button>
+              <button class="mega-btn" type="button" id="megaScan">🔍 Scan Area</button>
+              <button class="mega-btn wide" type="button" id="megaGuide">🧭 Guide to Next Zone</button>
+            </div>
+          </div>
+          <div class="mega-sec">
+            <h4>8-Zone Radar</h4>
+            <div class="mega-radar-row">
+              <canvas id="megaMap" width="136" height="136" aria-hidden="true"></canvas>
+              <p class="mega-hint">Drag to look around. Small joystick or WASD / Arrows to move, Shift to sprint. Tap a district building for its info.</p>
+            </div>
           </div>
         </div>
-        <div class="mega-panel mega-radar" aria-hidden="true"><b>8-ZONE RADAR</b><canvas id="megaMap" width="136" height="136"></canvas></div>
-        <div class="mega-panel mega-robot" id="megaRobotPanel" hidden>
-          <h4>🤖 My Robot — BPL-01</h4>
-          <div class="grid">
-            <button class="mega-btn active" type="button" id="megaFollow">Follow Me</button>
-            <button class="mega-btn" type="button" id="megaPatrol">Patrol City</button>
-            <button class="mega-btn" type="button" id="megaWave">👋 Wave</button>
-            <button class="mega-btn" type="button" id="megaScan">🔍 Scan Area</button>
-          </div>
-          <button class="mega-btn wide" type="button" id="megaGuide">🧭 Guide to Next Zone</button>
-        </div>
-        <div class="mega-panel mega-hint">WASD / Arrows move · Shift sprint · Drag look · Tap district for info</div>
         <div class="mega-joy" id="megaJoy" aria-label="Move joystick"><i id="megaKnob"></i></div>
-        <nav class="mega-panel mega-tp" aria-label="Teleport to a district">
-          <button class="mega-btn" type="button" data-mega-tp="plaza">1. Plaza</button>
-          <button class="mega-btn" type="button" data-mega-tp="quantum">2. Quantum Lab</button>
-          <button class="mega-btn" type="button" data-mega-tp="community">3. Global Hub</button>
-          <button class="mega-btn" type="button" data-mega-tp="museum">4. AI Museum</button>
-          <button class="mega-btn" type="button" data-mega-tp="farm">5. Robo-Farm</button>
-          <button class="mega-btn" type="button" data-mega-tp="academy">6. AI Academy</button>
-          <button class="mega-btn" type="button" data-mega-tp="hall2050">7. 2050 Hall</button>
-          <button class="mega-btn" type="button" data-mega-tp="zoo">8. Holo-Zoo</button>
-          <button class="mega-btn active" type="button" id="megaCall">📡 Call My Robot</button>
-        </nav>
         <div class="mega-panel mega-toast" id="megaToast" role="status">System Online</div>
         <div class="mega-info" id="megaInfo" role="dialog" aria-modal="true" aria-labelledby="megaInfoTitle">
           <div class="mega-panel card">
@@ -7177,7 +7192,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
       <h3 style="margin-top:28px;font-size:1.5rem" data-t="holo_parts_title">Every part also has its own page</h3>
       <p class="muted" style="max-width:680px" data-t="holo_parts_lead">Nothing is crammed into one place. Use the activities inside the hologram above, or open any part on its own page — with its honest status: what is live today, what is being built, what is a future goal.</p>
       <div class="bp-grid">
-        <a class="bp-card" href="#/hologram" data-mega-open><span class="bp-pill goal"><i></i>Future Goal · Vision Model</span><b>🏙 Hologram Megacity 3D — 8 Districts</b><p>Walk the full future city on one screen: Grand Plaza, Quantum Lab, Global Hub, AI Museum, Robo-Farm, AI Academy, 2050 Hall and Holo-Zoo — teleport bar, radar map, auto tour, and BPL-01 robot following you. The model is live today; the real city is a roadmap goal.</p><span class="bp-go">Enter Megacity →</span></a>
+        <a class="bp-card" href="#/hologram" data-mega-open><span class="bp-pill goal"><i></i>Future Goal · Vision Model</span><b>🏙 Hologram Megacity 3D — 8 Districts</b><p>Walk the full future city on one screen: Grand Plaza, Quantum Lab, Global Hub, AI Museum, Robo-Farm, AI Academy, 2050 Hall and Holo-Zoo — one City Folder with teleport, radar, auto tour and robot controls, and BPL-01 following you. The model is live today; the real city is a roadmap goal.</p><span class="bp-go">Enter Megacity →</span></a>
         <a class="bp-card" href="#/robotzone"><span class="bp-pill"><i></i>Building</span><b>BPL-01 Robot Zone</b><p>Test the robot's brain today in the AI Vision tools — face, hand and body tracking, on your phone. No pre-booking money is taken.</p><span class="bp-go">Open Robot Zone →</span></a>
         <a class="bp-card" href="#/treasury"><span class="bp-pill"><i></i>Plan Dashboard</span><b>BPL Coin — 21 Billion Supply</b><p>The coin turning above the tower: the full 21 billion fixed-supply account, treasury lock and vesting plan. The token has not launched yet.</p><span class="bp-go">Open Treasury →</span></a>
         <a class="bp-card" href="#/smarthubs"><span class="bp-pill"><i></i>Building</span><b>Globe — Smart Hubs &amp; Villages</b><p>The plan to connect 20,000 villages through 4 smart hubs. See your area on the Live Map today; the hubs are a roadmap goal.</p><span class="bp-go">Open Smart Hubs →</span></a>
@@ -22609,22 +22624,24 @@ var wrap=document.getElementById("megaCanvas");
 var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 var scene,camera,renderer,clock,raf=0,built=false,loading=false,open=false;
 var amb,sun,stars,sunset=false,tour=false,tourCurve=null,tourP=0,portalCd=0;
-var player={x:0,y:3.2,z:47,yaw:0,pitch:0};
+var player={x:0,y:7,z:76,yaw:0,pitch:.04};
 var keys={},joy={x:0,y:0},drag=null,dragDist=0;
 var anim=[],clicks=[],cars=[],flyers=[],citizens=[],labBots=[],packets=[],sats=[],agri=[],drones=[],chevs=[],fish=[],birds=[];
-var robot={g:null,head:null,armL:null,armR:null,ret:null,beam:null,mode:"follow",x:3.4,z:32,wave:0,scan:0,guide:0,lastZone:"",cd:0};
+var robot={g:null,head:null,armL:null,armR:null,ret:null,beam:null,mode:"follow",x:4.2,z:71,wave:0,scan:0,guide:0,lastZone:"BPL Grand Plaza & Spiral Eco-Garden",cd:0};
 var DISTRICTS=[
- {key:"plaza",name:"BPL Grand Plaza & Spiral Eco-Garden",x:0,z:47,yaw:0},
- {key:"quantum",name:"Quantum Core & Robot Server Lab",x:95,z:98,yaw:0},
- {key:"community",name:"Global Community & Economy Hub",x:-95,z:98,yaw:0},
- {key:"museum",name:"Universal Ecosystem & AI Museum",x:0,z:-68,yaw:0},
- {key:"farm",name:"Autonomous Robo-Agri Smart Farm",x:-76,z:-15,yaw:Math.PI/2},
- {key:"academy",name:"Solar Eco-Towers & AI Academy",x:84,z:-15,yaw:-Math.PI/2},
- {key:"hall2050",name:"BPL 2050 Vision & Tokenomics Hall",x:85,z:-74,yaw:0},
- {key:"zoo",name:"Hologram Bio-Park & Zoo",x:0,z:-168,yaw:0}];
+ {key:"plaza",name:"BPL Grand Plaza & Spiral Eco-Garden",x:0,z:76,yaw:0,y:7,pitch:.04},
+ {key:"quantum",name:"Quantum Core & Robot Server Lab",x:95,z:104,yaw:0,y:6,pitch:-.08},
+ {key:"community",name:"Global Community & Economy Hub",x:-95,z:104,yaw:0,y:6,pitch:-.08},
+ {key:"museum",name:"Universal Ecosystem & AI Museum",x:0,z:-62,yaw:0,y:6,pitch:-.08},
+ {key:"farm",name:"Autonomous Robo-Agri Smart Farm",x:-72,z:-15,yaw:Math.PI/2,y:6,pitch:-.08},
+ {key:"academy",name:"Solar Eco-Towers & AI Academy",x:78,z:-15,yaw:-Math.PI/2,y:6,pitch:-.08},
+ {key:"hall2050",name:"BPL 2050 Vision & Tokenomics Hall",x:85,z:-68,yaw:0,y:6,pitch:-.08},
+ {key:"zoo",name:"Hologram Bio-Park & Zoo",x:0,z:-162,yaw:0,y:6,pitch:-.08}];
 function $(id){return document.getElementById(id)}
 var toastEl=$("megaToast"),toastT=0;
-function toast(t){toastEl.textContent=t;toastEl.style.opacity="1";clearTimeout(toastT);toastT=setTimeout(function(){toastEl.style.opacity="0"},2400)}
+function toast(t){toastEl.textContent=t;toastEl.style.opacity="1";clearTimeout(toastT);toastT=setTimeout(function(){toastEl.style.opacity="0"},2600)}
+var folderEl=$("megaFolder"),folderBtn=$("megaFolderBtn");
+function setFolder(show){folderEl.hidden=!show;folderBtn.setAttribute("aria-expanded",show?"true":"false")}
 function sign(title,sub,color,w,h,third){
  var c=document.createElement("canvas");c.width=640;c.height=third?220:170;var x=c.getContext("2d");
  x.fillStyle="rgba(4,15,36,.86)";x.fillRect(4,4,632,c.height-8);
@@ -23187,14 +23204,14 @@ function loop(){
    player.z=Math.max(-232,Math.min(118,player.z+(-cy*fwd-sy*right)*speed*dt));
   }
   if(portalCd<=0&&Math.hypot(player.x,player.z+225)<4){
-   portalCd=3;teleport(0,47,0,"Return Portal → back to BPL Grand Plaza!");
+   portalCd=3;teleport(0,76,0,"Return Portal → back to BPL Grand Plaza!",7,.04);
   }
   camera.position.set(player.x,player.y,player.z);
   camera.rotation.set(player.pitch,player.yaw,0);
  }
  if(robot.g){
   var tx,tz;
-  if(robot.mode==="follow"){tx=camera.position.x+Math.cos(player.yaw)*3.4;tz=camera.position.z-Math.sin(player.yaw)*3.4-1.6}
+  if(robot.mode==="follow"){tx=camera.position.x+Math.cos(player.yaw)*4.2-Math.sin(player.yaw)*5;tz=camera.position.z-Math.sin(player.yaw)*4.2-Math.cos(player.yaw)*5}
   else{tx=Math.cos(t*.22)*34;tz=Math.sin(t*.22)*34}
   var k=Math.min(1,dt*2.5);robot.x+=(tx-robot.x)*k;robot.z+=(tz-robot.z)*k;
   robot.g.position.set(robot.x,reduced?0:Math.sin(t*3.2)*.12,robot.z);
@@ -23241,8 +23258,8 @@ function loop(){
  }
  hud();renderer.render(scene,camera);
 }
-function teleport(x,z,yaw,msg){
- player.x=x;player.z=z;player.y=2.6;player.yaw=yaw;player.pitch=0;
+function teleport(x,z,yaw,msg,y,pitch){
+ player.x=x;player.z=z;player.y=y||2.6;player.yaw=yaw;player.pitch=pitch||0;
  if(robot.mode==="follow"){robot.x=x+3.2;robot.z=z-2.5}
  if(msg)toast(msg);
 }
@@ -23254,7 +23271,7 @@ function setTour(on){
 function guideNext(){
  robot.guide=(robot.guide+1)%DISTRICTS.length;
  var d=DISTRICTS[robot.guide];closeInfo();setTour(false);
- teleport(d.x,d.z,d.yaw,"BPL-01 guided you → "+d.name);
+ setFolder(false);teleport(d.x,d.z,d.yaw,"BPL-01 guided you → "+d.name,d.y,d.pitch);
 }
 function closeInfo(){$("megaInfo").classList.remove("on")}
 function showInfo(d){
@@ -23281,9 +23298,10 @@ function tap(cx,cy){
  if(hits.length&&hits[0].object.userData.title)showInfo(hits[0].object.userData);
 }
 /* controls */
-window.addEventListener("keydown",function(e){if(open)keys[e.code]=true});
+window.addEventListener("keydown",function(e){if(!open)return;keys[e.code]=true;if(e.code==="Escape"){setFolder(false);closeInfo()}});
 window.addEventListener("keyup",function(e){keys[e.code]=false});
 wrap.addEventListener("pointerdown",function(e){
+ setFolder(false);
  if(tour)return;drag={x:e.clientX,y:e.clientY};dragDist=0;
 });
 window.addEventListener("pointermove",function(e){
@@ -23299,7 +23317,7 @@ window.addEventListener("pointerup",function(e){
 });
 var joyEl=$("megaJoy"),knob=$("megaKnob"),joyOn=false;
 function joyMove(cx,cy){
- var r=joyEl.getBoundingClientRect(),max=34;
+ var r=joyEl.getBoundingClientRect(),max=20;
  var dx=cx-(r.left+r.width/2),dy=cy-(r.top+r.height/2),d=Math.hypot(dx,dy);
  if(d>max){dx=dx/d*max;dy=dy/d*max}
  knob.style.transform="translate("+dx+"px,"+dy+"px)";
@@ -23325,13 +23343,11 @@ $("megaSky").addEventListener("click",function(){
   stars.material.opacity=.85;b.textContent="🌙 Cyber Night";
   toast("Atmosphere → Cyber Night Hologram");
  }
+ setFolder(false);
 });
-$("megaTour").addEventListener("click",function(){setTour(!tour)});
-var panel=$("megaRobotPanel");
-$("megaRobotBtn").addEventListener("click",function(){
- var show=panel.hidden;panel.hidden=!show;
- this.setAttribute("aria-expanded",show?"true":"false");
-});
+$("megaTour").addEventListener("click",function(){setTour(!tour);if(tour)setFolder(false)});
+folderBtn.addEventListener("click",function(){setFolder(folderEl.hidden)});
+$("megaFolderClose").addEventListener("click",function(){setFolder(false)});
 function setMode(mode){
  robot.mode=mode;
  $("megaFollow").classList.toggle("active",mode==="follow");
@@ -23345,25 +23361,26 @@ $("megaScan").addEventListener("click",function(){robot.scan=3.2;toast("BPL-01: 
 $("megaGuide").addEventListener("click",guideNext);
 $("megaCall").addEventListener("click",function(){
  setMode("follow");
- robot.x=camera.position.x+Math.cos(player.yaw)*3;
- robot.z=camera.position.z-Math.sin(player.yaw)*3-2;
+ robot.x=camera.position.x+Math.cos(player.yaw)*4.2-Math.sin(player.yaw)*5;
+ robot.z=camera.position.z-Math.sin(player.yaw)*4.2-Math.cos(player.yaw)*5;
+ setFolder(false);
  robot.wave=2;toast("BPL-01 teleported to your side! 👋");
 });
 document.querySelectorAll("[data-mega-tp]").forEach(function(b){
  b.addEventListener("click",function(){
   setTour(false);
   var d=DISTRICTS.filter(function(z){return z.key===b.getAttribute("data-mega-tp")})[0];
-  if(d)teleport(d.x,d.z,d.yaw,"Teleported → "+d.name);
+  if(d){setFolder(false);teleport(d.x,d.z,d.yaw,"Teleported → "+d.name,d.y,d.pitch)}
  });
 });
 $("megaInfoClose").addEventListener("click",closeInfo);
 $("megaInfo").addEventListener("click",function(e){if(e.target===this)closeInfo()});
 function openMega(){
- root.classList.add("on");open=true;window.__megaActive=true;
+ root.classList.add("on");open=true;window.__megaActive=true;setFolder(false);
  function start(){
   try{if(!built)build()}catch(e){toast("Megacity could not open on this browser — Hologram World and Videos are still open.");closeMega();return}
   resize();requestAnimationFrame(resize);cancelAnimationFrame(raf);loop();
-  toast("Welcome to the BPL Megacity — 8 districts, BPL-01 by your side");
+  toast("Welcome to the BPL Megacity — all controls are in the 📁 City Folder");
  }
  if(window.THREE)start();
  else if(!loading){
@@ -23375,7 +23392,7 @@ function openMega(){
  }
 }
 function closeMega(){
- open=false;window.__megaActive=false;root.classList.remove("on");
+ open=false;window.__megaActive=false;root.classList.remove("on");setFolder(false);
  cancelAnimationFrame(raf);keys={};joy.x=0;joy.y=0;setTour(false);closeInfo();
 }
 $("megaExit").addEventListener("click",closeMega);
