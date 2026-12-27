@@ -2509,6 +2509,41 @@ a.bp-card:hover{border-color:var(--cyan);background:var(--panel2)}
 .upi-detail{flex:1;min-width:min(280px,100%)}
 .upi-id{font-family:"Chakra Petch",monospace;font-size:1.05rem;overflow-wrap:anywhere;background:rgba(56,214,255,.08);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px;color:var(--ink)}
 .upi-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+/* Supporter ID, verification form and public wall */
+.supporter-box{border:1px solid rgba(62,230,168,.45);background:var(--panel);border-radius:18px;padding:22px;margin-top:16px;max-width:980px}
+.supporter-box h3{margin:0 0 8px}
+.supporter-box>p{color:var(--muted);margin:0 0 14px;max-width:800px}
+.supporter-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.supporter-steps div{border:1px solid var(--line);border-radius:14px;padding:13px;background:var(--bg2)}
+.supporter-steps b{display:block;font-family:"Chakra Petch";margin-bottom:4px}
+.supporter-steps span{color:var(--muted);font-size:.88rem}
+@media(max-width:860px){.supporter-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.supporter-steps{grid-template-columns:1fr}}
+.supporter-id-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.supporter-id{font-family:"Chakra Petch",monospace;font-size:1.25rem;font-weight:700;letter-spacing:.06em;color:var(--green);background:rgba(62,230,168,.08);border:1px solid rgba(62,230,168,.45);border-radius:12px;padding:11px 16px;overflow-wrap:anywhere}
+.supporter-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:640px){.supporter-form{grid-template-columns:1fr}}
+.supporter-field label{display:block;font-weight:700;margin-bottom:6px}
+.supporter-field label span{color:var(--muted);font-weight:400;font-size:.86rem}
+.supporter-field input{width:100%;box-sizing:border-box;background:var(--bg2);border:1px solid var(--line2);border-radius:12px;color:var(--ink);padding:12px 14px;min-height:50px;font:inherit}
+.supporter-field input:focus-visible,.supporter-consent input:focus-visible{outline:3px solid rgba(56,214,255,.65);outline-offset:2px}
+.supporter-field small{display:block;color:var(--muted);margin-top:5px}
+.supporter-consent{grid-column:1/-1;display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg2);color:var(--muted);cursor:pointer}
+.supporter-consent input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#0ea5d6}
+.supporter-consent b{color:var(--ink)}
+.supporter-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.supporter-status{grid-column:1/-1;margin:0;color:var(--muted)}
+.supporter-status:empty{display:none}
+.supporter-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+@media(max-width:640px){.supporter-counts{grid-template-columns:1fr}}
+.supporter-count{border:1px solid var(--line);border-radius:14px;padding:15px;background:var(--bg2);text-align:center}
+.supporter-count b{display:block;font-family:"Chakra Petch";font-size:1.7rem;color:var(--cyan2);line-height:1.15}
+.supporter-count span{color:var(--muted);font-size:.88rem}
+.supporter-wall{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:10px}
+.supporter-wall li{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg2)}
+.supporter-wall b{display:block}
+.supporter-wall span{color:var(--green);font-family:"Chakra Petch",monospace;font-size:.88rem;overflow-wrap:anywhere}
+.supporter-wall-empty{border:1px dashed var(--line2);border-radius:14px;padding:16px;color:var(--muted);margin-top:14px}
 /* Contact helper cards */
 .contact-helps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px;max-width:980px}
 @media(max-width:860px){.contact-helps{grid-template-columns:1fr}}
@@ -7257,6 +7292,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
             <li><strong>On the <a href="#/support">Support page</a>:</strong> voluntary support from India by UPI is now open through the founder's own PhonePe Wallet. The QR code and UPI ID stay hidden until you tap “Show UPI QR &amp; ID” — they are never shown openly on page load.</li>
             <li><strong>Safety first:</strong> verify the founder's name in your UPI app before paying, and never share your UPI PIN or OTP. There is no crypto wallet address and no crypto support channel.</li>
             <li><strong>Unchanged promises:</strong> support is voluntary, transparently recorded on the Support page, and is not an investment — no token, no return. BitPayLife stays free for everyone.</li>
+            <li><strong>Supporter ID system:</strong> after paying, each supporter gets a unique ID (BPL-SUP-XXXXXX) and sends name (optional), amount, date and UTR (all private) for verification. Only after Mahfooz verifies the payment is the supporter published on the Supporter Wall and added to the public count — unverified submissions are never shown as real support.</li>
           </ul>
         </article>
         <article class="log-entry">
@@ -7495,6 +7531,124 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
       })();
       </script>
 
+      <div class="supporter-box" id="supporterSystem">
+        <h3>After you support — get your unique Supporter ID</h3>
+        <p>Every supporter gets one unique identity, like <strong style="color:var(--ink)">BPL-SUP-7K4M9Q</strong>, so support can be counted openly and thanked properly. Fill this small form <strong style="color:var(--ink)">after</strong> paying, send it to Mahfooz for verification, and — only after he checks the payment really arrived — your name (or “Anonymous Supporter”) and Supporter ID are published on the Supporter Wall below and added to the public count. Nothing is auto-published: an unverified form is never shown as real support.</p>
+        <div class="supporter-steps">
+          <div><b>1 · Support</b><span>Pay by UPI above, only if you wish and can afford it.</span></div>
+          <div><b>2 · Your ID</b><span>This page creates your unique Supporter ID below. Keep it safe.</span></div>
+          <div><b>3 · Send details</b><span>Send the form by email so Mahfooz can verify the payment.</span></div>
+          <div><b>4 · Published</b><span>After verification, your ID joins the wall and the public count.</span></div>
+        </div>
+        <p style="margin-bottom:0"><strong style="color:var(--ink)">Your unique Supporter ID</strong> <span style="color:var(--muted)">(created on your device — write it down or screenshot it)</span></p>
+        <div class="supporter-id-row">
+          <span class="supporter-id" id="supporterId">BPL-SUP-······</span>
+          <button class="btn" type="button" id="supporterNewId">Create a new ID</button>
+          <button class="btn" type="button" id="supporterCopyId">Copy my ID</button>
+        </div>
+        <form class="supporter-form" id="supporterForm" novalidate>
+          <div class="supporter-field">
+            <label for="supporterName">Your name <span>(optional)</span></label>
+            <input id="supporterName" name="name" type="text" maxlength="60" autocomplete="name" placeholder="e.g. Ahmed Khan — or leave blank to stay anonymous">
+            <small>Shown on the Supporter Wall only if you tick the consent box below.</small>
+          </div>
+          <div class="supporter-field">
+            <label for="supporterAmount">Amount you sent (₹) <span>(optional, private)</span></label>
+            <input id="supporterAmount" name="amount" type="number" min="1" step="any" inputmode="decimal" placeholder="e.g. 100">
+            <small>Used only to match your payment. Your personal amount is never published.</small>
+          </div>
+          <div class="supporter-field">
+            <label for="supporterDate">Payment date <span>(optional, private)</span></label>
+            <input id="supporterDate" name="date" type="date">
+            <small>Helps Mahfooz find your payment in his records.</small>
+          </div>
+          <div class="supporter-field">
+            <label for="supporterUtr">UPI reference / UTR <span>(optional, private)</span></label>
+            <input id="supporterUtr" name="utr" type="text" maxlength="40" autocomplete="off" placeholder="From your UPI app receipt">
+            <small>Private verification detail only — never published, never shown on the wall.</small>
+          </div>
+          <label class="supporter-consent" for="supporterConsent">
+            <input id="supporterConsent" type="checkbox">
+            <span><b>Privacy consent:</b> I agree that after Mahfooz verifies my payment, my name above (or “Anonymous Supporter” if I left it blank) and my Supporter ID may be published on the Supporter Wall on this page. My amount, payment date and UTR stay private and are never published. If I do not tick this box, only “Anonymous Supporter” and my ID may be published.</span>
+          </label>
+          <div class="supporter-actions">
+            <button class="btn primary" type="submit">Send for verification by email</button>
+            <button class="btn" type="button" id="supporterCopyDetails">Copy my supporter details</button>
+          </div>
+          <p class="supporter-status" id="supporterStatus" role="status"></p>
+        </form>
+        <p style="margin:14px 0 0">Sending opens your own email app addressed to Mahfooz — press send there to submit. You can also copy your details and message them on <a href="https://x.com/bitpaylife" target="_blank" rel="noopener">X @bitpaylife</a>. Until Mahfooz verifies the payment, your status is <strong style="color:var(--ink)">“pending verification”</strong> — not published and not counted.</p>
+      </div>
+      <script>
+      (function(){
+        var idEl=document.getElementById("supporterId");if(!idEl)return;
+        var form=document.getElementById("supporterForm"),status=document.getElementById("supporterStatus");
+        function makeId(){
+          var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",out="";
+          if(window.crypto&&crypto.getRandomValues){var a=new Uint32Array(6);crypto.getRandomValues(a);for(var i=0;i<6;i++)out+=chars[a[i]%chars.length];}
+          else{for(var j=0;j<6;j++)out+=chars[Math.floor(Math.random()*chars.length)];}
+          return "BPL-SUP-"+out;
+        }
+        var currentId=makeId();idEl.textContent=currentId;
+        function val(id){var e=document.getElementById(id);return e?e.value.trim():"";}
+        function details(){
+          var name=val("supporterName"),consent=document.getElementById("supporterConsent").checked;
+          return {id:currentId,name:name,amount:val("supporterAmount"),date:val("supporterDate"),utr:val("supporterUtr"),consent:consent,
+            publishAs:(consent&&name)?name:"Anonymous Supporter"};
+        }
+        function message(d){
+          return ["BitPayLife supporter verification","",
+            "Supporter ID: "+d.id,
+            "Name (optional): "+(d.name||"(not given)"),
+            "Publish on Supporter Wall as: "+d.publishAs,
+            "Privacy consent to publish name + ID: "+(d.consent?"Yes":"No — anonymous only"),
+            "Amount sent (private, do not publish): "+(d.amount?("Rs. "+d.amount):"(not given)"),
+            "Payment date (private): "+(d.date||"(not given)"),
+            "UPI reference / UTR (private, do not publish): "+(d.utr||"(not given)"),"",
+            "Please verify my payment and then publish my Supporter ID on the Supporter Wall and add it to the public count."].join("\n");
+        }
+        function copyText(text,done){
+          if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){status.textContent="Copy did not work here — long-press the text to copy it manually.";});}
+          else{status.textContent="Copy is not available in this browser — write your Supporter ID down: "+currentId;}
+        }
+        document.getElementById("supporterNewId").addEventListener("click",function(){
+          currentId=makeId();idEl.textContent=currentId;
+          status.textContent="New Supporter ID created: "+currentId+". Use this one ID for your payment so it can be counted once.";
+        });
+        document.getElementById("supporterCopyId").addEventListener("click",function(){
+          copyText(currentId,function(){status.textContent="Supporter ID copied: "+currentId;});
+        });
+        document.getElementById("supporterCopyDetails").addEventListener("click",function(){
+          var d=details();
+          copyText(message(d),function(){status.textContent="Your supporter details are copied. Paste them in an email to mahfooz@bitpaylife.com or a message on X @bitpaylife. Status: pending verification — not published or counted yet.";});
+        });
+        form.addEventListener("submit",function(ev){
+          ev.preventDefault();
+          var d=details();
+          var subject="Supporter verification "+d.id;
+          var mail=document.createElement("a");
+          mail.href="mailto:mahfooz@bitpaylife.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(message(d));
+          document.body.appendChild(mail);mail.click();mail.remove();
+          status.textContent="Your email app should open with your details for "+d.id+" — press send there to submit. Status: pending verification. Your name and ID will be published on the Supporter Wall and added to the count only after Mahfooz verifies the payment.";
+        });
+      })();
+      </script>
+
+      <div class="supporter-box" id="supporterWallBox">
+        <h3>Supporter Wall — verified supporters, counted in the open</h3>
+        <p>One place where every verified supporter is published with their unique Supporter ID, so anyone can count them. Only payments Mahfooz has personally verified appear here — a submitted form alone never adds a name or a number.</p>
+        <div class="supporter-counts">
+          <div class="supporter-count"><b id="verifiedSupporterCount">0</b><span>Verified supporters</span></div>
+          <div class="supporter-count"><b id="verifiedSupportTotal">₹0</b><span>Total verified support received</span></div>
+          <div class="supporter-count"><b>₹0</b><span>Spent so far (server · domain · app)</span></div>
+        </div>
+        <!-- Verified supporters are published here by the owner after checking each payment, e.g.
+             <li><b>Name or Anonymous Supporter</b><span>BPL-SUP-XXXXXX</span></li>
+             and the counts above are updated at the same time. Never add unverified entries. -->
+        <ul class="supporter-wall" id="supporterWall"></ul>
+        <div class="supporter-wall-empty" id="supporterWallEmpty">No verified supporters yet — India UPI support has just opened. The first verified supporter will be published here with their unique Supporter ID, and the count above will move from 0.</div>
+      </div>
+
       <h3 style="margin:38px 0 4px;font-size:1.45rem">What your support will pay for</h3>
       <p class="muted" style="max-width:760px;margin:0">Only the real costs of running and improving the free service — nothing else.</p>
       <div class="contact-helps">
@@ -7509,7 +7663,8 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
         <ul>
           <li><strong>Public summary on this page</strong> — total support received, what it was spent on (server, domain, app), and the balance carried forward, updated as support is received and used.</li>
           <li><strong>Records kept</strong> — receipts and payment records for every expense, so the summary can be checked.</li>
-          <li><strong>Your name only with your permission</strong> — supporters are thanked by name only if they agree; otherwise support stays anonymous in the summary.</li>
+          <li><strong>Every supporter counted once</strong> — each supporter gets a unique Supporter ID (BPL-SUP-XXXXXX) and, after Mahfooz verifies the payment, is published on the Supporter Wall above so the supporter count can be checked by anyone. Unverified submissions are never published or counted.</li>
+          <li><strong>Your name only with your permission</strong> — supporters are thanked by name only if they tick the privacy consent box in the form above; otherwise they appear as “Anonymous Supporter” with their ID. Amounts, dates and UTR references stay private.</li>
           <li><strong>Progress updates</strong> — what the support made possible is reported on the <a href="#/progress">Progress page</a>, with dates, like every other update.</li>
         </ul>
         <p style="margin-top:12px">The ledger starts when the first support is received. Until then it honestly reads: <strong style="color:var(--ink)">support received so far — none yet. India UPI support has just opened above; the first summary will be published here as support is received and used.</strong></p>
@@ -7524,7 +7679,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
           <li><strong>Not required.</strong> BitPayLife is free for everyone, worldwide, supporter or not. Please support only if you can comfortably afford it.</li>
         </ul>
         <h3>How to support today</h3>
-        <p><strong style="color:var(--ink)">From India:</strong> tap “Show UPI QR &amp; ID” above, scan the QR or copy the UPI ID into any UPI app, verify the founder's name, and send only what you freely choose. <strong style="color:var(--ink)">From other countries:</strong> please wait — worldwide support opens later through a verified channel, and we will announce it on this page. There is no crypto support channel and no wallet address. Questions or ideas? Write to us — Mahfooz reads messages himself.</p>
+        <p><strong style="color:var(--ink)">From India:</strong> tap “Show UPI QR &amp; ID” above, scan the QR or copy the UPI ID into any UPI app, verify the founder's name, and send only what you freely choose. Then fill the supporter form above to get your unique Supporter ID and send it for verification, so you can be counted on the Supporter Wall. <strong style="color:var(--ink)">From other countries:</strong> please wait — worldwide support opens later through a verified channel, and we will announce it on this page. There is no crypto support channel and no wallet address. Questions or ideas? Write to us — Mahfooz reads messages himself.</p>
       </div>
 
       <div class="x-contact">
