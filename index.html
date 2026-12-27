@@ -2903,6 +2903,18 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
 .home-lvf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .home-lvf>div{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--panel)}
 .home-lvf p{margin:10px 0 0;color:var(--muted);font-size:.92rem;line-height:1.55}
+/* Tabbed Live Tools on Home (adapted clean layout, existing routes only) */
+.ht-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.ht-tab{min-height:46px;padding:10px 18px;border-radius:999px;border:1px solid var(--line2,var(--line));background:var(--panel);color:var(--muted);font:inherit;font-weight:700;cursor:pointer}
+.ht-tab:hover{color:var(--ink);border-color:var(--cyan)}
+.ht-tab[aria-selected="true"]{background:linear-gradient(135deg,#0ea5d6,#38d6ff);color:#02121f;border-color:#7ceaff}
+.ht-panel[hidden]{display:none!important}
+.ht-badge{align-self:flex-start;border:1px solid rgba(62,230,168,.5);color:var(--green,#3ee6a8);border-radius:999px;padding:2px 9px;font-size:.68rem!important;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.ht-badge.goal{border-color:rgba(242,198,109,.55);color:var(--gold,#f2c66d)}
+.ht-privacy{margin:14px 0 0;border:1px solid rgba(62,230,168,.45);background:rgba(62,230,168,.07);border-radius:14px;padding:12px 16px;color:var(--muted);font-size:.92rem;line-height:1.55}
+.ht-privacy b{color:var(--ink)}
+.trust-safety{flex-basis:100%}
+@media(max-width:560px){.ht-tab{flex:1 1 30%;padding:10px 8px;font-size:.88rem}}
 .home-fallback{grid-column:1/-1;text-align:center;padding:22px}
 .home-fallback p{margin:6px 0}
 [data-page="home"] .home-news-grid .news-card{padding:16px}
@@ -3052,6 +3064,7 @@ header .theme-toggle{display:none!important}
     <div class="trust-strip" aria-label="Trust and safety">
       <span data-en="Free service. No investment, no token sale, nothing to buy here. BitPayLife is not affiliated with BitPay." data-hi="मुफ़्त सेवा। कोई निवेश नहीं, कोई टोकन बिक्री नहीं, यहाँ कुछ खरीदना नहीं है। BitPayLife का BitPay से कोई संबंध नहीं है।" data-ar="خدمة مجانية. لا استثمار، لا بيع توكن، لا شيء للشراء هنا. BitPayLife ليست تابعة لـ BitPay."><b>Free service.</b> No investment, no token sale, nothing to buy here. BitPayLife is <b>not affiliated with BitPay</b>.</span>
       <a href="#/start">Start Here →</a>
+      <span class="trust-safety" data-en="Stay safe: we never ask for money, passwords, OTPs or seed phrases. Contact is X @bitpaylife only." data-hi="सुरक्षित रहें: हम कभी पैसे, पासवर्ड, OTP या सीड फ्रेज़ नहीं मांगते। संपर्क केवल X @bitpaylife है।" data-ar="ابق آمناً: لا نطلب أبداً أموالاً أو كلمات مرور أو رموز OTP أو عبارات الاسترداد. التواصل عبر X @bitpaylife فقط.">🛡️ <b>Stay safe:</b> we never ask for money, passwords, OTPs or seed phrases. Contact is X @bitpaylife only.</span>
     </div>
   </div>
 
@@ -3217,18 +3230,56 @@ header .theme-toggle{display:none!important}
     </div>
   </section>
 
-  <!-- HOME: one live tools list + small honest status (everything else lives on its own page) -->
+  <!-- HOME: tabbed Live Tools (Core / AI Vision 11 / Utilities) + small honest status -->
   <section class="perf-defer" data-page="home" aria-label="Live tools and honest status" style="padding:18px 0 34px">
     <div class="wrap">
       <p class="eyebrow">Live Tools</p>
-      <h2 style="margin-bottom:6px">Use it today — free</h2>
-      <div class="home-tools">
-        <a href="#/news"><b>📰 News</b><span>World → district headlines</span></a>
-        <a href="#/social"><b>👥 Social</b><span>Real members, posts, messages</span></a>
-        <a href="#/market"><b>📈 Market</b><span id="homeBtcStrip">20 cryptos at live prices</span></a>
-        <a href="#/vision"><b>👁 AI Vision</b><span>Camera AI tools, on your device</span></a>
-        <a href="#/map"><b>🗺 Live Map</b><span>Search, GPS, routes</span></a>
-        <a href="#/superai"><b>🤖 Super AI</b><span>BPL-01 builds in your browser</span></a>
+      <h2 style="margin-bottom:6px">Explore BitPayLife Tools</h2>
+      <p class="muted" style="margin:0">Everything in one clean place — no clutter, no sign-up needed to look around. Tap a tab, then tap a tool; each opens on its own page.</p>
+      <div class="ht-tabs" role="tablist" aria-label="Tool categories">
+        <button class="ht-tab" type="button" role="tab" id="htTabCore" aria-controls="htPanelCore" aria-selected="true" data-ht-tab="core">Core Platforms</button>
+        <button class="ht-tab" type="button" role="tab" id="htTabVision" aria-controls="htPanelVision" aria-selected="false" data-ht-tab="vision">AI Vision (11 Tools)</button>
+        <button class="ht-tab" type="button" role="tab" id="htTabUtils" aria-controls="htPanelUtils" aria-selected="false" data-ht-tab="utils">Utilities &amp; Blueprint</button>
+      </div>
+      <div class="ht-panel" role="tabpanel" id="htPanelCore" aria-labelledby="htTabCore" data-ht-panel="core">
+        <div class="home-tools">
+        <a href="#/news"><span class="ht-badge ">Live Now</span><b>📰 News</b><span>World → state → district headlines, refreshed automatically.</span></a>
+        <a href="#/news/newsroom"><span class="ht-badge ">Live Now</span><b>🌍 World News Room</b><span>BPL-01 anchor desk with live photo news.</span></a>
+        <a href="#/social"><span class="ht-badge ">Live Now</span><b>👥 Social</b><span>Real members — posts, photos, follows and messages.</span></a>
+        <a href="#/market"><span class="ht-badge">Live Now</span><b>📈 Market &amp; Paper Bot Desk</b><span id="homeBtcStrip">20 cryptos at live prices</span></a>
+        <a href="#/vision"><span class="ht-badge ">Live Now</span><b>👁 AI Vision</b><span>11 camera AI tools, each on its own page.</span></a>
+        <a href="#/map"><span class="ht-badge ">Live Now</span><b>🗺 Live Map</b><span>Search any place, GPS location and routes.</span></a>
+        <a href="#/superai"><span class="ht-badge ">Live Now</span><b>🤖 Super AI</b><span>BPL-01 builds tools and pages in your browser.</span></a>
+        <a href="#/hologram"><span class="ht-badge ">Live Now</span><b>🌐 Hologram World</b><span>Walk and fly inside the 2050 hologram city.</span></a>
+        </div>
+      </div>
+      <div class="ht-panel" role="tabpanel" id="htPanelVision" aria-labelledby="htTabVision" data-ht-panel="vision" hidden>
+        <p class="ht-privacy">🔒 <b>Privacy first:</b> runs 100% on your device — camera frames are never uploaded. Not government KYC.</p>
+        <div class="home-tools">
+        <a href="#/facescan"><span class="ht-badge ">On-Device</span><b>👤 Face Scan</b><span>478-point face mesh scanner.</span></a>
+        <a href="#/emotion"><span class="ht-badge ">On-Device</span><b>🎭 Emotion Detection</b><span>Live expression reading.</span></a>
+        <a href="#/happiness"><span class="ht-badge ">On-Device</span><b>😊 Happiness Detection</b><span>Smile score and happy time.</span></a>
+        <a href="#/blink"><span class="ht-badge ">On-Device</span><b>👁 Blink &amp; Eye Tracker</b><span>Blink count, rate and gaze.</span></a>
+        <a href="#/headpose"><span class="ht-badge ">On-Device</span><b>🧭 Head Pose</b><span>Yaw, pitch and roll in degrees.</span></a>
+        <a href="#/agegender"><span class="ht-badge ">On-Device</span><b>✨ Face Age &amp; Mood</b><span>Age and mood estimate — not KYC.</span></a>
+        <a href="#/hands"><span class="ht-badge ">On-Device</span><b>✋ Hand &amp; Finger Tracker</b><span>21-point hands and gestures.</span></a>
+        <a href="#/pose"><span class="ht-badge ">On-Device</span><b>🏃 Pose &amp; Body Tracker</b><span>33-point body pose.</span></a>
+        <a href="#/color"><span class="ht-badge ">On-Device</span><b>🎨 Color Detector</b><span>Dominant colors and hex codes.</span></a>
+        <a href="#/qr"><span class="ht-badge ">On-Device</span><b>📱 QR Scanner</b><span>Scan QR codes on-device.</span></a>
+        <a href="#/ocr"><span class="ht-badge ">On-Device</span><b>📝 Text Reader (OCR)</b><span>Read printed text in 40+ languages.</span></a>
+        </div>
+      </div>
+      <div class="ht-panel" role="tabpanel" id="htPanelUtils" aria-labelledby="htTabUtils" data-ht-panel="utils" hidden>
+        <div class="home-tools">
+        <a href="#/fxcalc"><span class="ht-badge ">Live Now</span><b>🧮 Exchange Calculator</b><span>Fiat ⇄ crypto rates, alerts and history.</span></a>
+        <a href="#/mall"><span class="ht-badge ">Live Now</span><b>🛍 Shopping Mall</b><span>Official store doors — payment on the store site.</span></a>
+        <a href="#/academy"><span class="ht-badge ">Live Now</span><b>🎓 Academy</b><span>Free lessons, quizzes and certificate.</span></a>
+        <a href="#/messenger"><span class="ht-badge ">Live Now</span><b>💬 Messenger</b><span>Peer-to-peer chat, voice and video calls.</span></a>
+        <a href="#/whitepapers"><span class="ht-badge goal">Blueprint</span><b>📄 Whitepapers</b><span>Vision 2030 and BPL Global papers, open to read.</span></a>
+        <a href="#/blueprint"><span class="ht-badge goal">Blueprint</span><b>🗂 Blueprint Folder</b><span>Roadmap notes, milestones and design plans.</span></a>
+        <a href="#/roadmap"><span class="ht-badge goal">Future Goal</span><b>🧭 Roadmap</b><span>Vision 2030 phases and honest status.</span></a>
+        <a href="#/progress"><span class="ht-badge ">Live Now</span><b>📈 Progress &amp; Changelog</b><span>What was built, step by step, in the open.</span></a>
+        </div>
       </div>
       <p class="home-btc-line"><span id="homeBtcStatus" role="status">BTC price refreshes automatically.</span> <button class="btn small" type="button" id="homeBtcRetry">↻ Retry BTC price</button></p>
       <div class="home-lvf" aria-label="Live now versus future goal">
@@ -3237,6 +3288,20 @@ header .theme-toggle{display:none!important}
       </div>
     </div>
   </section>
+<script>
+/* Home Live Tools tabs — switches panels only, never touches the hash router */
+(function(){
+  var tabs=document.querySelectorAll("[data-ht-tab]"),panels=document.querySelectorAll("[data-ht-panel]");
+  if(!tabs.length)return;
+  tabs.forEach(function(tab){
+    tab.addEventListener("click",function(){
+      var key=tab.getAttribute("data-ht-tab");
+      tabs.forEach(function(t){t.setAttribute("aria-selected",String(t===tab))});
+      panels.forEach(function(p){p.hidden=p.getAttribute("data-ht-panel")!==key});
+    });
+  });
+})();
+</script>
 
 <script>
 /* Home BTC price: cached last-known value + Retry, never stuck on loading */
