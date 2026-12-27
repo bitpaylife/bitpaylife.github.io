@@ -13013,7 +13013,7 @@ window.BPLLoadFirebase=function(cb,onErr){
         v.play().catch(function(){});
       });
       box.appendChild(loadBtn);
-      box.appendChild(el("p","s2-video-note","Direct file link — it loads only when you press Play, from "+(host||"the poster's host")+". Tap ⧉ Mini on the video and it keeps playing in a floating corner while you browse BitPayLife."));
+      box.appendChild(el("p","s2-video-note","Direct file link — it loads only when you press Play, from "+(host||"the poster's host")+". Tap ⧉ Mini and it keeps playing in a small floating corner while you browse BitPayLife — drag its top bar or edges, ⇥ Hide tucks it to the side, and PiP floats it over other apps where your phone allows."));
     }else{
       var wrap=el("div","s2-embed"+(info.platform==="x"?" xembed":""));
       if(info.platform==="youtube"){
@@ -13042,7 +13042,7 @@ window.BPLLoadFirebase=function(cb,onErr){
           ytFrame.allowFullscreen=true;
           ytFrame.setAttribute("allow","accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen");
           ytFrame.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
-          if(window.BPLFloat)BPLFloat.open({media:ytFrame,placeholder:wrap,title:"YouTube video",
+          if(window.BPLFloat)BPLFloat.open({media:ytFrame,placeholder:wrap,title:"YouTube video",sourceUrl:info.url,sourceLabel:"YouTube",
             onClose:function(){ytFrame=null}});
           else{wrap.replaceChild(ytFrame,facade);activeYtRestore=restoreFacade}
         });
@@ -13063,7 +13063,7 @@ window.BPLLoadFirebase=function(cb,onErr){
           frame.setAttribute("allow","accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen");
           frame.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
           if(window.BPLFloat)BPLFloat.open({media:frame,placeholder:wrap,
-            title:info.label+" video",tall:info.platform==="x"});
+            title:info.label+" video",tall:info.platform==="x",sourceUrl:info.url,sourceLabel:info.label});
           else wrap.replaceChild(frame,facade2);
         });
         wrap.appendChild(facade2);
@@ -13087,10 +13087,10 @@ window.BPLLoadFirebase=function(cb,onErr){
     box.appendChild(actions);
     if(info.platform==="youtube"){
       box.appendChild(el("p","s2-video-note",
-        "Tap the picture and the video plays here — it loads only then, one video at a time, so the feed stays light. Tap ⧉ Mini on the video and it keeps playing in a floating corner while you browse other BitPayLife pages; drag it anywhere, ⤢ expands it back, ✕ closes it. If YouTube still shows \u201CSign in to confirm you're not a bot\u201D, that is YouTube's own check on your connection and BitPayLife cannot bypass it: tap \u2197 Open on YouTube, sign in there once in this same browser, then come back and tap Play again. To download, use YouTube's own download/save option on the original post"+(mine?" (your own video)":"")+" — BitPayLife does not bypass any platform's download block."));
+        "Tap the picture and the video plays here — it loads only then, one video at a time, so the feed stays light. Tap ⧉ Mini on the video and it keeps playing in a floating corner while you browse other BitPayLife pages; drag its top bar or edges anywhere (it snaps to a corner), ⇥ Hide tucks it to the side while it keeps playing, ⤢ expands it back, ✕ closes it. YouTube cannot float over other apps from a website — tap ↗ YT app in the player to open it in YouTube. If YouTube still shows \u201CSign in to confirm you're not a bot\u201D, that is YouTube's own check on your connection and BitPayLife cannot bypass it: tap \u2197 Open on YouTube, sign in there once in this same browser, then come back and tap Play again. To download, use YouTube's own download/save option on the original post"+(mine?" (your own video)":"")+" — BitPayLife does not bypass any platform's download block."));
     }else if(info.platform!=="file"){
       box.appendChild(el("p","s2-video-note",
-        "Tap Play and it plays through "+info.label+"'s official embed. Tap ⧉ Mini on the video and it keeps playing in a floating corner while you browse other BitPayLife pages; drag it anywhere, ⤢ expands it back, ✕ closes it. To download, use "+info.label+"'s own download/save option on the original post"+(mine?" (your own video)":"")+" — BitPayLife does not bypass any platform's download block."));
+        "Tap Play and it plays through "+info.label+"'s official embed. Tap ⧉ Mini on the video and it keeps playing in a floating corner while you browse other BitPayLife pages; drag its top bar or edges anywhere (it snaps to a corner), ⇥ Hide tucks it to the side while it keeps playing, ⤢ expands it back, ✕ closes it. To download, use "+info.label+"'s own download/save option on the original post"+(mine?" (your own video)":"")+" — BitPayLife does not bypass any platform's download block."));
     }
     return box;
   }
@@ -22660,7 +22660,7 @@ window.BPLLoadMaps=function(cb,onErr){
     $("tubePlayer").innerHTML='<div class="bp-player" id="tubePh" style="aspect-ratio:16/9;background:#000"></div>'+
       '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px">'+
       '<a class="btn primary" href="https://www.youtube.com/watch?v='+encodeURIComponent(id)+'" target="_blank" rel="noopener">\u2197 Open on YouTube</a>'+
-      '<span style="color:var(--muted);font-size:.85rem;line-height:1.5;flex:1;min-width:220px">Tap \u29c9 Mini on the video and it keeps playing in a floating corner while you browse other BitPayLife pages \u2014 drag it anywhere, \u2922 expands it back, \u2715 closes it. If YouTube shows \u201CSign in to confirm you\u2019re not a bot\u201D, that is YouTube\u2019s own check on your connection \u2014 open it on YouTube and sign in once in this same browser, then come back and tap Play. BitPayLife cannot bypass that check.</span></div>';
+      '<span style="color:var(--muted);font-size:.85rem;line-height:1.5;flex:1;min-width:220px">Tap \u29c9 Mini on the video and it keeps playing in a floating corner while you browse other BitPayLife pages \u2014 drag its top bar or edges anywhere (it snaps to a corner), Hide tucks it to the side while it keeps playing, \u2922 expands it back, \u2715 closes it. YouTube cannot float over other apps from a website \u2014 tap YT app in the player to open it in YouTube. If YouTube shows \u201CSign in to confirm you\u2019re not a bot\u201D, that is YouTube\u2019s own check on your connection \u2014 open it on YouTube and sign in once in this same browser, then come back and tap Play. BitPayLife cannot bypass that check.</span></div>';
     var tubePh=$("tubePh"),tubeFrame=document.createElement("iframe");
     tubeFrame.src="https://www.youtube.com/embed/"+encodeURIComponent(id)+"?autoplay=1&rel=0&playsinline=1";
     tubeFrame.title="BitPayLife video";tubeFrame.allowFullscreen=true;
@@ -27634,77 +27634,146 @@ window.BPLMega={open:openMega,close:closeMega};
 (function(){
   "use strict";
   var css=[
-    "#bplFloat{position:fixed;z-index:95;background:#000;border:1px solid rgba(56,214,255,.55);border-radius:16px;overflow:hidden;box-shadow:0 22px 55px rgba(0,10,30,.65);display:none;color:#eaf6ff;font-family:inherit}",
+    "#bplFloat{position:fixed;z-index:95;background:#000;border:1px solid rgba(56,214,255,.55);border-radius:16px;overflow:hidden;box-shadow:0 22px 55px rgba(0,10,30,.65);display:none;color:#eaf6ff;font-family:inherit;transition:left .25s ease,top .25s ease,transform .3s ease,visibility .3s}",
     "#bplFloat.on{display:flex;flex-direction:column}",
-    "#bplFloat .bf-bar{display:flex;align-items:center;gap:6px;min-height:42px;padding:5px 6px 5px 12px;background:rgba(3,16,32,.96);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}",
+    "#bplFloat.dragging{transition:none}",
+    "#bplFloat.tucked{visibility:hidden;pointer-events:none}",
+    "#bplFloat .bf-bar{display:flex;align-items:center;gap:5px;min-height:46px;padding:5px 6px 5px 8px;background:rgba(3,16,32,.97);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}",
     "#bplFloat.dragging .bf-bar{cursor:grabbing}",
-    "#bplFloat .bf-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.82rem;font-weight:700}",
-    "#bplFloat .bf-btn{flex:none;min-height:34px;min-width:38px;padding:6px 10px;border-radius:999px;border:1px solid rgba(124,234,255,.5);background:rgba(56,214,255,.14);color:#eaf6ff;font:inherit;font-size:.78rem;font-weight:800;cursor:pointer}",
+    "#bplFloat.inline .bf-bar{cursor:default;touch-action:auto}",
+    "#bplFloat .bf-grip{flex:none;font-size:1rem;line-height:1;color:#7ceaff;letter-spacing:-2px;padding:8px 2px}",
+    "#bplFloat.inline .bf-grip{display:none}",
+    "#bplFloat .bf-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.8rem;font-weight:700}",
+    "#bplFloat .bf-btn{flex:none;min-height:36px;min-width:36px;padding:6px 8px;border-radius:999px;border:1px solid rgba(124,234,255,.5);background:rgba(56,214,255,.14);color:#eaf6ff;font:inherit;font-size:.76rem;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}",
     "#bplFloat .bf-btn:hover{background:rgba(56,214,255,.3)}",
     "#bplFloat .bf-btn:focus-visible{outline:3px solid #38d6ff;outline-offset:2px}",
     "#bplFloat .bf-stage{position:relative;background:#000;aspect-ratio:16/9}",
     "#bplFloat.tall .bf-stage{aspect-ratio:auto;height:min(440px,58vh)}",
     "#bplFloat.big.tall .bf-stage{height:min(640px,72vh)}",
     "#bplFloat .bf-stage>iframe,#bplFloat .bf-stage>video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}",
-    "#bplFloat.inline{border-radius:14px;box-shadow:none}",
-    "#bplFloat.inline .bf-bar{position:absolute;top:8px;right:8px;z-index:2;min-height:0;padding:0;background:none;cursor:default}",
+    "#bplFloat .bf-edge{position:absolute;z-index:4;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}",
+    "#bplFloat.dragging .bf-edge{cursor:grabbing}",
+    "#bplFloat .bf-edge.l{left:0;top:0;bottom:0;width:20px}",
+    "#bplFloat .bf-edge.r{right:0;top:0;bottom:0;width:20px}",
+    "#bplFloat .bf-edge.b{left:0;right:0;bottom:0;height:20px}",
+    "#bplFloat .bf-edge.t{left:0;right:0;top:0;height:16px}",
+    "#bplFloat.inline .bf-edge{display:none}",
+    "#bplFloat .bf-shield{position:absolute;inset:0;z-index:5;display:none;background:transparent;touch-action:none}",
+    "#bplFloat.dragging .bf-shield{display:block}",
+    "#bplFloat .bf-hint{display:none;padding:6px 10px 8px;background:rgba(3,16,32,.97);font-size:.68rem;line-height:1.45;color:#b9d9ee}",
+    "#bplFloat.mini .bf-hint,#bplFloat.big .bf-hint{display:block}",
+    "#bplFloat.inline{border-radius:14px;box-shadow:none;transition:none}",
+    "#bplFloat.inline .bf-bar{position:absolute;top:8px;right:8px;z-index:6;min-height:0;padding:0;background:none}",
     "#bplFloat.inline .bf-title{display:none}",
-    "#bplFloat.inline .bf-btn{background:rgba(3,16,32,.88);box-shadow:0 6px 18px rgba(0,0,0,.45)}",
+    "#bplFloat.inline .bf-btn{background:rgba(3,16,32,.9);box-shadow:0 6px 18px rgba(0,0,0,.45)}",
     "#bplFloat.inline .bf-stage{position:absolute;inset:0;aspect-ratio:auto;height:auto}",
+    "#bplFloatTab{position:fixed;z-index:96;display:none;align-items:center;justify-content:center;gap:2px;width:36px;min-height:76px;padding:8px 2px;border:1px solid rgba(56,214,255,.65);background:rgba(3,16,32,.96);color:#eaf6ff;font:inherit;font-size:.72rem;font-weight:800;cursor:pointer;box-shadow:0 12px 30px rgba(0,10,30,.55);writing-mode:vertical-rl;-webkit-tap-highlight-color:transparent}",
+    "#bplFloatTab.on{display:flex}",
+    "#bplFloatTab.left{left:0;border-left:0;border-radius:0 14px 14px 0}",
+    "#bplFloatTab.right{right:0;border-right:0;border-radius:14px 0 0 14px}",
+    "#bplFloatTab:focus-visible{outline:3px solid #38d6ff;outline-offset:2px}",
     ".bpl-float-ph{position:relative;aspect-ratio:16/9;margin-top:12px;border-radius:14px;background:#000}",
     ".bpl-float-ph.portrait{aspect-ratio:9/12}",
     ".holo-videos-in article{position:relative}",
     ".bf-native-btn{position:absolute;top:10px;right:10px;z-index:3;min-height:38px;padding:8px 13px;border-radius:999px;border:1px solid rgba(124,234,255,.6);background:rgba(3,16,32,.88);color:#eaf6ff;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}",
-    "@media(max-width:560px){#bplFloat .bf-title{font-size:.76rem}#bplFloat .bf-btn{padding:6px 8px}}",
+    "@media(max-width:560px){#bplFloat .bf-title{font-size:.74rem}#bplFloat .bf-btn{padding:6px 7px;min-width:34px}#bplFloat.mini .bf-title{display:none}#bplFloat.mini .bf-grip{margin-right:auto}#bplFloat.inline .bf-open{display:none!important}}",
     "@media(prefers-reduced-motion:reduce){#bplFloat{transition:none}}"
   ].join("\n");
   var style=document.createElement("style");style.textContent=css;document.head.appendChild(style);
 
   var host=document.createElement("div");
   host.id="bplFloat";host.setAttribute("role","region");host.setAttribute("aria-label","Floating video player");
-  host.innerHTML='<div class="bf-bar"><span class="bf-title"></span>'+
-    '<button type="button" class="bf-btn bf-mini" aria-label="Minimize video to a floating corner player">⧉ Mini</button>'+
-    '<button type="button" class="bf-btn bf-expand" aria-label="Expand video" hidden>⤢</button>'+
-    '<button type="button" class="bf-btn bf-pip" aria-label="Picture in picture" hidden>PiP</button>'+
+  host.innerHTML='<div class="bf-bar"><span class="bf-grip" aria-hidden="true">⠿</span><span class="bf-title"></span>'+
+    '<button type="button" class="bf-btn bf-mini" aria-label="Minimize video to a small floating corner player">⧉ Mini</button>'+
+    '<button type="button" class="bf-btn bf-expand" aria-label="Expand video back to its place" hidden>⤢</button>'+
+    '<button type="button" class="bf-btn bf-hide" aria-label="Hide video to the side edge — it keeps playing" hidden>⇥ Hide</button>'+
+    '<button type="button" class="bf-btn bf-pip" aria-label="Picture in picture — float over other apps" hidden>PiP</button>'+
+    '<a class="bf-btn bf-open" target="_blank" rel="noopener" hidden style="text-decoration:none;display:none;align-items:center"></a>'+
     '<button type="button" class="bf-btn bf-close" aria-label="Close video">✕</button></div>'+
-    '<div class="bf-stage"></div>';
+    '<div class="bf-stage">'+
+    '<span class="bf-edge t" aria-hidden="true"></span><span class="bf-edge l" aria-hidden="true"></span>'+
+    '<span class="bf-edge r" aria-hidden="true"></span><span class="bf-edge b" aria-hidden="true"></span>'+
+    '<span class="bf-shield" aria-hidden="true"></span></div>'+
+    '<div class="bf-hint"></div>';
   document.body.appendChild(host);
+
+  var tab=document.createElement("button");
+  tab.type="button";tab.id="bplFloatTab";
+  tab.textContent="▶ Video";
+  tab.setAttribute("aria-label","Show the hidden floating video again — it kept playing");
+  document.body.appendChild(tab);
+
   var bar=host.querySelector(".bf-bar"),stage=host.querySelector(".bf-stage"),
       titleEl=host.querySelector(".bf-title"),miniBtn=host.querySelector(".bf-mini"),
-      expandBtn=host.querySelector(".bf-expand"),pipBtn=host.querySelector(".bf-pip"),
-      closeBtn=host.querySelector(".bf-close");
+      expandBtn=host.querySelector(".bf-expand"),hideBtn=host.querySelector(".bf-hide"),
+      pipBtn=host.querySelector(".bf-pip"),openBtn=host.querySelector(".bf-open"),
+      closeBtn=host.querySelector(".bf-close"),hintEl=host.querySelector(".bf-hint");
 
-  var cur=null; /* {media,placeholder,title,onClose,originHash,native,state,seen,openedAt} */
+  var cur=null;
 
+  function bottomGap(){return window.innerWidth<=860?96:18}
+  function clampXY(x,y){
+    var r=host.getBoundingClientRect();
+    return{
+      x:Math.min(Math.max(6,x),Math.max(6,window.innerWidth-r.width-6)),
+      y:Math.min(Math.max(6,y),Math.max(6,window.innerHeight-r.height-6))
+    };
+  }
   function clampPos(){
-    var r=host.getBoundingClientRect(),w=r.width,h=r.height;
-    var x=Math.min(Math.max(6,r.left),Math.max(6,window.innerWidth-w-6));
-    var y=Math.min(Math.max(6,r.top),Math.max(6,window.innerHeight-h-6));
-    host.style.left=x+"px";host.style.top=y+"px";host.style.right="auto";host.style.bottom="auto";
+    var r=host.getBoundingClientRect(),p=clampXY(r.left,r.top);
+    host.style.left=p.x+"px";host.style.top=p.y+"px";host.style.right="auto";host.style.bottom="auto";
+  }
+  function miniWidth(){
+    return window.innerWidth<=560?Math.min(262,window.innerWidth*0.66):300;
   }
   function placeCorner(){
-    var w=Math.min(340,window.innerWidth<=560?window.innerWidth*0.78:window.innerWidth-20);
+    var w=miniWidth();
     host.style.width=w+"px";host.style.height="auto";
     host.classList.remove("inline","big");
-    var bottom=window.innerWidth<=860?96:18;
-    /* measure after width set */
-    var h=host.getBoundingClientRect().height||(42+w*9/16);
+    var h=host.getBoundingClientRect().height||(90+w*9/16);
     host.style.left=Math.max(6,window.innerWidth-w-12)+"px";
-    host.style.top=Math.max(6,window.innerHeight-h-bottom)+"px";
+    host.style.top=Math.max(6,window.innerHeight-h-bottomGap())+"px";
     host.style.right="auto";host.style.bottom="auto";
+  }
+  function snapCorner(){
+    var r=host.getBoundingClientRect();
+    var leftSide=(r.left+r.width/2)<window.innerWidth/2;
+    var topSide=(r.top+r.height/2)<window.innerHeight/2;
+    host.style.left=(leftSide?12:Math.max(6,window.innerWidth-r.width-12))+"px";
+    host.style.top=(topSide?12:Math.max(6,window.innerHeight-r.height-bottomGap()))+"px";
+    host.style.right="auto";host.style.bottom="auto";
+  }
+  function hintText(){
+    if(!cur)return "";
+    var drag="Drag the top bar or any edge to move it — it snaps to a corner. ⇥ Hide tucks it to the side (▶ Video tab brings it back) and it keeps playing. ";
+    if(cur.native){
+      return drag+(pipBtn.hidden
+        ?"This phone/browser does not offer Picture-in-Picture here, so switching to another app will pause it."
+        :"To use another app while it plays, tap PiP first — then it floats over other apps (if your phone allows PiP).");
+    }
+    if(cur.sourceLabel==="YouTube"){
+      return drag+"YouTube videos cannot float over other apps from a website, and background play is YouTube's own feature. Tap ↗ YT app to open it in YouTube, where PiP/background depends on YouTube and your plan.";
+    }
+    return drag+(cur.sourceLabel
+      ?cur.sourceLabel+" videos cannot float over other apps from a website. Tap ↗ "+cur.sourceLabel+" to open it there."
+      :"This video cannot float over other apps from a website.");
   }
   function setState(s){
     if(!cur)return;
+    untuck(false);
     cur.state=s;
     host.classList.toggle("inline",s==="inline");
+    host.classList.toggle("mini",s==="mini");
     host.classList.toggle("big",s==="big");
     miniBtn.hidden=(s==="mini");
     expandBtn.hidden=(s!=="mini");
+    hideBtn.hidden=(s==="inline");
+    hintEl.textContent=hintText();
     if(s==="mini")placeCorner();
     if(s==="big"){
       var w=Math.min(760,window.innerWidth-20);
       host.style.width=w+"px";host.style.height="auto";
-      var h=host.getBoundingClientRect().height||(42+w*9/16);
+      var h=host.getBoundingClientRect().height||(90+w*9/16);
       host.style.left=Math.max(6,(window.innerWidth-w)/2)+"px";
       host.style.top=Math.max(6,(window.innerHeight-h)/2)+"px";
       host.style.right="auto";host.style.bottom="auto";
@@ -27730,6 +27799,32 @@ window.BPLMega={open:openMega,close:closeMega};
   }
   requestAnimationFrame(loop);
 
+  function tuck(side){
+    if(!cur||cur.state==="inline")return;
+    var r=host.getBoundingClientRect();
+    cur.tucked=true;cur.tuckSide=side;
+    host.style.transform="translateX("+(side==="left"?-(r.width+24):(r.width+24))+"px)";
+    host.classList.add("tucked");
+    tab.className="on "+side;
+    var th=tab.getBoundingClientRect().height||76;
+    tab.style.top=Math.min(Math.max(70,r.top),Math.max(70,window.innerHeight-th-bottomGap()))+"px";
+    tab.textContent=(side==="left"?"▶ Video":"Video ◀");
+  }
+  function untuck(snap){
+    if(!cur||!cur.tucked)return;
+    cur.tucked=false;
+    host.classList.remove("tucked");
+    host.style.transform="";
+    tab.className="";tab.style.top="";
+    if(snap!==false&&cur.state==="mini")snapCorner();
+  }
+  tab.addEventListener("click",function(){untuck(true)});
+  hideBtn.addEventListener("click",function(){
+    if(!cur)return;
+    var r=host.getBoundingClientRect();
+    tuck((r.left+r.width/2)<window.innerWidth/2?"left":"right");
+  });
+
   function closeCurrent(callOnClose){
     if(!cur)return;
     var c=cur;cur=null;
@@ -27737,29 +27832,59 @@ window.BPLMega={open:openMega,close:closeMega};
     if(document.pictureInPictureElement&&c.media===document.pictureInPictureElement){
       if(document.exitPictureInPicture)document.exitPictureInPicture().catch(function(){});
     }
-    stage.textContent="";
-    host.classList.remove("on","inline","big","tall");
+    stage.querySelectorAll("iframe,video").forEach(function(m){m.remove()});
+    host.classList.remove("on","inline","mini","big","tall","tucked","dragging");
     host.style.cssText="";
+    tab.className="";tab.style.top="";
     if(callOnClose!==false&&c.onClose){try{c.onClose(c)}catch(e){}}
+  }
+
+  function deriveSource(media,opts){
+    if(opts.sourceUrl)return{url:opts.sourceUrl,label:opts.sourceLabel||"Open"};
+    var src=(media&&media.getAttribute&&media.getAttribute("src"))||"";
+    var yt=src.match(/youtube\.com\/embed\/([A-Za-z0-9_-]{6,20})/);
+    if(yt)return{url:"https://www.youtube.com/watch?v="+yt[1],label:"YouTube"};
+    var fb=src.match(/facebook\.com\/plugins\/video\.php\?href=([^&]+)/);
+    if(fb){try{return{url:decodeURIComponent(fb[1]),label:"Facebook"}}catch(e){}}
+    var x=src.match(/platform\.twitter\.com\/embed\/Tweet\.html\?id=(\d+)/);
+    if(x)return{url:"https://x.com/i/status/"+x[1],label:"X"};
+    return{url:"",label:""};
   }
 
   function open(opts){
     if(!opts||!opts.media)return false;
-    closeCurrent(true); /* only one floating player at a time */
+    closeCurrent(true);
+    var source=deriveSource(opts.media,opts);
     cur={
       media:opts.media,placeholder:opts.placeholder||null,
       title:opts.title||"Video",onClose:opts.onClose||null,
       originHash:opts.originHash||location.hash||"#/home",
       native:opts.media.tagName==="VIDEO",state:"inline",
-      seen:false,openedAt:Date.now()
+      seen:false,openedAt:Date.now(),
+      sourceUrl:source.url,sourceLabel:source.label,
+      tucked:false,tuckSide:"right"
     };
     titleEl.textContent=cur.title;
     host.setAttribute("aria-label","Floating video player — "+cur.title);
     host.classList.toggle("tall",!!opts.tall);
-    stage.appendChild(cur.media);
+    stage.insertBefore(cur.media,stage.firstChild);
     host.classList.add("on");
+    if(cur.native){
+      cur.media.setAttribute("playsinline","");
+      try{cur.media.autoPictureInPicture=true}catch(e){}
+      try{cur.media.setAttribute("autopictureinpicture","")}catch(e){}
+    }
     var canPip=cur.native&&((document.pictureInPictureEnabled&&cur.media.requestPictureInPicture)||cur.media.webkitSetPresentationMode);
     pipBtn.hidden=!canPip;
+    if(!cur.native&&cur.sourceUrl){
+      openBtn.href=cur.sourceUrl;
+      openBtn.textContent=cur.sourceLabel==="YouTube"?"↗ YT app":"↗ "+cur.sourceLabel;
+      openBtn.setAttribute("aria-label","Open this video in "+cur.sourceLabel+
+        (cur.sourceLabel==="YouTube"?" — your phone may open the YouTube app":""));
+      openBtn.hidden=false;openBtn.style.display="inline-flex";
+    }else{
+      openBtn.hidden=true;openBtn.style.display="none";openBtn.removeAttribute("href");
+    }
     if(cur.placeholder&&cur.placeholder.isConnected)setState("inline");
     else setState("mini");
     return true;
@@ -27767,6 +27892,7 @@ window.BPLMega={open:openMega,close:closeMega};
 
   function expand(){
     if(!cur)return;
+    untuck(false);
     var ph=cur.placeholder;
     var usable=ph&&ph.isConnected&&ph.getBoundingClientRect().width>=10;
     if(usable){
@@ -27795,47 +27921,65 @@ window.BPLMega={open:openMega,close:closeMega};
     if(document.pictureInPictureElement===v){
       if(document.exitPictureInPicture)document.exitPictureInPicture().catch(function(){});
     }else if(v.requestPictureInPicture){
-      v.requestPictureInPicture().catch(function(){});
+      v.requestPictureInPicture().catch(function(){
+        hintEl.textContent="Picture-in-Picture was blocked by this phone/browser. Play the video first, then tap PiP; also check PiP is allowed for this browser in phone Settings.";
+      });
     }else if(v.webkitSetPresentationMode){
       try{v.webkitSetPresentationMode("picture-in-picture")}catch(e){}
     }
   });
   host.addEventListener("keydown",function(e){
-    if(e.key==="Escape")closeCurrent(true);
+    if(e.key==="Escape"){closeCurrent(true);return}
+    if(!cur||cur.state==="inline"||cur.tucked)return;
+    var step=e.shiftKey?48:16,r=host.getBoundingClientRect(),p=null;
+    if(e.key==="ArrowLeft")p=clampXY(r.left-step,r.top);
+    else if(e.key==="ArrowRight")p=clampXY(r.left+step,r.top);
+    else if(e.key==="ArrowUp")p=clampXY(r.left,r.top-step);
+    else if(e.key==="ArrowDown")p=clampXY(r.left,r.top+step);
+    if(p){host.style.left=p.x+"px";host.style.top=p.y+"px";e.preventDefault()}
   });
 
-  /* drag the mini / big player by its bar; snap to the nearest side */
   var drag=null;
-  bar.addEventListener("pointerdown",function(e){
-    if(!cur||cur.state==="inline")return;
-    if(e.target.closest("button"))return;
+  function dragStart(e){
+    if(!cur||cur.state==="inline"||cur.tucked)return;
+    if(e.target.closest&&e.target.closest("button,a"))return;
     var r=host.getBoundingClientRect();
-    drag={id:e.pointerId,dx:e.clientX-r.left,dy:e.clientY-r.top};
+    drag={id:e.pointerId,dx:e.clientX-r.left,dy:e.clientY-r.top,moved:false};
     host.classList.add("dragging");
-    try{bar.setPointerCapture(e.pointerId)}catch(err){}
+    try{host.setPointerCapture(e.pointerId)}catch(err){}
     e.preventDefault();
+  }
+  bar.addEventListener("pointerdown",dragStart);
+  host.querySelectorAll(".bf-edge").forEach(function(edge){
+    edge.addEventListener("pointerdown",dragStart);
   });
-  bar.addEventListener("pointermove",function(e){
+  host.addEventListener("pointermove",function(e){
     if(!drag||e.pointerId!==drag.id)return;
-    var w=host.getBoundingClientRect().width,h=host.getBoundingClientRect().height;
-    var x=Math.min(Math.max(6,e.clientX-drag.dx),Math.max(6,window.innerWidth-w-6));
-    var y=Math.min(Math.max(6,e.clientY-drag.dy),Math.max(6,window.innerHeight-h-6));
-    host.style.left=x+"px";host.style.top=y+"px";
+    drag.moved=true;
+    var p=clampXY(e.clientX-drag.dx,e.clientY-drag.dy);
+    host.style.left=p.x+"px";host.style.top=p.y+"px";
+    host.style.right="auto";host.style.bottom="auto";
+    e.preventDefault();
   });
   function endDrag(e){
     if(!drag||e.pointerId!==drag.id)return;
-    drag=null;host.classList.remove("dragging");
-    if(cur&&cur.state==="mini"){
-      var r=host.getBoundingClientRect();
-      host.style.left=(r.left+r.width/2<window.innerWidth/2?12:Math.max(6,window.innerWidth-r.width-12))+"px";
-    }
-    clampPos();
+    var wasDrag=drag;drag=null;
+    host.classList.remove("dragging");
+    if(!cur||cur.state==="inline")return;
+    if(cur.state==="mini"&&wasDrag.moved){
+      if(e.clientX<=22){tuck("left");return}
+      if(e.clientX>=window.innerWidth-22){tuck("right");return}
+      snapCorner();
+    }else clampPos();
   }
-  bar.addEventListener("pointerup",endDrag);
-  bar.addEventListener("pointercancel",endDrag);
+  host.addEventListener("pointerup",endDrag);
+  host.addEventListener("pointercancel",endDrag);
   window.addEventListener("resize",function(){
     if(!cur)return;
-    if(cur.state==="inline")syncInline(true);else clampPos();
+    if(cur.tucked){var side=cur.tuckSide;untuck(false);tuck(side);return}
+    if(cur.state==="inline")syncInline(true);
+    else if(cur.state==="mini"){host.style.width=miniWidth()+"px";snapCorner()}
+    else clampPos();
   });
 
   window.BPLFloat={
@@ -27843,12 +27987,15 @@ window.BPLMega={open:openMega,close:closeMega};
     close:function(){closeCurrent(true)},
     minimize:function(){setState("mini")},
     expand:expand,
+    hide:function(){
+      if(!cur||cur.state==="inline")return;
+      var r=host.getBoundingClientRect();
+      tuck((r.left+r.width/2)<window.innerWidth/2?"left":"right");
+    },
+    show:function(){untuck(true)},
     isOpen:function(){return !!cur}
   };
 
-  /* Native site videos (Hologram vision videos + generated Video Studio
-     playback): playing one adopts it into the floating player, so Mini /
-     page changes keep it running. Expand/close puts it back in place. */
   function adoptNative(v,title){
     if(cur&&cur.media===v)return;
     var parent=v.parentNode;if(!parent)return;
