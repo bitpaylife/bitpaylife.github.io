@@ -1,9 +1,56 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="notranslate" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="google" content="notranslate">
+<style>
+/* No outside translation bar: language changes only via the picker inside this website. */
+.skiptranslate,.goog-te-banner-frame,.goog-te-menu-frame,.goog-te-balloon-frame,#goog-gt-tt,.goog-tooltip,.goog-tooltip:hover{display:none!important;visibility:hidden!important}
+body{top:0!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+</style>
+<script>
+/* Clear the old Google Translate cookie before anything paints, and sweep
+   away any leftover Google banner. Translation lives inside the website's
+   own language picker only — no Google bar at the top. */
+(function(){
+  try{
+    var past="googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/";
+    var host=location.hostname||"";
+    var bare=host.replace(/^www\./,"");
+    var seen={};
+    ["",host,"."+host,bare,"."+bare].forEach(function(d){
+      if(seen[d])return;seen[d]=1;
+      document.cookie=past+(d?";domain="+d:"");
+    });
+    var dir=location.pathname.replace(/[^/]*$/,"");
+    if(dir&&dir!=="/")document.cookie="googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path="+dir;
+  }catch(e){}
+  function sweep(){
+    try{
+      var nodes=document.querySelectorAll(".skiptranslate,.goog-te-banner-frame,.goog-te-menu-frame,.goog-te-balloon-frame,#goog-gt-tt,.goog-tooltip");
+      for(var i=0;i<nodes.length;i++){if(nodes[i].parentNode)nodes[i].parentNode.removeChild(nodes[i])}
+      if(document.body&&document.body.style.top)document.body.style.top="0px";
+      if(document.documentElement){
+        document.documentElement.classList.remove("translated-ltr","translated-rtl");
+        if(document.documentElement.style.top)document.documentElement.style.top="";
+      }
+    }catch(e){}
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",sweep);
+  else sweep();
+  [400,1500,4000].forEach(function(ms){setTimeout(sweep,ms)});
+  try{
+    var mo=new MutationObserver(function(){sweep()});
+    document.addEventListener("DOMContentLoaded",function(){
+      if(document.body)mo.observe(document.body,{childList:true});
+      setTimeout(function(){mo.disconnect()},15000);
+    });
+  }catch(e){}
+})();
+</script>
 <script>
 /* Theme before first paint: White / Black / Automatic (device scheme, time fallback). Default Automatic. */
 (function(){try{
