@@ -2782,7 +2782,7 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
 @media(prefers-reduced-motion:reduce){.holo-stage.holo-no-labels .holo-hotspot i{animation:none}}
 /* ===== Multiple Languages menu (inside MENU only — Home stays clean) ===== */
 .ml-page{padding:56px 0 88px}
-.ml-hub{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:30px}
+.ml-hub{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
 .ml-hub a{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--panel);color:var(--ink);text-decoration:none;min-height:132px}
 .ml-hub a:hover,.ml-hub a:focus-visible{border-color:var(--cyan);background:var(--panel2)}
 .ml-hub svg{width:26px;height:26px;color:var(--cyan)}
@@ -2849,6 +2849,22 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
 .ml-crumb-back{border:0;background:none;color:var(--cyan2);font-weight:700;cursor:pointer;padding:6px 2px;text-decoration:none}
 @media(max-width:980px){.ml-more{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.ml-more{grid-template-columns:1fr}}
+/* Global Worker Saathi (own page inside Multiple Languages) */
+.gw-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.gw-form-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px}
+.gw-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.gw-stat{border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:16px}
+.gw-stat b{display:block;font-family:"Chakra Petch";font-size:1.45rem;line-height:1.2;color:var(--cyan2);overflow-wrap:anywhere}
+.gw-stat span{color:var(--muted);font-size:.88rem;font-weight:700}
+.gw-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.gw-list li{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:14px 16px}
+.gw-list .gw-entry{min-width:0}
+.gw-list .gw-entry b{display:block;color:var(--ink)}
+.gw-list .gw-entry span{color:var(--muted);font-size:.92rem}
+.gw-row-actions{display:flex;gap:8px;flex-wrap:wrap}
+.gw-row-actions .btn{min-height:42px;padding:8px 15px;font-size:.9rem}
+.gw-empty{color:var(--muted);border:1px dashed var(--line2);border-radius:14px;padding:18px;text-align:center;margin-top:18px}
+@media(max-width:700px){.gw-grid,.gw-form-grid{grid-template-columns:1fr}.gw-stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.gw-stat{padding:12px}.gw-stat b{font-size:1.05rem}}
 
 /* BPL-01 docked small at the right side — never roams over form fields.
    Collapsed to a 52px avatar; tap to expand, tap again / minimize / close to collapse. */
@@ -6444,7 +6460,8 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
             <li><strong>One token allocation everywhere</strong> — 21 billion BPL: 50% treasury lock until 2050, 25% founder reserve, 10% ecosystem growth, 5% staking, 5% liquidity, 5% marketing.</li>
             <li><strong>One timeline:</strong> roadmap months 9–12 are DAO design and a community voting pilot; the full DAO handover is planned for the 2030 mainnet.</li>
             <li><strong>Menu is one simple list now</strong> — products nested inside folders, no big cards, counts, visitor or edition boxes.</li>
-            <li><strong>Multiple Languages menu</strong> — inside the MENU only, Home stays clean: one list only — Language Companion, Voice BPL-01, Camera Translator, Daily Audio News and Hologram Rooms, every product its own page with more products inside, plus a Language Room inside the hologram city.</li>
+            <li><strong>Global Worker Saathi</strong> — a new page inside Multiple Languages: duty overtime hours and pay by month in 19 country currencies, English by default with Hindi, Urdu, Arabic and Bengali inside, edit/delete, copy/share summary and CSV download. Entries stay only on your device; it is not an official payslip.</li>
+            <li><strong>Multiple Languages menu</strong> — inside the MENU only, Home stays clean: one list only — Language Companion, Voice BPL-01, Camera Translator, Daily Audio News, Hologram Rooms and Global Worker Saathi, every product its own page with more products inside, plus a Language Room inside the hologram city.</li>
             <li><strong>BPL-01 AI Assistant</strong> — a chat page in English by default, with Hindi and Hinglish reply options inside. It answers on-device from BitPayLife pages and live data today, and is ready to connect to a real AI model through a secure server with a daily limit; the page always shows which mode is on.</li>
             <li><strong>⚑ Report button</strong> on every Social post, owner-only setup notes removed from public pages, and honest “Add to Home Screen” wording for the web app.</li>
             <li>Privacy now states plainly that peer-to-peer calls can show your IP address to the person you connect with. English stays the default language.</li>
@@ -6732,13 +6749,14 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
       <p class="eyebrow">Inside the Menu · One List</p>
       <h2>Multiple Languages</h2>
       <p class="lead">One list inside the menu — Home stays clean. Every product below has its own page, and inside each page there are more products. Pick one and go inside.</p>
-      <input class="ml-search" id="mlListSearch" type="search" placeholder="Search products — phrases, voice, camera, news, rooms…" aria-label="Search Multiple Languages products">
+      <input class="ml-search" id="mlListSearch" type="search" placeholder="Search products — phrases, voice, camera, news, rooms, overtime…" aria-label="Search Multiple Languages products">
       <nav class="ml-hub" id="mlProductList" aria-label="Multiple Languages products">
         <a href="#/companion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9M8.5 3v2c0 4-2.5 7.5-5.5 9.5M5.5 8.5c1.5 3 4.5 5.5 8 6.5"/><path d="M13 21l4.5-10L22 21M14.8 17h5.4"/></svg><b>Language Companion</b><span>Daily phrases in every language — listen, slow, say it</span></a>
         <a href="#/voice-bpl01"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><b>Voice BPL-01</b><span>Ask by speaking, hear the reply</span></a>
         <a href="#/camera-translator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Camera Translator</b><span>Photo of a board or paper → meaning</span></a>
         <a href="#/audio-news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg><b>Daily Audio News</b><span>Today's top headlines, read aloud</span></a>
         <a href="#/hologram-rooms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><b>Hologram Rooms</b><span>Every room inside the hologram city</span></a>
+        <a href="#/worker-saathi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><b>Global Worker Saathi</b><span>Overtime hours &amp; pay tracker — saved on your device</span></a>
       </nav>
       <p class="ml-status" id="mlListStatus" role="status"></p>
 
@@ -6938,6 +6956,83 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
     </div>
   </section>
 
+  <!-- GLOBAL WORKER SAATHI (own page, inside Multiple Languages) -->
+  <section class="ml-page" data-page="worker-saathi" id="gwPage" aria-label="Global Worker Saathi overtime tracker">
+    <div class="wrap">
+      <nav class="ai-crumb" aria-label="Breadcrumb"><a href="#/languages">← Multiple Languages</a><span>/</span><span aria-current="page">Global Worker Saathi</span></nav>
+      <p class="eyebrow">Multiple Languages · Product</p>
+      <h2>Global Worker Saathi</h2>
+      <p class="lead" data-gw="lead">Track your duty overtime hours and pay, month by month, in your country and currency. English is the default — pick Hindi, Urdu, Arabic or Bengali below.</p>
+      <div class="ml-panel" id="overtime" style="margin-top:26px">
+        <h3 data-gw="panelTitle">Overtime tracker</h3>
+        <p class="ml-lead" data-gw="panelLead">Add each duty day with its overtime hours and your rate per hour. Your entries stay only on this device.</p>
+        <div class="gw-grid">
+          <div class="ml-field"><label for="gwLang" data-gw="language">Page language</label>
+            <select id="gwLang" aria-label="Page language">
+              <option value="en" selected>English</option>
+              <option value="hi">हिन्दी Hindi</option>
+              <option value="ur">اردو Urdu</option>
+              <option value="ar">العربية Arabic</option>
+              <option value="bn">বাংলা Bengali</option>
+            </select></div>
+          <div class="ml-field"><label for="gwCur" data-gw="country">Country / currency</label>
+            <select id="gwCur" aria-label="Country and currency">
+              <option value="SAR">Saudi Arabia — SAR</option><option value="AED">UAE — AED</option>
+              <option value="QAR">Qatar — QAR</option><option value="KWD">Kuwait — KWD</option>
+              <option value="OMR">Oman — OMR</option><option value="BHD">Bahrain — BHD</option>
+              <option value="MYR">Malaysia — MYR</option><option value="SGD">Singapore — SGD</option>
+              <option value="INR">India — INR</option><option value="PKR">Pakistan — PKR</option>
+              <option value="BDT">Bangladesh — BDT</option><option value="NPR">Nepal — NPR</option>
+              <option value="GBP">United Kingdom — GBP</option><option value="USD">United States — USD</option>
+              <option value="CAD">Canada — CAD</option><option value="AUD">Australia — AUD</option>
+              <option value="EUR">Europe (Euro) — EUR</option><option value="JPY">Japan — JPY</option>
+              <option value="KRW">South Korea — KRW</option>
+            </select></div>
+        </div>
+        <form id="gwForm">
+          <div class="gw-form-grid">
+            <div class="ml-field"><label for="gwDate" data-gw="date">Duty date</label><input id="gwDate" type="date" required></div>
+            <div class="ml-field"><label for="gwOt" data-gw="ot">Overtime hours</label><input id="gwOt" type="number" min="0" max="24" step="0.25" value="0" required inputmode="decimal"></div>
+            <div class="ml-field"><label for="gwRate" data-gw="rate">Rate per overtime hour</label><input id="gwRate" type="number" min="0" step="0.01" required inputmode="decimal" placeholder="0.00"></div>
+          </div>
+          <div class="ml-actions" style="margin-top:16px">
+            <button class="btn primary" id="gwSave" type="submit" data-gw="save">Save entry</button>
+            <button class="btn" id="gwCancel" type="button" data-gw="cancel" hidden>Cancel edit</button>
+          </div>
+        </form>
+        <div class="gw-grid">
+          <div class="ml-field"><label for="gwMonth" data-gw="month">Month</label><input id="gwMonth" type="month"></div>
+          <div class="ml-field"><label data-gw="summaryTitle">Monthly summary</label>
+            <div class="ml-actions" style="margin-top:0">
+              <button class="btn small" id="gwCopy" type="button" data-gw="copy">Copy summary</button>
+              <button class="btn small" id="gwShare" type="button" data-gw="share">Share</button>
+              <button class="btn small" id="gwCsv" type="button" data-gw="csv">Download CSV</button>
+            </div></div>
+        </div>
+        <div class="gw-stats" aria-live="polite">
+          <div class="gw-stat"><b id="gwDays">0</b><span data-gw="days">Duty days</span></div>
+          <div class="gw-stat"><b id="gwHours">0</b><span data-gw="hours">Overtime hours</span></div>
+          <div class="gw-stat"><b id="gwPay">0.00 SAR</b><span data-gw="pay">Overtime pay</span></div>
+        </div>
+        <p class="ml-status" id="gwStatus" role="status"></p>
+        <ul class="gw-list" id="gwList"></ul>
+        <p class="gw-empty" id="gwEmpty" data-gw="empty">No entries for this month yet. Add your first duty day above.</p>
+        <p class="ml-note" data-gw="note">Your entries are saved only in this browser on this device — clearing browser data erases them, so copy or download your summary to keep it safe. Totals use the rate you enter and are not an official payslip.</p>
+      </div>
+      <div class="ml-panel">
+        <h3>More products inside</h3>
+        <div class="ml-more">
+          <a href="#/companion"><b>Language Companion</b><span>Work phrases in every language — listen and practise.</span><span class="ml-go">Open product →</span></a>
+          <a href="#/camera-translator"><b>Camera Translator</b><span>Photo of a board or paper → meaning.</span><span class="ml-go">Open product →</span></a>
+          <a href="#/fxcalc"><b>Exchange Calculator</b><span>Send money home? Check fiat ⇄ crypto quotes.</span><span class="ml-go">Open product →</span></a>
+          <a href="#/voice-bpl01"><b>Voice BPL-01</b><span>Ask by speaking, hear the reply.</span><span class="ml-go">Open product →</span></a>
+          <a href="#/audio-news"><b>Daily Audio News</b><span>Today's headlines in your language.</span><span class="ml-go">Open product →</span></a>
+          <a href="#/languages"><b>All Language Products</b><span>Back to the one list inside the menu.</span><span class="ml-go">Open list →</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -6953,7 +7048,7 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
     <span class="foot-visitor">Visitors <b data-visitor-count>—</b></span>
     <span data-t="foot_free">Free community project by Mahfooz Alam Khan · No investment · No token sale · Not affiliated with BitPay</span>
     <span>© 2026 BitPayLife · bitpaylife.com</span>
-    <span>Updated 27 December 2026 · Site version 41 · <a href="#/progress">What changed</a></span>
+    <span>Updated 27 December 2026 · Site version 42 · <a href="#/progress">What changed</a></span>
   </div>
 </footer>
 
@@ -7030,6 +7125,7 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
     "camera-translator":"Camera Translator — Board or Paper to Meaning · BitPayLife",
     "audio-news":"Daily Audio News — Today's Headlines Read Aloud · BitPayLife",
     "hologram-rooms":"Hologram Rooms — Every Room in the City · BitPayLife",
+    "worker-saathi":"Global Worker Saathi — Overtime Tracker · BitPayLife",
     botdesk:"BitPayLife Bot Desk — Live Chart, Order Book & Tape · BitPayLife",
     autonomous:"Autonomous Mode — 10 AI Agents Paper-Trade · BitPayLife",
     agents:"10 AI Agents — Each Agent Its Own Page · BitPayLife",
@@ -7097,7 +7193,8 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
     agriculture:"Robotic Agriculture — smart farming plans for farmers, honestly labelled as a future goal.",
     smarthubs:"Smart Hubs and 20,000 Villages — the plan to connect villages, with the Live Map working today.",
     videostudio:"BPL-01 Video Studio — create and play generated video briefings in your browser.",
-    languages:"Multiple Languages inside the BitPayLife menu — one list, every product its own page: Language Companion, Voice BPL-01, Camera Translator, Daily Audio News and Hologram Rooms. Home stays clean.",
+    languages:"Multiple Languages inside the BitPayLife menu — one list, every product its own page: Language Companion, Voice BPL-01, Camera Translator, Daily Audio News, Hologram Rooms and Global Worker Saathi overtime tracker. Home stays clean.",
+    "worker-saathi":"Global Worker Saathi: track duty overtime hours and pay by month in 19 country currencies — English by default, Hindi, Urdu, Arabic and Bengali inside. Saved only on your device; not an official payslip.",
     companion:"Language Companion: daily-life phrases in every language with listen, slow playback and speaking practice, plus a sentence translator.",
     "voice-bpl01":"Voice BPL-01: speak your question and hear the reply — English by default, live prices, headlines and BitPayLife help.",
     "camera-translator":"Camera Translator: read a sign board or paper with your camera in 40+ languages and translate it into your language.",
@@ -7114,7 +7211,7 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
     if(h.charAt(0)==="/"){
       var parts=h.split("/").filter(Boolean);
       if(parts[0]==="demos")parts[0]="vision"; /* old #/demos links land on AI Vision */
-      var ALIAS={"face-scan":"facescan","face":"facescan","emotion-detection":"emotion","happiness-detection":"happiness","eye":"blink","head-pose":"headpose","age":"agegender","biometric":"agegender","video":"videostudio","studio":"videostudio","video-studio":"videostudio","quantum-video":"videostudio","ai":"assistant","bpl01":"assistant","bpl-01":"assistant","assistant-chat":"assistant","chat":"messenger","call":"messenger","live-messenger":"messenger","app":"install","download-app":"install","store":"appstore","playstore":"appstore","app-store":"appstore","hand":"hands","body":"pose","colour":"color","text":"ocr","learn":"academy","course":"academy","bpltube":"tube","videos":"tube","staking":"treasury","supply":"treasury","farm":"agriculture","farming":"agriculture","kheti":"agriculture","hubs":"smarthubs","villages":"smarthubs","robot":"robotzone","robots":"robotzone","vote":"governance","voting":"governance","dao":"governance","content":"blueprint","architecture":"hologram","city2050":"hologram","2050":"hologram","holo":"hologram","hologram-city":"hologram","about-us":"about","language":"languages","bhasha":"languages","translator":"languages","companion":"companion","voice":"voice-bpl01","camera":"camera-translator","rooms":"hologram-rooms","faqs":"faq","privacy-policy":"privacy","terms-of-service":"terms","contact-us":"contact","cookie-policy":"cookie","cookies":"cookie","bpl":"token","bpl-token":"token","legal":"disclaimer","start-here":"start","guide":"start","changelog":"progress","updates":"progress"};
+      var ALIAS={"face-scan":"facescan","face":"facescan","emotion-detection":"emotion","happiness-detection":"happiness","eye":"blink","head-pose":"headpose","age":"agegender","biometric":"agegender","video":"videostudio","studio":"videostudio","video-studio":"videostudio","quantum-video":"videostudio","ai":"assistant","bpl01":"assistant","bpl-01":"assistant","assistant-chat":"assistant","chat":"messenger","call":"messenger","live-messenger":"messenger","app":"install","download-app":"install","store":"appstore","playstore":"appstore","app-store":"appstore","hand":"hands","body":"pose","colour":"color","text":"ocr","learn":"academy","course":"academy","bpltube":"tube","videos":"tube","staking":"treasury","supply":"treasury","farm":"agriculture","farming":"agriculture","kheti":"agriculture","hubs":"smarthubs","villages":"smarthubs","robot":"robotzone","robots":"robotzone","vote":"governance","voting":"governance","dao":"governance","content":"blueprint","architecture":"hologram","city2050":"hologram","2050":"hologram","holo":"hologram","hologram-city":"hologram","about-us":"about","language":"languages","bhasha":"languages","translator":"languages","overtime":"worker-saathi","worker":"worker-saathi","saathi":"worker-saathi","global-worker":"worker-saathi","companion":"companion","voice":"voice-bpl01","camera":"camera-translator","rooms":"hologram-rooms","faqs":"faq","privacy-policy":"privacy","terms-of-service":"terms","contact-us":"contact","cookie-policy":"cookie","cookies":"cookie","bpl":"token","bpl-token":"token","legal":"disclaimer","start-here":"start","guide":"start","changelog":"progress","updates":"progress"};
       if(ALIAS[parts[0]])parts[0]=ALIAS[parts[0]];
       if(parts[0]==="roadmap"&&parts[1]){ /* #/roadmap/phase-1 .. phase-4: each phase its own page */
         var PH={"phase-1":"roadmap1","phase1":"roadmap1","1":"roadmap1","phase-2":"roadmap2","phase2":"roadmap2","2":"roadmap2","phase-3":"roadmap3","phase3":"roadmap3","3":"roadmap3","phase-4":"roadmap4","phase4":"roadmap4","4":"roadmap4","structure":"structure"};
@@ -7144,7 +7241,7 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
     Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"),function(a){
       var VISION_PAGES=["vision","facescan","emotion","happiness","blink","headpose","agegender","hands","pose","color","qr","ocr","botdesk","autonomous","agents","portfolio","positions","history","manualtrade","agent-chief","agent-scout","agent-rug","agent-whale","agent-sniper","agent-risk","agent-exit","agent-signal","agent-tape","agent-journal"];
       var ROADMAP_PAGES=["roadmap","roadmap1","roadmap2","roadmap3","roadmap4"];
-      var PARENT={fxcalc:"market",messenger:"social",videostudio:"superai",assistant:"superai",languages:"superai",companion:"superai","voice-bpl01":"superai","camera-translator":"superai","audio-news":"superai","hologram-rooms":"superai"};
+      var PARENT={fxcalc:"market",messenger:"social",videostudio:"superai",assistant:"superai",languages:"superai",companion:"superai","voice-bpl01":"superai","camera-translator":"superai","audio-news":"superai","hologram-rooms":"superai","worker-saathi":"superai"};
       var on=a.getAttribute("data-nav")===r.page||a.getAttribute("data-nav")===PARENT[r.page]||(a.getAttribute("data-nav")==="vision"&&VISION_PAGES.indexOf(r.page)>=0)||(a.getAttribute("data-nav")==="roadmap"&&ROADMAP_PAGES.indexOf(r.page)>=0);
       a.classList.toggle("active",on);
       if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
@@ -14825,7 +14922,16 @@ window.BPLLoadMaps=function(cb,onErr){
     });
   }
   var MENU=[
-    leaf("Multiple Languages","One list inside — phrases, voice, camera, audio news, hologram rooms","globe",{go:"languages"}),
+    folder("Multiple Languages","One list inside — phrases, voice, camera, audio news, rooms, overtime","globe",[
+      leaf("All Language Products","The one list inside the menu","globe",{go:"languages"}),
+      leaf("Language Companion","Daily-life phrases in every language","globe",{go:"companion"}),
+      leaf("Voice BPL-01","Ask by speaking, hear the reply","bot",{go:"voice-bpl01"}),
+      leaf("Camera Translator","Board or paper photo to meaning","eye",{go:"camera-translator"}),
+      leaf("Daily Audio News","Today's headlines read aloud","news",{go:"audio-news"}),
+      leaf("Hologram Rooms","Every room inside the hologram city","rocket",{go:"hologram-rooms"}),
+      leaf("Global Worker Saathi","Overtime hours & pay tracker — on your device","chart",{go:"worker-saathi"}),
+      leaf("Website Language","Whole website language — English by default","globe",{go:"languages/website-language"})
+    ]),
     folder("Super AI Builder","BPL-01 scripts build in your browser while the page is open","bot",[
       leaf("BPL-01 AI Assistant","Chat — English by default, ask anything","bot",{go:"assistant"}),
       leaf("Super AI Core","Watch BPL-01 build tools, pages and editions live","bot",{go:"superai/superaiCore"}),
@@ -19537,7 +19643,7 @@ window.BPLLoadMaps=function(cb,onErr){
     }
   }
   var PAGES=[
-    [/language|bhasha|translate|translator|phrase|bolna seekh/,"Multiple Languages","#/languages"],
+    [/overtime|worker saathi|duty hours/,"Global Worker Saathi","#/worker-saathi"],[/language|bhasha|translate|translator|phrase|bolna seekh/,"Multiple Languages","#/languages"],
     [/hologram|city 2050|sheher/,"Hologram World","#/hologram"],
     [/social|post|community|dost/,"BitPayLife Social","#/social"],
     [/market|bot desk|trading|coin price|chart/,"Market + Bot Desk","#/market"],
@@ -20267,7 +20373,7 @@ window.BPLLoadMaps=function(cb,onErr){
       links:[["Open News","#/news"]]};
   }
   var PAGES=[
-    [/language|bhasha|translate|translator|phrase|bolna seekh/,"Multiple Languages","#/languages"],
+    [/overtime|worker saathi|duty hours/,"Global Worker Saathi","#/worker-saathi"],[/language|bhasha|translate|translator|phrase|bolna seekh/,"Multiple Languages","#/languages"],
     [/hologram|city 2050|sheher/,"Hologram World","#/hologram"],
     [/social|community|post kar/,"BitPayLife Social","#/social"],
     [/market|bot desk|trading|chart/,"Market + Bot Desk","#/market"],
@@ -20937,7 +21043,7 @@ window.BPLLoadMaps=function(cb,onErr){
         var hit=!q||card.textContent.toLowerCase().indexOf(q)>=0;
         card.style.display=hit?"":"none";if(hit)shown++;
       });
-      status.textContent=q?(shown?shown+" product"+(shown>1?"s":"")+" found.":"No product matches — try phrases, voice, camera, news or rooms."):"";
+      status.textContent=q?(shown?shown+" product"+(shown>1?"s":"")+" found.":"No product matches — try phrases, voice, camera, news, rooms or overtime."):"";
     });
   }
 
@@ -21031,6 +21137,228 @@ window.BPLLoadMaps=function(cb,onErr){
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
   else init();
+})();
+</script>
+<script>
+/* ===== Global Worker Saathi: overtime tracker (own page inside Multiple
+   Languages). English by default; page language English/Hindi/Urdu/Arabic/
+   Bengali, also follows the site language picker. Entries live only in
+   this browser's localStorage on this device — nothing is uploaded. ===== */
+(function(){
+  "use strict";
+  function $(id){return document.getElementById(id)}
+  if(!$("gwForm"))return;
+  var T={
+    en:{lead:"Track your duty overtime hours and pay, month by month, in your country and currency. English is the default — pick Hindi, Urdu, Arabic or Bengali below.",
+      panelTitle:"Overtime tracker",panelLead:"Add each duty day with its overtime hours and your rate per hour. Your entries stay only on this device.",
+      language:"Page language",country:"Country / currency",date:"Duty date",ot:"Overtime hours",rate:"Rate per overtime hour",
+      save:"Save entry",update:"Update entry",cancel:"Cancel edit",month:"Month",summaryTitle:"Monthly summary",
+      copy:"Copy summary",share:"Share",csv:"Download CSV",days:"Duty days",hours:"Overtime hours",pay:"Overtime pay",
+      edit:"Edit",del:"Delete",empty:"No entries for this month yet. Add your first duty day above.",
+      note:"Your entries are saved only in this browser on this device — clearing browser data erases them, so copy or download your summary to keep it safe. Totals use the rate you enter and are not an official payslip.",
+      saved:"Entry saved on this device.",updated:"Entry updated.",deleted:"Entry deleted.",editing:"Editing this entry — change it and tap Update entry.",
+      copied:"Summary copied — paste it anywhere.",copyFail:"Copy did not work here — your summary is shown below the totals.",
+      shareFail:"Sharing is not available here — summary copied instead.",noEntries:"No entries to copy for this month yet.",
+      perHour:"per hour",total:"Total",summaryHead:"Global Worker Saathi — overtime summary"},
+    hi:{lead:"अपनी ड्यूटी के ओवरटाइम घंटे और पैसा, महीने-दर-महीने, अपने देश और मुद्रा में लिखें। English डिफ़ॉल्ट है — नीचे हिन्दी, उर्दू, अरबी या बांग्ला चुनें।",
+      panelTitle:"ओवरटाइम ट्रैकर",panelLead:"हर ड्यूटी वाले दिन के ओवरटाइम घंटे और प्रति घंटा रेट जोड़ें। आपकी एंट्री सिर्फ़ इसी डिवाइस पर रहती हैं।",
+      language:"पेज की भाषा",country:"देश / मुद्रा",date:"ड्यूटी की तारीख",ot:"ओवरटाइम घंटे",rate:"प्रति ओवरटाइम घंटा रेट",
+      save:"एंट्री सेव करें",update:"एंट्री अपडेट करें",cancel:"एडिट रद्द करें",month:"महीना",summaryTitle:"महीने का सार",
+      copy:"सार कॉपी करें",share:"शेयर करें",csv:"CSV डाउनलोड",days:"ड्यूटी के दिन",hours:"ओवरटाइम घंटे",pay:"ओवरटाइम पैसा",
+      edit:"बदलें",del:"हटाएं",empty:"इस महीने की कोई एंट्री अभी नहीं है। ऊपर पहला ड्यूटी दिन जोड़ें।",
+      note:"आपकी एंट्री सिर्फ़ इसी डिवाइस के ब्राउज़र में सेव होती हैं — ब्राउज़र डेटा हटाने पर मिट जाएंगी, इसलिए सार कॉपी या डाउनलोड करके सुरक्षित रखें। कुल आपके लिखे रेट पर है, यह आधिकारिक सैलरी स्लिप नहीं है।",
+      saved:"एंट्री इस डिवाइस पर सेव हो गई।",updated:"एंट्री अपडेट हो गई।",deleted:"एंट्री हटा दी गई।",editing:"यह एंट्री बदल रहे हैं — बदलकर अपडेट दबाएं।",
+      copied:"सार कॉपी हो गया — कहीं भी पेस्ट करें।",copyFail:"यहाँ कॉपी नहीं हुआ — सार कुल के नीचे दिख रहा है।",
+      shareFail:"यहाँ शेयर उपलब्ध नहीं है — सार कॉपी कर दिया गया।",noEntries:"इस महीने कॉपी करने के लिए कोई एंट्री नहीं है।",
+      perHour:"प्रति घंटा",total:"कुल",summaryHead:"Global Worker Saathi — ओवरटाइम सार"},
+    ur:{lead:"اپنی ڈیوٹی کے اوور ٹائم گھنٹے اور رقم، مہینہ بہ مہینہ، اپنے ملک اور کرنسی میں لکھیں۔ English ڈیفالٹ ہے — نیچے ہندی، اردو، عربی یا بنگالی چنیں۔",
+      panelTitle:"اوور ٹائم ٹریکر",panelLead:"ہر ڈیوٹی والے دن کے اوور ٹائم گھنٹے اور فی گھنٹہ ریٹ شامل کریں۔ آپ کی انٹریاں صرف اسی ڈیوائس پر رہتی ہیں۔",
+      language:"صفحے کی زبان",country:"ملک / کرنسی",date:"ڈیوٹی کی تاریخ",ot:"اوور ٹائم گھنٹے",rate:"فی اوور ٹائم گھنٹہ ریٹ",
+      save:"انٹری محفوظ کریں",update:"انٹری اپڈیٹ کریں",cancel:"ترمیم منسوخ کریں",month:"مہینہ",summaryTitle:"مہینے کا خلاصہ",
+      copy:"خلاصہ کاپی کریں",share:"شیئر کریں",csv:"CSV ڈاؤن لوڈ",days:"ڈیوٹی کے دن",hours:"اوور ٹائم گھنٹے",pay:"اوور ٹائم رقم",
+      edit:"بدلیں",del:"حذف کریں",empty:"اس مہینے کی کوئی انٹری ابھی نہیں ہے۔ اوپر پہلا ڈیوٹی دن شامل کریں۔",
+      note:"آپ کی انٹریاں صرف اسی ڈیوائس کے براؤزر میں محفوظ ہوتی ہیں — براؤزر ڈیٹا مٹانے پر ختم ہو جائیں گی، اس لیے خلاصہ کاپی یا ڈاؤن لوڈ کر کے محفوظ رکھیں۔ مجموعہ آپ کے لکھے ریٹ پر ہے، یہ سرکاری سیلری سلپ نہیں ہے۔",
+      saved:"انٹری اس ڈیوائس پر محفوظ ہو گئی۔",updated:"انٹری اپڈیٹ ہو گئی۔",deleted:"انٹری حذف کر دی گئی۔",editing:"یہ انٹری بدل رہے ہیں — بدل کر اپڈیٹ دبائیں۔",
+      copied:"خلاصہ کاپی ہو گیا — کہیں بھی پیسٹ کریں۔",copyFail:"یہاں کاپی نہیں ہوا — خلاصہ مجموعے کے نیچے نظر آ رہا ہے۔",
+      shareFail:"یہاں شیئر دستیاب نہیں — خلاصہ کاپی کر دیا گیا۔",noEntries:"اس مہینے کاپی کرنے کے لیے کوئی انٹری نہیں ہے۔",
+      perHour:"فی گھنٹہ",total:"مجموعہ",summaryHead:"Global Worker Saathi — اوور ٹائم خلاصہ"},
+    ar:{lead:"سجّل ساعات العمل الإضافي وأجرها شهراً بعد شهر، في بلدك وعملتك. الإنجليزية هي الافتراضية — اختر الهندية أو الأردية أو العربية أو البنغالية أدناه.",
+      panelTitle:"متتبع العمل الإضافي",panelLead:"أضف كل يوم عمل مع ساعات العمل الإضافي وأجر الساعة. تبقى سجلاتك على هذا الجهاز فقط.",
+      language:"لغة الصفحة",country:"البلد / العملة",date:"تاريخ العمل",ot:"ساعات العمل الإضافي",rate:"أجر الساعة الإضافية",
+      save:"حفظ السجل",update:"تحديث السجل",cancel:"إلغاء التعديل",month:"الشهر",summaryTitle:"ملخص الشهر",
+      copy:"نسخ الملخص",share:"مشاركة",csv:"تنزيل CSV",days:"أيام العمل",hours:"ساعات إضافية",pay:"أجر العمل الإضافي",
+      edit:"تعديل",del:"حذف",empty:"لا سجلات لهذا الشهر بعد. أضف أول يوم عمل أعلاه.",
+      note:"تُحفظ سجلاتك في متصفح هذا الجهاز فقط — وتُفقد عند مسح بيانات المتصفح، لذا انسخ الملخص أو نزّله لحفظه. المجاميع حسب الأجر الذي تدخله وليست كشف راتب رسمياً.",
+      saved:"حُفظ السجل على هذا الجهاز.",updated:"حُدّث السجل.",deleted:"حُذف السجل.",editing:"أنت تعدّل هذا السجل — غيّره ثم اضغط تحديث.",
+      copied:"نُسخ الملخص — الصقه في أي مكان.",copyFail:"لم يعمل النسخ هنا — الملخص ظاهر أسفل المجاميع.",
+      shareFail:"المشاركة غير متاحة هنا — نُسخ الملخص بدلاً من ذلك.",noEntries:"لا سجلات لنسخها لهذا الشهر بعد.",
+      perHour:"للساعة",total:"المجموع",summaryHead:"Global Worker Saathi — ملخص العمل الإضافي"},
+    bn:{lead:"আপনার ডিউটির ওভারটাইম ঘণ্টা ও টাকা, মাসে মাসে, আপনার দেশ ও মুদ্রায় লিখুন। English ডিফল্ট — নিচে হিন্দি, উর্দু, আরবি বা বাংলা বেছে নিন।",
+      panelTitle:"ওভারটাইম ট্র্যাকার",panelLead:"প্রতিটি ডিউটির দিনের ওভারটাইম ঘণ্টা ও প্রতি ঘণ্টার রেট যোগ করুন। আপনার এন্ট্রি শুধু এই ডিভাইসেই থাকে।",
+      language:"পেজের ভাষা",country:"দেশ / মুদ্রা",date:"ডিউটির তারিখ",ot:"ওভারটাইম ঘণ্টা",rate:"প্রতি ওভারটাইম ঘণ্টার রেট",
+      save:"এন্ট্রি সেভ করুন",update:"এন্ট্রি আপডেট করুন",cancel:"এডিট বাতিল",month:"মাস",summaryTitle:"মাসের সারাংশ",
+      copy:"সারাংশ কপি করুন",share:"শেয়ার করুন",csv:"CSV ডাউনলোড",days:"ডিউটির দিন",hours:"ওভারটাইম ঘণ্টা",pay:"ওভারটাইম টাকা",
+      edit:"বদলান",del:"মুছুন",empty:"এই মাসের কোনো এন্ট্রি এখনো নেই। উপরে প্রথম ডিউটির দিন যোগ করুন।",
+      note:"আপনার এন্ট্রি শুধু এই ডিভাইসের ব্রাউজারেই সেভ হয় — ব্রাউজার ডেটা মুছলে হারিয়ে যাবে, তাই সারাংশ কপি বা ডাউনলোড করে নিরাপদে রাখুন। মোট আপনার লেখা রেট অনুযায়ী, এটি অফিসিয়াল বেতন স্লিপ নয়।",
+      saved:"এন্ট্রি এই ডিভাইসে সেভ হয়েছে।",updated:"এন্ট্রি আপডেট হয়েছে।",deleted:"এন্ট্রি মুছে ফেলা হয়েছে।",editing:"এই এন্ট্রি বদলাচ্ছেন — বদলে আপডেট চাপুন।",
+      copied:"সারাংশ কপি হয়েছে — যেকোনো জায়গায় পেস্ট করুন।",copyFail:"এখানে কপি হয়নি — সারাংশ মোটের নিচে দেখা যাচ্ছে।",
+      shareFail:"এখানে শেয়ার নেই — সারাংশ কপি করা হয়েছে।",noEntries:"এই মাসে কপি করার মতো কোনো এন্ট্রি নেই।",
+      perHour:"প্রতি ঘণ্টা",total:"মোট",summaryHead:"Global Worker Saathi — ওভারটাইম সারাংশ"}
+  };
+  var LOCALE={en:"en-GB",hi:"hi-IN",ur:"ur-PK",ar:"ar-SA",bn:"bn-IN"};
+  var KEY="bpl_worker_saathi_v1",LKEY="bpl_worker_saathi_lang",CKEY="bpl_worker_saathi_cur";
+  var data=[],editingId=null,lang="en";
+  try{data=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){data=[]}
+  if(!Array.isArray(data))data=[];
+  data=data.filter(function(x){return x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&x.cur&&isFinite(x.ot)&&isFinite(x.rate)});
+  data.forEach(function(x,i){if(!x.id)x.id="gw"+i+"-"+x.date+"-"+x.cur});
+  function t(k){return (T[lang]&&T[lang][k])||T.en[k]||k}
+  function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function read(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function todayLocal(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+  function fmtMoney(n,cur){
+    try{return new Intl.NumberFormat(LOCALE[lang],{style:"currency",currency:cur}).format(n)}
+    catch(e){return n.toFixed(2)+" "+cur}
+  }
+  function fmtNum(n){return String(Math.round(n*100)/100)}
+  function rows(){
+    var cur=$("gwCur").value,mon=$("gwMonth").value;
+    return data.filter(function(x){return x.cur===cur&&(!mon||x.date.indexOf(mon)===0)})
+      .sort(function(a,b){return b.date.localeCompare(a.date)});
+  }
+  function totals(list){
+    return {days:list.length,
+      hours:list.reduce(function(s,x){return s+Number(x.ot)},0),
+      pay:list.reduce(function(s,x){return s+Number(x.ot)*Number(x.rate)},0)};
+  }
+  function summaryText(){
+    var list=rows().slice().sort(function(a,b){return a.date.localeCompare(b.date)}),tot=totals(list);
+    var cur=$("gwCur"),label=cur.options[cur.selectedIndex].textContent;
+    var lines=[t("summaryHead"),label+" · "+($("gwMonth").value||"—"),""];
+    list.forEach(function(x){
+      lines.push(x.date+": "+fmtNum(x.ot)+" h × "+fmtNum(x.rate)+" "+x.cur+" = "+fmtMoney(x.ot*x.rate,x.cur));
+    });
+    lines.push("",t("total")+": "+tot.days+" "+t("days")+", "+fmtNum(tot.hours)+" "+t("hours")+" = "+fmtMoney(tot.pay,cur.value));
+    return lines.join("\n");
+  }
+  function status(msg){$("gwStatus").textContent=msg||""}
+  function persist(){store(KEY,JSON.stringify(data))}
+  function draw(){
+    var page=$("gwPage");
+    page.setAttribute("lang",lang);
+    page.setAttribute("dir",(lang==="ur"||lang==="ar")?"rtl":"ltr");
+    Array.prototype.forEach.call(page.querySelectorAll("[data-gw]"),function(el){
+      var k=el.getAttribute("data-gw");
+      if(k==="save"&&editingId)el.textContent=t("update");else el.textContent=t(k);
+    });
+    var list=rows(),tot=totals(list);
+    $("gwDays").textContent=tot.days;
+    $("gwHours").textContent=fmtNum(tot.hours);
+    $("gwPay").textContent=fmtMoney(tot.pay,$("gwCur").value);
+    $("gwEmpty").hidden=list.length>0;
+    var ul=$("gwList");ul.textContent="";
+    list.forEach(function(x){
+      var li=document.createElement("li"),box=document.createElement("div"),b=document.createElement("b"),span=document.createElement("span");
+      box.className="gw-entry";
+      try{b.textContent=new Intl.DateTimeFormat(LOCALE[lang],{weekday:"short",day:"numeric",month:"short",year:"numeric"}).format(new Date(x.date+"T12:00:00"))}
+      catch(e){b.textContent=x.date}
+      span.textContent=fmtNum(x.ot)+" h × "+fmtNum(x.rate)+" "+x.cur+" "+t("perHour")+" = "+fmtMoney(x.ot*x.rate,x.cur);
+      box.appendChild(b);box.appendChild(span);
+      var acts=document.createElement("div");acts.className="gw-row-actions";
+      var eb=document.createElement("button");eb.type="button";eb.className="btn small";eb.textContent=t("edit");
+      eb.addEventListener("click",function(){startEdit(x)});
+      var db=document.createElement("button");db.type="button";db.className="btn small";db.textContent=t("del");
+      db.addEventListener("click",function(){
+        data=data.filter(function(y){return y.id!==x.id});
+        if(editingId===x.id)cancelEdit();
+        persist();draw();status(t("deleted"));
+      });
+      acts.appendChild(eb);acts.appendChild(db);
+      li.appendChild(box);li.appendChild(acts);ul.appendChild(li);
+    });
+  }
+  function startEdit(x){
+    editingId=x.id;
+    $("gwCur").value=x.cur;$("gwDate").value=x.date;$("gwOt").value=x.ot;$("gwRate").value=x.rate;
+    $("gwCancel").hidden=false;draw();status(t("editing"));
+    $("gwForm").scrollIntoView({behavior:"smooth",block:"center"});
+    $("gwOt").focus();
+  }
+  function cancelEdit(){
+    editingId=null;$("gwCancel").hidden=true;
+    $("gwDate").value=todayLocal();$("gwOt").value="0";
+  }
+  function copyText(text,done){
+    function fallback(){
+      var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();
+      var ok=false;try{ok=document.execCommand("copy")}catch(e){}
+      ta.remove();done(ok);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){done(true)},fallback);
+    }else fallback();
+  }
+  /* init: English default; saved page choice wins, else site picker, else English */
+  var savedLang=read(LKEY),siteLang=read("bpl_site_lang");
+  lang=T[savedLang]?savedLang:(T[siteLang]?siteLang:"en");
+  $("gwLang").value=lang;
+  var savedCur=read(CKEY);
+  if(savedCur&&$("gwCur").querySelector('option[value="'+savedCur+'"]'))$("gwCur").value=savedCur;
+  $("gwDate").value=todayLocal();
+  $("gwMonth").value=todayLocal().slice(0,7);
+  draw();
+  $("gwLang").addEventListener("change",function(){lang=this.value;store(LKEY,lang);draw();status("")});
+  window.addEventListener("bpl:lang",function(){
+    var s=read("bpl_site_lang");
+    if(T[s]&&s!==lang){lang=s;$("gwLang").value=lang;store(LKEY,lang);draw()}
+  });
+  $("gwCur").addEventListener("change",function(){store(CKEY,this.value);draw();status("")});
+  $("gwMonth").addEventListener("change",function(){draw();status("")});
+  $("gwCancel").addEventListener("click",function(){cancelEdit();draw();status("")});
+  $("gwForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var entry={id:editingId||("gw"+Date.now()+"-"+Math.random().toString(36).slice(2,8)),
+      date:$("gwDate").value,cur:$("gwCur").value,
+      ot:Math.min(24,Math.max(0,Number($("gwOt").value)||0)),
+      rate:Math.max(0,Number($("gwRate").value)||0)};
+    if(!entry.date)return;
+    var wasEditing=!!editingId;
+    data=data.filter(function(x){return x.id!==entry.id&&!(x.date===entry.date&&x.cur===entry.cur)});
+    data.push(entry);persist();
+    store(CKEY,entry.cur);
+    $("gwMonth").value=entry.date.slice(0,7);
+    cancelEdit();$("gwRate").value=entry.rate;
+    draw();status(wasEditing?t("updated"):t("saved"));
+  });
+  $("gwCopy").addEventListener("click",function(){
+    if(!rows().length){status(t("noEntries"));return}
+    var text=summaryText();
+    copyText(text,function(ok){status(ok?t("copied"):t("copyFail")+"\n"+text)});
+  });
+  $("gwShare").addEventListener("click",function(){
+    if(!rows().length){status(t("noEntries"));return}
+    var text=summaryText();
+    if(navigator.share){
+      navigator.share({title:"Global Worker Saathi",text:text}).catch(function(){});
+    }else{
+      copyText(text,function(ok){status(ok?t("shareFail"):t("copyFail")+"\n"+text)});
+    }
+  });
+  $("gwCsv").addEventListener("click",function(){
+    var list=rows().slice().sort(function(a,b){return a.date.localeCompare(b.date)});
+    if(!list.length){status(t("noEntries"));return}
+    var tot=totals(list),cur=$("gwCur").value;
+    var csv="date,currency,overtime_hours,rate_per_hour,pay\n"+list.map(function(x){
+      return [x.date,x.cur,x.ot,x.rate,(x.ot*x.rate).toFixed(2)].join(",");
+    }).join("\n")+"\nTOTAL,"+cur+","+fmtNum(tot.hours)+",,"+tot.pay.toFixed(2)+"\n";
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+    a.download="global-worker-saathi-"+($("gwMonth").value||"all")+"-"+cur+".csv";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+    status("CSV ✓");
+  });
 })();
 </script>
 </body>
