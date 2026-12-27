@@ -2171,6 +2171,21 @@ html[data-theme="light"] .menu-btn{background:linear-gradient(135deg,#0284c7,#38
 .s2-video{width:100%;max-height:460px;border-radius:14px;margin-top:12px;background:#000;border:1px solid #1e293b}
 .s2-embed{position:relative;aspect-ratio:16/9;margin-top:12px;border-radius:14px;overflow:hidden;background:#000}
 .s2-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.s2-embed.xembed{aspect-ratio:auto;height:min(560px,72vh)}
+.s2-warn{margin:12px 0;padding:13px 16px;border-radius:14px;border:1px solid rgba(255,77,109,.55);background:rgba(255,77,109,.09);color:#ffd7df;font-size:.9rem;line-height:1.55}
+.s2-warn b{color:#fff}
+.s2-pagebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.s2-pagebar b{color:#fff;font-family:'Chakra Petch';font-size:1.05rem;flex:1;min-width:120px}
+.s2-pagebar a{color:#7ceaff;font-weight:700;text-decoration:none}
+.s2-video-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.s2-video-actions .s2-btn{min-height:42px;padding:9px 14px;font-size:.85rem;flex:1;min-width:130px}
+.s2-video-note{color:#93aec4;font-size:.78rem;margin:8px 0 0;line-height:1.5}
+.s2-confirm{width:100%;text-align:left;margin-top:14px}
+.s2-confirm[aria-pressed="true"]{background:rgba(16,185,129,.18);border-color:rgba(16,185,129,.6);color:#a7f3d0}
+.s2-openpost{cursor:pointer}
+html[data-theme="light"] .s2-warn{color:#7f1d2d;background:rgba(255,77,109,.08)}
+html[data-theme="light"] .s2-warn b{color:#7f1d2d}
+html[data-theme="light"] .s2-pagebar b{color:var(--ink)}
 .s2-alert{display:flex;gap:12px;padding:13px 2px;border-bottom:1px solid rgba(148,197,255,.14);align-items:flex-start}
 .s2-alert:last-child{border-bottom:0}
 .s2-alert .grow{flex:1;min-width:0}
@@ -5987,21 +6002,22 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
           <div><b>2 · Say hello</b><p>Tap "+ Post", write up to 500 words or add a photo. Your post is shared with every visitor.</p></div>
           <div><b>3 · Follow &amp; message</b><p>Open People, follow members you like, then chat privately in Messages.</p></div>
         </div>
-        <p class="safe"><strong>Stay safe:</strong> never share your password, OTP, seed phrase or money with anyone here. BitPayLife will never ask. See a bad post? Press ⚑ Report on it — the report is copied for @bitpaylife on X and the post is hidden on your device. Just looking? The feed below is open without signing in.</p>
+        <p class="safe"><strong>Stay safe:</strong> never share your password, OTP, seed phrase or money with anyone here. BitPayLife will never ask. ⛔ <strong>Adult / 18+ content is NOT allowed here</strong> — no sexual photos, videos, links or words. See a bad post? Press ⚑ Report (it is hidden for you and the report is copied for @bitpaylife on X) or 🚫 Block the member — their posts disappear for you. Safety page is in the dashboard below. Just looking? The feed below is open without signing in.</p>
       </details>
 
       <div class="s2-glass s2-dash" aria-label="BitPayLife Social dashboard">
         <h3>🤖 BPL-01 Social Assistant</h3>
-        <p class="hint">Facebook + Instagram + X in one dashboard — feed, photo stories, people, messages, notifications and your BPL-01 AI assistant. Write a post (up to 500 words) or share a photo. For video there is YouTube — upload there and paste the link here.</p>
+        <p class="hint">Facebook + Instagram + X in one dashboard — feed, photo stories, people, messages, notifications and your BPL-01 AI assistant. Write a post (up to 500 words) or share a photo. For video, paste a YouTube, Facebook or X video link — it plays here. Every button opens its own page.</p>
         <div class="s2-dash-grid">
           <button class="s2-dash-btn" type="button" data-dash="feed"><span class="ic">🏠</span><b>Feed</b><small>Posts from everyone</small></button>
-          <button class="s2-dash-btn" type="button" data-dash="video"><span class="ic">▶</span><b>YouTube Videos</b><small>Paste a link, it plays here</small></button>
+          <button class="s2-dash-btn" type="button" data-dash="video"><span class="ic">▶</span><b>Videos</b><small>YouTube · Facebook · X — paste a link, it plays here</small></button>
           <button class="s2-dash-btn" type="button" data-dash="people"><span class="ic">👥</span><b>People</b><small>Follow members</small></button>
           <button class="s2-dash-btn" type="button" data-dash="messages"><span class="ic">💬</span><b>Messages</b><small>Private chat</small></button>
           <button class="s2-dash-btn" type="button" data-dash="alerts"><span class="ic">🔔</span><b>Notifications</b><small>Likes, replies, follows</small><span class="bdg" id="s2AlertBadge" hidden>0</span></button>
           <button class="s2-dash-btn" type="button" data-dash="ai"><span class="ic">🤖</span><b>BPL-01 AI</b><small>Caption, hashtag, help</small></button>
           <button class="s2-dash-btn" type="button" data-dash="explore"><span class="ic">🔍</span><b>Explore</b><small>Search people &amp; posts</small></button>
           <button class="s2-dash-btn" type="button" data-dash="profile"><span class="ic">👤</span><b>My Profile</b><small>Posts &amp; settings</small></button>
+          <button class="s2-dash-btn" type="button" data-dash="safety"><span class="ic">🛡️</span><b>Safety &amp; Block</b><small>No adult content · report · blocked list</small></button>
         </div>
       </div>
 
@@ -6031,17 +6047,24 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
         <p class="soc-msg" id="socAuthMsg" role="status"></p>
       </div>
 
+      <div class="s2-pagebar" id="s2PageBar" hidden>
+        <button class="s2-chip" id="s2BackBtn" type="button">← Back</button>
+        <b id="s2PageTitle">Social</b>
+        <a href="#/social">Social home</a>
+      </div>
+
       <!-- FEED -->
       <div class="s2-panel on" id="s2Panel-feed">
         <div class="s2-filters" role="tablist" aria-label="Feed filters">
           <button class="s2-chip on" type="button" data-filter="all">Global Live</button>
           <button class="s2-chip" type="button" data-filter="following">Following</button>
           <button class="s2-chip" type="button" data-filter="photo">📷 Photos</button>
-          <button class="s2-chip" type="button" data-filter="video">▶ YouTube</button>
+          <button class="s2-chip" type="button" data-filter="video">▶ Videos</button>
           <button class="s2-chip" type="button" data-filter="Crypto Signal">Crypto Signals</button>
           <button class="s2-chip" type="button" data-filter="Vision 2030">Vision 2030</button>
           <button class="s2-chip" type="button" data-filter="saved">★ Saved</button>
         </div>
+        <div class="s2-warn" role="note">⛔ <b>Warning — adult / 18+ content is not allowed on BitPayLife Social.</b> No sexual photos, videos, links or words, in posts, comments or messages. Such posts are blocked before publishing where detected, and members can ⚑ Report and 🚫 Block anyone who breaks this rule.</div>
         <div class="s2-stories" id="s2Stories" aria-label="Stories"></div>
         <div class="s2-glass s2-tagbar" id="s2TagBar" hidden><span id="s2TagText"></span><button class="s2-chip" id="s2ClearTag" type="button">Clear ✕</button></div>
         <button class="s2-glass s2-compose-trigger" id="s2ComposeTrigger" type="button">
@@ -6076,12 +6099,13 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
         <div class="s2-grid2" id="s2Markets" style="margin-top:12px"></div>
       </div>
 
-      <!-- YOUTUBE VIDEOS (no video upload here) -->
+      <!-- VIDEOS: YouTube / Facebook / X embeds (no video upload here) -->
       <div class="s2-panel" id="s2Panel-video">
         <div class="s2-glass s2-card" style="margin-top:0">
-          <h3>▶ YouTube Videos</h3>
-          <p class="hint">Video does not upload here. First <b>upload the video to YouTube</b>, then paste its link in your post — the video plays here in the feed. Posts are text (up to 500 words) + photo only.</p>
-          <div class="s2-row"><a class="s2-btn grad" href="https://www.youtube.com/@bitpaylife" target="_blank" rel="noopener">▶ Open YouTube ↗</a><button class="s2-btn cyan" id="s2VideoPostBtn" type="button">Post YouTube Link</button></div>
+          <h3>▶ Videos — YouTube · Facebook · X</h3>
+          <p class="hint">Paste a <b>YouTube, Facebook or X (Twitter) video link</b> in your post and it plays right here through that platform's own official embed. Your own direct MP4/WebM file link also plays here, with a real Download button. For YouTube/Facebook/X videos, downloading is only through that platform's own options on the original post — BitPayLife never bypasses a platform's download block.</p>
+          <div class="s2-warn" role="note">⛔ <b>No adult / 18+ videos.</b> Sexual video links are blocked before publishing where detected, and can be ⚑ Reported and the member 🚫 Blocked.</div>
+          <div class="s2-row"><button class="s2-btn grad" id="s2VideoPostBtn" type="button">▶ Post a Video Link</button><a class="s2-btn" href="https://www.youtube.com/@bitpaylife" target="_blank" rel="noopener">YouTube ↗</a><a class="s2-btn" href="https://x.com/bitpaylife" target="_blank" rel="noopener">X ↗</a></div>
         </div>
         <div id="s2VideoFeed"></div>
       </div>
@@ -6104,7 +6128,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
             <button class="s2-chip" type="button" data-aiq="Write a caption for my photo">✦ Photo caption</button>
             <button class="s2-chip" type="button" data-aiq="Give hashtags for my post">＃ Hashtags</button>
             <button class="s2-chip" type="button" data-aiq="Give me a post idea for today">💡 Post idea</button>
-            <button class="s2-chip" type="button" data-aiq="How do I share a YouTube video?">▶ YouTube help</button>
+            <button class="s2-chip" type="button" data-aiq="How do I share a Facebook or X video?">▶ Video help</button>
             <button class="s2-chip" type="button" data-aiq="Make a market brief">📰 Market brief</button>
           </div>
           <div class="s2-ai-chat" id="s2AiChat" aria-live="polite"></div>
@@ -6187,12 +6211,20 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
         <h3 style="font-family:ui-monospace,monospace;font-size:.8rem;letter-spacing:.1em;color:#94a3b8;margin:22px 4px 0">YOUR POSTS</h3>
         <div id="s2MyPosts"></div>
 
-        <div class="s2-glass s2-card">
+      </div>
+
+      <!-- PEOPLE (own page) -->
+      <div class="s2-panel" id="s2Panel-people">
+        <div class="s2-glass s2-card" style="margin-top:0">
           <h3>People</h3>
           <p class="hint" id="s2PeopleHint">Real BitPayLife members — follow them and say hello.</p>
           <div id="socPeople"></div>
         </div>
-        <div class="s2-glass s2-card">
+      </div>
+
+      <!-- MESSAGES (own page) -->
+      <div class="s2-panel" id="s2Panel-messages">
+        <div class="s2-glass s2-card" style="margin-top:0">
           <h3>Messages</h3>
           <p class="hint" id="s2MessagesHint">Private messages between signed-in members, delivered in real time.</p>
           <div id="socThreads"></div>
@@ -6205,25 +6237,57 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
         </div>
       </div>
 
-      <nav class="s2-nav" aria-label="Social tabs">
-        <button type="button" data-s2tab="feed" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Feed</button>
-        <button type="button" data-s2tab="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Explore</button>
-        <button type="button" class="s2-fab" id="s2Fab" aria-label="Create new post">+</button>
-        <button type="button" data-s2tab="autopost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>Cross-Post</button>
-        <button type="button" data-s2tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
-      </nav>
+      <!-- SINGLE POST (own page) -->
+      <div class="s2-panel" id="s2Panel-post">
+        <div id="s2PostPage"></div>
+        <div class="s2-glass s2-card">
+          <h3>Replies</h3>
+          <div id="s2CommentsList"></div>
+          <form class="soc-comment-form" id="s2CommentForm" style="margin-top:16px">
+            <input id="s2CommentInput" type="text" maxlength="500" placeholder="Write a reply… (no adult content)" aria-label="Write a reply">
+            <button class="s2-btn cyan" type="submit">Reply</button>
+          </form>
+        </div>
+      </div>
 
-    </div></div>
+      <!-- MEMBER PROFILE (own page) -->
+      <div class="s2-panel" id="s2Panel-member">
+        <div id="s2MemberPage"></div>
+      </div>
 
-    <!-- Composer -->
-    <div class="s2-modal" id="s2Composer" hidden role="dialog" aria-modal="true" aria-label="Create post">
-      <div class="s2-sheet">
-        <div class="s2-sheet-head"><h3>Create BitPayLife Post</h3><button class="s2-x" id="s2CloseComposer" type="button" aria-label="Close composer">✕</button></div>
+      <!-- SAFETY, REPORT & BLOCK (own page) -->
+      <div class="s2-panel" id="s2Panel-safety">
+        <div class="s2-glass s2-card" style="margin-top:0">
+          <h3>🛡️ Safety — no adult content, report &amp; block</h3>
+          <div class="s2-warn" role="note">⛔ <b>Warning: adult / 18+ content is NOT allowed on BitPayLife Social.</b> No sexual photos, videos, links or words — in posts, comments, messages, names or bios. This is a family-safe community.</div>
+          <p class="hint" style="line-height:1.65">
+            <b>Before publishing:</b> posts, replies and messages are checked for adult words and known adult-site links, and blocked if found. You must also confirm “no adult content” in the composer.<br>
+            <b>⚑ Report:</b> on any post — it is hidden for you at once and a report is copied so you can paste it to <a href="https://x.com/bitpaylife" target="_blank" rel="noopener" style="color:#7ceaff;font-weight:700">@bitpaylife on X ↗</a> for review and removal.<br>
+            <b>🚫 Block:</b> on any post, member page or People list — that member's posts, stories and messages disappear for you. Blocking is saved on this device (and synced to your account where the cloud allows). You can unblock below.<br>
+            <b>Never share</b> your password, OTP, seed phrase or money with anyone here. BitPayLife will never ask.
+          </p>
+        </div>
+        <div class="s2-glass s2-card">
+          <h3>🚫 Blocked members</h3>
+          <p class="hint">Members you blocked. Their content is hidden for you.</p>
+          <div id="s2BlockedList"></div>
+        </div>
+        <div class="s2-glass s2-card">
+          <h3>⚑ Reported posts</h3>
+          <p class="hint" id="s2ReportedInfo">Posts you reported are hidden for you.</p>
+          <div class="s2-row"><a class="s2-btn grad" href="https://x.com/bitpaylife" target="_blank" rel="noopener">Message @bitpaylife on X ↗</a></div>
+        </div>
+      </div>
+
+    <!-- COMPOSER (own page) -->
+    <div class="s2-panel" id="s2Panel-compose">
+      <div class="s2-glass s2-card" style="margin-top:0">
+        <div class="s2-sheet-head"><h3>Create BitPayLife Post</h3><button class="s2-chip" id="s2CloseComposer" type="button">← Back to Feed</button></div>
         <label class="s2-label" for="s2AiTopic">✦ Smart Draft topic (local template, no AI key)</label>
         <div style="display:flex;gap:8px"><input class="s2-input" id="s2AiTopic" placeholder="e.g. BTC pump, hologram assistant…" style="flex:1;min-width:0"><button class="s2-btn violet" id="s2AiWrite" type="button" style="flex:none">✦ Draft</button></div>
         <div class="s2-grid2" style="margin-top:6px">
           <div><label class="s2-label" for="s2Category">Category</label>
-            <select class="s2-select" id="s2Category"><option>General</option><option>Photo</option><option>YouTube</option><option>Life</option><option>Crypto Signal</option><option>Vision 2030</option><option>News</option></select></div>
+            <select class="s2-select" id="s2Category"><option>General</option><option>Photo</option><option>YouTube</option><option>Facebook Video</option><option>X Video</option><option>Life</option><option>Crypto Signal</option><option>Vision 2030</option><option>News</option></select></div>
           <div><label class="s2-label" for="s2AttachTicker">Attach live price</label>
             <select class="s2-select" id="s2AttachTicker"><option value="">No price card</option><option value="BTCUSDT">Live $BTC price</option><option value="ETHUSDT">Live $ETH price</option><option value="SOLUSDT">Live $SOL price</option><option value="BNBUSDT">Live $BNB price</option></select></div>
         </div>
@@ -6237,31 +6301,26 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
           <input id="socPostPhoto" type="file" accept="image/*" hidden>
           <button class="s2-btn" id="socClearPhoto" type="button" hidden>Remove Photo</button>
         </div>
-        <label class="s2-label" for="socVideoUrl">▶ YouTube link (upload the video to YouTube, paste the link)</label>
-        <input class="s2-input" id="socVideoUrl" type="url" placeholder="https://youtube.com/watch?v=… (plays inside the post)">
-        <p class="hint" style="color:#93aec4;font-size:.8rem;margin:6px 0 0">Here only <b>text posts up to 500 words + photo</b> happen, no video upload. For video, <a href="https://www.youtube.com/@bitpaylife" target="_blank" rel="noopener" style="color:#7ceaff;font-weight:700">open YouTube ↗</a> — upload it there and paste the link above.</p>
+        <label class="s2-label" for="socVideoUrl">▶ Video link — YouTube, Facebook or X (plays inside the post)</label>
+        <input class="s2-input" id="socVideoUrl" type="url" placeholder="youtube.com/watch?v=… · facebook.com/…/videos/… · x.com/…/status/… · or your own .mp4 link">
+        <p class="hint" style="color:#93aec4;font-size:.8rem;margin:6px 0 0">No video upload here. Paste a <b>YouTube, Facebook or X video link</b> and it plays inside your post through that platform's official embed — or paste your own direct <b>.mp4/.webm</b> file link, which plays here with a Download button. Downloading YouTube/Facebook/X videos is only through that platform's own options; we never bypass a download block.</p>
+        <div class="s2-warn" role="note">⛔ <b>Adult / 18+ content is not allowed.</b> No sexual photo, video, link or words. Adult words and known adult-site links are blocked before publishing.</div>
+        <button class="s2-btn s2-confirm" id="s2AdultConfirm" type="button" aria-pressed="false">☐ I confirm: this post has NO adult / 18+ content</button>
         <p class="soc-msg" id="socPostMsg" role="status"></p>
         <button class="s2-btn grad wide" id="socPublish" type="button" style="margin-top:8px;min-height:54px;font-size:1rem">Publish to Feed</button>
       </div>
     </div>
 
-    <!-- Comments drawer -->
-    <div class="s2-modal" id="s2Comments" hidden role="dialog" aria-modal="true" aria-label="Post comments">
-      <div class="s2-sheet">
-        <div class="s2-sheet-head"><h3>Replies</h3><button class="s2-x" id="s2CloseComments" type="button" aria-label="Close comments">✕</button></div>
-        <div id="s2CommentsList"></div>
-        <form class="soc-comment-form" id="s2CommentForm" style="margin-top:16px">
-          <input id="s2CommentInput" type="text" maxlength="500" placeholder="Write a reply…" aria-label="Write a reply">
-          <button class="s2-btn cyan" type="submit">Reply</button>
-        </form>
-      </div>
-    </div>
-    <div class="s2-modal" id="s2Viewer" hidden role="dialog" aria-modal="true" aria-label="Profile and story viewer">
-      <div class="s2-sheet">
-        <div class="s2-sheet-head"><h3 id="s2ViewerTitle">Profile</h3><button class="s2-x" id="s2CloseViewer" type="button" aria-label="Close viewer">✕</button></div>
-        <div id="s2ViewerBody"></div>
-      </div>
-    </div>
+      <nav class="s2-nav" aria-label="Social tabs">
+        <button type="button" data-s2tab="feed" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Feed</button>
+        <button type="button" data-s2tab="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Explore</button>
+        <button type="button" class="s2-fab" id="s2Fab" aria-label="Create new post">+</button>
+        <button type="button" data-s2tab="autopost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>Cross-Post</button>
+        <button type="button" data-s2tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
+      </nav>
+
+    </div></div>
+
     <div class="s2-toast" id="s2Toast" hidden role="status"></div>
     <canvas id="s2Canvas" hidden></canvas>
   </section>
@@ -7509,10 +7568,10 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
 
       <div class="vis-card" style="margin-top:14px">
         <h3>Privacy — counts only, no people tracked</h3>
-        <p class="sub" style="margin-bottom:0">This page counts visits, not identities. No name, no email, no IP address and no exact location is stored — only totals like “India: 12 visits”, “Uttar Pradesh: 5”, “News page opened 30 times”. Country, state and city are approximate, from the same IP-location lookup that opens your news edition. “Live now” is approximate too: for that one number, a temporary anonymous session record (random session id, current page, country, device type and last-active time — no name, no IP address) is kept only while you browse, deleted when you leave, and ignored after a few minutes if it goes stale. Full detail is in the <a href="#/privacy">Privacy Policy</a>.</p>
+        <p class="sub" style="margin-bottom:0">This page counts visits, not identities. No name, no email, no IP address and no exact location is stored — only totals like “India: 12 visits”, “Uttar Pradesh: 5”, “News page opened 30 times”. Country, state and city are approximate, from the same IP-location lookup that opens your news edition. “Live now” is approximate too: for that one number, a temporary anonymous session record (random session id and last-active time only — no name, no IP address, no page, no country) is kept only while you browse, deleted when you leave, and ignored after a few minutes if it goes stale. Full detail is in the <a href="#/privacy">Privacy Policy</a>.</p>
+        <p class="sub" style="margin:10px 0 0"><strong>Total visits and country counts are permanent.</strong> There is no clear or delete button for them — counts only ever go up, never down. They are kept in the shared total for all visitors, with a backup copy on this device, so cleaning this page cannot remove them.</p>
         <div class="vis-actions">
           <button class="btn primary" type="button" id="visRefresh">Refresh counts</button>
-          <button class="btn" type="button" id="visClear">Clear this device's counts</button>
         </div>
         <p class="muted" id="visNote" style="margin:14px 0 0"></p>
       </div>
@@ -7523,16 +7582,30 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
         <pre class="vis-rules" id="visRules">    // BitPayLife Visitors — anonymous aggregate counts only
     match /visitorStats/{doc} {
       allow read: if true;
-      allow create, update: if request.resource.data.keys()
+      allow create: if request.resource.data.keys()
         .hasOnly(['visits','pageViews','seconds','countries','states',
                   'cities','pages','devices','browsers','langs','refs',
                   'hours','date','updatedAt']);
+      // Counts only ever go up: an update can never lower the total,
+      // page views, time, or shrink the country list.
+      allow update: if request.resource.data.keys()
+          .hasOnly(['visits','pageViews','seconds','countries','states',
+                    'cities','pages','devices','browsers','langs','refs',
+                    'hours','date','updatedAt'])
+        && request.resource.data.get('visits', 0)
+             >= resource.data.get('visits', 0)
+        && request.resource.data.get('pageViews', 0)
+             >= resource.data.get('pageViews', 0)
+        && request.resource.data.get('seconds', 0)
+             >= resource.data.get('seconds', 0)
+        && request.resource.data.get('countries', {}).size()
+             >= resource.data.get('countries', {}).size();
       allow delete: if false;
     }
     match /visitorPresence/{sid} {
       allow read: if true;
       allow create, update: if request.resource.data.keys()
-        .hasOnly(['lastSeen','page','country','device']);
+        .hasOnly(['lastSeen']);
       allow delete: if true;
     }</pre>
         <div class="vis-actions"><button class="btn" type="button" id="visCopyRules">Copy these rules</button></div>
@@ -8004,7 +8077,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
       <h3>Outside services this site loads</h3>
       <p>To show live content, your browser connects directly to outside services, which can see your IP address and basic browser information under their own privacy policies: news publishers and feeds, Binance public prices, map and place-search services (OpenStreetMap, Nominatim, Photon, OSRM), weather and currency-rate services, YouTube embeds, Google Fonts and Firebase. Your GPS position is used only when you press Locate Me, Search or Get Route, and is sent to the map service to calculate your result.</p>
       <h3>Visitors counting</h3>
-      <p>The <a href="#/visitors">Visitors page</a> counts visits in aggregate only: total visits, visits today, approximate country, state and city (from the same IP-location lookup that opens your news edition), pages viewed, busy hours, device type and browser language. For the “live now” number only, a temporary anonymous session record (random session id, current page, country, device type and last-active time) exists while you browse; it is deleted when you leave and ignored after a few minutes if stale. We do <strong>not</strong> store your IP address, name, email or exact location, and there is no advertising profile. Until shared counting is switched on in our database rules, the page honestly shows this-device counts only, saved in your own browser; you can clear them on the Visitors page or by clearing browser data.</p>
+      <p>The <a href="#/visitors">Visitors page</a> counts visits in aggregate only: total visits, visits today, approximate country, state and city (from the same IP-location lookup that opens your news edition), pages viewed, busy hours, device type and browser language. For the “live now” number only, a temporary anonymous session record (random session id, current page, country, device type and last-active time) exists while you browse; it is deleted when you leave and ignored after a few minutes if stale. We do <strong>not</strong> store your IP address, name, email or exact location, and there is no advertising profile. Until shared counting is switched on in our database rules, the page honestly shows this-device counts only, saved in your own browser; Total visits and country counts are permanent aggregate totals: there is no clear or delete button for them on the Visitors page, and the shared totals cannot be deleted from the page — counts only go up. Clearing your browser data removes only this-device backup copy; the shared country and total counts remain.</p>
       <h3>What we never collect</h3>
       <ul>
         <li>We never ask for or store your password, OTP, seed phrase, private key, bank details or card numbers. Anyone asking for these in our name is a scammer — report them.</li>
@@ -8585,6 +8658,18 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
     disclaimer:"Disclaimer · BitPayLife — No Investment, No Token Sale",
     token:"BPL Token — 21 Billion Fixed Supply, Not Live, No Sale · BitPayLife",
     social:"BitPayLife Social — Community Feed",
+    "social-videos":"Videos — YouTube, Facebook & X · BitPayLife Social",
+    "social-people":"People & Follow · BitPayLife Social",
+    "social-messages":"Messages · BitPayLife Social",
+    "social-alerts":"Notifications · BitPayLife Social",
+    "social-ai":"BPL-01 Social Assistant · BitPayLife Social",
+    "social-explore":"Explore · BitPayLife Social",
+    "social-profile":"My Profile · BitPayLife Social",
+    "social-crosspost":"Cross-Post Studio · BitPayLife Social",
+    "social-compose":"Create Post · BitPayLife Social",
+    "social-post":"Post · BitPayLife Social",
+    "social-member":"Member · BitPayLife Social",
+    "social-safety":"Safety, Report & Block · BitPayLife Social",
     join:"Join Vision 2030 · BitPayLife",
     start:"Start Here — 60-Second Guide · BitPayLife",
     progress:"Progress & Changelog · BitPayLife",
@@ -8635,7 +8720,9 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
   var DESCS={
     home:"BitPayLife by Mahfooz Alam Khan — a free community website building AI, news, social and Web3 tools in the open. No investment, no token sale. Not affiliated with BitPay.",
     news:"Live world, crypto, space and tech news plus country, state and district newspapers in English by default — real publisher headlines, refreshed automatically.",
-    social:"BitPayLife Social — free community feed with real members. Sign in with Google or email, post, follow people and message them.",
+    social:"BitPayLife Social — free community feed with real members. Sign in with Google or email, post, follow people and message them. Adult content is not allowed; report and block on every post.",
+    "social-videos":"BitPayLife Social Videos — YouTube, Facebook and X video links play here through official embeds. No adult content.",
+    "social-safety":"BitPayLife Social Safety — adult / 18+ content is not allowed. How to report a post and block a member.",
     market:"20 cryptocurrencies at live prices — prices only. Every AI trading system lives in its own page inside AI Vision. Paper only — no real money, no real orders.",
     botdesk:"BitPayLife Bot Desk in its own page: live chart, order book and trade tape at Binance live prices. Paper session — no real orders.",
     autonomous:"Autonomous Mode: 10 AI agents scan 20 live cryptos and paper-trade a $1,000 session, with risk limits and a Kill Switch.",
@@ -8696,7 +8783,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
   var LEGACY={top:"home",vision:"vision",pillars:"about",token:"token",roadmap:"roadmap",structure:"structure",foundation:"about",
     demos:"vision",facemesh:"facescan",facescan:"facescan",emotion:"emotion",happiness:"happiness",blink:"blink",headpose:"headpose",agegender:"agegender",videostudio:"videostudio",messenger:"messenger",install:"install",appstore:"appstore",apphub:"apphub",hands:"hands",pose:"pose",color:"color",qr:"qr",ocr:"ocr",market:"market",trading:"botdesk",botdesk:"botdesk",autonomous:"autonomous",agents:"agents",portfolio:"portfolio",positions:"positions",history:"history",manualtrade:"manualtrade",fxcalc:"fxcalc",quantdesk:"quantdesk",exchange:"fxcalc",map:"map",livemap:"map",news:"news",
     whitepapers:"whitepapers",superai:"superai",builder:"superai",founder:"about",mall:"mall",shopping:"mall",faq:"faq",contact:"contact",privacy:"privacy",terms:"terms",social:"social",join:"join",newsroom:"news"};
-  var current="home";
+  var current="home",currentSection="";
   function parse(){
     var h=(location.hash||"").replace(/^#/,"");
     if(!h||h==="/")return{page:"home",section:""};
@@ -8719,22 +8806,30 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
         if(MSUB[parts[1]])return{page:MSUB[parts[1]],section:""};
       }
       if(parts[0]==="agents"&&parts[1])return{page:"agent-"+parts[1],section:""};
+      if(parts[0]==="social"&&parts[1]){ /* #/social/<page> — every Social click its own page */
+        var SOC={feed:"social",videos:"social-videos",video:"social-videos",people:"social-people",messages:"social-messages",alerts:"social-alerts",notifications:"social-alerts",ai:"social-ai",explore:"social-explore",profile:"social-profile",crosspost:"social-crosspost",autopost:"social-crosspost",compose:"social-compose",create:"social-compose",safety:"social-safety",block:"social-safety",report:"social-safety"};
+        if(SOC[parts[1]])return{page:SOC[parts[1]],section:""};
+        if(parts[1]==="post"&&parts[2])return{page:"social-post",section:decodeURIComponent(parts[2])};
+        if(parts[1]==="member"&&parts[2])return{page:"social-member",section:decodeURIComponent(parts[2])};
+        return{page:"social",section:""};
+      }
       var page=PAGES[parts[0]]?parts[0]:"home";
       return{page:page,section:parts[1]||""};
     }
     return{page:LEGACY[h]||"home",section:h};
   }
   function apply(){
-    var r=parse(),changed=r.page!==current;
-    current=r.page;
+    var r=parse(),changed=r.page!==current||(r.section||"")!==currentSection;
+    current=r.page;currentSection=r.section||"";
     Array.prototype.forEach.call(document.querySelectorAll("[data-page]"),function(el){
-      el.classList.toggle("page-active",el.getAttribute("data-page")===r.page);
+      var dp=el.getAttribute("data-page");
+      el.classList.toggle("page-active",dp===r.page||(el.id==="social"&&r.page.indexOf("social-")===0));
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"),function(a){
       var VISION_PAGES=["vision","facescan","emotion","happiness","blink","headpose","agegender","hands","pose","color","qr","ocr","botdesk","autonomous","agents","portfolio","positions","history","manualtrade","quantdesk","agent-chief","agent-scout","agent-rug","agent-whale","agent-sniper","agent-risk","agent-exit","agent-signal","agent-tape","agent-journal"];
       var ROADMAP_PAGES=["roadmap","roadmap1","roadmap2","roadmap3","roadmap4"];
       var PARENT={fxcalc:"market",messenger:"social",videostudio:"superai",assistant:"superai",languages:"superai",companion:"superai","voice-bpl01":"superai","camera-translator":"superai","audio-news":"superai","hologram-rooms":"superai","worker-saathi":"superai"};
-      var on=a.getAttribute("data-nav")===r.page||a.getAttribute("data-nav")===PARENT[r.page]||(a.getAttribute("data-nav")==="vision"&&VISION_PAGES.indexOf(r.page)>=0)||(a.getAttribute("data-nav")==="roadmap"&&ROADMAP_PAGES.indexOf(r.page)>=0);
+      var on=a.getAttribute("data-nav")===r.page||a.getAttribute("data-nav")===PARENT[r.page]||(a.getAttribute("data-nav")==="social"&&r.page.indexOf("social-")===0)||(a.getAttribute("data-nav")==="vision"&&VISION_PAGES.indexOf(r.page)>=0)||(a.getAttribute("data-nav")==="roadmap"&&ROADMAP_PAGES.indexOf(r.page)>=0);
       a.classList.toggle("active",on);
       if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
     });
@@ -8759,11 +8854,12 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
     });
     if(changed||!window.__bplPageBooted){
       window.__bplPageBooted=true;
-      try{window.dispatchEvent(new CustomEvent("bpl:page",{detail:{page:r.page}}))}catch(e){}
+      try{window.dispatchEvent(new CustomEvent("bpl:page",{detail:{page:r.page,section:r.section||""}}))}catch(e){}
     }
   }
   window.BPLRouter={
     current:function(){return current},
+    section:function(){return currentSection},
     is:function(p){return current===p},
     go:function(page,section){
       var h="#/"+page+(section?"/"+section:"");
@@ -10570,7 +10666,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
     if(kind==="social"){
       try{window.dispatchEvent(new CustomEvent("bpl:news-to-social",{detail:{text:text,category:"News"}}))}catch(e){}
       if(msgEl)msgEl.textContent="Opening BitPayLife Social — your post is ready in the composer, you press Publish.";
-      if(window.BPLRouter)BPLRouter.go("social");else location.hash="#/social";
+      if(window.BPLRouter)BPLRouter.go("social-compose");else location.hash="#/social/compose";
       return;
     }
     var url="";
@@ -11037,6 +11133,8 @@ window.BPLLoadFirebase=function(cb,onErr){
   if(!Array.isArray(store.saved))store.saved=[];
   if(!Array.isArray(store.broadcasts))store.broadcasts=[];
   if(!Array.isArray(store.reported))store.reported=[];
+  if(!Array.isArray(store.blocked))store.blocked=[]; /* [{id,name,handle}] blocked members */
+  var currentPanel="feed",adultConfirmed=false;
   if(!store.messages)store.messages={};
   store.users.forEach(function(u){
     if(!u.handle)u.handle=(u.id==="official"?"bitpaylife":u.id==="bpl01"?"bpl01":(u.name||"builder").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"")||"builder");
@@ -11087,10 +11185,78 @@ window.BPLLoadFirebase=function(cb,onErr){
     if(btnLabel){var btn=el("button","s2-btn grad",btnLabel);btn.type="button";btn.addEventListener("click",btnFn);e.appendChild(btn)}
     return e;
   }
-  function goSignIn(){switchTab("profile");var c=$("socAuthCard");if(c&&!c.hidden)c.scrollIntoView({behavior:"smooth",block:"center"})}
+  function goSignIn(){switchTab("profile");setTimeout(function(){var c=$("socAuthCard");if(c&&!c.hidden)c.scrollIntoView({behavior:"smooth",block:"center"})},180)}
   function followerCount(id){return cloudPeople.filter(function(u){return (u.following||[]).indexOf(id)>=0}).length}
   function postsList(){return mode==="cloud"?cloudPosts:store.posts}
   function savedIds(){return mode==="cloud"?((cloudProfile&&cloudProfile.savedPosts)||[]):store.saved}
+  /* ===== Safety: adult content is NOT allowed; report + block ===== */
+  var ADULT_RE=/\b(porn\w*|xxx|nsfw|hentai|erotic\w*|nude|nudity|naked|sex\s*(video|chat|tape|film|photo|pic)|adult\s*(video|film|site|content|chat)|onlyfans|escort\s*(service|girl)|call\s*girl|18\+\s*(video|content|only)|sexy\s*(video|photo|pic|girl))\b/i;
+  var ADULT_DOMAINS=/(pornhub|xvideos|xnxx|redtube|youporn|xhamster|spankbang|brazzers|onlyfans|chaturbate|stripchat|livejasmin|adultfriendfinder|sex\.com|porn\.com)/i;
+  function adultHit(text){
+    var t=String(text||"");
+    return ADULT_RE.test(t)||ADULT_DOMAINS.test(t);
+  }
+  function adultBlockMsg(){return "⛔ Blocked: adult / 18+ content is not allowed on BitPayLife Social. Remove the sexual words or link and try again."}
+  function blockedIds(){
+    var ids=store.blocked.map(function(b){return b.id});
+    if(mode==="cloud"&&cloudProfile&&Array.isArray(cloudProfile.blockedUsers)){
+      cloudProfile.blockedUsers.forEach(function(id){if(ids.indexOf(id)<0)ids.push(id)});
+    }
+    return ids;
+  }
+  function isBlocked(id){return !!id&&blockedIds().indexOf(id)>=0}
+  function isHiddenPost(post){
+    if(!post)return true;
+    if(store.reported.indexOf(post.id)>=0)return true;
+    var cur=me();
+    if(cur&&post.userId===cur.id)return false;
+    return isBlocked(post.userId);
+  }
+  function syncBlockedCloud(){
+    if(mode!=="cloud"||!fbDb||!me())return;
+    fbDb.collection("users").doc(me().id).set({blockedUsers:blockedIds()},{merge:true}).catch(function(){});
+  }
+  function blockUser(person){
+    if(!person||!person.id)return;
+    var cur=me();
+    if(cur&&cur.id===person.id){toast("You cannot block yourself.");return}
+    if(!store.blocked.some(function(b){return b.id===person.id})){
+      store.blocked.push({id:person.id,name:person.name||"Member",handle:person.handle||"member"});
+      save();syncBlockedCloud();
+    }
+    toast("🚫 Blocked @"+(person.handle||"member")+" — their posts and messages are hidden for you. Unblock on the Safety page.");
+    renderAll();
+  }
+  function unblockUser(id){
+    store.blocked=store.blocked.filter(function(b){return b.id!==id});
+    if(mode==="cloud"&&cloudProfile&&Array.isArray(cloudProfile.blockedUsers)){
+      cloudProfile.blockedUsers=cloudProfile.blockedUsers.filter(function(x){return x!==id});
+    }
+    save();syncBlockedCloud();toast("Unblocked — their posts can appear again.");
+    renderAll();
+  }
+  function renderBlocked(){
+    var box=$("s2BlockedList");if(!box)return;box.textContent="";
+    var ids=blockedIds();
+    var info=$("s2ReportedInfo");
+    if(info)info.textContent=store.reported.length?
+      store.reported.length+" post(s) you reported are hidden for you. Paste the copied report to @bitpaylife on X for review and removal.":
+      "Posts you report are hidden for you at once.";
+    if(!ids.length){box.appendChild(emptyState("Nobody blocked","Tap 🚫 Block on a post or member and they will appear here."));return}
+    ids.forEach(function(id){
+      var saved=store.blocked.filter(function(b){return b.id===id})[0]||{};
+      var u=userById(id);
+      var row=el("div","s2-person");
+      row.appendChild(avatarEl({id:id,name:saved.name||u.name,handle:saved.handle||u.handle,photo:u.photo||""}));
+      var grow=el("div","grow");
+      grow.appendChild(el("b",null,saved.name||u.name));
+      grow.appendChild(el("small",null,"@"+(saved.handle||u.handle||"member")+" · blocked"));
+      row.appendChild(grow);
+      var btn=el("button","s2-chip","Unblock");btn.type="button";
+      btn.addEventListener("click",function(){unblockUser(id)});
+      row.appendChild(btn);box.appendChild(row);
+    });
+  }
   function setNotice(html){var n=$("s2Notice");if(n)n.innerHTML=html}
   function noticeCloud(){setNotice("<strong>Real shared community — live:</strong> sign in with <strong>Google</strong> or email to post, follow real members and send private messages — everything is saved in the BitPayLife cloud (Firebase, free plan) and shared across devices. BPL tips are community points, not real tokens.")}
   function noticeLocal(reason){setNotice("<strong>Local mode:</strong> the BitPayLife cloud could not be reached"+(reason?" ("+reason+")":"")+", so accounts and posts save <strong>only in this browser on this device</strong> for now. Use a local password here, never a real one. Reload when you are back online for the real shared feed. BPL tips are community points, not real tokens yet.")}
@@ -11104,31 +11270,67 @@ window.BPLLoadFirebase=function(cb,onErr){
     return Promise.resolve(fallbackHash(text));
   }
   function fallbackHash(text){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0;i<text.length;i++){var c=text.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}return (h2>>>0).toString(16)+(h1>>>0).toString(16)}
+  /* Every Social click opens its own page (hash route). */
+  var PANEL_PAGE={feed:"social",video:"social-videos",people:"social-people",messages:"social-messages",
+    alerts:"social-alerts",ai:"social-ai",explore:"social-explore",profile:"social-profile",
+    autopost:"social-crosspost",compose:"social-compose",safety:"social-safety",
+    post:"social-post",member:"social-member"};
+  var PAGE_PANEL={"social":"feed","social-videos":"video","social-people":"people","social-messages":"messages",
+    "social-alerts":"alerts","social-ai":"ai","social-explore":"explore","social-profile":"profile",
+    "social-crosspost":"autopost","social-compose":"compose","social-safety":"safety",
+    "social-post":"post","social-member":"member"};
+  var PANEL_TITLE={feed:"Community Feed",video:"Videos — YouTube · Facebook · X",people:"People & Follow",
+    messages:"Messages",alerts:"Notifications",ai:"BPL-01 Social Assistant",explore:"Explore",
+    profile:"My Profile",autopost:"Cross-Post Studio",compose:"Create Post",safety:"Safety, Report & Block",
+    post:"Post",member:"Member"};
   function switchTab(name){
-    ["feed","explore","autopost","profile","video","alerts","ai"].forEach(function(n){
+    var page=PANEL_PAGE[name]||"social";
+    if(window.BPLRouter){
+      if(BPLRouter.current()===page)showPanel(name);
+      else BPLRouter.go(page);
+    }else{location.hash="#/"+page.replace("social-","social/").replace("social","social");showPanel(name)}
+  }
+  function showPanel(name){
+    currentPanel=name;
+    Object.keys(PANEL_PAGE).forEach(function(n){
       var panel=$("s2Panel-"+n);if(panel)panel.classList.toggle("on",n===name);
     });
-    Array.prototype.forEach.call(document.querySelectorAll("[data-s2tab]"),function(b){b.classList.toggle("on",b.getAttribute("data-s2tab")===name)});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-s2tab]"),function(b){
+      b.classList.toggle("on",b.getAttribute("data-s2tab")===name);
+    });
+    var bar=$("s2PageBar");
+    if(bar){bar.hidden=(name==="feed");$("s2PageTitle").textContent=PANEL_TITLE[name]||"Social"}
+    var dash=document.querySelector(".s2-dash"),welcome=document.querySelector(".welcome-guide");
+    if(dash)dash.hidden=(name!=="feed");
+    if(welcome)welcome.hidden=(name!=="feed");
+    var auth=$("socAuthCard");
+    if(auth)auth.hidden=!!me()||!(name==="feed"||name==="profile");
     if(name==="explore"){renderMarkets();if(!Object.keys(markets).length)fetchMarkets()}
     if(name==="profile")renderProfile();
+    if(name==="people")renderPeople();
+    if(name==="messages"){renderThreads();renderChat()}
     if(name==="video")renderVideoFeed();
     if(name==="alerts")renderAlerts();
     if(name==="ai")renderAiChat();
-    if(name==="feed")renderStories();
+    if(name==="safety")renderBlocked();
+    if(name==="feed"){renderFeed();renderStories()}
   }
+  function applySocialPage(page,section){
+    var name=PAGE_PANEL[page];
+    if(!name)return;
+    if(name==="post"){activeCommentId=section||activeCommentId;showPanel("post");renderPostPage()}
+    else if(name==="member"){showPanel("member");renderMemberPage(section)}
+    else showPanel(name);
+  }
+  window.addEventListener("bpl:page",function(e){
+    if(e.detail&&PAGE_PANEL[e.detail.page])applySocialPage(e.detail.page,e.detail.section||"");
+  });
+  var backBtn=$("s2BackBtn");
+  if(backBtn)backBtn.addEventListener("click",function(){
+    if(history.length>1)history.back();else switchTab("feed");
+  });
   Array.prototype.forEach.call(document.querySelectorAll("[data-dash]"),function(b){
-    b.addEventListener("click",function(){
-      var d=b.getAttribute("data-dash");
-      if(d==="people"||d==="messages"){
-        switchTab("profile");
-        setTimeout(function(){
-          var target=$(d==="people"?"socPeople":"socThreads");
-          if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
-        },120);
-      }else switchTab(d);
-      var head=document.querySelector(".s2-head");
-      if(head)head.scrollIntoView({behavior:"smooth",block:"start"});
-    });
+    b.addEventListener("click",function(){switchTab(b.getAttribute("data-dash"))});
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-s2tab]"),function(b){
     b.addEventListener("click",function(){switchTab(b.getAttribute("data-s2tab"))});
@@ -11225,7 +11427,7 @@ window.BPLLoadFirebase=function(cb,onErr){
   function needLogin(){
     if(me())return false;
     toast(mode==="cloud"?"Sign in with Google or email first — it is free.":"Log in or create a free local account first.");
-    $("socAuthCard").scrollIntoView({behavior:"smooth",block:"center"});
+    goSignIn();
     return true;
   }
   function avatarEl(user){
@@ -11267,14 +11469,27 @@ window.BPLLoadFirebase=function(cb,onErr){
     avaBtn.addEventListener("click",function(){viewProfile(author)});
     head.appendChild(avaBtn);
     var grow=el("div","grow");
-    var nm=el("div","nm");nm.appendChild(document.createTextNode(author.name));
+    var nm=el("div","nm");
+    var nameBtn=el("button",null,author.name);nameBtn.type="button";
+    nameBtn.style.cssText="background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:700;cursor:pointer;text-align:left";
+    nameBtn.setAttribute("aria-label","Open member page of "+author.name);
+    nameBtn.addEventListener("click",function(){viewProfile(author)});
+    nm.appendChild(nameBtn);
     if(author.verified)nm.appendChild(el("span","s2-badge","✓ BPL"));
     grow.appendChild(nm);
     grow.appendChild(el("div","s2-meta","@"+(author.handle||"builder")+" · "+ago(post.ts)));
     head.appendChild(grow);
     head.appendChild(el("span","s2-cat",post.category||"General"));
     card.appendChild(head);
-    if(post.text)card.appendChild(richText(post.text));
+    if(post.text){
+      var bodyEl=richText(post.text);
+      bodyEl.classList.add("s2-openpost");bodyEl.title="Open this post on its own page";
+      bodyEl.addEventListener("click",function(e){
+        if(e.target&&e.target.tagName==="BUTTON")return;
+        openPostPage(post.id);
+      });
+      card.appendChild(bodyEl);
+    }
     if(post.ticker&&post.ticker.symbol){
       var snap=el("div","s2-snap");
       var left=el("span");left.appendChild(el("b",null,"$"+post.ticker.symbol.replace("USDT","")));
@@ -11286,7 +11501,17 @@ window.BPLLoadFirebase=function(cb,onErr){
       right.appendChild(px);right.appendChild(ch);
       snap.appendChild(left);snap.appendChild(right);card.appendChild(snap);
     }
-    if(post.photo){var ph=el("img","s2-photo");ph.src=post.photo;ph.alt="Photo posted by "+author.name;ph.loading="lazy";card.appendChild(ph)}
+    if(post.photo){
+      var ph=el("img","s2-photo s2-openpost");ph.src=post.photo;ph.alt="Photo posted by "+author.name;ph.loading="lazy";
+      ph.title="Open this post on its own page";
+      ph.addEventListener("click",function(){openPostPage(post.id)});
+      card.appendChild(ph);
+      if(current&&current.id===post.userId){
+        var dlRow=el("div","s2-video-actions");
+        var dl=el("a","s2-btn","⬇ Download my photo");dl.href=post.photo;dl.download="bitpaylife-photo.jpg";
+        dlRow.appendChild(dl);card.appendChild(dlRow);
+      }
+    }
     var vidEl=videoElFor(post);
     if(vidEl)card.appendChild(vidEl);
     var actions=el("div","s2-actions");
@@ -11356,46 +11581,62 @@ window.BPLLoadFirebase=function(cb,onErr){
       switchTab("autopost");
       toast("Loaded into Cross-Post Hub — review, then post.");
     });
-    var reportBtn=el("button","s2-act","⚑ Report");reportBtn.type="button";reportBtn.title="Report this post";
+    var reportBtn=el("button","s2-act","⚑ Report");reportBtn.type="button";reportBtn.title="Report this post (adult content, abuse, spam…)";
     reportBtn.addEventListener("click",function(){
       var cur=me();
       if(cur&&cur.id===post.userId){toast("This is your own post — you can delete it from My Profile.");return}
-      var report="BitPayLife Social report\nPost ID: "+post.id+"\nAuthor: @"+(author.handle||"member")+" ("+author.name+")\nPost: "+String(post.text||"(photo post)").slice(0,280)+"\nPage: https://bitpaylife.com/#/social\nPlease review this post.";
+      var report="BitPayLife Social report\nPost ID: "+post.id+"\nAuthor: @"+(author.handle||"member")+" ("+author.name+")\nPost: "+String(post.text||"(photo/video post)").slice(0,280)+"\nVideo: "+(post.videoUrl||"-")+"\nPage: https://bitpaylife.com/#/social/post/"+post.id+"\nPlease review and remove if it breaks the no-adult-content rule.";
       copyText(report);
       if(store.reported.indexOf(post.id)<0)store.reported.push(post.id);
-      save();renderFeed();
-      toast("Report copied and post hidden on this device — paste it in a message to @bitpaylife on X.");
-      window.open("https://x.com/bitpaylife","_blank","noopener");
+      save();
+      if(mode==="cloud"&&fbDb){
+        fbDb.collection("reports").add({postId:post.id,authorId:post.userId,authorHandle:author.handle||"",
+          reporterId:cur?cur.id:"guest",reason:"reported-from-post",ts:Date.now(),
+          createdAt:firebase.firestore.FieldValue.serverTimestamp()})
+          .then(function(){toast("⚑ Report sent and post hidden for you. Report also copied for @bitpaylife on X.")})
+          .catch(function(){toast("⚑ Post hidden for you. Report copied — paste it to @bitpaylife on X for removal.")});
+      }else toast("⚑ Post hidden for you. Report copied — paste it to @bitpaylife on X for removal.");
+      renderAll();
+      if(currentPanel==="post")switchTab("feed");
     });
+    var blockBtn=el("button","s2-act","🚫 Block");blockBtn.type="button";blockBtn.title="Block this member — their posts disappear for you";
+    blockBtn.addEventListener("click",function(){
+      blockUser(author);
+      if(currentPanel==="post"||currentPanel==="member")switchTab("feed");
+    });
+    var openBtn=el("button","s2-act","↗ Open");openBtn.type="button";openBtn.title="Open this post on its own page";
+    openBtn.addEventListener("click",function(){openPostPage(post.id)});
     var shareBtn=el("button","s2-act","↗ Share");shareBtn.type="button";shareBtn.title="Share this post";
     shareBtn.addEventListener("click",function(){
-      var text=(post.text||"BitPayLife Social post")+"\n\n— @"+(author.handle||"member")+" on BitPayLife Social · https://bitpaylife.com/#/social";
+      var text=(post.text||"BitPayLife Social post")+"\n\n— @"+(author.handle||"member")+" on BitPayLife Social · https://bitpaylife.com/#/social/post/"+post.id;
       if(navigator.share){navigator.share({title:"BitPayLife Social",text:text}).catch(function(){})}
       else copyText(text);
     });
-    [likeBtn,commentBtn,repostBtn,tipBtn,saveBtn,shareBtn,reportBtn,crossBtn].forEach(function(b){actions.appendChild(b)});
+    var actList=[likeBtn,commentBtn,repostBtn,tipBtn,saveBtn,shareBtn,openBtn,crossBtn];
+    if(!(current&&current.id===post.userId)){actList.push(reportBtn);actList.push(blockBtn)}
+    actList.forEach(function(b){actions.appendChild(b)});
     card.appendChild(actions);
     return card;
   }
   function renderFeed(){
     var feed=$("socFeed");feed.textContent="";
-    var list=postsList().filter(function(p){return store.reported.indexOf(p.id)<0});
+    var list=postsList().filter(function(p){return !isHiddenPost(p)});
     if(activeFilter==="saved")list=list.filter(function(p){return savedIds().indexOf(p.id)>=0});
     else if(activeFilter==="following"){
       var curF=me(),fol=curF?(curF.following||[]):[];
       list=list.filter(function(p){return fol.indexOf(p.userId)>=0||(curF&&p.userId===curF.id)});
     }
     else if(activeFilter==="photo")list=list.filter(function(p){return !!p.photo});
-    else if(activeFilter==="video")list=list.filter(function(p){return !!(youtubeId(p.videoUrl)||youtubeId(p.text))});
+    else if(activeFilter==="video")list=list.filter(function(p){return !!parseVideoLink(p.videoUrl||p.text)});
     else if(activeFilter!=="all")list=list.filter(function(p){return p.category===activeFilter});
     if(tagFilter){var q=tagFilter.toLowerCase();list=list.filter(function(p){return (p.text||"").toLowerCase().indexOf(q)>=0})}
     if(!list.length){
       if(mode==="connecting")feed.appendChild(emptyState("Connecting to BitPayLife Social","One moment while the shared community feed loads."));
       else if(activeFilter==="saved"&&mode==="cloud"&&!me())feed.appendChild(emptyState("Sign in to see saved posts","Your saved posts live on your cloud profile, on every device.","Sign In",goSignIn));
       else if(activeFilter==="saved")feed.appendChild(emptyState("No saved posts yet","Tap ☆ Save on any post and it will wait for you here."));
-      else if(activeFilter==="following")feed.appendChild(emptyState("No posts from people you follow yet","Follow members from People and their posts will fill this feed.","👥 See People",function(){switchTab("profile")}));
+      else if(activeFilter==="following")feed.appendChild(emptyState("No posts from people you follow yet","Follow members from People and their posts will fill this feed.","👥 See People",function(){switchTab("people")}));
       else if(activeFilter==="photo")feed.appendChild(emptyState("No photo posts yet","Share the first photo with the community!","📷 Post a Photo",function(){openComposer({category:"Photo"})}));
-      else if(activeFilter==="video")feed.appendChild(emptyState("No YouTube posts yet","Upload the video to YouTube and post the link — it plays here.","▶ Post YouTube Link",function(){openComposer({category:"YouTube"})}));
+      else if(activeFilter==="video")feed.appendChild(emptyState("No video posts yet","Paste a YouTube, Facebook or X video link — it plays here.","▶ Post a Video Link",function(){openComposer({category:"YouTube"})}));
       else if(tagFilter)feed.appendChild(emptyState("Nothing for "+tagFilter+" yet","Be the first builder to post about it.","✦ Publish a Post",function(){openComposer()}));
       else if(mode==="cloud"&&!me())feed.appendChild(emptyState("No posts yet — start the conversation","Sign in with Google or email and publish the first post for the whole community.","Sign In to Post",goSignIn));
       else feed.appendChild(emptyState("No posts yet","The shared feed is live and ready. Be the first builder to post!","✦ Publish a Post",function(){openComposer()}));
@@ -11404,9 +11645,29 @@ window.BPLLoadFirebase=function(cb,onErr){
     list.forEach(function(p){feed.appendChild(postCard(p))});
     renderStories();renderAlertsBadge();
   }
-  function openComments(postId){
-    activeCommentId=postId;renderComments();$("s2Comments").hidden=false;
-    setTimeout(function(){$("s2CommentInput").focus()},60);
+  function openPostPage(postId){
+    activeCommentId=postId;
+    var h="#/social/post/"+encodeURIComponent(postId);
+    if(location.hash===h){showPanel("post");renderPostPage()}
+    else location.hash=h;
+  }
+  function openComments(postId){openPostPage(postId)}
+  function renderPostPage(){
+    var box=$("s2PostPage");if(!box)return;box.textContent="";
+    var post=postsList().filter(function(p){return p.id===activeCommentId})[0];
+    if(!post){
+      box.appendChild(emptyState(mode==="connecting"?"Loading post…":"Post not found",
+        mode==="connecting"?"One moment while the shared feed loads.":"This post may have been deleted, reported or blocked.",
+        "← Back to Feed",function(){switchTab("feed")}));
+      renderComments();return;
+    }
+    if(isHiddenPost(post)){
+      box.appendChild(emptyState("Post hidden","You reported this post or blocked its author. Manage this on the Safety page.",
+        "🛡️ Open Safety",function(){switchTab("safety")}));
+      renderComments();return;
+    }
+    box.appendChild(postCard(post));
+    renderComments();
   }
   function renderComments(){
     var post=postsList().filter(function(p){return p.id===activeCommentId})[0];
@@ -11417,20 +11678,23 @@ window.BPLLoadFirebase=function(cb,onErr){
       var row=el("div","s2-comment");
       row.appendChild(avatarEl(cu));
       var bubble=el("div","bubble");
-      var top=el("div");top.appendChild(el("b",null,cu.name));
+      var top=el("div");
+      var cb=el("button",null,cu.name);cb.type="button";
+      cb.style.cssText="background:none;border:0;padding:0;color:#fff;font:inherit;font-weight:700;cursor:pointer";
+      cb.addEventListener("click",function(){viewProfile(cu)});
+      top.appendChild(cb);
       top.appendChild(el("span","s2-meta","  @"+(cu.handle||"builder")+" · "+ago(cm.ts)));
       bubble.appendChild(top);bubble.appendChild(el("p",null,cm.text));
       row.appendChild(bubble);box.appendChild(row);
     });
   }
-  $("s2CloseComments").addEventListener("click",function(){$("s2Comments").hidden=true;activeCommentId=null});
-  $("s2Comments").addEventListener("click",function(e){if(e.target===this)this.hidden=true});
   $("s2CommentForm").addEventListener("submit",function(e){
     e.preventDefault();
     if(needLogin())return;
     var post=postsList().filter(function(p){return p.id===activeCommentId})[0];
     var text=$("s2CommentInput").value.trim();
     if(!post||!text)return;
+    if(adultHit(text)){toast(adultBlockMsg());return}
     if(mode==="cloud"){
       var u=me();
       fbDb.collection("posts").doc(post.id).update({
@@ -11460,11 +11724,20 @@ window.BPLLoadFirebase=function(cb,onErr){
     $("s2AttachTicker").value=opts.tickerSym||"";
     setAttachedTicker(opts.tickerSym||"");
     $("socPostMsg").textContent="";
+    adultConfirmed=false;
+    var ac=$("s2AdultConfirm");
+    if(ac){ac.setAttribute("aria-pressed","false");ac.textContent="☐ I confirm: this post has NO adult / 18+ content"}
     updateWordCount();
-    $("s2Composer").hidden=false;
-    setTimeout(function(){$("socPostText").focus()},60);
+    switchTab("compose");
+    setTimeout(function(){$("socPostText").focus()},180);
   }
-  function closeComposer(){$("s2Composer").hidden=true}
+  function closeComposer(){switchTab("feed")}
+  var adultConfirmBtn=$("s2AdultConfirm");
+  if(adultConfirmBtn)adultConfirmBtn.addEventListener("click",function(){
+    adultConfirmed=!adultConfirmed;
+    this.setAttribute("aria-pressed",adultConfirmed?"true":"false");
+    this.textContent=adultConfirmed?"☑ Confirmed: NO adult / 18+ content in this post":"☐ I confirm: this post has NO adult / 18+ content";
+  });
   window.addEventListener("bpl:news-to-social",function(e){
     openComposer({category:(e.detail&&e.detail.category)||"News",text:(e.detail&&e.detail.text)||""});
     toast("News Room story ready — press Publish to post it.");
@@ -11472,7 +11745,6 @@ window.BPLLoadFirebase=function(cb,onErr){
   $("s2Fab").addEventListener("click",function(){openComposer()});
   $("s2ComposeTrigger").addEventListener("click",function(){openComposer()});
   $("s2CloseComposer").addEventListener("click",closeComposer);
-  $("s2Composer").addEventListener("click",function(e){if(e.target===this)closeComposer()});
   function setAttachedTicker(sym){
     if(sym&&markets[sym]){
       attachedTicker={symbol:sym,price:markets[sym].price,chg:markets[sym].chg};
@@ -11507,15 +11779,24 @@ window.BPLLoadFirebase=function(cb,onErr){
     pendingPhoto="";$("socPostPreview").hidden=true;$("socPostPreview").removeAttribute("src");$("socClearPhoto").hidden=true;
   });
   var videoPostBtn=$("s2VideoPostBtn");
-  if(videoPostBtn)videoPostBtn.addEventListener("click",function(){openComposer({category:"YouTube"});setTimeout(function(){$("socVideoUrl").focus()},120)});
+  if(videoPostBtn)videoPostBtn.addEventListener("click",function(){openComposer({category:"YouTube"});setTimeout(function(){$("socVideoUrl").focus()},260)});
   $("socPublish").addEventListener("click",function(){
     var msg=$("socPostMsg");msg.className="soc-msg";
     if(!me()){closeComposer();needLogin();return}
     var text=$("socPostText").value.trim();
     var videoUrl=$("socVideoUrl").value.trim();
     if(countWords(text)>500){msg.textContent="Post is over 500 words ("+countWords(text)+" words). Make it a little shorter — the limit is 500 words.";updateWordCount();return}
-    if(videoUrl&&!youtubeId(videoUrl)){msg.textContent="Only YouTube links work — upload the video to YouTube and paste its link.";return}
-    if(!text&&!pendingPhoto&&!videoUrl){msg.textContent="Write something (up to 500 words), add a photo, or paste a YouTube link.";return}
+    if(adultHit(text)||adultHit(videoUrl)){msg.textContent=adultBlockMsg();return}
+    var vidInfo=videoUrl?parseVideoLink(videoUrl):null;
+    if(videoUrl&&!vidInfo){msg.textContent="That video link is not supported. Paste a YouTube, Facebook or X video link, or your own direct .mp4/.webm file link.";return}
+    if(!text&&!pendingPhoto&&!videoUrl){msg.textContent="Write something (up to 500 words), add a photo, or paste a YouTube / Facebook / X video link.";return}
+    if(!adultConfirmed){msg.textContent="⛔ Please tap “I confirm: this post has NO adult / 18+ content” before publishing. Adult content is not allowed here.";return}
+    if(vidInfo){
+      var catSel=$("s2Category");
+      if(vidInfo.platform==="facebook")catSel.value="Facebook Video";
+      else if(vidInfo.platform==="x")catSel.value="X Video";
+      else if(vidInfo.platform==="youtube"&&catSel.value==="General")catSel.value="YouTube";
+    }
     if(mode==="cloud"){
       var u=me(),btn=$("socPublish");
       btn.disabled=true;btn.textContent="Publishing to the shared feed…";
@@ -11529,7 +11810,7 @@ window.BPLLoadFirebase=function(cb,onErr){
       }).then(function(){
         $("socPostText").value="";$("socClearPhoto").click();$("socVideoUrl").value="";attachedTicker=null;
         $("s2AttachTicker").value="";$("s2TickerPreview").hidden=true;
-        closeComposer();activeFilter="all";tagFilter="";$("s2TagBar").hidden=true;
+        activeFilter="all";tagFilter="";$("s2TagBar").hidden=true;
         Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(x){x.classList.toggle("on",x.getAttribute("data-filter")==="all")});
         switchTab(videoUrl?"video":"feed");
         updateWordCount();toast("Published to the shared BitPayLife feed 🎉 Everyone can see it now.");
@@ -11544,9 +11825,9 @@ window.BPLLoadFirebase=function(cb,onErr){
     if(!save()){store.posts.shift();msg.textContent="Browser storage is full — try a smaller photo.";return}
     $("socPostText").value="";$("socClearPhoto").click();$("socVideoUrl").value="";attachedTicker=null;
     $("s2AttachTicker").value="";$("s2TickerPreview").hidden=true;
-    closeComposer();activeFilter="all";tagFilter="";$("s2TagBar").hidden=true;
+    activeFilter="all";tagFilter="";$("s2TagBar").hidden=true;
     Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(x){x.classList.toggle("on",x.getAttribute("data-filter")==="all")});
-    switchTab("feed");renderFeed();renderProfile();
+    switchTab(videoUrl?"video":"feed");renderFeed();renderProfile();
     updateWordCount();toast("Published to BitPayLife Social (local mode) 🎉");
   });
   function detectCoin(text){
@@ -11629,10 +11910,12 @@ window.BPLLoadFirebase=function(cb,onErr){
     var q=this.value.trim().toLowerCase(),box=$("s2SearchResults");box.textContent="";
     if(!q)return;
     var hits=postsList().filter(function(p){
+      if(isHiddenPost(p))return false;
       var a=p.author||userById(p.userId);
       return (p.text||"").toLowerCase().indexOf(q)>=0||(a.handle||"").toLowerCase().indexOf(q.replace(/^@/,""))>=0||(a.name||"").toLowerCase().indexOf(q)>=0;
     }).slice(0,10);
     var peopleHits=(mode==="cloud"?cloudPeople:store.users).filter(function(u){
+      if(isBlocked(u.id))return false;
       return (u.name||"").toLowerCase().indexOf(q)>=0||(u.handle||"").toLowerCase().indexOf(q.replace(/^@/,''))>=0;
     }).slice(0,6);
     peopleHits.forEach(function(u){box.appendChild(personRow(u))});
@@ -11643,11 +11926,7 @@ window.BPLLoadFirebase=function(cb,onErr){
       row.style.cssText="display:block;width:100%;text-align:left;padding:12px 14px;margin-top:10px;color:#e2e8f0;cursor:pointer";
       row.appendChild(el("div","s2-meta","@"+(a.handle||"builder")+" · "+ago(p.ts)));
       row.appendChild(el("div",null,(p.text||"").slice(0,160)));
-      row.addEventListener("click",function(){
-        tagFilter=(q.charAt(0)==="#"||q.charAt(0)==="$")?q:"";
-        if(tagFilter){$("s2TagText").textContent="Filtering by "+tagFilter;$("s2TagBar").hidden=false}
-        switchTab("feed");renderFeed();
-      });
+      row.addEventListener("click",function(){openPostPage(p.id)});
       box.appendChild(row);
     });
   });
@@ -11764,7 +12043,7 @@ window.BPLLoadFirebase=function(cb,onErr){
   });
   function renderProfile(){
     var u=me();
-    $("socAuthCard").hidden=!!u;
+    $("socAuthCard").hidden=!!u||!(currentPanel==="feed"||currentPanel==="profile");
     $("socLogout").hidden=!u;
     $("s2EditProfile").hidden=!u;
     $("s2GuestHint").hidden=!!u;
@@ -11804,7 +12083,9 @@ window.BPLLoadFirebase=function(cb,onErr){
       row.style.display="flex";row.style.gap="12px";row.style.alignItems="flex-start";
       var grow=el("div");grow.style.flex="1";grow.style.minWidth="0";
       grow.appendChild(el("div","s2-meta",(p.category||"General")+" · "+ago(p.ts)+" · ♥ "+p.likes.length+" · 💬 "+p.comments.length));
-      grow.appendChild(el("div",null,(p.text||"(photo post)").slice(0,220)));
+      grow.appendChild(el("div",null,(p.text||"(photo/video post)").slice(0,220)));
+      grow.classList.add("s2-openpost");grow.title="Open this post on its own page";
+      grow.addEventListener("click",function(){openPostPage(p.id)});
       row.appendChild(grow);
       var del=el("button","s2-chip","Delete");del.type="button";del.style.color="#fb7185";del.style.flex="none";
       del.addEventListener("click",function(){
@@ -11828,6 +12109,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     var wallet=u.wallet||"";
     var msg=$("socProfileMsg");msg.className="soc-msg";
     if(name.length<2){msg.textContent="Please write your display name.";return}
+    if(adultHit(name)||adultHit($("socBio").value)){msg.textContent=adultBlockMsg();return}
     if(!/^[a-z0-9_]{3,30}$/.test(handle)){msg.textContent="Handle must be 3–30 characters: letters, numbers or _ only.";return}
     if(mode!=="cloud"&&store.users.some(function(x){return x.id!==u.id&&x.handle===handle})){msg.textContent="@"+handle+" is already taken in this browser. Try another.";return}
     if(mode==="cloud"){
@@ -11883,8 +12165,15 @@ window.BPLLoadFirebase=function(cb,onErr){
   function personRow(u){
     var cur=me();
     var row=el("div","s2-person");
-    row.appendChild(avatarEl(u));
-    var grow=el("div","grow");
+    var avBtn=el("button");avBtn.type="button";
+    avBtn.style.cssText="background:none;border:0;padding:0;cursor:pointer;flex:none";
+    avBtn.setAttribute("aria-label","Open member page of "+u.name);
+    avBtn.appendChild(avatarEl(u));
+    avBtn.addEventListener("click",function(){viewProfile(u)});
+    row.appendChild(avBtn);
+    var grow=el("div","grow s2-openpost");
+    grow.title="Open member page";
+    grow.addEventListener("click",function(){viewProfile(u)});
     grow.appendChild(el("b",null,u.name+(u.verified?" ✔":"")));
     var fc=mode==="cloud"?followerCount(u.id):0;
     grow.appendChild(el("small",null,"@"+(u.handle||"member")+(mode==="cloud"?" · "+fc+(fc===1?" follower":" followers"):"")+" · "+(u.bio||"BitPayLife member")));
@@ -11900,6 +12189,11 @@ window.BPLLoadFirebase=function(cb,onErr){
     var mb=el("button","s2-chip","Message");mb.type="button";
     mb.addEventListener("click",function(){openThread(u.id)});
     btns.appendChild(mb);
+    if(!cur||cur.id!==u.id){
+      var bb=el("button","s2-chip","🚫 Block");bb.type="button";bb.title="Block this member";
+      bb.addEventListener("click",function(){blockUser(u)});
+      btns.appendChild(bb);
+    }
     row.appendChild(btns);
     return row;
   }
@@ -11909,7 +12203,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     if(mode==="cloud"){
       if(hint)hint.textContent="Real BitPayLife members from the cloud — follow them and say hello.";
       var cur=me();
-      var list=cloudPeople.filter(function(u){return !cur||u.id!==cur.id});
+      var list=cloudPeople.filter(function(u){return (!cur||u.id!==cur.id)&&!isBlocked(u.id)});
       if(peopleState==="loading"&&!cloudPeople.length){
         box.appendChild(emptyState("Loading members…","Fetching real signed-up BitPayLife members."));return;
       }
@@ -11934,6 +12228,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     if(mode==="connecting"){box.appendChild(emptyState("Connecting…","Loading the BitPayLife community."));return}
     store.users.forEach(function(u){
       if(me()&&u.id===me().id)return;
+      if(isBlocked(u.id))return;
       box.appendChild(personRow(u));
     });
   }
@@ -11986,6 +12281,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     if(mode==="connecting"){box.appendChild(emptyState("Connecting…","Loading your conversations."));return}
     store.users.forEach(function(u){
       if(me()&&u.id===me().id)return;
+      if(isBlocked(u.id))return;
       var msgs=me()?(store.messages[threadKey(u.id)]||[]):[];
       var last=msgs[msgs.length-1];
       box.appendChild(threadButton(u,last?last.text:null));
@@ -12038,8 +12334,9 @@ window.BPLLoadFirebase=function(cb,onErr){
     chat.scrollTop=chat.scrollHeight;
   }
   function openThread(id){
+    if(isBlocked(id)){toast("🚫 This member is blocked. Unblock on the Safety page to message them.");switchTab("safety");return}
     if(mode==="cloud"&&!me()){needLogin();return}
-    activeThread=id;switchTab("profile");renderThreads();renderChat();
+    activeThread=id;switchTab("messages");renderThreads();renderChat();
     var input=$("socChatInput");if(input)setTimeout(function(){input.focus()},80);
   }
   $("socChatForm").addEventListener("submit",function(e){
@@ -12047,6 +12344,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     var msg=$("socChatMsg");msg.className="soc-msg";msg.textContent="";
     if(!me()){needLogin();return}
     var input=$("socChatInput"),text=input.value.trim();if(!text)return;
+    if(adultHit(text)){msg.textContent=adultBlockMsg();return}
     if(mode==="cloud"){
       var cur=me();
       if(!activeThread||activeThread==="official"||activeThread===cur.id){
@@ -12080,18 +12378,74 @@ window.BPLLoadFirebase=function(cb,onErr){
     var m=String(text||"").match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,20})/);
     return m?m[1]:"";
   }
-  function videoElFor(post){
-    var yt=youtubeId(post.videoUrl)||youtubeId(post.text);
-    if(yt){
-      var wrap=el("div","s2-embed");
-      var frame=document.createElement("iframe");
-      frame.src="https://www.youtube-nocookie.com/embed/"+yt;
-      frame.title="YouTube video shared on BitPayLife Social";
-      frame.loading="lazy";frame.allowFullscreen=true;
-      frame.setAttribute("allow","accelerometer; autoplay; encrypted-media; picture-in-picture");
-      wrap.appendChild(frame);return wrap;
+  /* Official embeds only — YouTube, Facebook, X; direct own file plays natively.
+     No download bypass: platform videos download only via that platform. */
+  function parseVideoLink(text){
+    var t=String(text||"").trim();
+    if(!t)return null;
+    var urlMatch=t.match(/https?:\/\/[^\s"'<>]+/i);
+    var url=urlMatch?urlMatch[0]:t;
+    var yt=youtubeId(url);
+    if(yt)return{platform:"youtube",id:yt,url:"https://www.youtube.com/watch?v="+yt,label:"YouTube"};
+    if(/(?:facebook\.com|fb\.watch|m\.facebook\.com)/i.test(url)&&
+       /(?:\/videos\/|\/reel\/|\/watch|fb\.watch\/|video\.php|\/share\/v\/)/i.test(url)){
+      return{platform:"facebook",url:url,label:"Facebook"};
+    }
+    var xm=url.match(/(?:x\.com|twitter\.com)\/[^\s/]+\/status\/(\d+)/i);
+    if(xm)return{platform:"x",id:xm[1],url:"https://x.com/i/status/"+xm[1],label:"X"};
+    if(/^https:\/\/[^\s]+\.(mp4|webm)(\?[^\s]*)?$/i.test(url)){
+      return{platform:"file",url:url,label:"Video file"};
     }
     return null;
+  }
+  function videoElFor(post){
+    var info=parseVideoLink(post.videoUrl)||parseVideoLink(post.text);
+    if(!info)return null;
+    var box=el("div");
+    if(info.platform==="file"){
+      var host="";try{host=new URL(info.url).hostname}catch(e){}
+      var loadBtn=el("button","s2-btn grad wide","▶ Play video from "+(host||"direct file link"));
+      loadBtn.type="button";loadBtn.style.marginTop="12px";loadBtn.style.minHeight="54px";
+      loadBtn.addEventListener("click",function(){
+        var v=document.createElement("video");
+        v.className="s2-video";v.controls=true;v.preload="metadata";v.src=info.url;
+        v.setAttribute("playsinline","");
+        box.replaceChild(v,loadBtn);v.play().catch(function(){});
+      });
+      box.appendChild(loadBtn);
+      box.appendChild(el("p","s2-video-note","Direct file link — it loads only when you press Play, from "+(host||"the poster's host")+"."));
+    }else{
+      var wrap=el("div","s2-embed"+(info.platform==="x"?" xembed":""));
+      var frame=document.createElement("iframe");
+      if(info.platform==="youtube")frame.src="https://www.youtube-nocookie.com/embed/"+info.id;
+      else if(info.platform==="facebook")frame.src="https://www.facebook.com/plugins/video.php?href="+encodeURIComponent(info.url)+"&show_text=false&width=560";
+      else frame.src="https://platform.twitter.com/embed/Tweet.html?id="+info.id+"&theme=dark";
+      frame.title=info.label+" video shared on BitPayLife Social";
+      frame.loading="lazy";frame.allowFullscreen=true;
+      frame.setAttribute("allow","accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen");
+      frame.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
+      wrap.appendChild(frame);box.appendChild(wrap);
+    }
+    var cur=me(),mine=cur&&cur.id===post.userId;
+    var actions=el("div","s2-video-actions");
+    var open=el("a","s2-btn","↗ Open on "+info.label);open.href=info.url;open.target="_blank";open.rel="noopener";
+    actions.appendChild(open);
+    var copy=el("button","s2-btn","🔗 Copy video link");copy.type="button";
+    copy.addEventListener("click",function(){copyText(info.url)});
+    actions.appendChild(copy);
+    if(info.platform==="file"){
+      var dl=el("a","s2-btn cyan","⬇ Download video");dl.href=info.url;dl.download="";
+      dl.target="_blank";dl.rel="noopener";actions.appendChild(dl);
+    }else if(mine){
+      var own=el("a","s2-btn cyan","⬇ Download my video on "+info.label+" ↗");
+      own.href=info.url;own.target="_blank";own.rel="noopener";actions.appendChild(own);
+    }
+    box.appendChild(actions);
+    if(info.platform!=="file"){
+      box.appendChild(el("p","s2-video-note",
+        "Plays through "+info.label+"'s official embed. To download, use "+info.label+"'s own download/save option on the original post"+(mine?" (your own video)":"")+" — BitPayLife does not bypass any platform's download block."));
+    }
+    return box;
   }
   function renderStories(){
     var box=$("s2Stories");if(!box)return;box.textContent="";
@@ -12103,7 +12457,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     box.appendChild(add);
     var seen={},stories=[];
     postsList().forEach(function(p){
-      if(!p.photo)return;
+      if(!p.photo||isHiddenPost(p))return;
       if(Date.now()-p.ts>48*3600000)return;
       if(seen[p.userId])return;seen[p.userId]=1;stories.push(p);
     });
@@ -12117,19 +12471,17 @@ window.BPLLoadFirebase=function(cb,onErr){
       else r.appendChild(el("span",null,"🎬"));
       b.appendChild(r);
       b.appendChild(el("small",null,"@"+(author.handle||"member")));
-      b.addEventListener("click",function(){openViewer(author.name+" · Story",function(body){
-        body.appendChild(postCard(p));
-      })});
+      b.addEventListener("click",function(){openPostPage(p.id)});
       box.appendChild(b);
     });
   }
   function renderVideoFeed(){
     var box=$("s2VideoFeed");if(!box)return;box.textContent="";
-    var list=postsList().filter(function(p){return !!(youtubeId(p.videoUrl)||youtubeId(p.text))});
+    var list=postsList().filter(function(p){return !isHiddenPost(p)&&!!parseVideoLink(p.videoUrl||p.text)});
     if(!list.length){
-      box.appendChild(emptyState("No YouTube posts yet ▶",
-        "Upload the video to YouTube, post the link here — it plays here for all members.",
-        "▶ Post YouTube Link",function(){openComposer({category:"YouTube"})}));
+      box.appendChild(emptyState("No video posts yet ▶",
+        "Paste a YouTube, Facebook or X video link in a post — it plays here for all members.",
+        "▶ Post a Video Link",function(){openComposer({category:"YouTube"})}));
       return;
     }
     list.forEach(function(p){box.appendChild(postCard(p))});
@@ -12203,43 +12555,75 @@ window.BPLLoadFirebase=function(cb,onErr){
     });
     renderAlertsBadge();
   }
-  function openViewer(title,fill){
-    $("s2ViewerTitle").textContent=title;
-    var body=$("s2ViewerBody");body.textContent="";fill(body);
-    $("s2Viewer").hidden=false;
-  }
+  var activeMemberId="";
   function viewProfile(person){
     if(!person||!person.id)return;
-    var full=(mode==="cloud"?cloudPeople.filter(function(u){return u.id===person.id})[0]:null)||person;
-    openViewer(full.name,function(body){
-      var head=el("div");head.style.cssText="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px";
-      var av=avatarEl(full);av.style.width="64px";av.style.height="64px";av.style.fontSize="1.2rem";
-      head.appendChild(av);
-      var tx=el("div");tx.style.cssText="flex:1;min-width:0";
-      tx.appendChild(el("div",null,full.name+(full.verified?" ✔":""))).style.cssText="font-family:'Chakra Petch';font-size:1.25rem;font-weight:700";
-      tx.appendChild(el("div","s2-meta","@"+(full.handle||"member")+
-        (mode==="cloud"?" · "+followerCount(full.id)+" followers":"")));
-      tx.appendChild(el("div","hint",full.bio||"BitPayLife member"));
-      head.appendChild(tx);body.appendChild(head);
-      var cur=me();
-      if(cur&&cur.id!==full.id){
-        var row=el("div","s2-row");
-        if(mode==="cloud"){
-          var isFollowing=(cur.following||[]).indexOf(full.id)>=0;
-          var fb=el("button","s2-follow"+(isFollowing?" following":""),isFollowing?"Following":"Follow");
-          fb.type="button";
-          fb.addEventListener("click",function(){toggleFollow(full,fb);setTimeout(function(){viewProfile(full)},700)});
-          row.appendChild(fb);
-        }
-        var mb=el("button","s2-btn cyan","💬 Message");mb.type="button";
-        mb.addEventListener("click",function(){$("s2Viewer").hidden=true;openThread(full.id)});
-        row.appendChild(mb);body.appendChild(row);
+    activeMemberId=person.id;
+    var h="#/social/member/"+encodeURIComponent(person.id);
+    if(location.hash===h){showPanel("member");renderMemberPage(person.id)}
+    else location.hash=h;
+  }
+  function renderMemberPage(id){
+    var box=$("s2MemberPage");if(!box)return;
+    if(id)activeMemberId=id;
+    box.textContent="";
+    var person=(mode==="cloud"?cloudPeople.filter(function(u){return u.id===activeMemberId})[0]:null)||
+      store.users.filter(function(u){return u.id===activeMemberId})[0]||
+      postsList().map(function(p){return p.author}).filter(function(a){return a&&a.id===activeMemberId})[0]||
+      (me()&&me().id===activeMemberId?me():null);
+    if(!person){
+      box.appendChild(emptyState(mode==="connecting"?"Loading member…":"Member not found",
+        mode==="connecting"?"One moment while the community loads.":"This member page could not be found.",
+        "👥 See People",function(){switchTab("people")}));
+      return;
+    }
+    var full=person;
+    var card=el("div","s2-glass s2-card");card.style.marginTop="0";
+    var head=el("div");head.style.cssText="display:flex;gap:14px;align-items:center;flex-wrap:wrap";
+    var av=avatarEl(full);av.style.width="64px";av.style.height="64px";av.style.fontSize="1.2rem";
+    head.appendChild(av);
+    var tx=el("div");tx.style.cssText="flex:1;min-width:0";
+    var nmEl=el("div",null,full.name+(full.verified?" ✔":""));
+    nmEl.style.cssText="font-family:'Chakra Petch';font-size:1.25rem;font-weight:700;color:#fff";
+    tx.appendChild(nmEl);
+    tx.appendChild(el("div","s2-meta","@"+(full.handle||"member")+
+      (mode==="cloud"?" · "+followerCount(full.id)+" followers":"")));
+    tx.appendChild(el("div","hint",full.bio||"BitPayLife member"));
+    head.appendChild(tx);card.appendChild(head);
+    var cur=me();
+    if(isBlocked(full.id)){
+      card.appendChild(el("div","s2-warn","🚫 You blocked this member — their posts are hidden for you."));
+      var ub=el("button","s2-btn cyan","Unblock");ub.type="button";
+      ub.addEventListener("click",function(){unblockUser(full.id)});
+      var urow=el("div","s2-row");urow.appendChild(ub);card.appendChild(urow);
+    }else if(cur&&cur.id!==full.id){
+      var row=el("div","s2-row");
+      if(mode==="cloud"){
+        var isFollowing=(cur.following||[]).indexOf(full.id)>=0;
+        var fb=el("button","s2-follow"+(isFollowing?" following":""),isFollowing?"Following":"Follow");
+        fb.type="button";
+        fb.addEventListener("click",function(){toggleFollow(full,fb);setTimeout(function(){renderMemberPage(full.id)},800)});
+        row.appendChild(fb);
       }
-      var mine=postsList().filter(function(p){return p.userId===full.id});
-      body.appendChild(el("h3",null,"Posts ("+mine.length+")")).style.marginTop="20px";
-      if(!mine.length)body.appendChild(emptyState("No posts yet",full.name+" has not posted yet."));
-      mine.slice(0,20).forEach(function(p){body.appendChild(postCard(p))});
-    });
+      var mb=el("button","s2-btn cyan","💬 Message");mb.type="button";
+      mb.addEventListener("click",function(){openThread(full.id)});
+      row.appendChild(mb);
+      var bb=el("button","s2-btn","🚫 Block");bb.type="button";
+      bb.addEventListener("click",function(){blockUser(full);switchTab("people")});
+      row.appendChild(bb);
+      card.appendChild(row);
+    }else if(!cur){
+      var srow=el("div","s2-row");
+      var sb=el("button","s2-btn grad","Sign In to Follow & Message");sb.type="button";
+      sb.addEventListener("click",goSignIn);srow.appendChild(sb);card.appendChild(srow);
+    }
+    box.appendChild(card);
+    var mine=postsList().filter(function(p){return p.userId===full.id&&!isHiddenPost(p)});
+    var h3=el("h3",null,"Posts ("+mine.length+")");
+    h3.style.cssText="font-family:ui-monospace,monospace;font-size:.8rem;letter-spacing:.1em;color:#94a3b8;margin:22px 4px 0";
+    box.appendChild(h3);
+    if(!mine.length)box.appendChild(emptyState("No posts yet",full.name+" has not posted yet."));
+    mine.slice(0,20).forEach(function(p){box.appendChild(postCard(p))});
   }
   var aiChatLog=[{who:"bot",text:"Hello builder! I am BPL-01 — your Autonomous Super Intelligence assistant. Caption, hashtags, a post idea, video help or a market brief — just ask, and I will make it. 🤖"}];
   function renderAiChat(){
@@ -12259,7 +12643,7 @@ window.BPLLoadFirebase=function(cb,onErr){
       return {text:"Hashtags for your post ＃\n\n#BitPayLife #Vision2030 #DigitalHolograms #NewWorld #PayGrowLive #FutureTech\n\nFor a crypto post add $BTC $ETH too — a price card appears in the feed."};
     }
     if(/video|reel|youtube/.test(t)){
-      return {text:"Video does not upload here ▶\n\n1) First upload the video to YouTube\n2) Copy its link\n3) Here press + Post, paste the link in the “YouTube link” box and Publish\n\nThe video plays right here in the feed. A post can have up to 500 words of text, and you can add a photo too."};
+      return {text:"Video does not upload here ▶\n\n1) Copy a YouTube, Facebook or X video link (or your own .mp4 link)\n2) Here press + Post and paste it in the “Video link” box\n3) Confirm no adult content and Publish\n\nThe video plays right here through the official embed. Downloading is only through that platform's own options — no bypass. Adult / 18+ videos are not allowed."};
     }
     if(/market|brief|btc|bitcoin|crypto|price/.test(t)){
       var lines=PAIRS.filter(function(sym){return markets[sym]}).map(function(sym){
@@ -12282,7 +12666,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     }
     if(/follow|people|member|dost/.test(t)){
       return {text:"In the dashboard press “People” — real members appear, press Follow, then only their posts come in the Following feed. The Message button starts a private chat too. 👥",
-        action:{label:"👥 Open People",fn:function(){switchTab("profile")}}};
+        action:{label:"👥 Open People",fn:function(){switchTab("people")}}};
     }
     if(/news|khabar|district|jila/.test(t)){
       return {text:"For news open MENU → News above: choose country → state → district (like Kushinagar) and the full district newspaper opens — sports, politics, crime, every town. From there you can send a story straight to Social too. 📰"};
@@ -12315,12 +12699,10 @@ window.BPLLoadFirebase=function(cb,onErr){
   Array.prototype.forEach.call(document.querySelectorAll("[data-aiq]"),function(b){
     b.addEventListener("click",function(){askAi(b.getAttribute("data-aiq"))});
   });
-  var closeViewer=$("s2CloseViewer");
-  if(closeViewer)closeViewer.addEventListener("click",function(){$("s2Viewer").hidden=true});
-  var viewer=$("s2Viewer");
-  if(viewer)viewer.addEventListener("click",function(e){if(e.target===this)this.hidden=true});
 
-  function renderAll(){renderProfile();renderPeople();renderFeed();renderThreads();renderChat();renderBroadcasts();renderMarkets();renderStories();renderVideoFeed();renderAlertsBadge()}
+  function renderAll(){renderProfile();renderPeople();renderFeed();renderThreads();renderChat();renderBroadcasts();renderMarkets();renderStories();renderVideoFeed();renderAlertsBadge();renderBlocked();
+    if(currentPanel==="post")renderPostPage();
+    if(currentPanel==="member")renderMemberPage(activeMemberId);}
 
   /* ===== Firebase: real shared auth + feed (free Spark plan) ===== */
   var FIREBASE_CONFIG={
@@ -12504,7 +12886,6 @@ window.BPLLoadFirebase=function(cb,onErr){
         if(cloudUser){startPeopleListener();startMessagesListener(cloudUser);if(!cloudProfile)ensureCloudProfile(cloudUser)}
         if(wasLocal)toast("BitPayLife cloud connected — shared feed is live ✓");
         renderAll();
-        if(activeCommentId)renderComments();
       },function(err){
         settled=true;clearTimeout(timer);
         goLocal(err&&err.code==="permission-denied"?"cloud permission not granted yet":"cloud unreachable");
@@ -12518,11 +12899,12 @@ window.BPLLoadFirebase=function(cb,onErr){
     else if(window.BPLLoadFirebase)BPLLoadFirebase(initFirebase,function(){goLocal("cloud library blocked")});
     else goLocal("cloud library blocked");
   }
-  if(window.BPLRouter&&BPLRouter.is("social"))startFirebaseOnce();
-  window.addEventListener("bpl:page",function(e){if(e.detail.page==="social")startFirebaseOnce()});
+  function onSocialPage(){return window.BPLRouter&&(BPLRouter.current()==="social"||BPLRouter.current().indexOf("social-")===0)}
+  if(onSocialPage()){startFirebaseOnce();applySocialPage(BPLRouter.current(),BPLRouter.section?BPLRouter.section():"")}
+  window.addEventListener("bpl:page",function(e){if(e.detail.page==="social"||e.detail.page.indexOf("social-")===0)startFirebaseOnce()});
   fetchMarkets();
-  setInterval(function(){if(window.BPLRouter&&BPLRouter.is("social"))fetchMarkets()},30000);
-  window.addEventListener("bpl:page",function(e){if(e.detail.page==="social")fetchMarkets()});
+  setInterval(function(){if(onSocialPage())fetchMarkets()},30000);
+  window.addEventListener("bpl:page",function(e){if(e.detail.page==="social"||e.detail.page.indexOf("social-")===0)fetchMarkets()});
 })();
 
 </script>
@@ -15648,7 +16030,7 @@ window.BPLLoadMaps=function(cb,onErr){
     try{window.dispatchEvent(new CustomEvent("bpl:news-to-social",{detail:{text:text,category:"News"}}))}catch(e){}
     aiLog("publish","Lead story handed to BitPayLife Social composer — you press Publish there.");
     var m=$("aiMsg");if(m)m.textContent="Opening BitPayLife Social — your post is ready in the composer, you press Publish.";
-    if(window.BPLRouter)BPLRouter.go("social");else location.hash="#/social";
+    if(window.BPLRouter)BPLRouter.go("social-compose");else location.hash="#/social/compose";
   }
   function storyActions(a){
     var row=el("div","news-actions");
@@ -16632,14 +17014,16 @@ window.BPLLoadMaps=function(cb,onErr){
     ]),
     folder("Social","Real members, posts, follows, messages","users",[
       leaf("Community Feed","Real shared posts from members","users",{go:"social"}),
-      leaf("People & Follow","Member directory with follow","users",{go:"social"}),
-      leaf("Private Messages","Message any member","users",{go:"social"}),
+      leaf("People & Follow","Member directory with follow","users",{go:"social-people"}),
+      leaf("Private Messages","Message any member","users",{go:"social-messages"}),
+      leaf("Videos — YouTube · Facebook · X","Video links play inside Social","bolt",{go:"social-videos"}),
+      leaf("Safety, Report & Block","No adult content — report and block","users",{go:"social-safety"}),
       folder("Messenger","P2P chat, voice & video call — connect with a friend’s ID","users",[
         leaf("Live Messenger","Chat, photo, voice & video call — peer-to-peer","users",{go:"messenger"}),
         leaf("Make a Video Call","Enter a friend's BPL ID, direct video call","bolt",{go:"messenger"}),
         leaf("Make a Voice Call","Clear voice call without video","bolt",{go:"messenger"})
       ]),
-      leaf("Cross-Post Studio","One draft, every platform","bolt",{go:"social"}),
+      leaf("Cross-Post Studio","One draft, every platform","bolt",{go:"social-crosspost"}),
       leaf("Publish News to Social","AI lead story into the composer","news",{act:"publishLead"}),
       folder("Follow @bitpaylife","Official channels","globe",[
         leaf("X (Twitter)","@bitpaylife","globe",{ext:"https://x.com/bitpaylife"}),
@@ -17952,7 +18336,7 @@ window.BPLLoadMaps=function(cb,onErr){
     });
     open.addEventListener("click",function(){
       try{window.dispatchEvent(new CustomEvent("bpl:news-to-social",{detail:{text:draft.textContent,category:"News"}}))}catch(e){}
-      if(window.BPLRouter)BPLRouter.go("social");else location.hash="#/social";
+      if(window.BPLRouter)BPLRouter.go("social-compose");else location.hash="#/social/compose";
     });
     actions.appendChild(copy);actions.appendChild(open);actions.appendChild(msg);
     body.appendChild(actions);
@@ -25965,7 +26349,7 @@ window.BPLMega={open:openMega,close:closeMega};
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
   function fmtNum(n){return (Number(n)||0).toLocaleString("en-US")}
   function fmtDur(sec){sec=Math.max(0,Math.round(sec||0));if(sec<60)return sec+"s";var m=Math.floor(sec/60),s=sec%60;if(m<60)return m+":"+pad(s);return Math.floor(m/60)+"h "+pad(m%60)+"m"}
-  var PAGE_LABELS={home:"Home",news:"News",social:"Social",market:"Market",vision:"AI Vision",superai:"Super AI",assistant:"BPL-01 Assistant",hologram:"Hologram World",map:"Live Map",mall:"Shopping Mall",messenger:"Messenger",videostudio:"Video Studio",academy:"Academy",tube:"BPL Tube",search:"BPL Search",languages:"Multiple Languages",companion:"Language Companion","voice-bpl01":"Voice BPL-01","camera-translator":"Camera Translator","audio-news":"Daily Audio News","hologram-rooms":"Hologram Rooms","worker-saathi":"Global Worker Saathi",botdesk:"Bot Desk",autonomous:"Autonomous Mode",agents:"10 AI Agents",portfolio:"Paper Portfolio",positions:"Open Positions",history:"Trade History",manualtrade:"Manual Trade",fxcalc:"Exchange Calculator",quantdesk:"Quant Desk",facescan:"Face Scan",emotion:"Emotion Detection",happiness:"Happiness Detection",blink:"Blink Tracker",headpose:"Head Pose",agegender:"Age & Mood Analyzer",hands:"Hand Tracker",pose:"Pose Tracker",color:"Color Detector",qr:"QR Scanner",ocr:"Text Reader (OCR)",token:"BPL Token",whitepapers:"Whitepapers",roadmap:"Roadmap",structure:"Structure",blueprint:"Blueprint",about:"About",faq:"FAQ",join:"Join Vision 2030",start:"Start Here",progress:"Progress",visitors:"Visitors",install:"Install App",apphub:"App Hub",appstore:"App Store",marketplace:"Marketplace",treasury:"Treasury",wallet:"Wallet",exchange:"Exchange",agriculture:"Robotic Agriculture",smarthubs:"Smart Hubs",robotzone:"Robot Zone",governance:"Governance",contact:"Contact",support:"Support",privacy:"Privacy Policy",terms:"Terms",cookie:"Cookie Policy",disclaimer:"Disclaimer"};
+  var PAGE_LABELS={home:"Home",news:"News",social:"Social",market:"Market",vision:"AI Vision",superai:"Super AI",assistant:"BPL-01 Assistant",hologram:"Hologram World",map:"Live Map",mall:"Shopping Mall",messenger:"Messenger",videostudio:"Video Studio",academy:"Academy",tube:"BPL Tube",search:"BPL Search",languages:"Multiple Languages",companion:"Language Companion","voice-bpl01":"Voice BPL-01","camera-translator":"Camera Translator","audio-news":"Daily Audio News","hologram-rooms":"Hologram Rooms","worker-saathi":"Global Worker Saathi",botdesk:"Bot Desk",autonomous:"Autonomous Mode",agents:"10 AI Agents",portfolio:"Paper Portfolio",positions:"Open Positions",history:"Trade History",manualtrade:"Manual Trade",fxcalc:"Exchange Calculator",quantdesk:"Quant Desk",facescan:"Face Scan",emotion:"Emotion Detection",happiness:"Happiness Detection",blink:"Blink Tracker",headpose:"Head Pose",agegender:"Age & Mood Analyzer",hands:"Hand Tracker",pose:"Pose Tracker",color:"Color Detector",qr:"QR Scanner",ocr:"Text Reader (OCR)",token:"BPL Token",whitepapers:"Whitepapers",roadmap:"Roadmap",structure:"Structure",blueprint:"Blueprint",about:"About",faq:"FAQ",join:"Join Vision 2030",start:"Start Here",progress:"Progress",visitors:"Visitors","social-videos":"Social Videos","social-people":"Social People","social-messages":"Social Messages","social-profile":"Social Profile","social-safety":"Social Safety","social-post":"Social Post","social-member":"Social Member","social-compose":"Create Post",install:"Install App",apphub:"App Hub",appstore:"App Store",marketplace:"Marketplace",treasury:"Treasury",wallet:"Wallet",exchange:"Exchange",agriculture:"Robotic Agriculture",smarthubs:"Smart Hubs",robotzone:"Robot Zone",governance:"Governance",contact:"Contact",support:"Support",privacy:"Privacy Policy",terms:"Terms",cookie:"Cookie Policy",disclaimer:"Disclaimer"};
   function pageLabel(id){return PAGE_LABELS[id]||id}
 
   /* ---- this visitor (anonymous) ---- */
@@ -25987,12 +26371,88 @@ window.BPLMega={open:openMega,close:closeMega};
 
   /* ---- this-device store ---- */
   var KEY="bpl_visitors_v1";
+  /* Permanent high-water backup: total + country counts only ever go up.
+     There is no clear/delete for them anywhere on the page. The shared
+     Firestore total is the main copy; this lock (mirrored in IndexedDB)
+     is the on-device backup, and every display merges all copies by
+     taking the highest value, so a count can never go down or vanish
+     because one copy was cleaned. */
+  var LOCK_KEY="bpl_visitors_lock_v1";
   function blankAgg(){return{visits:0,pageViews:0,seconds:0,countries:{},states:{},cities:{},pages:{},devices:{},browsers:{},langs:{},refs:{},hours:{}}}
+  var AGG_MAPS=["countries","states","cities","pages","devices","browsers","langs","refs","hours"];
+  function mergeAgg(a,b){
+    var out=blankAgg();a=a||{};b=b||{};
+    ["visits","pageViews","seconds"].forEach(function(k){out[k]=Math.max(Number(a[k])||0,Number(b[k])||0)});
+    AGG_MAPS.forEach(function(m){
+      [a[m],b[m]].forEach(function(src){
+        if(!src)return;
+        Object.keys(src).forEach(function(k){out[m][k]=Math.max(Number(out[m][k])||0,Number(src[k])||0)});
+      });
+    });
+    return out;
+  }
   var store=null;
   try{store=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
   if(!store||!store.all||!store.days)store={all:blankAgg(),days:{},activity:[],firstVisit:Date.now()};
   if(!Array.isArray(store.activity))store.activity=[];
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+  var lock=null;
+  try{lock=JSON.parse(localStorage.getItem(LOCK_KEY)||"null")}catch(e){}
+  if(!lock||!lock.all)lock={all:blankAgg(),today:null,todayDate:"",seededUpTo:0};
+  /* repair this-device store from the permanent backup (never lower) */
+  store.all=mergeAgg(store.all,lock.all);
+  if(lock.today&&lock.todayDate===dayKey()){
+    var tk=dayKey();store.days[tk]=mergeAgg(store.days[tk],lock.today);
+  }
+  var idbTimer=null;
+  function idbMirror(){
+    if(idbTimer||!window.indexedDB)return;
+    idbTimer=setTimeout(function(){idbTimer=null;
+      try{
+        var rq=indexedDB.open("bpl_visitors_lock",1);
+        rq.onupgradeneeded=function(){rq.result.createObjectStore("kv")};
+        rq.onsuccess=function(){try{rq.result.transaction("kv","readwrite").objectStore("kv").put(JSON.stringify(lock),"lock")}catch(e){}};
+      }catch(e){}
+    },1500);
+  }
+  function saveLock(){
+    lock.all=mergeAgg(lock.all,store.all);
+    var tk=dayKey();
+    if(store.days[tk]){
+      lock.today=(lock.todayDate===tk)?mergeAgg(lock.today,store.days[tk]):mergeAgg(null,store.days[tk]);
+      lock.todayDate=tk;
+    }
+    try{localStorage.setItem(LOCK_KEY,JSON.stringify(lock))}catch(e){}
+    idbMirror();
+  }
+  function save(){saveLock();try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+  /* restore from the IndexedDB mirror if local copies were cleaned */
+  try{
+    if(window.indexedDB){
+      var irq=indexedDB.open("bpl_visitors_lock",1);
+      irq.onupgradeneeded=function(){irq.result.createObjectStore("kv")};
+      irq.onsuccess=function(){
+        try{
+          var gr=irq.result.transaction("kv","readonly").objectStore("kv").get("lock");
+          gr.onsuccess=function(){
+            try{
+              var saved=gr.result?JSON.parse(gr.result):null;
+              if(saved&&saved.all){
+                lock.all=mergeAgg(lock.all,saved.all);
+                lock.seededUpTo=Math.max(lock.seededUpTo||0,saved.seededUpTo||0);
+                if(saved.today&&saved.todayDate===dayKey()){
+                  lock.today=(lock.todayDate===dayKey())?mergeAgg(lock.today,saved.today):saved.today;
+                  lock.todayDate=saved.todayDate;
+                  store.days[dayKey()]=mergeAgg(store.days[dayKey()],saved.today);
+                }
+                store.all=mergeAgg(store.all,lock.all);
+                save();render();
+              }
+            }catch(e){}
+          };
+        }catch(e){}
+      };
+    }
+  }catch(e){}
   function todayAgg(){var k=dayKey();if(!store.days[k])store.days[k]=blankAgg();return store.days[k]}
   function bumpMap(map,key){if(!key)return;map[key]=(map[key]||0)+1}
   function localVisit(){
@@ -26045,23 +26505,43 @@ window.BPLMega={open:openMega,close:closeMega};
     }
     return p;
   }
+  var sharedFailAt=0;
   function sharedBump(kind,page,sec){
-    if(fbState==="device")return;
+    if(fbState==="device"&&Date.now()-sharedFailAt<60000)return;
     if(!db){if(pending.length<30)pending.push([kind,page,sec]);return}
     var payload=aggPayload(kind,page,sec);
     var day=Object.assign({date:dayKey()},payload);
     var col=db.collection("visitorStats");
     Promise.all([col.doc("global").set(payload,{merge:true}),col.doc("day-"+dayKey()).set(day,{merge:true})])
       .then(function(){if(fbState!=="shared"){fbState="shared";readShared()}})
-      .catch(function(err){if(err&&err.code==="permission-denied"){fbState="device";render()}});
+      .catch(function(err){if(err&&err.code==="permission-denied"){fbState="device";sharedFailAt=Date.now();render()}});
   }
   function presence(){
-    if(!db||fbState==="device")return;
+    if(!db||(fbState==="device"&&Date.now()-sharedFailAt<60000))return;
     db.collection("visitorPresence").doc(sessionId).set({
-      lastSeen:firebase.firestore.FieldValue.serverTimestamp(),
-      page:pageLabel(currentPage),country:geo?safeKey(geo.country):"",device:deviceType
+      lastSeen:firebase.firestore.FieldValue.serverTimestamp()
     }).then(function(){if(fbState!=="shared"){fbState="shared";readShared()}})
-      .catch(function(err){if(err&&err.code==="permission-denied"){fbState="device";render()}});
+      .catch(function(err){if(err&&err.code==="permission-denied"){fbState="device";sharedFailAt=Date.now();render()}});
+  }
+  function seedShared(){
+    if(!db||!shared)return;
+    var known=mergeAgg(lock.all,store.all);
+    if((known.visits||0)<=(shared.all.visits||0))return;
+    if((lock.seededUpTo||0)>=(known.visits||0))return;
+    lock.seededUpTo=known.visits;saveLock();
+    var FV=firebase.firestore.FieldValue,p={updatedAt:FV.serverTimestamp()};
+    function diff(k){var d=(Number(known[k])||0)-(Number(shared.all[k])||0);if(d>0)p[k]=FV.increment(d)}
+    diff("visits");diff("pageViews");diff("seconds");
+    AGG_MAPS.forEach(function(m){
+      var src=known[m]||{},cur=(shared.all&&shared.all[m])||{};
+      Object.keys(src).forEach(function(k){
+        var d=(Number(src[k])||0)-(Number(cur[k])||0);
+        if(d>0){if(!p[m])p[m]={};p[m][safeKey(k)]=FV.increment(d)}
+      });
+    });
+    db.collection("visitorStats").doc("global").set(p,{merge:true})
+      .then(function(){readShared()})
+      .catch(function(){lock.seededUpTo=0;saveLock()});
   }
   function readShared(){
     if(!db)return Promise.resolve();
@@ -26081,9 +26561,21 @@ window.BPLMega={open:openMega,close:closeMega};
         days:r[2].map(function(snap,i){return{key:dayIds[i].slice(4),visits:snap.exists?(snap.data().visits||0):0}}),
         live:r[3].size
       };
+      /* fold the shared total into the permanent backup, then if the
+         shared copy is ever behind what this device knows (e.g. it was
+         switched on later), top it up once so country + total survive
+         for everyone — counts only move up. */
+      lock.all=mergeAgg(lock.all,shared.all);
+      store.all=mergeAgg(store.all,lock.all);
+      if(shared.today&&dayKey()===dayKey()){
+        lock.today=(lock.todayDate===dayKey())?mergeAgg(lock.today,shared.today):mergeAgg(null,shared.today);
+        lock.todayDate=dayKey();
+      }
+      save();
+      seedShared();
       render();
     }).catch(function(err){
-      if(err&&err.code==="permission-denied"){fbState="device";shared=null}
+      if(err&&err.code==="permission-denied"){fbState="device";sharedFailAt=Date.now();shared=null}
       render();
     });
   }
@@ -26199,12 +26691,19 @@ window.BPLMega={open:openMega,close:closeMega};
       mode.classList.toggle("shared",!!useShared);
       modeText.textContent=useShared?"Shared counting is ON — all visitors together, updating live":
         fbState==="checking"?"Checking shared counting…":
-        "Shared counting is not switched on yet — showing this device only";
+        "Permanent counts on this device — shared total joining automatically";
     }
-    var all=useShared?shared.all:store.all;
-    var today=useShared?shared.today:todayAgg();
+    /* monotonic display: highest of shared, this device and the
+       permanent backup — total and country counts never decrease */
+    var all=mergeAgg(mergeAgg(useShared?shared.all:null,store.all),lock.all);
+    var today=mergeAgg(mergeAgg(useShared?shared.today:null,todayAgg()),
+      (lock.todayDate===dayKey())?lock.today:null);
+    lock.all=mergeAgg(lock.all,all);
+    if(lock.todayDate===dayKey())lock.today=mergeAgg(lock.today,today);
+    else{lock.today=mergeAgg(null,today);lock.todayDate=dayKey()}
+    try{localStorage.setItem(LOCK_KEY,JSON.stringify(lock))}catch(e){}
     $("visTotal").textContent=fmtNum(all.visits);
-    $("visTotalSub").textContent=useShared?"all visitors, since counting started":"visits from this device";
+    $("visTotalSub").textContent=useShared?"all visitors, since counting started — permanent, only goes up":"permanent count — only goes up, cannot be cleared";
     $("visToday").textContent=fmtNum(today.visits);
     $("visTodaySub").textContent=useShared?"all visitors today":"from this device today";
     $("visLive").textContent=useShared?fmtNum(Math.max(1,shared.live)):"1";
@@ -26265,7 +26764,7 @@ window.BPLMega={open:openMega,close:closeMega};
     $("visYouPages").textContent=fmtNum(Math.max(1,sessionPages));
     if(note)note.textContent=useShared?
       "Shared totals update automatically as visitors browse. Counts only — no names, no IP addresses, no exact locations.":
-      "Right now these numbers are only from this device, saved in your browser. The site owner can switch on shared counting for all visitors with the free step below — after that, this same page shows everyone's totals together.";
+      "Shared counting is being switched on — meanwhile your total and country counts are kept permanently on this device (with a backup copy) and only ever go up. There is no clear or delete for them.";
   }
   setInterval(function(){
     if(window.BPLRouter&&BPLRouter.is("visitors")){
@@ -26282,13 +26781,8 @@ window.BPLMega={open:openMega,close:closeMega};
     else{fbState="checking";render();loadShared()}
     fetchGeo();
   });
-  var clear=$("visClear");
-  if(clear)clear.addEventListener("click",function(){
-    store={all:blankAgg(),days:{},activity:[],firstVisit:Date.now()};
-    try{localStorage.removeItem(KEY)}catch(e){}
-    activityEntry=null;save();render();
-    $("visNote").textContent="This device's counts were cleared. Shared totals (when switched on) are not affected.";
-  });
+  /* No clear/reset for visitor counts by design: total and country
+     counts are permanent and can only go up. */
   var copyBtn=$("visCopyRules");
   if(copyBtn)copyBtn.addEventListener("click",function(){
     var txt=$("visRules").textContent;
