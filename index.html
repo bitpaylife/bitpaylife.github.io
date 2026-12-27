@@ -2491,6 +2491,15 @@ a.bp-card:hover{border-color:var(--cyan);background:var(--panel2)}
 .start-steps .n{font-family:"Chakra Petch";font-weight:700;color:#02121f;background:linear-gradient(135deg,#0ea5d6,#3ee6a8);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:.9rem}
 .start-steps b{display:block;font-family:"Chakra Petch";font-size:.98rem}
 .start-steps span span{color:var(--muted);font-size:.86rem}
+/* Support page */
+.support-status{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:1px solid rgba(242,198,109,.55);background:rgba(242,198,109,.08);border-radius:18px;padding:20px 22px;margin-top:28px;max-width:980px}
+.support-status b{font-family:"Chakra Petch";font-size:1.08rem}
+.support-status p{margin:4px 0 0;color:var(--muted);max-width:720px}
+.support-ledger{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:22px;margin-top:16px;max-width:980px}
+.support-ledger h3{margin:0 0 8px}
+.support-ledger p{color:var(--muted);margin:0 0 10px}
+.support-ledger ul{color:var(--muted);padding-left:22px;margin:8px 0 0}
+.support-ledger li{margin:6px 0}
 /* Contact helper cards */
 .contact-helps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px;max-width:980px}
 @media(max-width:860px){.contact-helps{grid-template-columns:1fr}}
@@ -5760,7 +5769,11 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
         </details>
         <details>
           <summary>Should I invest money in BitPayLife?</summary>
-          <p>No — there is nothing to invest in. BitPayLife takes no investment, sells no token and promises no returns. The free way to support it is to use the tools, join Social and share the project. Never send money to anyone claiming to collect for BitPayLife.</p>
+          <p>No — there is nothing to invest in. BitPayLife takes no investment, sells no token and promises no returns. If you wish to help voluntarily, see the <a href="#/support">Support page</a> — support is a gift toward server, domain and app costs, with a public summary, and it gives no token and no return. Never send money to anyone claiming to collect for BitPayLife outside that page.</p>
+        </details>
+        <details>
+          <summary>Can I support BitPayLife with money?</summary>
+          <p>Voluntary support is being prepared on the <a href="#/support">Support BitPayLife page</a> — India first, worldwide later, only through a verified channel, with transparent use for server, domain and app costs. The payment link is not live yet, so do not send money anywhere today. Support is never an investment and gives no token and no return; BitPayLife stays free for everyone either way.</p>
         </details>
         <details>
           <summary>Is there an official email?</summary>
@@ -7214,6 +7227,15 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
       <p class="lead">Real updates with real dates — what actually shipped on bitpaylife.com. Last updated 27 December 2026.</p>
       <div class="log">
         <article class="log-entry">
+          <span class="bp-pill live"><i></i>27 December 2026 · Support page</span>
+          <h3>Support BitPayLife page — voluntary, transparent, India first</h3>
+          <ul>
+            <li><strong>New separate page:</strong> <a href="#/support">Support BitPayLife</a> — voluntary support to keep the free service running worldwide, starting in India and opening worldwide later through verified channels only.</li>
+            <li><strong>Transparent use:</strong> support pays only server, domain and app costs, with a public summary of what came in, what it paid for and the balance carried forward.</li>
+            <li><strong>Honest limits:</strong> support is not an investment and gives no token and no return. There is no payment button, UPI ID or QR code yet — the official link will appear on the Support page only when the owner provides a verified one. Contact by email mahfooz@bitpaylife.com or X @bitpaylife.</li>
+          </ul>
+        </article>
+        <article class="log-entry">
           <span class="bp-pill live"><i></i>27 December 2026 · Official email</span>
           <h3>Official contact email is live — X stays</h3>
           <ul>
@@ -7374,8 +7396,77 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
       </div>
       <p class="muted" style="margin-top:22px;max-width:760px"><strong style="color:var(--ink)">Who replies?</strong> Mahfooz himself — there is no support team and no fixed hours, so a reply may take a day or two. Check the <a href="#/faq">FAQ</a> first; most questions are already answered there. The official channels are X @bitpaylife and email mahfooz@bitpaylife.com — there is no official WhatsApp or newsletter, so fake "support" is easy to spot: if it is not that X handle or that email address, it is not us.</p>
       <div class="join-actions"><button class="btn" type="button" id="copyXHandle">Copy @bitpaylife</button><span class="copy-msg" id="copyXMsg" role="status"></span><a class="btn" href="#/faq">Read the FAQ first</a><a class="btn" href="#/start">Start Here guide</a></div>
-      <div class="warn-note" style="max-width:760px"><strong>Safety first:</strong> BitPayLife will never ask you for money, a password, an OTP, a seed phrase or a private key — on X, by email or anywhere else. If someone does, it is not us. Report them and warn others.</div>
+      <div class="warn-note" style="max-width:760px"><strong>Safety first:</strong> BitPayLife will never ask you for a password, an OTP, a seed phrase or a private key — on X, by email or anywhere else. Voluntary support will only ever be through the official link on the <a href="#/support">Support page</a> (not live yet); anyone asking for money by DM or email is not us. Report them and warn others.</div>
       <p class="muted" style="margin-top:22px;max-width:760px">You can also follow the journey on <a href="https://www.youtube.com/@bitpaylife" target="_blank" rel="noopener">YouTube @bitpaylife</a> and <a href="https://www.threads.com/@bitpaylife" target="_blank" rel="noopener">Threads @bitpaylife</a>, and talk with members inside <a href="#/social">BitPayLife Social</a>. For direct contact, message on X or email <a href="mailto:mahfooz@bitpaylife.com">mahfooz@bitpaylife.com</a>.</p>
+    </div>
+  </section>
+
+  <!-- SUPPORT BITPAYLIFE: voluntary, transparent, payment link not live yet -->
+  <section id="support" data-page="support" style="padding:64px 0 84px">
+    <div class="wrap">
+      <p class="eyebrow">Support BitPayLife</p>
+      <h2>Help keep BitPayLife free for everyone</h2>
+      <p class="lead">BitPayLife is a free community project for the whole world — news, Social, AI tools and learning, open to everyone. If it helps you and you wish to help it grow, voluntary support will pay the real running costs behind it. Support is always your free choice: every page stays free whether you support or not.</p>
+
+      <div class="support-status" role="status">
+        <span class="bp-pill goal"><i></i>Payment link not live yet</span>
+        <div>
+          <b>India first, worldwide later — honestly, step by step</b>
+          <p>There is no payment button, UPI ID or QR code on this page today, on purpose. Support will open first in India through a verified channel in the founder's name, following the applicable Indian payment and tax rules. Worldwide support will open later, only when a proper verified channel is ready for other countries. Until the official link is published on this page, please do not send money anywhere in BitPayLife's name.</p>
+        </div>
+      </div>
+
+      <h3 style="margin:38px 0 4px;font-size:1.45rem">What your support will pay for</h3>
+      <p class="muted" style="max-width:760px;margin:0">Only the real costs of running and improving the free service — nothing else.</p>
+      <div class="contact-helps">
+        <div class="contact-help"><b>Server &amp; AI</b><p>Hosting and AI services so BPL-01, Social, news and the tools stay fast, online and free for everyone.</p></div>
+        <div class="contact-help"><b>Domain &amp; website</b><p>The bitpaylife.com domain, website upkeep, security and the services the live pages depend on.</p></div>
+        <div class="contact-help"><b>App &amp; development</b><p>Building and publishing the BitPayLife app and new free tools, one real step at a time.</p></div>
+      </div>
+
+      <div class="support-ledger">
+        <h3>Full transparency — every rupee accounted</h3>
+        <p>Whatever support comes in will stay pardarshit (transparent), in the open:</p>
+        <ul>
+          <li><strong>Public summary on this page</strong> — total support received, what it was spent on (server, domain, app), and the balance carried forward, updated as support is received and used.</li>
+          <li><strong>Records kept</strong> — receipts and payment records for every expense, so the summary can be checked.</li>
+          <li><strong>Your name only with your permission</strong> — supporters are thanked by name only if they agree; otherwise support stays anonymous in the summary.</li>
+          <li><strong>Progress updates</strong> — what the support made possible is reported on the <a href="#/progress">Progress page</a>, with dates, like every other update.</li>
+        </ul>
+        <p style="margin-top:12px">The ledger starts when the first support is received. Until then it honestly reads: <strong style="color:var(--ink)">support received so far — none yet, channel not open.</strong></p>
+      </div>
+
+      <div class="legal" style="margin-top:8px">
+        <h3>What support is not</h3>
+        <ul>
+          <li><strong>Not an investment.</strong> Support buys nothing and earns nothing — no profit, no return, no interest, no ownership share.</li>
+          <li><strong>No token.</strong> Support gives no BPL token, no allocation and no promise about any token. The BPL token is not live and there is no sale — see the <a href="#/disclaimer">Disclaimer</a>.</li>
+          <li><strong>No guaranteed feature or date.</strong> Support helps the work continue; roadmap goals can still change.</li>
+          <li><strong>Not required.</strong> BitPayLife is free for everyone, worldwide, supporter or not. Please support only if you can comfortably afford it.</li>
+        </ul>
+        <h3>How to support today</h3>
+        <p>The official payment link is not live yet, so today the honest answer is: <strong style="color:var(--ink)">please wait for the link on this page.</strong> If you want to be told when India support opens, or you have an idea to help BitPayLife grow, write to us — Mahfooz reads messages himself.</p>
+      </div>
+
+      <div class="x-contact">
+        <span class="xmark" aria-hidden="true" style="background:linear-gradient(135deg,#0ea5d6,#38d6ff);color:#02121f">✉</span>
+        <div style="flex:1;min-width:200px"><b style="overflow-wrap:anywhere">Email · mahfooz@bitpaylife.com</b><span>“Tell me when support opens” — or any question about supporting BitPayLife.</span></div>
+        <a class="btn primary" href="mailto:mahfooz@bitpaylife.com?subject=Support%20BitPayLife">Send an email</a>
+      </div>
+      <div class="x-contact">
+        <span class="xmark" aria-hidden="true">𝕏</span>
+        <div style="flex:1;min-width:200px"><b>X · @bitpaylife</b><span>Follow the journey and message us on X — support opening will be announced here and on this page.</span></div>
+        <a class="btn primary" href="https://x.com/bitpaylife" target="_blank" rel="noopener">Open X @bitpaylife ↗</a>
+      </div>
+
+      <div class="warn-note" style="max-width:980px"><strong>Stay safe:</strong> the only official support link will be the one published on this page (bitpaylife.com/#/support). Any UPI ID, QR code, wallet address or “support” link sent by DM, comment or another website is not us — do not pay it. BitPayLife will never ask for your password, OTP, seed phrase or private key.</div>
+
+      <div class="join-actions" style="margin-top:26px">
+        <a class="btn" href="#/progress">See our Progress</a>
+        <a class="btn" href="#/about">About &amp; Founder</a>
+        <a class="btn" href="#/faq">Read the FAQ</a>
+        <a class="btn" href="#/contact">Contact page</a>
+      </div>
     </div>
   </section>
 
@@ -7505,7 +7596,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
         <li>News belongs to its publishers; Mall links open external stores where you buy directly from them.</li>
       </ul>
       <h3>Stay safe</h3>
-      <p>BitPayLife will never ask for your password, OTP, seed phrase, private key or money — on X or anywhere. Official accounts are @bitpaylife on X, YouTube and Threads, and the official contact channels are <a href="https://x.com/bitpaylife" target="_blank" rel="noopener">X @bitpaylife</a> and email <a href="mailto:mahfooz@bitpaylife.com">mahfooz@bitpaylife.com</a>. See also <a href="#/terms">Terms</a>, <a href="#/privacy">Privacy</a> and <a href="#/cookie">Cookies</a>.</p>
+      <p>BitPayLife will never ask for your password, OTP, seed phrase or private key — on X or anywhere. Voluntary support, when it opens, will only ever be through the official link on the <a href="#/support">Support page</a> — never through a DM, comment or another website. Official accounts are @bitpaylife on X, YouTube and Threads, and the official contact channels are <a href="https://x.com/bitpaylife" target="_blank" rel="noopener">X @bitpaylife</a> and email <a href="mailto:mahfooz@bitpaylife.com">mahfooz@bitpaylife.com</a>. See also <a href="#/terms">Terms</a>, <a href="#/privacy">Privacy</a> and <a href="#/cookie">Cookies</a>.</p>
     </div>
   </section>
 
@@ -7851,13 +7942,13 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
   <div class="wrap foot">
     <span class="display">BITPAYLIFE</span>
     <nav class="foot-legal" aria-label="Pages and legal">
-      <a href="#/start">Start Here</a><a href="#/about">About</a><a href="#/contact">Contact</a><a href="#/faq">FAQ</a><a href="#/progress">Progress</a><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><a href="#/cookie">Cookies</a><a href="#/disclaimer">Disclaimer</a>
+      <a href="#/start">Start Here</a><a href="#/about">About</a><a href="#/contact">Contact</a><a href="#/support">Support</a><a href="#/faq">FAQ</a><a href="#/progress">Progress</a><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><a href="#/cookie">Cookies</a><a href="#/disclaimer">Disclaimer</a>
     </nav>
     <span style="overflow-wrap:anywhere">✉ <a href="mailto:mahfooz@bitpaylife.com">mahfooz@bitpaylife.com</a> · <a href="https://x.com/bitpaylife" target="_blank" rel="noopener">X @bitpaylife</a></span>
     <span>Digital Holograms · New World — Pay, Grow, Live.</span>
     <span data-t="foot_free">Free community project by Mahfooz Alam Khan · No investment · No token sale · Not affiliated with BitPay</span>
     <span>© 2026 BitPayLife · bitpaylife.com</span>
-    <span>Updated 27 December 2026 · Site version 47 · <a href="#/progress">What changed</a></span>
+    <span>Updated 27 December 2026 · Site version 48 · <a href="#/progress">What changed</a></span>
   </div>
 </footer>
 
@@ -7904,6 +7995,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
     structure:"Structure — The Whole System · BitPayLife",
     about:"About · BitPayLife — Founder Mahfooz Alam Khan",
     contact:"Contact — X & Email · BitPayLife",
+    support:"Support BitPayLife — Voluntary, Transparent, India First · BitPayLife",
     faq:"FAQ · BitPayLife",
     privacy:"Privacy Policy · BitPayLife",
     terms:"Terms of Use · BitPayLife",
@@ -7986,7 +8078,8 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
     terms:"BitPayLife Terms of Use — simple rules: free service, no investment, no token sale, community conduct and external links.",
     cookie:"BitPayLife Cookie Policy — preferences, cached headlines and sign-in storage explained plainly. No advertising trackers.",
     disclaimer:"BitPayLife Disclaimer — no investment, no token sale, BPL is not live, and how to stay safe from fake accounts.",
-    contact:"Contact BitPayLife on X @bitpaylife or by email at mahfooz@bitpaylife.com — the two official channels. We never ask for money, passwords, OTPs or seed phrases.",
+    contact:"Contact BitPayLife on X @bitpaylife or by email at mahfooz@bitpaylife.com — the two official channels. We never ask for passwords, OTPs or seed phrases.",
+    support:"Support BitPayLife voluntarily to keep it free for everyone — India first, worldwide later. Transparent use for server, domain and app. Not an investment, no token, no return. Payment link not live yet; contact by email or X.",
     join:"Join Vision 2030 — follow @bitpaylife on X, YouTube and Threads and join the free Social community.",
     start:"New to BitPayLife? A 60-second guide: try the live tools, join Social, learn in the Academy, read the whitepaper and check the FAQ.",
     progress:"BitPayLife progress and changelog — real dated updates on what shipped at bitpaylife.com, built in the open.",
@@ -8024,7 +8117,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
     if(h.charAt(0)==="/"){
       var parts=h.split("/").filter(Boolean);
       if(parts[0]==="demos")parts[0]="vision"; /* old #/demos links land on AI Vision */
-      var ALIAS={"face-scan":"facescan","face":"facescan","emotion-detection":"emotion","happiness-detection":"happiness","eye":"blink","head-pose":"headpose","age":"agegender","biometric":"agegender","video":"videostudio","studio":"videostudio","video-studio":"videostudio","quantum-video":"videostudio","ai":"assistant","bpl01":"assistant","bpl-01":"assistant","assistant-chat":"assistant","chat":"messenger","call":"messenger","live-messenger":"messenger","app":"install","download-app":"install","store":"appstore","playstore":"appstore","app-store":"appstore","hub":"apphub","app-hub":"apphub","apphub":"apphub","hand":"hands","body":"pose","colour":"color","text":"ocr","learn":"academy","course":"academy","bpltube":"tube","videos":"tube","staking":"treasury","supply":"treasury","farm":"agriculture","farming":"agriculture","kheti":"agriculture","hubs":"smarthubs","villages":"smarthubs","robot":"robotzone","robots":"robotzone","vote":"governance","voting":"governance","dao":"governance","content":"blueprint","architecture":"hologram","city2050":"hologram","2050":"hologram","holo":"hologram","hologram-city":"hologram","about-us":"about","language":"languages","bhasha":"languages","translator":"languages","overtime":"worker-saathi","worker":"worker-saathi","saathi":"worker-saathi","global-worker":"worker-saathi","companion":"companion","voice":"voice-bpl01","camera":"camera-translator","rooms":"hologram-rooms","faqs":"faq","privacy-policy":"privacy","terms-of-service":"terms","contact-us":"contact","cookie-policy":"cookie","cookies":"cookie","bpl":"token","bpl-token":"token","legal":"disclaimer","quant":"quantdesk","quant-desk":"quantdesk","testnet":"quantdesk","start-here":"start","guide":"start","changelog":"progress","updates":"progress"};
+      var ALIAS={"face-scan":"facescan","face":"facescan","emotion-detection":"emotion","happiness-detection":"happiness","eye":"blink","head-pose":"headpose","age":"agegender","biometric":"agegender","video":"videostudio","studio":"videostudio","video-studio":"videostudio","quantum-video":"videostudio","ai":"assistant","bpl01":"assistant","bpl-01":"assistant","assistant-chat":"assistant","chat":"messenger","call":"messenger","live-messenger":"messenger","app":"install","download-app":"install","store":"appstore","playstore":"appstore","app-store":"appstore","hub":"apphub","app-hub":"apphub","apphub":"apphub","hand":"hands","body":"pose","colour":"color","text":"ocr","learn":"academy","course":"academy","bpltube":"tube","videos":"tube","staking":"treasury","supply":"treasury","farm":"agriculture","farming":"agriculture","kheti":"agriculture","hubs":"smarthubs","villages":"smarthubs","robot":"robotzone","robots":"robotzone","vote":"governance","voting":"governance","dao":"governance","content":"blueprint","architecture":"hologram","city2050":"hologram","2050":"hologram","holo":"hologram","hologram-city":"hologram","about-us":"about","language":"languages","bhasha":"languages","translator":"languages","overtime":"worker-saathi","worker":"worker-saathi","saathi":"worker-saathi","global-worker":"worker-saathi","companion":"companion","voice":"voice-bpl01","camera":"camera-translator","rooms":"hologram-rooms","faqs":"faq","privacy-policy":"privacy","terms-of-service":"terms","contact-us":"contact","donate":"support","donation":"support","support-us":"support","cookie-policy":"cookie","cookies":"cookie","bpl":"token","bpl-token":"token","legal":"disclaimer","quant":"quantdesk","quant-desk":"quantdesk","testnet":"quantdesk","start-here":"start","guide":"start","changelog":"progress","updates":"progress"};
       if(ALIAS[parts[0]])parts[0]=ALIAS[parts[0]];
       if(parts[0]==="roadmap"&&parts[1]){ /* #/roadmap/phase-1 .. phase-4: each phase its own page */
         var PH={"phase-1":"roadmap1","phase1":"roadmap1","1":"roadmap1","phase-2":"roadmap2","phase2":"roadmap2","2":"roadmap2","phase-3":"roadmap3","phase3":"roadmap3","3":"roadmap3","phase-4":"roadmap4","phase4":"roadmap4","4":"roadmap4","structure":"structure"};
@@ -15888,6 +15981,7 @@ window.BPLLoadMaps=function(cb,onErr){
       leaf("YouTube","BIT PAY LIFE · @bitpaylife","globe",{ext:"https://www.youtube.com/@bitpaylife"}),
       leaf("Threads","@bitpaylife","globe",{ext:"https://www.threads.com/@bitpaylife"}),
       leaf("Contact — X & Email","Message @bitpaylife on X or email mahfooz@bitpaylife.com","globe",{go:"contact"}),
+      leaf("Support BitPayLife","Voluntary support — India first, transparent, no investment","rocket",{go:"support"}),
       leaf("FAQ","Free? Token sale? BitPay? — straight answers","doc",{go:"faq"}),
       leaf("Privacy Policy","Your data, in plain words","doc",{go:"privacy"}),
       leaf("Terms of Use","Simple rules, honestly stated","doc",{go:"terms"})
@@ -20086,7 +20180,8 @@ window.BPLLoadMaps=function(cb,onErr){
     ["📱 App Store & Install","page","#/appstore","app download install"],
     ["📈 Progress — Changelog","page","#/progress","updates changelog new"],
     ["👤 About & Founder","page","#/about","mahfooz founder about"],
-    ["✉ Contact","page","#/contact","contact message x email mahfooz@bitpaylife.com"]
+    ["✉ Contact","page","#/contact","contact message x email mahfooz@bitpaylife.com"],
+    ["💙 Support BitPayLife","page","#/support","support donate donation voluntary india transparent server domain app"]
   ];
   var sForm=document.getElementById("holoSearchForm"),sInput=document.getElementById("holoSearchInput"),
       sResults=document.getElementById("holoSearchResults");
@@ -20449,6 +20544,7 @@ window.BPLLoadMaps=function(cb,onErr){
     [/token|bpl coin|supply/,"BPL Token one-pager","#/token"],
     [/roadmap|phase|plan/,"Roadmap","#/roadmap"],
     [/join|follow|subscribe/,"Join Vision 2030","#/join"],
+    [/donat|support bitpaylife|madad|help bitpaylife/,"Support BitPayLife","#/support"],
     [/contact|email|sampark/,"Contact — X & Email","#/contact"],
     [/blueprint|wallet|treasury|governance|robot zone|hub/,"Blueprint","#/blueprint"]
   ];
