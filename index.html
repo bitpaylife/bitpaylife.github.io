@@ -3129,6 +3129,65 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
   #bplBot{bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   #bplBotRestore{bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
+
+/* ===== Social home: clean list rows, small header, page not full ===== */
+#social{padding-top:16px}
+.s2-head{padding:8px 10px;border-radius:14px}
+.s2-logo{width:30px;height:30px;border-radius:9px}
+.s2-bmark{font-size:1rem}
+.s2-title{font-size:.98rem}
+.s2-head-actions{display:flex;align-items:center;gap:6px;min-width:0;margin-left:auto}
+.s2-iconbtn{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid #334155;background:#0f172a;color:#cbd5e1;cursor:pointer;padding:0}
+.s2-iconbtn svg{width:18px;height:18px}
+.s2-iconbtn:hover{border-color:#00f0ff;color:#00f0ff}
+.s2-pill{max-width:150px;padding:4px 10px 4px 5px}
+.s2-ticker{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:6px;padding-top:6px;font-size:.68rem}
+.s2-notice{margin:8px 0;padding:8px 12px;font-size:.8rem;line-height:1.45;border-radius:11px}
+.welcome-guide{padding:0;margin:0 0 8px;border-radius:12px;overflow:hidden}
+.welcome-guide summary{list-style:none;cursor:pointer;padding:10px 14px;font-size:.92rem;display:flex;align-items:center;gap:8px;min-height:44px}
+.welcome-guide summary::-webkit-details-marker{display:none}
+.welcome-guide summary::after{content:"\203A";margin-left:auto;font-size:1.15rem;color:var(--muted);transition:transform .15s}
+.welcome-guide[open] summary::after{transform:rotate(90deg)}
+.welcome-steps{display:block;margin:0;padding:0 14px}
+.welcome-steps div{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:9px 0}
+.welcome-steps b{display:inline;font-size:.9rem;margin-right:6px}
+.welcome-steps p{display:inline;font-size:.86rem}
+.welcome-guide .safe{margin:0;padding:10px 14px 12px;font-size:.84rem;border-top:1px solid var(--line)}
+.s2-dash{padding:0;margin:0 0 10px;border-radius:12px;overflow:hidden}
+.s2-dash-summary{list-style:none;cursor:pointer;padding:11px 14px;display:flex;align-items:center;gap:10px;min-height:46px}
+.s2-dash-summary::-webkit-details-marker{display:none}
+.s2-dash-summary-title{font-family:"Chakra Petch";font-weight:700;color:#fff;white-space:nowrap}
+.s2-dash-summary small{color:#a9c2d8;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.s2-dash-summary::after{content:"\203A";margin-left:auto;font-size:1.15rem;color:#94a3b8;transition:transform .15s;flex:none}
+.s2-dash[open] .s2-dash-summary::after{transform:rotate(90deg)}
+.s2-dash .hint{margin:0;padding:0 14px 10px;font-size:.8rem;line-height:1.45}
+.s2-dash-grid{display:block}
+.s2-dash-btn{display:flex;align-items:center;gap:11px;width:100%;min-height:46px;padding:8px 14px;border:0;border-top:1px solid rgba(148,197,255,.16);background:none;border-radius:0;text-align:left}
+.s2-dash-btn:hover{background:rgba(0,240,255,.06);border-color:rgba(148,197,255,.16)}
+.s2-dash-btn .ic{font-size:1.05rem;width:26px;text-align:center;flex:none}
+.s2-dash-btn b{display:inline;margin:0;font-size:.92rem;white-space:nowrap}
+.s2-dash-btn small{display:inline;margin:0;color:#8fa9c0;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.s2-dash-btn::after{content:"\203A";margin-left:auto;color:#64748b;font-size:1.1rem;flex:none}
+.s2-dash-btn .bdg{position:static;flex:none}
+html[data-theme="light"] .s2-dash-summary-title{color:var(--ink)}
+html[data-theme="light"] .s2-dash-summary small,html[data-theme="light"] .s2-dash-btn small{color:var(--muted)}
+html[data-theme="light"] .s2-dash-btn{background:none;border-top-color:rgba(8,90,140,.16)}
+html[data-theme="light"] .s2-dash-btn:hover{background:rgba(8,145,178,.07)}
+html[data-theme="light"] .s2-iconbtn{background:#fff;border-color:rgba(8,90,140,.3);color:var(--ink)}
+.s2-filters{gap:6px;margin:2px 0 8px}
+.s2-chip{padding:6px 11px;min-height:34px;font-size:.74rem}
+.s2-warn{margin:8px 0;padding:9px 12px;font-size:.82rem;line-height:1.45;border-radius:11px}
+.s2-stories{gap:10px;padding:8px 2px 2px}
+.s2-story{width:60px}
+.s2-story .ring{width:50px;height:50px;margin-bottom:4px}
+.s2-story small{font-size:.72rem}
+.s2-compose-trigger{padding:10px 12px;margin-top:8px}
+.s2-compose-trigger .s2-ava{width:32px;height:32px}
+#social .soc-card{padding:16px}
+.s2-nav{margin-top:14px;padding:6px;border-radius:16px}
+.s2-nav button{min-height:48px}
+@media(max-width:560px){.s2-brandword{display:none}.s2-pill{max-width:118px}}
+@media(prefers-reduced-motion:reduce){.welcome-guide summary::after,.s2-dash-summary::after{transition:none}}
 </style>
 <style>
 /* ===== Home truly small + clean navbar (review fixes) ===== */
@@ -6040,19 +6099,20 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
         <div class="s2-head-row">
           <div class="s2-brand">
             <span class="s2-logo" aria-hidden="true"><span class="s2-bmark">B</span></span>
-            <div>
-              <div class="s2-title">BitPayLife <span>Social</span><span class="s2-live"><i></i>LIVE</span></div>
-              <div class="s2-sub">bitpaylife.com · @bitpaylife · Vision 2030</div>
-            </div>
+            <div class="s2-title"><span class="s2-brandword">BitPayLife </span><span>Social</span><span class="s2-live"><i></i>LIVE</span></div>
           </div>
-          <button class="s2-pill" id="s2ProfilePill" type="button"><span class="s2-ava" id="s2PillAva">BP</span><span id="s2PillHandle">@guest</span></button>
+          <div class="s2-head-actions">
+            <button class="s2-iconbtn" type="button" data-dash="explore" aria-label="Search people and posts" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+            <button class="s2-iconbtn" type="button" data-dash="people" aria-label="Friends and people" title="Friends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.6 1.7 5.3 4.8"/></svg></button>
+            <button class="s2-pill" id="s2ProfilePill" type="button" aria-label="My profile"><span class="s2-ava" id="s2PillAva">BP</span><span id="s2PillHandle">@guest</span></button>
+          </div>
         </div>
         <div class="s2-ticker" aria-label="Live crypto prices"><span>MARKETS:</span><span id="s2Ticker">Syncing Binance live feed…</span></div>
       </div>
 
       <p class="s2-notice" id="s2Notice"><strong>Connecting to the BitPayLife cloud…</strong> One moment while the shared community feed loads.</p>
 
-      <details class="welcome-guide" open>
+      <details class="welcome-guide">
         <summary>Welcome! New here? Your first minute on Social</summary>
         <div class="welcome-steps">
           <div><b>1 · Sign in free</b><p>Google or email below — one tap, no payment, password stays with Google/Firebase.</p></div>
@@ -6062,8 +6122,8 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
         <p class="safe"><strong>Stay safe:</strong> never share your password, OTP, seed phrase or money with anyone here. BitPayLife will never ask. ⛔ <strong>Adult / 18+ content is NOT allowed here</strong> — no sexual photos, videos, links or words. See a bad post? Press ⚑ Report (it is hidden for you and the report is copied for @bitpaylife on X) or 🚫 Block the member — their posts disappear for you. Safety page is in the dashboard below. Just looking? The feed below is open without signing in.</p>
       </details>
 
-      <div class="s2-glass s2-dash" aria-label="BitPayLife Social dashboard">
-        <h3>🤖 BPL-01 Social Assistant</h3>
+      <details class="s2-glass s2-dash" aria-label="BitPayLife Social menu">
+        <summary class="s2-dash-summary"><span class="s2-dash-summary-title">☰ Menu</span><small>Videos · People · Messages · Alerts · AI · Cross-Post · Safety</small></summary>
         <p class="hint">Facebook + Instagram + X in one dashboard — feed, photo stories, people, messages, notifications and your BPL-01 AI assistant. Write a post (up to 500 words) or share a photo. For video, paste a YouTube, Facebook or X video link — it plays here. Every button opens its own page.</p>
         <div class="s2-dash-grid">
           <button class="s2-dash-btn" type="button" data-dash="feed"><span class="ic">🏠</span><b>Feed</b><small>Posts from everyone</small></button>
@@ -6072,11 +6132,12 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
           <button class="s2-dash-btn" type="button" data-dash="messages"><span class="ic">💬</span><b>Messages</b><small>Private chat</small></button>
           <button class="s2-dash-btn" type="button" data-dash="alerts"><span class="ic">🔔</span><b>Notifications</b><small>Likes, replies, follows</small><span class="bdg" id="s2AlertBadge" hidden>0</span></button>
           <button class="s2-dash-btn" type="button" data-dash="ai"><span class="ic">🤖</span><b>BPL-01 AI</b><small>Caption, hashtag, help</small></button>
+          <button class="s2-dash-btn" type="button" data-dash="autopost"><span class="ic">⚡</span><b>Cross-Post</b><small>X · Telegram · Instagram · Facebook</small></button>
           <button class="s2-dash-btn" type="button" data-dash="explore"><span class="ic">🔍</span><b>Explore</b><small>Search people &amp; posts</small></button>
           <button class="s2-dash-btn" type="button" data-dash="profile"><span class="ic">👤</span><b>My Profile</b><small>Photo, cover, bio, details &amp; posts</small></button>
           <button class="s2-dash-btn" type="button" data-dash="safety"><span class="ic">🛡️</span><b>Safety &amp; Block</b><small>No adult content · report · blocked list</small></button>
         </div>
-      </div>
+      </details>
 
       <div class="soc-card" id="socAuthCard" style="margin-bottom:14px">
         <h3>Welcome to BitPayLife Social</h3>
@@ -6419,9 +6480,9 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
 
       <nav class="s2-nav" aria-label="Social tabs">
         <button type="button" data-s2tab="feed" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Feed</button>
-        <button type="button" data-s2tab="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Explore</button>
+        <button type="button" data-s2tab="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Search</button>
         <button type="button" class="s2-fab" id="s2Fab" aria-label="Create new post">+</button>
-        <button type="button" data-s2tab="autopost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>Cross-Post</button>
+        <button type="button" data-s2tab="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.6 1.7 5.3 4.8"/></svg>Friends</button>
         <button type="button" data-s2tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
       </nav>
 
