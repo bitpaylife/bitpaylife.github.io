@@ -613,13 +613,73 @@ a.agent{display:block;color:var(--ink);text-decoration:none}
 a.agent:hover,a.agent:focus-visible{border-color:var(--cyan)}
 .agent-go{display:block;margin-top:9px;color:var(--cyan2);font-weight:700;font-size:.86rem}
 /* keep BPL-01 small and aside on Market + trading AI pages so it never covers content */
-body:has([data-page="market"].page-active) #bplBot,body:has([data-page="botdesk"].page-active) #bplBot,body:has([data-page="autonomous"].page-active) #bplBot,body:has([data-page="agents"].page-active) #bplBot,body:has([data-page="portfolio"].page-active) #bplBot,body:has([data-page="positions"].page-active) #bplBot,body:has([data-page="history"].page-active) #bplBot,body:has([data-page="manualtrade"].page-active) #bplBot,body:has([data-page="fxcalc"].page-active) #bplBot{width:min(240px,calc(100vw - 20px))}
-body:has([data-page="market"].page-active) #bplBot.min,body:has([data-page="botdesk"].page-active) #bplBot.min,body:has([data-page="autonomous"].page-active) #bplBot.min,body:has([data-page="agents"].page-active) #bplBot.min,body:has([data-page="portfolio"].page-active) #bplBot.min,body:has([data-page="positions"].page-active) #bplBot.min,body:has([data-page="history"].page-active) #bplBot.min,body:has([data-page="manualtrade"].page-active) #bplBot.min,body:has([data-page="fxcalc"].page-active) #bplBot.min{width:56px}
-body:has([data-page="market"].page-active) #bplBot.min .bot-avatar,body:has([data-page="botdesk"].page-active) #bplBot.min .bot-avatar,body:has([data-page="autonomous"].page-active) #bplBot.min .bot-avatar,body:has([data-page="agents"].page-active) #bplBot.min .bot-avatar,body:has([data-page="portfolio"].page-active) #bplBot.min .bot-avatar,body:has([data-page="positions"].page-active) #bplBot.min .bot-avatar,body:has([data-page="history"].page-active) #bplBot.min .bot-avatar,body:has([data-page="manualtrade"].page-active) #bplBot.min .bot-avatar,body:has([data-page="fxcalc"].page-active) #bplBot.min .bot-avatar{width:56px;height:56px}
+body:has([data-page="market"].page-active) #bplBot,body:has([data-page="botdesk"].page-active) #bplBot,body:has([data-page="autonomous"].page-active) #bplBot,body:has([data-page="agents"].page-active) #bplBot,body:has([data-page="portfolio"].page-active) #bplBot,body:has([data-page="positions"].page-active) #bplBot,body:has([data-page="history"].page-active) #bplBot,body:has([data-page="manualtrade"].page-active) #bplBot,body:has([data-page="fxcalc"].page-active) #bplBot,body:has([data-page="quantdesk"].page-active) #bplBot{width:min(240px,calc(100vw - 20px))}
+body:has([data-page="market"].page-active) #bplBot.min,body:has([data-page="botdesk"].page-active) #bplBot.min,body:has([data-page="autonomous"].page-active) #bplBot.min,body:has([data-page="agents"].page-active) #bplBot.min,body:has([data-page="portfolio"].page-active) #bplBot.min,body:has([data-page="positions"].page-active) #bplBot.min,body:has([data-page="history"].page-active) #bplBot.min,body:has([data-page="manualtrade"].page-active) #bplBot.min,body:has([data-page="fxcalc"].page-active) #bplBot.min,body:has([data-page="quantdesk"].page-active) #bplBot.min{width:56px}
+body:has([data-page="market"].page-active) #bplBot.min .bot-avatar,body:has([data-page="botdesk"].page-active) #bplBot.min .bot-avatar,body:has([data-page="autonomous"].page-active) #bplBot.min .bot-avatar,body:has([data-page="agents"].page-active) #bplBot.min .bot-avatar,body:has([data-page="portfolio"].page-active) #bplBot.min .bot-avatar,body:has([data-page="positions"].page-active) #bplBot.min .bot-avatar,body:has([data-page="history"].page-active) #bplBot.min .bot-avatar,body:has([data-page="manualtrade"].page-active) #bplBot.min .bot-avatar,body:has([data-page="fxcalc"].page-active) #bplBot.min .bot-avatar,body:has([data-page="quantdesk"].page-active) #bplBot.min .bot-avatar{width:56px;height:56px}
 
 body:has([data-page^="agent-"].page-active) #bplBot{width:min(240px,calc(100vw - 20px))}
 body:has([data-page^="agent-"].page-active) #bplBot.min{width:56px}
 body:has([data-page^="agent-"].page-active) #bplBot.min .bot-avatar{width:56px;height:56px}
+/* ===== Quant Desk (Paper + Testnet guide) ===== */
+.qd-warn{border:1px solid rgba(242,198,109,.55);background:linear-gradient(180deg,rgba(242,198,109,.12),rgba(242,198,109,.04));border-radius:var(--radius);padding:18px 20px;margin:26px 0 18px}
+.qd-warn b{color:var(--gold)}
+.qd-warn p{margin:6px 0;color:var(--muted)}
+.qd-modes{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.qd-mode{flex:1;min-width:min(220px,100%);text-align:left;border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:14px;padding:14px 16px;cursor:pointer}
+.qd-mode b{display:block;font-family:"Chakra Petch";font-size:1.05rem;letter-spacing:.04em}
+.qd-mode small{color:var(--muted)}
+.qd-mode[aria-pressed="true"]{border-color:var(--cyan);background:var(--panel2);box-shadow:inset 0 0 0 1px var(--cyan)}
+.qd-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 16px}
+@media(max-width:760px){.qd-kpis{grid-template-columns:1fr 1fr}}
+.qd-kpi{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:13px 15px}
+.qd-kpi span{display:block;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.qd-kpi b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.22rem}
+.qd-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:start}
+@media(max-width:920px){.qd-grid{grid-template-columns:1fr}}
+.qd-panel{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+.qd-panel h3{margin:0 0 4px;font-size:1.12rem;letter-spacing:.05em;text-transform:uppercase}
+.qd-panel .sub{color:var(--dim);font-size:.88rem;margin:0 0 14px}
+.qd-row{display:grid;grid-template-columns:1.1fr 1fr .8fr .9fr;gap:8px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:12px 8px;cursor:pointer;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.94rem}
+.qd-row.head{cursor:default;color:var(--dim);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-family:"Public Sans",sans-serif}
+.qd-row:not(.head):hover{background:rgba(56,214,255,.07)}
+.qd-row.sel{background:rgba(56,214,255,.12);box-shadow:inset 3px 0 0 var(--cyan)}
+.qd-row .sym{font-weight:800;font-family:"Chakra Petch";letter-spacing:.05em}
+.qd-row .num{text-align:right}
+.qd-sig{justify-self:end;font-size:.72rem;font-weight:800;letter-spacing:.1em;border:1px solid var(--line2);border-radius:999px;padding:3px 9px;color:var(--muted)}
+.qd-sig.long{color:var(--green);border-color:rgba(62,230,168,.55)}
+.qd-sig.short{color:#ff8fb2;border-color:rgba(255,143,178,.55)}
+html[data-theme="light"] .qd-sig.short{color:#be123c;border-color:rgba(190,18,60,.5)}
+@media(max-width:520px){.qd-row{grid-template-columns:1fr 1fr .85fr;font-size:.88rem}.qd-row .hide-s{display:none}}
+.qd-chart{width:100%;height:230px;display:block;background:var(--bg2);border:1px solid var(--line);border-radius:12px}
+.qd-chart.small{height:110px;margin-top:10px}
+.qd-side{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 2px}
+.qd-side button{border:1px solid var(--line2);background:var(--bg2);color:var(--muted);border-radius:12px;padding:13px;font-weight:800;cursor:pointer;min-height:48px}
+.qd-side button[aria-pressed="true"].long{background:linear-gradient(135deg,#0d9d6e,#3ee6a8);color:#021a10;border-color:transparent}
+.qd-side button[aria-pressed="true"].short{background:linear-gradient(135deg,#c94f78,#ff8fb2);color:#1f0510;border-color:transparent}
+html[data-theme="light"] .qd-side button[aria-pressed="true"].long{background:linear-gradient(135deg,#059669,#34d399);color:#fff}
+html[data-theme="light"] .qd-side button[aria-pressed="true"].short{background:linear-gradient(135deg,#e11d48,#fb7185);color:#fff}
+.qd-lev{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qd-lev button{border:1px solid var(--line2);background:var(--bg2);color:var(--muted);border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;min-height:40px}
+.qd-lev button[aria-pressed="true"]{background:var(--gold);color:#1f1503;border-color:transparent}
+.qd-sum{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:12px 14px;margin:14px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9rem}
+.qd-sum div{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
+.qd-sum span{color:var(--dim)}
+.qd-pos{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:13px 15px;margin-bottom:10px}
+.qd-pos .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.qd-pos .meta{color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88rem;margin-top:5px}
+.qd-empty{border:1px dashed var(--line2);border-radius:12px;padding:22px;text-align:center;color:var(--muted)}
+.qd-range{width:100%;accent-color:var(--cyan);min-height:36px}
+.qd-risk-row{margin-bottom:12px}
+.qd-risk-row label{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:.92rem}
+.qd-risk-row label output{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--cyan2)}
+.qd-logs{max-height:280px;overflow:auto;border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem}
+.qd-logs div{padding:3px 0;border-bottom:1px solid var(--line);color:var(--muted);overflow-wrap:anywhere}
+.qd-logs div:last-child{border-bottom:0}
+.qd-logs b{color:var(--cyan2)}
+.qd-steps{margin:0;padding-left:22px;color:var(--muted)}
+.qd-steps li{margin:10px 0}
+.qd-steps b{color:var(--ink)}
+.qd-msg{min-height:1.5em;font-weight:700;margin:10px 0 0}
 /* ===== separate pages (SPA) ===== */
 [hidden]{display:none!important}
 html{scroll-padding-top:84px}
@@ -3595,7 +3655,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
       <h2>AI Vision — every software in its own folder</h2>
       <p class="lead">Every BitPayLife AI system in one simple list — camera AI, trading AI with its 10 agents, and Super AI. Each system opens in its own separate page. Camera tools run <strong style="color:var(--ink)">on your device</strong> — camera frames are never uploaded.</p>
 <div class="ai-group"><h3>Camera AI software</h3><p>Eleven separate tools — each opens its own page and runs its own camera session on your device.</p><nav class="sys-list" aria-label="Systems list"><a class="sys-row" href="#/facescan"><span><b>Face Scan</b><small>478-point Face Mesh Humanity Scanner</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/emotion"><span><b>Emotion Detection</b><small>Live expression reading + stress index</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/happiness"><span><b>Happiness Detection</b><small>Smile score, peak, average, happy time</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/blink"><span><b>Blink & Eye Tracker</b><small>Blink count, rate and gaze</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/headpose"><span><b>Head Pose Tracker</b><small>Yaw, pitch and roll in degrees</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/agegender"><span><b>Face Age & Mood Analyzer</b><small>5 neural networks — age, mood, pose, calibration</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/hands"><span><b>Hand & Finger Tracker</b><small>21-point hand, fingers and gestures</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/pose"><span><b>Pose & Body Tracker</b><small>33-point body pose and joint angles</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/color"><span><b>Color Detector</b><small>Dominant colors and exact hex codes</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/qr"><span><b>QR Scanner</b><small>Scan QR codes on-device</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/ocr"><span><b>Text Reader (OCR)</b><small>Read printed text in 40+ languages</small></span><span class="sys-go" aria-hidden="true">›</span></a></nav></div>
-<div class="ai-group"><h3>Trading AI systems</h3><p>The Bot Desk and everything around it — each system in its own page, paper money at live prices.</p><nav class="sys-list" aria-label="Systems list"><a class="sys-row" href="#/botdesk"><span><b>BitPayLife Bot Desk</b><small>Live chart, order book and trade tape for the selected coin</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/autonomous"><span><b>Autonomous Mode</b><small>Start or stop the 10 agents — Kill Switch and risk limits</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/agents"><span><b>10 AI Agents</b><small>The whole desk team — open any agent's own page</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/portfolio"><span><b>Paper Portfolio</b><small>$1,000 paper equity, session PnL, ROI and equity curve</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/positions"><span><b>Open Positions</b><small>Live paper positions and the trading log</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/history"><span><b>Trade History</b><small>Closed paper trades — JOURNAL records, CSV / JSON export</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/manualtrade"><span><b>Manual Trade</b><small>Buy / Long or Sell / Short yourself at the live price</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/fxcalc"><span><b>Exchange Calculator</b><small>Fiat ⇄ crypto quotes, alerts and history export — its own page</small></span><span class="sys-go" aria-hidden="true">›</span></a></nav></div>
+<div class="ai-group"><h3>Trading AI systems</h3><p>The Bot Desk and everything around it — each system in its own page, paper money at live prices.</p><nav class="sys-list" aria-label="Systems list"><a class="sys-row" href="#/botdesk"><span><b>BitPayLife Bot Desk</b><small>Live chart, order book and trade tape for the selected coin</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/autonomous"><span><b>Autonomous Mode</b><small>Start or stop the 10 agents — Kill Switch and risk limits</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/agents"><span><b>10 AI Agents</b><small>The whole desk team — open any agent's own page</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/portfolio"><span><b>Paper Portfolio</b><small>$1,000 paper equity, session PnL, ROI and equity curve</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/positions"><span><b>Open Positions</b><small>Live paper positions and the trading log</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/history"><span><b>Trade History</b><small>Closed paper trades — JOURNAL records, CSV / JSON export</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/manualtrade"><span><b>Manual Trade</b><small>Buy / Long or Sell / Short yourself at the live price</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/quantdesk"><span><b>Quant Desk — Paper + Testnet</b><small>$10,000 paper balance at live prices, risk manager, logs — plus a Hyperliquid testnet guide. No mainnet, no real money</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/fxcalc"><span><b>Exchange Calculator</b><small>Fiat ⇄ crypto quotes, alerts and history export — its own page</small></span><span class="sys-go" aria-hidden="true">›</span></a></nav></div>
 <div class="ai-group"><h3>10 AI Agents</h3><p>Every agent in its own page.</p><nav class="sys-list" aria-label="Systems list"><a class="sys-row" href="#/agent-chief"><span><b>CHIEF Agent</b><small>Desk commander — Approves every autonomous trade.</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/agent-scout"><span><b>SCOUT Agent</b><small>Momentum scanner — Scans all 20 live coins for momentum setups.</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/agent-rug"><span><b>RUG Agent</b><small>Safety check — Flags thin volume and wild swings.</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/agent-whale"><span><b>WHALE Agent</b><small>Volume watcher — Watches 24h volume for big-money footprints.</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/agent-sniper"><span><b>SNIPER Agent</b><small>Entry timing — Times the entry at the live price.</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/agent-risk"><span><b>RISK Agent</b><small>Veto power — Spread, size and loss limits.</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/agent-exit"><span><b>EXIT Agent</b><small>Exit manager — TP1, trailing stop and hard stop.</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/agent-signal"><span><b>SIGNAL Agent</b><small>Signal scoring — Scores trend + momentum, long or short.</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/agent-tape"><span><b>TAPE Agent</b><small>Order book reader — Reads the live order book and trade tape.</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/agent-journal"><span><b>JOURNAL Agent</b><small>Record keeper — Records every trade for history and export.</small></span><span class="sys-go" aria-hidden="true">›</span></a></nav></div>
 <div class="ai-group"><h3>Super AI systems</h3><p>BPL-01 systems — each in its own page.</p><nav class="sys-list" aria-label="Systems list"><a class="sys-row" href="#/superai"><span><b>Super AI Builder Core</b><small>BPL-01 builds tools, pages and editions in your browser</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/assistant"><span><b>BPL-01 AI Assistant</b><small>Chat — English by default, ask anything</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/voice-bpl01"><span><b>Voice BPL-01</b><small>Ask by speaking, hear the reply</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/camera-translator"><span><b>Camera Translator</b><small>Board or paper photo to meaning</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/audio-news"><span><b>Daily Audio News</b><small>Today's headlines read aloud</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/videostudio"><span><b>Video Studio</b><small>Animated video from a prompt</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/companion"><span><b>Language Companion</b><small>Daily-life phrases in every language</small></span><span class="sys-go" aria-hidden="true">›</span></a></nav></div>
       <p class="privacy" style="margin-top:30px"><strong>Private by design:</strong> every AI Vision tool processes camera and photos on this device only. Nothing is uploaded, recorded or stored unless you press Record, Snapshot or Export — and those files save only to your own device. These are liveness and expression readings, not government KYC, identity proof, lie detection or medical readings.</p>
@@ -4301,7 +4361,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
         <div class="skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div>
       </div>
 <div class="ai-group"><h3>AI systems — each in its own page</h3><p>All BitPayLife AI trading systems are collected inside AI Vision. Open one:</p>
-<nav class="sys-list" aria-label="Systems list"><a class="sys-row" href="#/botdesk"><span><b>BitPayLife Bot Desk</b><small>Live chart, order book and trade tape for the selected coin</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/autonomous"><span><b>Autonomous Mode</b><small>Start or stop the 10 agents — Kill Switch and risk limits</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/agents"><span><b>10 AI Agents</b><small>The whole desk team — open any agent's own page</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/portfolio"><span><b>Paper Portfolio</b><small>$1,000 paper equity, session PnL, ROI and equity curve</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/positions"><span><b>Open Positions</b><small>Live paper positions and the trading log</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/history"><span><b>Trade History</b><small>Closed paper trades — JOURNAL records, CSV / JSON export</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/manualtrade"><span><b>Manual Trade</b><small>Buy / Long or Sell / Short yourself at the live price</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/fxcalc"><span><b>Exchange Calculator</b><small>Fiat ⇄ crypto quotes, alerts and history export</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/vision"><span><b>AI Vision — All AI Systems</b><small>Camera AI, trading AI and Super AI, one simple list</small></span><span class="sys-go" aria-hidden="true">›</span></a></nav>
+<nav class="sys-list" aria-label="Systems list"><a class="sys-row" href="#/botdesk"><span><b>BitPayLife Bot Desk</b><small>Live chart, order book and trade tape for the selected coin</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/autonomous"><span><b>Autonomous Mode</b><small>Start or stop the 10 agents — Kill Switch and risk limits</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/agents"><span><b>10 AI Agents</b><small>The whole desk team — open any agent's own page</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/portfolio"><span><b>Paper Portfolio</b><small>$1,000 paper equity, session PnL, ROI and equity curve</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/positions"><span><b>Open Positions</b><small>Live paper positions and the trading log</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/history"><span><b>Trade History</b><small>Closed paper trades — JOURNAL records, CSV / JSON export</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/manualtrade"><span><b>Manual Trade</b><small>Buy / Long or Sell / Short yourself at the live price</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/fxcalc"><span><b>Exchange Calculator</b><small>Fiat ⇄ crypto quotes, alerts and history export</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/quantdesk"><span><b>Quant Desk — Paper + Testnet</b><small>$10,000 paper balance at live prices, risk manager, logs — plus a Hyperliquid testnet guide. No mainnet, no real money</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/vision"><span><b>AI Vision — All AI Systems</b><small>Camera AI, trading AI and Super AI, one simple list</small></span><span class="sys-go" aria-hidden="true">›</span></a></nav>
 </div>
 </div>
 </section>
@@ -4838,6 +4898,168 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
 </div>
 </section>
 
+
+  <!-- QUANT DESK: PAPER + TESTNET GUIDE (own page) -->
+  <section data-page="quantdesk">
+    <div class="wrap">
+      <nav class="ai-crumb" aria-label="Breadcrumb"><a href="#/vision">← AI Vision</a><span>/</span><span>Trading AI</span><span>/</span><span aria-current="page">Quant Desk</span></nav>
+      <p class="eyebrow">AI Vision · Trading AI</p>
+      <h2>Quant Desk — Paper + Testnet</h2>
+      <p class="lead">Practice trading two safe ways: <strong style="color:var(--ink)">Paper</strong> with a $10,000 practice balance at real live prices, or <strong style="color:var(--ink)">Testnet</strong> practice coins on Hyperliquid's own test network. No mainnet and no real money anywhere on BitPayLife.</p>
+
+      <div class="qd-warn" role="note">
+        <p><b>Read this first — money warning.</b></p>
+        <p>Paper money and testnet coins have <b>no cash value</b> and cannot be withdrawn or sold. This page never connects your wallet, never asks for a seed phrase or API key, and never signs anything. Leverage is dangerous with real money: a leveraged position can be liquidated and lose everything fast — that is exactly why practice here is paper and testnet only. Nothing here is financial advice. The BPL token is not live, so no BPL price is shown.</p>
+      </div>
+
+      <div class="qd-modes" role="group" aria-label="Quant Desk mode">
+        <button class="qd-mode" id="qdModePaper" type="button" aria-pressed="true"><b>PAPER — practice here</b><small>$10,000 practice balance · live Binance prices · this page only</small></button>
+        <button class="qd-mode" id="qdModeTestnet" type="button" aria-pressed="false"><b>TESTNET — practice on Hyperliquid</b><small>Free testnet USDC from the faucet · wallet signing on their site, not here</small></button>
+      </div>
+
+      <div class="live-bar">
+        <span class="live-pill down" id="qdPill"><span class="dot"></span><span id="qdPillText">CONNECTING…</span></span>
+        <span class="live-meta" id="qdMeta">Connecting to the live price feed…</span>
+        <button class="btn small" id="qdReconnect" type="button">Reconnect</button>
+      </div>
+
+      <div class="qd-kpis" aria-label="Paper account summary">
+        <div class="qd-kpi"><span>Paper equity</span><b id="qdEquity">$10,000.00</b></div>
+        <div class="qd-kpi"><span>Free margin</span><b id="qdFree">$10,000.00</b></div>
+        <div class="qd-kpi"><span>Margin used</span><b id="qdUsed">0.0%</b></div>
+        <div class="qd-kpi"><span>Session return</span><b id="qdReturn">+0.00%</b></div>
+      </div>
+
+      <div id="qdPaper">
+        <div class="qd-grid">
+          <div>
+            <div class="qd-panel">
+              <h3>Live market — ranked</h3>
+              <p class="sub">Real prices from Binance public data, refreshed every 3 seconds. Score is a simple momentum reading (24h move + recent ticks) for practice — not a prediction. Tap a row to focus it.</p>
+              <div id="qdRows" aria-live="off"><p class="muted">Waiting for live prices…</p></div>
+            </div>
+            <div class="qd-panel">
+              <h3><span id="qdChartSym">BTC</span> live chart</h3>
+              <p class="sub">Price line from the live ticks this page receives, with a momentum strip below. It builds up while the page is open.</p>
+              <canvas class="qd-chart" id="qdChart" aria-label="Selected coin live price chart"></canvas>
+              <canvas class="qd-chart small" id="qdMom" aria-label="Selected coin momentum chart"></canvas>
+            </div>
+            <div class="qd-panel">
+              <h3>Paper positions <span class="muted" id="qdPosCount"></span></h3>
+              <p class="sub">Marked at live prices. Take-profit and stop-loss are % of your margin. At −90% of margin a paper position is liquidated, like a real leveraged trade.</p>
+              <div id="qdPositions"><div class="qd-empty">No open paper positions yet. Pick a coin, choose Long or Short, and open your first practice trade.</div></div>
+              <div class="controls">
+                <button class="btn small" id="qdCloseAll" type="button">Close all positions</button>
+                <button class="btn small" id="qdReset" type="button">Reset $10,000 paper account</button>
+              </div>
+              <p class="muted" style="font-size:.88rem">Paper session only — positions and balance reset when you refresh or leave this page.</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="qd-panel">
+              <h3>Paper order ticket</h3>
+              <p class="sub">Market order at the live price. A 0.05% paper fee is charged on entry and on exit, like a real exchange.</p>
+              <div class="field" style="margin-top:0">
+                <label for="qdCoin" style="margin-top:0">Coin</label>
+                <select id="qdCoin"></select>
+                <div class="qd-side" role="group" aria-label="Trade direction">
+                  <button class="long" id="qdLong" type="button" aria-pressed="true">LONG (buy)</button>
+                  <button class="short" id="qdShort" type="button" aria-pressed="false">SHORT (sell)</button>
+                </div>
+                <label for="qdMargin">Margin (paper USD)</label>
+                <input id="qdMargin" type="number" value="500" min="10" step="10" inputmode="decimal">
+                <label>Leverage — higher means faster liquidation</label>
+                <div class="qd-lev" id="qdLev" role="group" aria-label="Leverage">
+                  <button type="button" data-lev="1" aria-pressed="false">1x</button>
+                  <button type="button" data-lev="2" aria-pressed="false">2x</button>
+                  <button type="button" data-lev="3" aria-pressed="true">3x</button>
+                  <button type="button" data-lev="5" aria-pressed="false">5x</button>
+                  <button type="button" data-lev="10" aria-pressed="false">10x</button>
+                </div>
+                <div class="field-row">
+                  <div><label for="qdTp">Take profit % of margin</label><input id="qdTp" type="number" value="6" min="0.5" step="0.5" inputmode="decimal"></div>
+                  <div><label for="qdSl">Stop loss % of margin</label><input id="qdSl" type="number" value="4" min="0.5" step="0.5" inputmode="decimal"></div>
+                </div>
+              </div>
+              <div class="qd-sum" aria-live="polite">
+                <div><span>Live price</span><b id="qdSumPrice">—</b></div>
+                <div><span>Position size</span><b id="qdSumNotional">—</b></div>
+                <div><span>Entry fee (0.05%)</span><b id="qdSumFee">—</b></div>
+                <div><span>Liquidation near</span><b id="qdSumLiq">—</b></div>
+              </div>
+              <button class="btn primary" id="qdOpen" type="button" disabled style="width:100%">Open paper LONG</button>
+              <p class="qd-msg" id="qdMsg" role="status"></p>
+            </div>
+
+            <div class="qd-panel">
+              <h3>Risk manager + auto-bot</h3>
+              <p class="sub">The auto-bot trades paper money only, on this page, while it is open. It stops the moment you switch it off or leave.</p>
+              <div class="qd-risk-row"><label for="qdRiskPct">Risk per auto trade <output id="qdRiskPctVal">10% of equity</output></label>
+                <input class="qd-range" id="qdRiskPct" type="range" min="5" max="30" step="5" value="10"></div>
+              <div class="qd-risk-row"><label for="qdMaxPos">Max open positions <output id="qdMaxPosVal">3</output></label>
+                <input class="qd-range" id="qdMaxPos" type="range" min="1" max="6" step="1" value="3"></div>
+              <div class="qd-risk-row"><label for="qdThreshold">Auto-bot score threshold <output id="qdThresholdVal">0.80</output></label>
+                <input class="qd-range" id="qdThreshold" type="range" min="0.4" max="2" step="0.1" value="0.8"></div>
+              <div class="controls">
+                <button class="btn small primary" id="qdBot" type="button" aria-pressed="false">Start paper auto-bot</button>
+              </div>
+            </div>
+
+            <div class="qd-panel">
+              <h3>Terminal log</h3>
+              <p class="sub">Every paper trade, bot decision and feed event in this session.</p>
+              <div class="qd-logs" id="qdLogs" aria-live="polite"></div>
+              <div class="controls" style="margin-top:12px">
+                <button class="btn small" id="qdExport" type="button">Export log CSV</button>
+                <button class="btn small" id="qdClearLog" type="button">Clear log</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="qdTestnet" hidden>
+        <div class="qd-grid">
+          <div class="qd-panel">
+            <h3>Hyperliquid testnet — step by step</h3>
+            <p class="sub">Testnet is Hyperliquid's practice network. Its USDC is free practice money with no cash value. Trading there happens on Hyperliquid's own website with your own wallet — BitPayLife never touches your wallet or keys.</p>
+            <ol class="qd-steps">
+              <li><b>Use a separate practice wallet.</b> Create a fresh wallet (for example MetaMask) that holds no real money, and never type its seed phrase into any website — no real site ever needs it.</li>
+              <li><b>Claim free testnet USDC.</b> Open the official Hyperliquid testnet faucet and drip practice USDC to your practice wallet address.</li>
+              <li><b>Check the network before every signature.</b> Your wallet must say it is on the testnet (Arbitrum Sepolia). If a signature request mentions mainnet or real funds, reject it.</li>
+              <li><b>Trade small and learn.</b> Start with tiny size and low leverage. Testnet fills and prices can differ from the real market, so treat results as practice, not proof.</li>
+              <li><b>Never send real money to testnet</b>, and never send testnet coins expecting cash — they cannot be sold or withdrawn.</li>
+            </ol>
+            <div class="controls" style="margin-top:16px">
+              <a class="btn primary small" href="https://app.hyperliquid-testnet.xyz/drip" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Open Hyperliquid testnet faucet →</a>
+            </div>
+            <p class="muted" style="font-size:.9rem">That link leaves BitPayLife and opens Hyperliquid's official testnet site in a new tab. Check the address bar says <b style="color:var(--ink)">app.hyperliquid-testnet.xyz</b> before connecting any wallet.</p>
+          </div>
+          <div>
+            <div class="qd-panel">
+              <h3>Wallet signing safety</h3>
+              <p class="sub">Signing is how a wallet approves an order. On testnet it risks only practice coins — these habits protect you everywhere:</p>
+              <ol class="qd-steps">
+                <li><b>Read every signature popup.</b> Confirm the site, the network (testnet) and what you are approving before you press confirm.</li>
+                <li><b>Reject surprises.</b> A signature you did not start, a mainnet prompt, or a request for your seed phrase or API key is a scam — reject and close the tab.</li>
+                <li><b>BitPayLife will never ask</b> for your seed phrase, private key, API key or a wallet connection. Anyone claiming otherwise is not us.</li>
+                <li><b>No mainnet here.</b> BitPayLife does not offer real-money trading. If you ever trade real money elsewhere, leverage can liquidate your whole position — learn on paper and testnet first.</li>
+              </ol>
+            </div>
+            <div class="qd-panel">
+              <h3>Paper or testnet?</h3>
+              <p class="sub" style="margin-bottom:0"><b style="color:var(--ink)">Paper</b> is fastest: no wallet, live prices, instant reset — best for learning entries, exits and risk. <b style="color:var(--ink)">Testnet</b> adds real wallet signing and order-book practice with worthless coins — best for learning how a real exchange feels. Both are practice; neither can make or lose real money.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-group"><h3>Trading AI — separate pages</h3>
+      <nav class="sys-list" aria-label="Systems list"><a class="sys-row" href="#/botdesk"><span><b>BitPayLife Bot Desk</b><small>Live chart, order book and trade tape for the selected coin</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/manualtrade"><span><b>Manual Trade</b><small>Buy / Long or Sell / Short yourself at the live price</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/market"><span><b>Live Market</b><small>20 cryptocurrencies at live prices</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/vision"><span><b>AI Vision — All AI Systems</b><small>Camera AI, trading AI and Super AI, one simple list</small></span><span class="sys-go" aria-hidden="true">›</span></a></nav>
+      </div>
+    </div>
+  </section>
 
   <!-- GLOBAL NEWS -->
   <section id="news" data-page="news">
@@ -7597,6 +7819,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
     history:"Trade History — JOURNAL Records · BitPayLife",
     manualtrade:"Manual Trade — Buy / Sell at Live Price · BitPayLife",
     fxcalc:"Exchange Calculator — Fiat ⇄ Crypto · BitPayLife",
+    quantdesk:"Quant Desk — Paper + Testnet Practice · BitPayLife",
     "agent-chief":"CHIEF Agent — Desk commander · BitPayLife",
     "agent-scout":"SCOUT Agent — Momentum scanner · BitPayLife",
     "agent-rug":"RUG Agent — Safety check · BitPayLife",
@@ -7621,6 +7844,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
     history:"Trade history recorded by JOURNAL — closed paper trades with fees and PnL, CSV / JSON export.",
     manualtrade:"Manual paper trade at the real live price — Buy / Long or Sell / Short with take-profit and stop-loss.",
     fxcalc:"Exchange Calculator: fiat to crypto swap quotes with live crypto prices, daily fiat rates, alerts and history export. Quote only.",
+    quantdesk:"Quant Desk: $10,000 paper trading at live Binance prices with risk manager and logs, plus a Hyperliquid testnet faucet and wallet-signing safety guide. No mainnet, no real money.",
     vision:"All BitPayLife AI systems in one simple list: camera AI tools, trading AI with 10 agents, and Super AI — each system its own page. Camera tools on-device only, not government KYC.",
     map:"Live Map — search any place, locate yourself by GPS and get a route with travel time, free.",
     superai:"BPL-01 Super AI Builder Core — give it a command and it assembles tools, pages and news editions in your browser.",
@@ -7666,7 +7890,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
     "hologram-rooms":"Hologram Rooms: News, Social, Market, AI Vision, Super AI and Language rooms inside the BitPayLife hologram city."
   };
   var LEGACY={top:"home",vision:"vision",pillars:"about",token:"token",roadmap:"roadmap",structure:"structure",foundation:"about",
-    demos:"vision",facemesh:"facescan",facescan:"facescan",emotion:"emotion",happiness:"happiness",blink:"blink",headpose:"headpose",agegender:"agegender",videostudio:"videostudio",messenger:"messenger",install:"install",appstore:"appstore",apphub:"apphub",hands:"hands",pose:"pose",color:"color",qr:"qr",ocr:"ocr",market:"market",trading:"botdesk",botdesk:"botdesk",autonomous:"autonomous",agents:"agents",portfolio:"portfolio",positions:"positions",history:"history",manualtrade:"manualtrade",fxcalc:"fxcalc",exchange:"fxcalc",map:"map",livemap:"map",news:"news",
+    demos:"vision",facemesh:"facescan",facescan:"facescan",emotion:"emotion",happiness:"happiness",blink:"blink",headpose:"headpose",agegender:"agegender",videostudio:"videostudio",messenger:"messenger",install:"install",appstore:"appstore",apphub:"apphub",hands:"hands",pose:"pose",color:"color",qr:"qr",ocr:"ocr",market:"market",trading:"botdesk",botdesk:"botdesk",autonomous:"autonomous",agents:"agents",portfolio:"portfolio",positions:"positions",history:"history",manualtrade:"manualtrade",fxcalc:"fxcalc",quantdesk:"quantdesk",exchange:"fxcalc",map:"map",livemap:"map",news:"news",
     whitepapers:"whitepapers",superai:"superai",builder:"superai",founder:"about",mall:"mall",shopping:"mall",faq:"faq",contact:"contact",privacy:"privacy",terms:"terms",social:"social",join:"join",newsroom:"news"};
   var current="home";
   function parse(){
@@ -7675,19 +7899,19 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
     if(h.charAt(0)==="/"){
       var parts=h.split("/").filter(Boolean);
       if(parts[0]==="demos")parts[0]="vision"; /* old #/demos links land on AI Vision */
-      var ALIAS={"face-scan":"facescan","face":"facescan","emotion-detection":"emotion","happiness-detection":"happiness","eye":"blink","head-pose":"headpose","age":"agegender","biometric":"agegender","video":"videostudio","studio":"videostudio","video-studio":"videostudio","quantum-video":"videostudio","ai":"assistant","bpl01":"assistant","bpl-01":"assistant","assistant-chat":"assistant","chat":"messenger","call":"messenger","live-messenger":"messenger","app":"install","download-app":"install","store":"appstore","playstore":"appstore","app-store":"appstore","hub":"apphub","app-hub":"apphub","apphub":"apphub","hand":"hands","body":"pose","colour":"color","text":"ocr","learn":"academy","course":"academy","bpltube":"tube","videos":"tube","staking":"treasury","supply":"treasury","farm":"agriculture","farming":"agriculture","kheti":"agriculture","hubs":"smarthubs","villages":"smarthubs","robot":"robotzone","robots":"robotzone","vote":"governance","voting":"governance","dao":"governance","content":"blueprint","architecture":"hologram","city2050":"hologram","2050":"hologram","holo":"hologram","hologram-city":"hologram","about-us":"about","language":"languages","bhasha":"languages","translator":"languages","overtime":"worker-saathi","worker":"worker-saathi","saathi":"worker-saathi","global-worker":"worker-saathi","companion":"companion","voice":"voice-bpl01","camera":"camera-translator","rooms":"hologram-rooms","faqs":"faq","privacy-policy":"privacy","terms-of-service":"terms","contact-us":"contact","cookie-policy":"cookie","cookies":"cookie","bpl":"token","bpl-token":"token","legal":"disclaimer","start-here":"start","guide":"start","changelog":"progress","updates":"progress"};
+      var ALIAS={"face-scan":"facescan","face":"facescan","emotion-detection":"emotion","happiness-detection":"happiness","eye":"blink","head-pose":"headpose","age":"agegender","biometric":"agegender","video":"videostudio","studio":"videostudio","video-studio":"videostudio","quantum-video":"videostudio","ai":"assistant","bpl01":"assistant","bpl-01":"assistant","assistant-chat":"assistant","chat":"messenger","call":"messenger","live-messenger":"messenger","app":"install","download-app":"install","store":"appstore","playstore":"appstore","app-store":"appstore","hub":"apphub","app-hub":"apphub","apphub":"apphub","hand":"hands","body":"pose","colour":"color","text":"ocr","learn":"academy","course":"academy","bpltube":"tube","videos":"tube","staking":"treasury","supply":"treasury","farm":"agriculture","farming":"agriculture","kheti":"agriculture","hubs":"smarthubs","villages":"smarthubs","robot":"robotzone","robots":"robotzone","vote":"governance","voting":"governance","dao":"governance","content":"blueprint","architecture":"hologram","city2050":"hologram","2050":"hologram","holo":"hologram","hologram-city":"hologram","about-us":"about","language":"languages","bhasha":"languages","translator":"languages","overtime":"worker-saathi","worker":"worker-saathi","saathi":"worker-saathi","global-worker":"worker-saathi","companion":"companion","voice":"voice-bpl01","camera":"camera-translator","rooms":"hologram-rooms","faqs":"faq","privacy-policy":"privacy","terms-of-service":"terms","contact-us":"contact","cookie-policy":"cookie","cookies":"cookie","bpl":"token","bpl-token":"token","legal":"disclaimer","quant":"quantdesk","quant-desk":"quantdesk","testnet":"quantdesk","start-here":"start","guide":"start","changelog":"progress","updates":"progress"};
       if(ALIAS[parts[0]])parts[0]=ALIAS[parts[0]];
       if(parts[0]==="roadmap"&&parts[1]){ /* #/roadmap/phase-1 .. phase-4: each phase its own page */
         var PH={"phase-1":"roadmap1","phase1":"roadmap1","1":"roadmap1","phase-2":"roadmap2","phase2":"roadmap2","2":"roadmap2","phase-3":"roadmap3","phase3":"roadmap3","3":"roadmap3","phase-4":"roadmap4","phase4":"roadmap4","4":"roadmap4","structure":"structure"};
         if(PH[parts[1]])return{page:PH[parts[1]],section:""};
       }
       if(parts[0]==="vision"&&parts[1]){ /* #/vision/<system> lands on that system's own page */
-        var SUB={facemesh:"facescan",facescan:"facescan",face:"facescan",emotion:"emotion",happiness:"happiness",blink:"blink",headpose:"headpose",agegender:"agegender",hands:"hands",pose:"pose",color:"color",qr:"qr",ocr:"ocr",botdesk:"botdesk",bot:"botdesk",autonomous:"autonomous",agents:"agents",portfolio:"portfolio",positions:"positions",history:"history",manualtrade:"manualtrade",manual:"manualtrade",superai:"superai",assistant:"assistant","voice-bpl01":"voice-bpl01","camera-translator":"camera-translator","audio-news":"audio-news",videostudio:"videostudio",companion:"companion"};
+        var SUB={facemesh:"facescan",facescan:"facescan",face:"facescan",emotion:"emotion",happiness:"happiness",blink:"blink",headpose:"headpose",agegender:"agegender",hands:"hands",pose:"pose",color:"color",qr:"qr",ocr:"ocr",botdesk:"botdesk",bot:"botdesk",autonomous:"autonomous",agents:"agents",portfolio:"portfolio",positions:"positions",history:"history",manualtrade:"manualtrade",manual:"manualtrade",quantdesk:"quantdesk",superai:"superai",assistant:"assistant","voice-bpl01":"voice-bpl01","camera-translator":"camera-translator","audio-news":"audio-news",videostudio:"videostudio",companion:"companion"};
         if(SUB[parts[1]])return{page:SUB[parts[1]],section:""};
         if(parts[1]==="agent"&&parts[2])return{page:"agent-"+parts[2],section:""};
       }
       if(parts[0]==="market"&&parts[1]){ /* old crowded-market links land on the system's own page */
-        var MSUB={exchange:"fxcalc",calculator:"fxcalc",bot:"botdesk",botdesk:"botdesk",trading:"botdesk",autonomous:"autonomous",agents:"agents",portfolio:"portfolio",positions:"positions",history:"history",manual:"manualtrade",manualtrade:"manualtrade"};
+        var MSUB={exchange:"fxcalc",calculator:"fxcalc",bot:"botdesk",botdesk:"botdesk",trading:"botdesk",autonomous:"autonomous",agents:"agents",portfolio:"portfolio",positions:"positions",history:"history",manual:"manualtrade",manualtrade:"manualtrade",quantdesk:"quantdesk"};
         if(MSUB[parts[1]])return{page:MSUB[parts[1]],section:""};
       }
       if(parts[0]==="agents"&&parts[1])return{page:"agent-"+parts[1],section:""};
@@ -7703,7 +7927,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
       el.classList.toggle("page-active",el.getAttribute("data-page")===r.page);
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"),function(a){
-      var VISION_PAGES=["vision","facescan","emotion","happiness","blink","headpose","agegender","hands","pose","color","qr","ocr","botdesk","autonomous","agents","portfolio","positions","history","manualtrade","agent-chief","agent-scout","agent-rug","agent-whale","agent-sniper","agent-risk","agent-exit","agent-signal","agent-tape","agent-journal"];
+      var VISION_PAGES=["vision","facescan","emotion","happiness","blink","headpose","agegender","hands","pose","color","qr","ocr","botdesk","autonomous","agents","portfolio","positions","history","manualtrade","quantdesk","agent-chief","agent-scout","agent-rug","agent-whale","agent-sniper","agent-risk","agent-exit","agent-signal","agent-tape","agent-journal"];
       var ROADMAP_PAGES=["roadmap","roadmap1","roadmap2","roadmap3","roadmap4"];
       var PARENT={fxcalc:"market",messenger:"social",videostudio:"superai",assistant:"superai",languages:"superai",companion:"superai","voice-bpl01":"superai","camera-translator":"superai","audio-news":"superai","hologram-rooms":"superai","worker-saathi":"superai"};
       var on=a.getAttribute("data-nav")===r.page||a.getAttribute("data-nav")===PARENT[r.page]||(a.getAttribute("data-nav")==="vision"&&VISION_PAGES.indexOf(r.page)>=0)||(a.getAttribute("data-nav")==="roadmap"&&ROADMAP_PAGES.indexOf(r.page)>=0);
@@ -15469,6 +15693,7 @@ window.BPLLoadMaps=function(cb,onErr){
     folder("Market","Live prices only — AI systems are inside AI Vision","chart",[
       leaf("Live Market","20 cryptocurrencies, live Binance prices","chart",{go:"market"}),
       leaf("Exchange Calculator","Fiat ⇄ crypto quotes, alerts, history export","coin",{go:"fxcalc"}),
+      leaf("Quant Desk — Paper + Testnet","$10,000 paper at live prices + testnet guide, no real money","chart",{go:"quantdesk"}),
       folder("Top Coins","Live price for every coin","coin",
         COINS.map(function(c){return leaf(c+" Live Price","Open "+c+" on the live market","coin",{coin:c})}))
     ]),
@@ -15524,7 +15749,8 @@ window.BPLLoadMaps=function(cb,onErr){
         leaf("Paper Portfolio","$1,000 paper equity, PnL and equity curve","chart",{go:"portfolio"}),
         leaf("Open Positions","Live paper positions and trading log","chart",{go:"positions"}),
         leaf("Trade History","JOURNAL records — CSV / JSON export","doc",{go:"history"}),
-        leaf("Manual Trade","Buy / Long or Sell / Short at the live price","coin",{go:"manualtrade"})
+        leaf("Manual Trade","Buy / Long or Sell / Short at the live price","coin",{go:"manualtrade"}),
+        leaf("Quant Desk — Paper + Testnet","Paper positions, risk, logs, charts + testnet guide","chart",{go:"quantdesk"})
       ]),
       folder("10 AI Agents","Every agent in its own page","bot",
         [leaf("All 10 Agents","The whole desk team in one list","bot",{go:"agents"})].concat(
@@ -21889,6 +22115,253 @@ window.BPLLoadMaps=function(cb,onErr){
     },{threshold:0.05}).observe(holo);
   }
   sync();
+})();
+</script>
+
+<script>
+/* Quant Desk — Paper (live prices, session-only) + Testnet guide.
+   No wallet, no signing, no mainnet, no simulated prices: if the live
+   feed is unreachable the desk says so and trading stays disabled. */
+(function(){
+  "use strict";
+  var COINS=[["BTC","Bitcoin"],["ETH","Ethereum"],["SOL","Solana"],["XRP","XRP"],["XLM","Stellar"],["DOGE","Dogecoin"]];
+  var START=10000, FEE=0.0005, LIQ=-90;
+  var market={}, selected="BTC", side="LONG", lev=3, mode="PAPER";
+  var balance=START, positions=[], history=[], logs=[], nextId=1, autoBot=false;
+  var feedOk=false, lastAt=0, timer=null, fetching=false;
+  COINS.forEach(function(c){market[c[0]]={sym:c[0],name:c[1],price:0,chg:0,hist:[],score:0,signal:"WATCH"};});
+  function $(id){return document.getElementById(id);}
+  function fmt(v){if(!isFinite(v))return "—";var a=Math.abs(v);return (v<0?"-":"")+"$"+a.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function fmtPx(v){if(!v)return "—";if(v>=1000)return v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(v>=10)return v.toFixed(3);return v.toFixed(4);}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function log(msg,tag){
+    var ts=new Date().toLocaleTimeString("en-GB");
+    logs.unshift({ts:ts,tag:tag||"INFO",msg:msg}); if(logs.length>160)logs.pop();
+    var box=$("qdLogs"); if(!box)return;
+    box.innerHTML=logs.map(function(l){return "<div><b>["+esc(l.ts)+"] "+esc(l.tag)+"</b> "+esc(l.msg)+"</div>";}).join("");
+  }
+  function msg(t,ok){var el=$("qdMsg");el.textContent=t||"";el.style.color=ok?"var(--green)":"#ff8fb2";}
+  function pnlOf(p){var cur=market[p.sym].price||p.entry;var dir=p.side==="LONG"?1:-1;var pct=dir*((cur-p.entry)/p.entry)*p.lev*100;return{cur:cur,pct:pct,usd:p.margin*pct/100};}
+  function metrics(){var used=0,un=0;positions.forEach(function(p){used+=p.margin;un+=pnlOf(p).usd;});
+    var eq=balance+un;return{equity:eq,used:used,free:Math.max(0,balance-used),util:eq>0?used/eq*100:0,ret:(eq-START)/START*100};}
+  function scoreOf(m){
+    var mom=0,h=m.hist;
+    if(h.length>6){var back=h[Math.max(0,h.length-11)];if(back>0)mom=(m.price-back)/back*100;}
+    var s=m.chg*0.16+mom*2.4;
+    m.score=Math.max(-2.5,Math.min(2.5,s));
+    m.signal=m.score>=0.55?"LONG":(m.score<=-0.55?"SHORT":"WATCH");
+  }
+  function renderRows(){
+    var rows=COINS.map(function(c){return market[c[0]];}).sort(function(a,b){return Math.abs(b.score)-Math.abs(a.score);});
+    var html='<div class="qd-row head"><span>Asset</span><span class="num">Live price</span><span class="num hide-s">24h</span><span style="justify-self:end">Signal</span></div>';
+    html+=rows.map(function(m){
+      var chg=m.price?(m.chg>=0?"+":"")+m.chg.toFixed(2)+"%":"—";
+      return '<button type="button" class="qd-row'+(m.sym===selected?" sel":"")+'" data-qd-coin="'+m.sym+'" aria-pressed="'+(m.sym===selected)+'">'
+        +'<span class="sym">'+m.sym+' <small style="color:var(--dim);font-family:Public Sans,sans-serif;font-weight:600">'+esc(m.name)+'</small></span>'
+        +'<span class="num">'+(m.price?"$"+fmtPx(m.price):"—")+'</span>'
+        +'<span class="num hide-s '+(m.chg>=0?"up":"down")+'">'+chg+'</span>'
+        +'<span class="qd-sig '+m.signal.toLowerCase()+'">'+m.signal+" "+m.score.toFixed(2)+'</span></button>';
+    }).join("");
+    $("qdRows").innerHTML=html;
+  }
+  function renderKpis(){
+    var k=metrics();
+    $("qdEquity").textContent=fmt(k.equity);
+    $("qdFree").textContent=fmt(k.free);
+    $("qdUsed").textContent=k.util.toFixed(1)+"%";
+    var r=$("qdReturn");r.textContent=(k.ret>=0?"+":"")+k.ret.toFixed(2)+"%";r.className=k.ret>=0?"up":"down";
+    $("qdPosCount").textContent=positions.length?"("+positions.length+" open)":"";
+  }
+  function renderPositions(){
+    var box=$("qdPositions");
+    if(!positions.length){box.innerHTML='<div class="qd-empty">No open paper positions yet. Pick a coin, choose Long or Short, and open your first practice trade.</div>';return;}
+    box.innerHTML=positions.map(function(p){
+      var r=pnlOf(p),good=r.usd>=0;
+      return '<div class="qd-pos"><div class="top"><b>'+p.side+" "+p.sym+" · "+p.lev+'x</b>'
+        +'<span class="'+(good?"up":"down")+'" style="font-family:ui-monospace,monospace;font-weight:800">'+(good?"+":"")+fmt(r.usd)+" ("+(r.pct>=0?"+":"")+r.pct.toFixed(2)+'%)</span>'
+        +'<button class="btn small" type="button" data-qd-close="'+p.id+'">Close</button></div>'
+        +'<div class="meta">Entry $'+fmtPx(p.entry)+" → now $"+fmtPx(r.cur)+" · margin "+fmt(p.margin)+" · size "+fmt(p.margin*p.lev)
+        +" · TP +"+p.tp+"% · SL −"+p.sl+"%"+(p.auto?" · auto-bot":"")+" · opened "+esc(p.at)+"</div></div>";
+    }).join("");
+  }
+  function renderTicket(){
+    var m=market[selected],margin=parseFloat($("qdMargin").value)||0;
+    $("qdChartSym").textContent=selected;
+    $("qdSumPrice").textContent=m.price?"$"+fmtPx(m.price):"waiting for live price…";
+    $("qdSumNotional").textContent=margin>0?fmt(margin*lev):"—";
+    $("qdSumFee").textContent=margin>0?fmt(margin*lev*FEE):"—";
+    if(m.price&&lev>0){var liq=side==="LONG"?m.price*(1-0.9/lev):m.price*(1+0.9/lev);
+      $("qdSumLiq").textContent="$"+fmtPx(liq)+" ("+(side==="LONG"?"−":"+")+(90/lev).toFixed(1)+"% move)";}
+    else $("qdSumLiq").textContent="—";
+    var open=$("qdOpen");
+    open.textContent="Open paper "+side+" "+selected;
+    open.disabled=!(feedOk&&m.price>0&&mode==="PAPER");
+  }
+  function drawChart(cv,series,color,fill){
+    if(!cv)return;var rect=cv.getBoundingClientRect();if(rect.width<10)return;
+    var dpr=window.devicePixelRatio||1;
+    cv.width=Math.floor(rect.width*dpr);cv.height=Math.floor(rect.height*dpr);
+    var ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+    var w=rect.width,h=rect.height;ctx.clearRect(0,0,w,h);
+    ctx.strokeStyle="rgba(127,160,190,.18)";ctx.lineWidth=1;
+    for(var i=1;i<4;i++){ctx.beginPath();ctx.moveTo(0,h/4*i);ctx.lineTo(w,h/4*i);ctx.stroke();}
+    if(series.length<2){ctx.fillStyle="#7d97ad";ctx.font="13px Public Sans,sans-serif";
+      ctx.fillText(feedOk?"Collecting live ticks…":"Waiting for the live feed…",14,24);return;}
+    var min=Math.min.apply(null,series),max=Math.max.apply(null,series);
+    if(max-min<1e-12){max+=1e-9;min-=1e-9;}
+    var pad=(max-min)*0.12;max+=pad;min-=pad;
+    function X(i){return i/(series.length-1)*(w-8)+4;}
+    function Y(v){return h-8-((v-min)/(max-min))*(h-16);}
+    if(fill){ctx.beginPath();series.forEach(function(v,i){i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v));});
+      ctx.lineTo(X(series.length-1),h);ctx.lineTo(X(0),h);ctx.closePath();
+      ctx.fillStyle="rgba(56,214,255,.14)";ctx.fill();}
+    ctx.beginPath();series.forEach(function(v,i){i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v));});
+    ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke();
+    var last=series[series.length-1];
+    ctx.beginPath();ctx.arc(X(series.length-1),Y(last),3.5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+  }
+  function renderCharts(){
+    var m=market[selected];
+    drawChart($("qdChart"),m.hist,"#38d6ff",true);
+    var mom=[];for(var i=1;i<m.hist.length;i++)mom.push((m.hist[i]-m.hist[i-1])/m.hist[i-1]*100);
+    drawChart($("qdMom"),mom,"#f2c66d",false);
+  }
+  function renderAll(){renderRows();renderKpis();renderPositions();renderTicket();renderCharts();}
+  function openPosition(sym,dir,margin,leverage,tp,sl,auto){
+    var m=market[sym],k=metrics();
+    if(!feedOk||!m.price){msg("Live price not available yet — wait for the feed, then trade.");return false;}
+    if(!(margin>=10)){msg("Margin must be at least $10 paper.");return false;}
+    if(margin>k.free){msg("Not enough free paper margin ("+fmt(k.free)+" free).");return false;}
+    if(positions.length>=parseInt($("qdMaxPos").value,10)){msg("Max open positions reached — close one or raise the limit in Risk manager.");return false;}
+    var fee=margin*leverage*FEE;balance-=fee;
+    var p={id:nextId++,sym:sym,side:dir,entry:m.price,margin:margin,lev:leverage,tp:tp,sl:sl,auto:!!auto,at:new Date().toLocaleTimeString("en-GB")};
+    positions.unshift(p);
+    log((auto?"AUTO-BOT ":"")+"Opened "+dir+" "+sym+" @ $"+fmtPx(m.price)+" · margin "+fmt(margin)+" · "+leverage+"x · fee "+fmt(fee),"TRADE");
+    msg("Paper "+dir+" "+sym+" opened at $"+fmtPx(m.price)+".",true);
+    renderAll();return true;
+  }
+  function closePosition(id,reason){
+    var i=positions.findIndex(function(p){return p.id===id;});if(i<0)return;
+    var p=positions[i],r=pnlOf(p),fee=p.margin*p.lev*FEE;
+    balance+=r.usd-fee;positions.splice(i,1);
+    history.unshift({sym:p.sym,side:p.side,entry:p.entry,exit:r.cur,pnl:r.usd-fee,pct:r.pct,reason:reason||"CLOSE"});
+    log((reason||"CLOSE")+" "+p.side+" "+p.sym+" · PnL "+(r.usd-fee>=0?"+":"")+fmt(r.usd-fee)+" ("+(r.pct>=0?"+":"")+r.pct.toFixed(2)+"%)","TRADE");
+    renderAll();
+  }
+  function checkExits(){
+    positions.slice().forEach(function(p){var r=pnlOf(p);
+      if(r.pct<=LIQ)closePosition(p.id,"LIQUIDATED (paper)");
+      else if(r.pct>=p.tp)closePosition(p.id,"TAKE PROFIT");
+      else if(r.pct<=-p.sl)closePosition(p.id,"STOP LOSS");});
+  }
+  function botScan(){
+    if(!autoBot||mode!=="PAPER"||!feedOk)return;
+    if(positions.length>=parseInt($("qdMaxPos").value,10))return;
+    var thr=parseFloat($("qdThreshold").value);
+    var cands=COINS.map(function(c){return market[c[0]];})
+      .filter(function(m){return m.price&&m.signal!=="WATCH"&&Math.abs(m.score)>=thr&&!positions.some(function(p){return p.sym===m.sym;});})
+      .sort(function(a,b){return Math.abs(b.score)-Math.abs(a.score);});
+    if(!cands.length)return;
+    var k=metrics(),margin=Math.min(k.free*0.9,k.equity*parseFloat($("qdRiskPct").value)/100);
+    if(margin>=10)openPosition(cands[0].sym,cands[0].signal,Math.round(margin),lev,
+      parseFloat($("qdTp").value)||6,parseFloat($("qdSl").value)||4,true);
+  }
+  function setFeed(ok,note){
+    feedOk=ok;var pill=$("qdPill"),txt=$("qdPillText");
+    pill.className="live-pill"+(ok?"":" down");
+    txt.textContent=ok?"LIVE · BINANCE":"FEED OFFLINE";
+    $("qdMeta").textContent=note;
+  }
+  function fetchPrices(){
+    if(fetching||document.hidden)return;fetching=true;
+    var syms=COINS.map(function(c){return c[0]+"USDT";});
+    var url="https://data-api.binance.vision/api/v3/ticker/24hr?symbols="+encodeURIComponent(JSON.stringify(syms));
+    var ctl=("AbortController" in window)?new AbortController():null;
+    var to=ctl?setTimeout(function(){ctl.abort();},8000):null;
+    fetch(url,ctl?{signal:ctl.signal}:undefined).then(function(r){
+      if(!r.ok)throw new Error("HTTP "+r.status);return r.json();
+    }).then(function(data){
+      if(to)clearTimeout(to);fetching=false;
+      var got=0;
+      data.forEach(function(d){var sym=String(d.symbol||"").replace("USDT","");
+        if(market[sym]){var px=parseFloat(d.lastPrice);
+          if(isFinite(px)&&px>0){market[sym].price=px;market[sym].chg=parseFloat(d.priceChangePercent)||0;
+            market[sym].hist.push(px);if(market[sym].hist.length>140)market[sym].hist.shift();
+            scoreOf(market[sym]);got++;}}});
+      if(!got)throw new Error("empty");
+      lastAt=Date.now();
+      setFeed(true,"Live Binance public prices · updated "+new Date().toLocaleTimeString("en-GB")+" · paper money only");
+      checkExits();botScan();renderAll();
+    }).catch(function(){
+      if(to)clearTimeout(to);fetching=false;
+      setFeed(false,lastAt?("Feed unreachable — showing last live prices from "+new Date(lastAt).toLocaleTimeString("en-GB")+"; trading paused until it reconnects.")
+        :"Feed unreachable — no prices shown rather than fake ones. Check your connection and press Reconnect.");
+      renderAll();
+    });
+  }
+  function setMode(next){
+    mode=next;
+    $("qdModePaper").setAttribute("aria-pressed",String(next==="PAPER"));
+    $("qdModeTestnet").setAttribute("aria-pressed",String(next==="TESTNET"));
+    $("qdPaper").hidden=next!=="PAPER";
+    $("qdTestnet").hidden=next!=="TESTNET";
+    if(next==="TESTNET"&&autoBot){autoBot=false;syncBot();log("Auto-bot stopped — testnet mode is guide-only on this page.","INFO");}
+    log(next==="PAPER"?"Paper mode: $10,000 practice balance at live prices.":"Testnet mode: guide only here — signing happens on Hyperliquid's own testnet site.","MODE");
+    renderAll();
+  }
+  function syncBot(){var b=$("qdBot");b.textContent=autoBot?"Stop paper auto-bot":"Start paper auto-bot";b.setAttribute("aria-pressed",String(autoBot));}
+  function selectCoin(sym){selected=sym;$("qdCoin").value=sym;renderAll();}
+  function init(){
+    var sel=$("qdCoin");
+    sel.innerHTML=COINS.map(function(c){return '<option value="'+c[0]+'">'+c[0]+" — "+esc(c[1])+"</option>";}).join("");
+    sel.value=selected;
+    sel.addEventListener("change",function(){selectCoin(sel.value);});
+    $("qdRows").addEventListener("click",function(e){var b=e.target.closest("[data-qd-coin]");if(b)selectCoin(b.getAttribute("data-qd-coin"));});
+    $("qdPositions").addEventListener("click",function(e){var b=e.target.closest("[data-qd-close]");if(b)closePosition(parseInt(b.getAttribute("data-qd-close"),10),"CLOSE");});
+    $("qdLong").addEventListener("click",function(){side="LONG";$("qdLong").setAttribute("aria-pressed","true");$("qdShort").setAttribute("aria-pressed","false");renderTicket();});
+    $("qdShort").addEventListener("click",function(){side="SHORT";$("qdShort").setAttribute("aria-pressed","true");$("qdLong").setAttribute("aria-pressed","false");renderTicket();});
+    $("qdLev").addEventListener("click",function(e){var b=e.target.closest("[data-lev]");if(!b)return;lev=parseInt(b.getAttribute("data-lev"),10);
+      Array.prototype.forEach.call($("qdLev").children,function(x){x.setAttribute("aria-pressed",String(x===b));});
+      if(lev>=5)msg("Warning: "+lev+"x leverage liquidates on about a "+(90/lev).toFixed(0)+"% move against you. Paper only — learn here, not with real money.");
+      renderTicket();});
+    ["qdMargin","qdTp","qdSl"].forEach(function(id){$(id).addEventListener("input",renderTicket);});
+    $("qdOpen").addEventListener("click",function(){
+      openPosition(selected,side,parseFloat($("qdMargin").value)||0,lev,
+        parseFloat($("qdTp").value)||6,parseFloat($("qdSl").value)||4,false);});
+    $("qdCloseAll").addEventListener("click",function(){
+      if(!positions.length){msg("No open paper positions to close.");return;}
+      positions.slice().forEach(function(p){closePosition(p.id,"CLOSE ALL");});msg("All paper positions closed.",true);});
+    $("qdReset").addEventListener("click",function(){
+      balance=START;positions=[];history=[];autoBot=false;syncBot();
+      log("Paper account reset to $10,000.00.","INFO");msg("Paper account reset to $10,000.",true);renderAll();});
+    $("qdBot").addEventListener("click",function(){
+      autoBot=!autoBot;syncBot();
+      log("Paper auto-bot "+(autoBot?"started — scans live scores while this page is open.":"stopped."),"BOT");
+      if(autoBot)botScan();});
+    $("qdRiskPct").addEventListener("input",function(e){$("qdRiskPctVal").textContent=e.target.value+"% of equity";});
+    $("qdMaxPos").addEventListener("input",function(e){$("qdMaxPosVal").textContent=e.target.value;});
+    $("qdThreshold").addEventListener("input",function(e){$("qdThresholdVal").textContent=parseFloat(e.target.value).toFixed(2);});
+    $("qdModePaper").addEventListener("click",function(){setMode("PAPER");});
+    $("qdModeTestnet").addEventListener("click",function(){setMode("TESTNET");});
+    $("qdReconnect").addEventListener("click",function(){log("Reconnecting to Binance live feed…","FEED");fetchPrices();});
+    $("qdClearLog").addEventListener("click",function(){logs=[];$("qdLogs").innerHTML="";});
+    $("qdExport").addEventListener("click",function(){
+      var csv="time,tag,message\n"+logs.slice().reverse().map(function(l){
+        return '"'+l.ts+'","'+l.tag+'","'+l.msg.replace(/"/g,'""')+'"';}).join("\n");
+      var a=document.createElement("a");
+      a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+      a.download="bitpaylife-quant-desk-log.csv";a.click();
+      setTimeout(function(){URL.revokeObjectURL(a.href);},2000);});
+    window.addEventListener("resize",renderCharts);
+    log("Quant Desk ready. Paper mode: $10,000 practice balance, live Binance prices, no wallet, no real orders.","INFO");
+    renderAll();
+  }
+  function start(){if(timer)return;fetchPrices();timer=setInterval(fetchPrices,3000);}
+  function stop(){if(timer){clearInterval(timer);timer=null;}}
+  init();
+  window.addEventListener("bpl:page",function(e){
+    if(e.detail&&e.detail.page==="quantdesk")start();else stop();});
+  if(window.BPLRouter&&BPLRouter.is("quantdesk"))start();
 })();
 </script>
 </body>
