@@ -638,14 +638,12 @@ html{scroll-padding-top:84px}
 .gateway-card span{color:var(--muted);font-size:.94rem}
 .gateway-card .g-go{margin-top:auto;padding-top:14px;color:var(--cyan2);font-weight:700;font-size:.92rem}
 .flash-strip{position:relative;overflow:hidden}
-.flash-strip::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(56,214,255,.13) 50%,transparent 70%);transform:translateX(-120%);animation:flashSweep 3.4s ease-in-out infinite;pointer-events:none}
-.flash-strip:nth-child(2)::before{animation-delay:.5s}.flash-strip:nth-child(3)::before{animation-delay:1s}
-.flash-strip:nth-child(4)::before{animation-delay:1.5s}.flash-strip:nth-child(5)::before{animation-delay:2s}
-.flash-strip:nth-child(6)::before{animation-delay:2.5s}.flash-strip:nth-child(7)::before{animation-delay:3s}
+.flash-strip::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(56,214,255,.07) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease;pointer-events:none}
+.flash-strip:hover::before{transform:translateX(120%)}
 @keyframes flashSweep{0%,55%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
 .flash-strip .g-kicker{display:inline-flex;align-items:center;gap:8px}
-.flash-strip .g-kicker i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:blink 1.3s infinite;flex:none}
-@media(prefers-reduced-motion:reduce){.flash-strip::before,.flash-strip .g-kicker i{animation:none}}
+.flash-strip .g-kicker i{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+@media(prefers-reduced-motion:reduce){.flash-strip::before{transition:none}}
 .foot-nav{display:flex;gap:6px;flex-wrap:wrap}
 .foot-nav a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:9px}
 .foot-nav a:hover,.foot-nav a.active{color:var(--cyan2);background:rgba(56,214,255,.08)}
@@ -1806,8 +1804,6 @@ a.live-card:hover{border-color:var(--green)}
 .edition-chip .cdot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green);animation:blink 1.3s infinite}
 .edition-bar label{font-weight:700;color:var(--muted);font-size:.88rem}
 .edition-bar select{flex:none;min-width:190px}
-.visitor-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.86rem;color:var(--muted);background:var(--bg2)}
-.visitor-chip b{color:var(--green);font-family:"Chakra Petch";font-size:1rem}
 .region-explorer{padding:20px 26px 6px}
 .region-step{margin-bottom:16px}
 .region-step>h4{margin:0 0 10px;font-family:"Chakra Petch";font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan)}
@@ -1980,8 +1976,8 @@ html[data-theme="light"] .region-chip[aria-pressed=true]{background:linear-gradi
 .reader-related button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font-weight:600;padding:12px 2px;cursor:pointer;line-height:1.45}
 .reader-related button:hover{color:var(--cyan2)}
 .reader-related small{color:var(--dim);display:block;font-weight:400}
-.foot-visitor{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--muted)}
-.foot-visitor b{color:var(--green);font-family:"Chakra Petch"}
+.foot-visitor{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--dim)}
+.foot-visitor b{color:var(--muted);font-weight:600}
 
 /* ===== main menu: super-app folder tree ===== */
 .menu-btn{flex:none;display:inline-flex;align-items:center;gap:9px;min-height:46px;margin-left:10px;padding:10px 18px;border-radius:999px;border:1px solid transparent;background:linear-gradient(135deg,#0ea5d6,#38d6ff);color:#02121f;font-family:"Chakra Petch";font-weight:700;letter-spacing:.08em;cursor:pointer}
@@ -2006,7 +2002,8 @@ html[data-theme="light"] .menu-btn{background:linear-gradient(135deg,#0284c7,#38
 @media(max-width:920px){.mall-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.mall-grid{grid-template-columns:1fr}}
 .store-card{display:flex;flex-direction:column;gap:7px;border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:var(--panel);color:var(--ink);text-decoration:none;position:relative;overflow:hidden}
-.store-card::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(56,214,255,.12) 50%,transparent 70%);transform:translateX(-120%);animation:flashSweep 4.2s ease-in-out infinite;pointer-events:none}
+.store-card::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(56,214,255,.07) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease;pointer-events:none}
+.store-card:hover::before{transform:translateX(120%)}
 .store-card:hover{border-color:var(--cyan)}
 .store-card b{font-family:"Chakra Petch";font-size:1.18rem}
 .store-card span{color:var(--muted);font-size:.92rem}
@@ -3176,7 +3173,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
 
   <div class="wrap" data-page="home">
     <div class="trust-strip" aria-label="Trust and safety">
-      <span data-en="Free service. No investment, no token sale, nothing to buy here. BitPayLife is not affiliated with BitPay." data-hi="मुफ़्त सेवा। कोई निवेश नहीं, कोई टोकन बिक्री नहीं, यहाँ कुछ खरीदना नहीं है। BitPayLife का BitPay से कोई संबंध नहीं है।" data-ar="خدمة مجانية. لا استثمار، لا بيع توكن، لا شيء للشراء هنا. BitPayLife ليست تابعة لـ BitPay."><b>Free service.</b> No investment, no token sale, nothing to buy here. BitPayLife is <b>not affiliated with BitPay</b>.</span>
+      <span data-en="Free service. No investment, no token sale, nothing to buy here. BitPayLife is an independent project by Mahfooz Alam Khan — not affiliated with BitPay." data-hi="मुफ़्त सेवा। कोई निवेश नहीं, कोई टोकन बिक्री नहीं, यहाँ कुछ खरीदना नहीं है। BitPayLife का BitPay से कोई संबंध नहीं है।" data-ar="خدمة مجانية. لا استثمار، لا بيع توكن، لا شيء للشراء هنا. BitPayLife ليست تابعة لـ BitPay."><b>Free service.</b> No investment, no token sale, nothing to buy here. BitPayLife is an independent project by Mahfooz Alam Khan — <b>not affiliated with BitPay</b>.</span>
       <a href="#/start">Start Here →</a>
       <span class="trust-safety" data-en="Stay safe: we never ask for money, passwords, OTPs or seed phrases. Contact is X @bitpaylife only." data-hi="सुरक्षित रहें: हम कभी पैसे, पासवर्ड, OTP या सीड फ्रेज़ नहीं मांगते। संपर्क केवल X @bitpaylife है।" data-ar="ابق آمناً: لا نطلب أبداً أموالاً أو كلمات مرور أو رموز OTP أو عبارات الاسترداد. التواصل عبر X @bitpaylife فقط.">🛡️ <b>Stay safe:</b> we never ask for money, passwords, OTPs or seed phrases. Contact is X @bitpaylife only.</span>
     </div>
@@ -3461,6 +3458,52 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
   });
 })();
 </script>
+  <!-- HOME: next 6-12 months concrete deliverables -->
+  <section class="perf-defer" data-page="home" aria-label="Next 6 to 12 months deliverables" style="padding:4px 0 36px">
+    <div class="wrap">
+      <p class="eyebrow">Roadmap · Next 6–12 Months</p>
+      <h2 style="margin-bottom:6px">The big dream, in small concrete steps</h2>
+      <p class="muted" style="margin:0;max-width:860px">Vision 2030 stays the long-term goal. What we ask you to judge us on is the next 6–12 months — four phases, each with deliverables you can check. Dates are targets, not promises, and nothing here is for sale.</p>
+      <div class="next-plan" style="margin-top:20px">
+        <div class="np-grid">
+          <div class="np-col">
+            <h4>Months 1–2 · Foundation — building now</h4>
+            <ul>
+              <li><b>Facebook login</b> for Social (Google and email already work).</li>
+              <li><b>Faster district news</b> and a mobile speed pass — lighter home, quicker first load.</li>
+              <li><b>Official links + fair-launch rules</b> published; token design locked — one allocation everywhere (below).</li>
+            </ul>
+          </div>
+          <div class="np-col">
+            <h4>Months 3–4 · Community &amp; education</h4>
+            <ul>
+              <li><b>Daily English posts and Shorts</b> on @bitpaylife, plus new Academy lessons.</li>
+              <li><b>Social polish</b> — photo posts, profiles and notifications checked with real members.</li>
+              <li><b>Liquidity rules published first</b> — before anything moves, never after.</li>
+            </ul>
+          </div>
+          <div class="np-col">
+            <h4>Months 5–8 · Utility pilots</h4>
+            <ul>
+              <li><b>Payments, gift and card exploration</b> — only with a licensed partner, within law and permission.</li>
+              <li><b>Market alerts and bot history</b> polish; Super AI creations saved to your profile.</li>
+              <li><b>Interactive whitepaper</b> — explore Vision 2030 and the BPL supply, not just read it.</li>
+            </ul>
+          </div>
+          <div class="np-col">
+            <h4>Months 9–12 · DAO design &amp; voting pilot</h4>
+            <ul>
+              <li><b>DAO design + community voting pilot</b> — decisions in the open, accounts in the open.</li>
+              <li><b>Mobile app improvements</b> and listing preparation — effort only, no guarantee.</li>
+              <li><b>Public progress report</b> for the year, good or bad, on the Progress page.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="np-honest"><strong style="color:var(--ink)">One allocation everywhere — 21 billion BPL:</strong> 50% treasury lock until 2050, 25% founder reserve, 10% ecosystem growth, 5% staking, 5% liquidity, 5% marketing. The token and mainnet are not live and not for sale. <a href="#/roadmap">Full roadmap, phase by phase →</a></p>
+      </div>
+    </div>
+  </section>
+
   <!-- VISION -->
 
   <!-- ABOUT: who runs this, what is free, what is not for sale -->
@@ -3519,15 +3562,15 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
     </div>
   </section>
 
-  <!-- FLASHING HEADERS: full detail lives inside each page -->
+  <!-- SECTION HEADERS: full detail lives inside each page -->
   <section class="perf-defer" data-page="start" aria-label="BitPayLife section headlines" style="padding-top:8px">
     <div class="wrap">
-      <p class="eyebrow" data-t="gw_eyebrow">BitPayLife Live Headers</p>
-      <h2 data-t="gw_title">Everything flashing, one tap inside</h2>
+      <p class="eyebrow" data-t="gw_eyebrow">BitPayLife Sections</p>
+      <h2 data-t="gw_title">Every section, one tap inside</h2>
       <p class="lead" data-t="gw_lead">Only the headlines live here on the main page. Tap any header — the full section opens on its own page, or enter the Hologram World and do everything inside the hologram.</p>
       <div class="page-gateway">
         <a class="gateway-card flash-strip" href="#/hologram"><span class="g-kicker"><i></i>LIVE MODEL · HOLOGRAM ARCHITECTURE</span><b data-t="gw_holo_b">2050 Hologram World — One Full-Screen Page</b><span data-t="gw_holo_s">The whole website inside the hologram city: News, Social, Market, AI Vision and Super AI open as panels inside it. Drag, zoom, layers and AR camera.</span><span class="g-go" data-t="gw_holo_go">Enter Hologram World →</span></a>
-        <a class="gateway-card flash-strip" href="#/superai"><span class="g-kicker"><i></i>LIVE · SUPER AI BUILDER CORE</span><b>BPL-01 Super AI — Building Inside</b><span data-superai-strip>While the page is open, BPL-01 scripts build tools, news editions and drafts in your browser.</span><span class="g-go">Watch it build →</span></a>
+        <a class="gateway-card flash-strip" href="#/superai"><span class="g-kicker"><i></i>LIVE · SUPER AI BUILDER CORE</span><b>BPL-01 Super AI</b><span data-superai-strip>Chat, voice and builder tools that run in your browser while the page is open — honestly labelled, nothing runs on a hidden server.</span><span class="g-go">Watch it build →</span></a>
                 <a class="gateway-card flash-strip" href="#/news"><span class="g-kicker"><i></i>LIVE · WORLD → DISTRICT NEWS</span><b>Global News Desk</b><span data-home-desk-strip>Country → state → district news in English by default — pick any language to change it.</span><span class="g-go">Open Global News →</span></a>
         <a class="gateway-card flash-strip" href="#/mall"><span class="g-kicker"><i></i>LIVE · SHOPPING MALL</span><b>BitPayLife Shopping Mall</b><span>A directory of doors to external stores for India, Saudi &amp; Gulf and the world — you buy on the store's own site, not here.</span><span class="g-go">Enter the Mall →</span></a>
         <a class="gateway-card flash-strip" href="#/blueprint"><span class="g-kicker"><i></i>BLUEPRINT · 10 ACTIVITIES</span><b>Blueprint Folder — Academy, BPL Tube, Governance</b><span>Wallet, Exchange, Treasury, Marketplace, Smart Hubs, Robot Zone — each activity on its own page, honest status: Live, Building or Future Goal.</span><span class="g-go">Open Blueprint →</span></a>
@@ -6846,6 +6889,16 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
       <p class="lead">Real updates with real dates — what actually shipped on bitpaylife.com. Last updated 27 December 2026.</p>
       <div class="log">
         <article class="log-entry">
+          <span class="bp-pill live"><i></i>27 December 2026 · Review fixes</span>
+          <h3>Clearer identity, calmer home, next 12 months up front</h3>
+          <ul>
+            <li><strong>Distinct identity:</strong> the home trust strip now states plainly that BitPayLife is an independent project by Mahfooz Alam Khan, not affiliated with BitPay. The name stays; the separation is clearer.</li>
+            <li><strong>Next 6–12 months on home:</strong> the four roadmap phases with concrete, checkable deliverables now sit on the home page — judge the near term, not only the 2030 dream.</li>
+            <li><strong>Calmer design:</strong> section cards no longer flash or sweep on a loop (a gentle hover only), and the visitor counter stays small in the footer only.</li>
+            <li><strong>One allocation, re-verified:</strong> 21 billion BPL — 50% treasury lock until 2050, 25% founder reserve, 10% ecosystem, 5% staking, 5% liquidity, 5% marketing — the same on home, token, whitepapers and treasury pages.</li>
+          </ul>
+        </article>
+        <article class="log-entry">
           <span class="bp-pill live"><i></i>27 December 2026 · App Hub + Install fix</span>
           <h3>App Hub page, one-row Theme, real PWA install</h3>
           <ul>
@@ -7457,7 +7510,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
     <span class="foot-visitor" id="footVisitor" hidden>Visitors <b data-visitor-count></b></span>
     <span data-t="foot_free">Free community project by Mahfooz Alam Khan · No investment · No token sale · Not affiliated with BitPay</span>
     <span>© 2026 BitPayLife · bitpaylife.com</span>
-    <span>Updated 27 December 2026 · Site version 44 · <a href="#/progress">What changed</a></span>
+    <span>Updated 27 December 2026 · Site version 45 · <a href="#/progress">What changed</a></span>
   </div>
 </footer>
 
@@ -18831,7 +18884,7 @@ window.BPLLoadMaps=function(cb,onErr){
 
   /* ---------- Treasury plan bars + vesting math ---------- */
   var ALLOC=[
-    ["Treasury Lock (2050 tak)",50,"10.5B","#38d6ff"],
+    ["Treasury Lock (until 2050)",50,"10.5B","#38d6ff"],
     ["Founder Reserve (vesting)",25,"5.25B","#2f7bff"],
     ["Ecosystem",10,"2.1B","#3ee6a8"],
     ["Staking (plan)",5,"1.05B","#f2c66d"],
@@ -20238,7 +20291,7 @@ window.BPLLoadMaps=function(cb,onErr){
     hero_status:"Phase 1 — building now · bitpaylife.com",enter_holo:"Enter Hologram World",see_live:"See What Is Live Now",
     stat_supply:"BPL fixed supply in the whitepaper",stat_2030:"Target year for the global mainnet",stat_2050:"Planned treasury lock in the whitepaper",stat_pillars_b:"4 Pillars",stat_pillars:"AI · Blockchain · Web3 Browser · Daily Life",
     live_eyebrow:"Live Now",live_title:"Not just a vision — this already works",live_lead:"Real systems you can open and use today, free. Tap any card.",card_news_b:"District Newspaper",
-    gw_eyebrow:"BitPayLife Live Headers",gw_title:"Everything flashing, one tap inside",gw_lead:"Every section in one place. Tap any header — the full section opens on its own page, or enter the Hologram World and do everything inside the hologram.",
+    gw_eyebrow:"BitPayLife Sections",gw_title:"Every section, one tap inside",gw_lead:"Every section in one place. Tap any header — the full section opens on its own page, or enter the Hologram World and do everything inside the hologram.",
     gw_holo_b:"2050 Hologram World — One Full-Screen Page",gw_holo_s:"The whole website inside the hologram city: News, Social, Market, AI Vision and Super AI open as panels inside it. Drag, zoom, layers and AR camera.",gw_holo_go:"Enter Hologram World →",
     holo_hud_live:"Hologram World · Live Model",holo_hud_drag:"Drag = Rotate · Pinch = Zoom",holo_eyebrow:"BitPayLife 2050 · One Page, Whole Website Inside",holo_title:"Hologram World",
     holo_lead:"The full website inside one hologram city. Tap a glowing dot, or open the Sections folder below — News, Social, Market, AI Vision and Super AI open right here, inside the hologram. Every activity also keeps its own full page.",
@@ -20254,7 +20307,7 @@ window.BPLLoadMaps=function(cb,onErr){
     hero_status:"Phase 1 — अभी बन रहा है · bitpaylife.com",enter_holo:"होलोग्राम वर्ल्ड में जाएँ",see_live:"देखें क्या लाइव है",
     stat_supply:"व्हाइटपेपर में BPL निश्चित आपूर्ति",stat_2030:"ग्लोबल मेननेट का लक्ष्य वर्ष",stat_2050:"व्हाइटपेपर में नियोजित ट्रेज़री लॉक",stat_pillars_b:"4 स्तंभ",stat_pillars:"AI · ब्लॉकचेन · Web3 ब्राउज़र · रोज़मर्रा जीवन",
     live_eyebrow:"अभी लाइव",live_title:"सिर्फ़ सपना नहीं — यह आज चल रहा है",live_lead:"असली सिस्टम जो आप आज मुफ़्त खोलकर इस्तेमाल कर सकते हैं। किसी कार्ड को दबाएँ।",card_news_b:"ज़िला अख़बार",
-    gw_eyebrow:"BitPayLife लाइव हेडर",gw_title:"सब चमक रहा है, एक टैप अंदर",gw_lead:"हर सेक्शन एक ही जगह। किसी हेडर को दबाएँ — पूरा सेक्शन अपने पेज पर खुलेगा, या होलोग्राम वर्ल्ड में जाकर सब कुछ होलोग्राम के अंदर करें।",
+    gw_eyebrow:"BitPayLife सेक्शन",gw_title:"हर सेक्शन, एक टैप अंदर",gw_lead:"हर सेक्शन एक ही जगह। किसी हेडर को दबाएँ — पूरा सेक्शन अपने पेज पर खुलेगा, या होलोग्राम वर्ल्ड में जाकर सब कुछ होलोग्राम के अंदर करें।",
     gw_holo_b:"2050 होलोग्राम वर्ल्ड — एक फुल-स्क्रीन पेज",gw_holo_s:"पूरी वेबसाइट होलोग्राम शहर के अंदर: समाचार, सोशल, बाज़ार, AI Vision और Super AI उसी के अंदर पैनल में खुलते हैं। घुमाएँ, ज़ूम करें, लेयर और AR कैमरा।",gw_holo_go:"होलोग्राम वर्ल्ड में जाएँ →",
     holo_hud_live:"होलोग्राम वर्ल्ड · लाइव मॉडल",holo_hud_drag:"ड्रैग = घुमाएँ · पिंच = ज़ूम",holo_eyebrow:"BitPayLife 2050 · एक पेज, पूरी वेबसाइट अंदर",holo_title:"होलोग्राम वर्ल्ड",
     holo_lead:"एक होलोग्राम शहर के अंदर पूरी वेबसाइट। चमकता बिंदु या नीचे कोई गतिविधि दबाएँ — समाचार, सोशल, बाज़ार, AI Vision और Super AI यहीं होलोग्राम के अंदर खुलेंगे। हर गतिविधि का अपना पूरा पेज भी है।",
@@ -20270,7 +20323,7 @@ window.BPLLoadMaps=function(cb,onErr){
     hero_status:"المرحلة 1 — قيد البناء الآن · bitpaylife.com",enter_holo:"ادخل عالم الهولوغرام",see_live:"شاهد ما هو مباشر الآن",
     stat_supply:"إجمالي BPL الثابت في الورقة البيضاء",stat_2030:"سنة هدف الشبكة الرئيسية العالمية",stat_2050:"قفل الخزانة المخطط في الورقة البيضاء",stat_pillars_b:"4 ركائز",stat_pillars:"ذكاء اصطناعي · بلوكتشين · متصفح Web3 · الحياة اليومية",
     live_eyebrow:"مباشر الآن",live_title:"ليست مجرد رؤية — هذا يعمل اليوم",live_lead:"أنظمة حقيقية يمكنك فتحها واستخدامها اليوم مجاناً. اضغط أي بطاقة.",card_news_b:"صحيفة المنطقة",
-    gw_eyebrow:"عناوين BitPayLife المباشرة",gw_title:"كل شيء يلمع، بضغطة واحدة بالداخل",gw_lead:"كل قسم في مكان واحد. اضغط أي عنوان ليفتح القسم كاملاً في صفحته، أو ادخل عالم الهولوغرام وافعل كل شيء داخل الهولوغرام.",
+    gw_eyebrow:"أقسام BitPayLife",gw_title:"كل قسم، بضغطة واحدة بالداخل",gw_lead:"كل قسم في مكان واحد. اضغط أي عنوان ليفتح القسم كاملاً في صفحته، أو ادخل عالم الهولوغرام وافعل كل شيء داخل الهولوغرام.",
     gw_holo_b:"عالم هولوغرام 2050 — صفحة واحدة بملء الشاشة",gw_holo_s:"الموقع كله داخل مدينة الهولوغرام: الأخبار والاجتماعي والسوق ورؤية الذكاء والذكاء الفائق تفتح كلوحات بداخله. اسحب وكبّر وطبقات وكاميرا AR.",gw_holo_go:"ادخل عالم الهولوغرام ←",
     holo_hud_live:"عالم الهولوغرام · نموذج مباشر",holo_hud_drag:"السحب = تدوير · القرص = تكبير",holo_eyebrow:"BitPayLife 2050 · صفحة واحدة، الموقع كله بالداخل",holo_title:"عالم الهولوغرام",
     holo_lead:"الموقع كله داخل مدينة هولوغرام واحدة. اضغط نقطة مضيئة أو نشاطاً بالأسفل — الأخبار والاجتماعي والسوق ورؤية الذكاء والذكاء الفائق تفتح هنا داخل الهولوغرام. ولكل نشاط صفحته الكاملة أيضاً.",
