@@ -2172,6 +2172,12 @@ html[data-theme="light"] .menu-btn{background:linear-gradient(135deg,#0284c7,#38
 .s2-embed{position:relative;aspect-ratio:16/9;margin-top:12px;border-radius:14px;overflow:hidden;background:#000}
 .s2-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .s2-embed.xembed{aspect-ratio:auto;height:min(560px,72vh)}
+.s2-yt-facade{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;display:block;color:#fff;font:inherit;background:radial-gradient(120% 140% at 80% 0%,rgba(124,58,237,.55),transparent 55%),linear-gradient(160deg,#0b1730,#050b18)}
+.s2-yt-facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.s2-yt-facade .yt-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,.58))}
+.s2-yt-facade .yt-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:70px;height:50px;border-radius:15px;background:#ff0033;display:grid;place-items:center;font-size:22px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.s2-yt-facade .yt-label{position:absolute;left:14px;right:14px;bottom:12px;text-align:left;font-weight:700;font-size:.92rem;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.s2-yt-facade:focus-visible{outline:3px solid #38d6ff;outline-offset:-3px}
 .s2-warn{margin:12px 0;padding:13px 16px;border-radius:14px;border:1px solid rgba(255,77,109,.55);background:rgba(255,77,109,.09);color:#ffd7df;font-size:.9rem;line-height:1.55}
 .s2-warn b{color:#fff}
 .s2-pagebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
@@ -12969,6 +12975,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     }
     return null;
   }
+  var activeYtRestore=null; /* only one YouTube player loads at a time */
   function videoElFor(post){
     var info=parseVideoLink(post.videoUrl)||parseVideoLink(post.text);
     if(!info)return null;
@@ -12987,15 +12994,47 @@ window.BPLLoadFirebase=function(cb,onErr){
       box.appendChild(el("p","s2-video-note","Direct file link — it loads only when you press Play, from "+(host||"the poster's host")+"."));
     }else{
       var wrap=el("div","s2-embed"+(info.platform==="x"?" xembed":""));
-      var frame=document.createElement("iframe");
-      if(info.platform==="youtube")frame.src="https://www.youtube-nocookie.com/embed/"+info.id;
-      else if(info.platform==="facebook")frame.src="https://www.facebook.com/plugins/video.php?href="+encodeURIComponent(info.url)+"&show_text=false&width=560";
-      else frame.src="https://platform.twitter.com/embed/Tweet.html?id="+info.id+"&theme=dark";
-      frame.title=info.label+" video shared on BitPayLife Social";
-      frame.loading="lazy";frame.allowFullscreen=true;
-      frame.setAttribute("allow","accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen");
-      frame.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
-      wrap.appendChild(frame);box.appendChild(wrap);
+      if(info.platform==="youtube"){
+        /* Thumbnail facade: no YouTube iframe (and no bot sign-in wall) until
+           the member taps Play. Then the official youtube.com embed loads,
+           one video at a time. */
+        var facade=el("button","s2-yt-facade");facade.type="button";
+        facade.setAttribute("aria-label","Play this YouTube video here");
+        var thumb=el("img");
+        thumb.src="https://i.ytimg.com/vi/"+encodeURIComponent(info.id)+"/hqdefault.jpg";
+        thumb.alt="";thumb.loading="lazy";thumb.referrerPolicy="no-referrer";
+        thumb.addEventListener("error",function(){thumb.remove()});
+        facade.appendChild(thumb);
+        facade.appendChild(el("span","yt-shade"));
+        facade.appendChild(el("span","yt-play","▶"));
+        facade.appendChild(el("span","yt-label","▶ Play here · YouTube — loads only when you tap"));
+        var ytFrame=null;
+        var restoreFacade=function(){
+          if(ytFrame&&ytFrame.parentNode===wrap){wrap.replaceChild(facade,ytFrame);ytFrame=null}
+        };
+        facade.addEventListener("click",function(){
+          if(activeYtRestore&&activeYtRestore!==restoreFacade)activeYtRestore();
+          ytFrame=document.createElement("iframe");
+          ytFrame.src="https://www.youtube.com/embed/"+encodeURIComponent(info.id)+"?autoplay=1&rel=0&playsinline=1";
+          ytFrame.title="YouTube video shared on BitPayLife Social";
+          ytFrame.allowFullscreen=true;
+          ytFrame.setAttribute("allow","accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen");
+          ytFrame.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
+          wrap.replaceChild(ytFrame,facade);
+          activeYtRestore=restoreFacade;
+        });
+        wrap.appendChild(facade);
+      }else{
+        var frame=document.createElement("iframe");
+        if(info.platform==="facebook")frame.src="https://www.facebook.com/plugins/video.php?href="+encodeURIComponent(info.url)+"&show_text=false&width=560";
+        else frame.src="https://platform.twitter.com/embed/Tweet.html?id="+info.id+"&theme=dark";
+        frame.title=info.label+" video shared on BitPayLife Social";
+        frame.loading="lazy";frame.allowFullscreen=true;
+        frame.setAttribute("allow","accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen");
+        frame.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
+        wrap.appendChild(frame);
+      }
+      box.appendChild(wrap);
     }
     var cur=me(),mine=cur&&cur.id===post.userId;
     var actions=el("div","s2-video-actions");
@@ -13012,7 +13051,10 @@ window.BPLLoadFirebase=function(cb,onErr){
       own.href=info.url;own.target="_blank";own.rel="noopener";actions.appendChild(own);
     }
     box.appendChild(actions);
-    if(info.platform!=="file"){
+    if(info.platform==="youtube"){
+      box.appendChild(el("p","s2-video-note",
+        "Tap the picture and the video plays here — it loads only then, one video at a time, so the feed stays light. If YouTube still shows \u201CSign in to confirm you're not a bot\u201D, that is YouTube's own check on your connection and BitPayLife cannot bypass it: tap \u2197 Open on YouTube, sign in there once in this same browser, then come back and tap Play again. To download, use YouTube's own download/save option on the original post"+(mine?" (your own video)":"")+" — BitPayLife does not bypass any platform's download block."));
+    }else if(info.platform!=="file"){
       box.appendChild(el("p","s2-video-note",
         "Plays through "+info.label+"'s official embed. To download, use "+info.label+"'s own download/save option on the original post"+(mine?" (your own video)":"")+" — BitPayLife does not bypass any platform's download block."));
     }
@@ -22393,8 +22435,11 @@ window.BPLLoadMaps=function(cb,onErr){
   if(tubeGrid)tubeGrid.addEventListener("click",function(e){
     var b=e.target.closest("[data-tube]");if(!b)return;
     var id=b.getAttribute("data-tube");
-    $("tubePlayer").innerHTML='<div class="bp-player"><iframe src="https://www.youtube-nocookie.com/embed/'+
-      encodeURIComponent(id)+'?autoplay=1&rel=0" title="BitPayLife video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
+    $("tubePlayer").innerHTML='<div class="bp-player"><iframe src="https://www.youtube.com/embed/'+
+      encodeURIComponent(id)+'?autoplay=1&rel=0&playsinline=1" title="BitPayLife video" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'+
+      '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px">'+
+      '<a class="btn primary" href="https://www.youtube.com/watch?v='+encodeURIComponent(id)+'" target="_blank" rel="noopener">\u2197 Open on YouTube</a>'+
+      '<span style="color:var(--muted);font-size:.85rem;line-height:1.5;flex:1;min-width:220px">If YouTube shows \u201CSign in to confirm you\u2019re not a bot\u201D, that is YouTube\u2019s own check on your connection \u2014 open it on YouTube and sign in once in this same browser, then come back and tap Play. BitPayLife cannot bypass that check.</span></div>';
     $("tubePlayer").scrollIntoView({behavior:"smooth",block:"start"});
   });
   function maybeTube(){if(/#\/tube/.test(location.hash))tubeLoad()}
