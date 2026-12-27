@@ -73,7 +73,7 @@ window.addEventListener("appinstalled",function(){
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="dns-prefetch" href="https://data-api.binance.vision">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Public+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
 <!-- Map stylesheet (~69KB) loads on demand with the map library, not on every page. -->
 <style>
 :root{
@@ -2440,11 +2440,27 @@ a.step:hover{border-color:var(--cyan);background:var(--panel2)}
 .site-lang select{border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;max-width:132px;min-height:36px;cursor:pointer}
 .site-lang select option{color:#0b1c2c;background:#fff}
 .lang-note{color:var(--muted);font-size:.86rem;margin:10px 0 0}
+.site-lang,.drawer-lang{direction:ltr}
+.site-lang select{text-align:left}
+/* Full-page translation (Google Translate) — banner/tooltip hidden, our picker drives it */
+.goog-te-banner-frame,.goog-te-balloon-frame,#goog-gt-tt,.goog-tooltip,.goog-text-highlight{display:none!important;background:none!important;box-shadow:none!important}
+body{top:0!important}
+#google_translate_element{display:none!important}
+.bpl-lang-status{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:9999;width:max-content;max-width:min(92vw,520px);background:rgba(3,25,43,.97);border:1px solid var(--cyan);color:#eaf6ff;border-radius:18px;padding:11px 18px;font-size:.9rem;font-weight:700;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+.bpl-lang-status.show{opacity:1}
+html[dir="rtl"] body{text-align:start}
+html[dir="rtl"] .eyebrow,html[dir="rtl"] .tagline,html[dir="rtl"] .brand small,html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3,html[dir="rtl"] .display{letter-spacing:0}
+h1,h2,h3,.display{font-family:"Chakra Petch","Noto Sans Devanagari","Noto Nastaliq Urdu","Noto Naskh Arabic",sans-serif}
+html[lang="hi"] body,html[lang="mr"] body,html[lang="ne"] body{font-family:"Noto Sans Devanagari","Public Sans",system-ui,sans-serif}
+html[lang="ar"] body,html[lang="fa"] body,html[lang="ps"] body{font-family:"Noto Naskh Arabic",system-ui,sans-serif;line-height:1.9}
+html[lang="ur"] body{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",system-ui,sans-serif;line-height:2.05}
+html[lang="ur"] h1,html[lang="ur"] h2,html[lang="ur"] h3{line-height:1.75}
+html[dir="rtl"] [data-visitor-count]{direction:ltr;unicode-bidi:embed}
 [dir="rtl"] .nav-links{margin-left:0;margin-right:auto}
 [dir="rtl"] .drawer{right:auto;left:0;transform:translateX(-105%);border-left:0;border-right:1px solid var(--line2)}
 [dir="rtl"] .drawer.open{transform:none}
 @media(max-width:1180px){.nav-links a[data-nav="whitepapers"],.nav-links a[data-nav="roadmap"]{display:none}}
-@media(max-width:640px){.site-lang{padding-left:7px}.site-lang select{max-width:86px;font-size:.78rem}.nav-cta{display:none}}
+@media(max-width:640px){.site-lang{padding-left:7px}.site-lang select{max-width:104px;font-size:.78rem}.nav-cta{display:none}}
 /* ===== Hologram World: full-screen single page, activities inside ===== */
 .holo-page{padding:0}
 .holo-stage{margin-top:0;border:0;border-radius:0;min-height:calc(100dvh - 64px);height:calc(100dvh - 64px)}
@@ -2529,7 +2545,7 @@ a.step:hover{border-color:var(--cyan);background:var(--panel2)}
  .brand small{display:none}
  .brand-mark{width:32px;height:32px}
  .site-lang{margin-left:auto;padding:2px 4px 2px 7px}
- .site-lang select{max-width:78px;min-height:34px;font-size:.78rem}
+ .site-lang select{max-width:104px;min-height:34px;font-size:.78rem}
  .menu-btn{margin-left:0;padding:9px 13px;min-height:42px}
 }
 .drawer-theme{display:flex;gap:8px;margin:4px 0 6px}
@@ -6140,7 +6156,7 @@ body:has(.holo-page.page-active) #bplBot,body:has(.holo-page.page-active) .sai-t
       <h3>Peer-to-peer chat and calls (Messenger)</h3>
       <p>Messenger chat, voice and video calls connect directly browser-to-browser (peer-to-peer) and are not saved on a BitPayLife server. Because the connection is direct, the person you connect with can see your IP address, and you can see theirs — this is how peer-to-peer calls work. Only share your BPL ID with people you trust, and use Block if a stranger bothers you.</p>
       <h3>Outside services this site loads</h3>
-      <p>To show live content, your browser connects directly to outside services, which can see your IP address and basic browser information under their own privacy policies: news publishers and feeds, Binance public prices, map and place-search services (OpenStreetMap, Nominatim, Photon, OSRM), weather and currency-rate services, YouTube embeds, Google Fonts and Firebase. Your GPS position is used only when you press Locate Me, Search or Get Route, and is sent to the map service to calculate your result.</p>
+      <p>To show live content, your browser connects directly to outside services, which can see your IP address and basic browser information under their own privacy policies: news publishers and feeds, Binance public prices, Google Translate (only when you pick a language other than English — the page text is sent to Google to translate it; your Social posts, comments and private messages are excluded and are never sent for translation), map and place-search services (OpenStreetMap, Nominatim, Photon, OSRM), weather and currency-rate services, YouTube embeds, Google Fonts and Firebase. Your GPS position is used only when you press Locate Me, Search or Get Route, and is sent to the map service to calculate your result.</p>
       <h3>Visitor counter</h3>
       <p>A simple counter (the Abacus counting service) records how many visits bitpaylife.com has received, so the visitor number on this site stays real. Like any web service, it receives your IP address and browser information when it counts a visit. It counts visits; BitPayLife does not use it to build a profile of you.</p>
       <h3>What we never collect</h3>
@@ -18947,8 +18963,11 @@ window.BPLLoadMaps=function(cb,onErr){
    The website stays in English until the reader picks a language in the
    picker, or picks Auto (then IP country decides). No IP/browser language
    is applied on its own. The choice is saved on this device.
-   Key UI/home/nav/trust/hologram text is translated; deep pages fall back to
-   English where a translation is not written yet. ===== */
+   Picking a language translates the FULL page — every section, heading,
+   button and paragraph — via Google Translate, on top of the built-in
+   dictionary below (which covers nav/menu instantly). English stays the
+   default and is restored exactly when English is picked again. Social
+   posts, comments and private messages are excluded from translation. */
 (function(){
   "use strict";
   var LANGS={en:"English",hi:"हिन्दी Hindi",ar:"العربية Arabic",ur:"اردو Urdu",bn:"বাংলা Bengali",
@@ -19091,7 +19110,129 @@ window.BPLLoadMaps=function(cb,onErr){
   function noteText(source){
     var key=manual?"lang_note_manual":((autoMode&&source==="ip")?"lang_note_auto":"lang_note_default");
     var where=geo&&geo.country?(" ("+geo.country+")"):"";
-    return t(key).replace("{lang}",LANGS[current]||current).replace("{where}",where);
+    var out=t(key).replace("{lang}",LANGS[current]||current).replace("{where}",where);
+    if(current!=="en")out+=" The full page is translated by Google Translate; your posts and messages are not sent for translation.";
+    return out;
+  }
+
+  /* ---------- full-page translation ----------
+     The dictionary above only covers nav/menu/key UI, so the page body used
+     to stay English. Now picking any language also runs Google Translate
+     over the whole document (all sections are already in the DOM), driven
+     by our own picker. The widget loads lazily — English visitors never
+     load it, and picking English restores the original page. */
+  var GT_CODE={zh:"zh-CN",he:"iw"};
+  var gtState="idle",gtPending=null,gtApplied="en",gtPoll=null,gtToastTimer=null;
+  function gtCode(l){return GT_CODE[l]||l}
+  function setGtCookie(lang){
+    try{
+      if(lang==="en"){
+        var past="googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT";
+        document.cookie=past;
+        document.cookie=past+";domain="+location.hostname;
+        document.cookie=past+";domain=."+location.hostname;
+      }else{
+        document.cookie="googtrans=/en/"+gtCode(lang)+";path=/;max-age=31536000;SameSite=Lax";
+      }
+    }catch(e){}
+  }
+  function markNoTranslate(){
+    /* Never machine-translate: language pickers/selects, brand, code, and
+       people's own words (Social posts, comments, private messages). */
+    document.querySelectorAll("select,code,pre,kbd,samp,.brand,#socFeed,#s2CommentsList,#msgMessages,#socChat,.msg-messages").forEach(function(el){
+      el.classList.add("notranslate");el.setAttribute("translate","no");
+    });
+  }
+  function langToast(msg,ms){
+    var el=document.getElementById("bplLangStatus");
+    if(!el){
+      el=document.createElement("div");el.id="bplLangStatus";
+      el.className="bpl-lang-status notranslate";el.setAttribute("translate","no");
+      el.setAttribute("role","status");document.body.appendChild(el);
+    }
+    el.textContent=msg;el.classList.add("show");
+    if(gtToastTimer)clearTimeout(gtToastTimer);
+    if(ms)gtToastTimer=setTimeout(function(){el.classList.remove("show")},ms);
+  }
+  function gtCombo(){return document.querySelector(".goog-te-combo")}
+  function driveGt(lang){
+    var c=gtCombo();if(!c)return false;
+    var v=lang==="en"?"":gtCode(lang);
+    if(c.value!==v){c.value=v;try{c.dispatchEvent(new Event("change",{bubbles:true}))}catch(e){}}
+    return true;
+  }
+  function pageTranslated(){
+    return /(^|\s)translated-(ltr|rtl)(\s|$)/.test(document.documentElement.className)||!!document.querySelector("font");
+  }
+  function watchGt(lang){
+    if(gtPoll)clearInterval(gtPoll);
+    var tries=0;
+    gtPoll=setInterval(function(){
+      tries++;
+      if(current!==lang){clearInterval(gtPoll);return}
+      if(pageTranslated()){
+        clearInterval(gtPoll);gtApplied=lang;
+        langToast("\u2713 Full page in "+(LANGS[lang]||lang),4200);
+      }else if(tries>40){
+        clearInterval(gtPoll);
+        langToast("Translation is taking long — check your internet, then pick the language again.",9000);
+      }
+    },600);
+  }
+  function loadGt(lang){
+    gtPending=lang;
+    if(gtState==="ready"){driveGt(lang);watchGt(lang);return}
+    if(gtState==="loading")return;
+    if(gtState==="failed"){
+      var old=document.getElementById("google_translate_element");
+      if(old&&old.parentNode)old.parentNode.removeChild(old);
+      gtState="idle";
+    }
+    gtState="loading";
+    markNoTranslate();
+    var box=document.createElement("div");
+    box.id="google_translate_element";box.className="notranslate";
+    box.setAttribute("translate","no");box.setAttribute("aria-hidden","true");
+    document.body.appendChild(box);
+    window.googleTranslateElementInit=function(){
+      try{
+        new google.translate.TranslateElement({
+          pageLanguage:"en",
+          includedLanguages:Object.keys(LANGS).map(gtCode).join(","),
+          autoDisplay:false
+        },"google_translate_element");
+      }catch(e){}
+      gtState="ready";
+      var target=gtPending||current;
+      setTimeout(function(){markNoTranslate();driveGt(target);if(target!=="en")watchGt(target)},400);
+    };
+    var sc=document.createElement("script");
+    sc.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+    sc.async=true;
+    sc.onerror=function(){
+      gtState="failed";
+      langToast("Translation could not load — check your internet, then pick the language again.",9000);
+    };
+    document.head.appendChild(sc);
+    setTimeout(function(){
+      if(gtState==="loading"){
+        gtState="failed";
+        langToast("Translation could not load — check your internet, then pick the language again.",9000);
+      }
+    },20000);
+  }
+  function translatePage(lang){
+    markNoTranslate();
+    setGtCookie(lang);
+    if(lang==="en"){
+      gtApplied="en";
+      if(gtState==="ready")driveGt("en");
+      return;
+    }
+    if(lang===gtApplied&&pageTranslated())return;
+    langToast("\uD83C\uDF10 Translating the full page to "+(LANGS[lang]||lang)+" \u2026",0);
+    if(gtState==="ready"){driveGt(lang);watchGt(lang)}
+    else loadGt(lang);
   }
   function apply(lang,source){
     if(!LANGS[lang])lang="en";
@@ -19110,6 +19251,7 @@ window.BPLLoadMaps=function(cb,onErr){
     });
     fillSelects();
     document.querySelectorAll("[data-lang-note]").forEach(function(el){el.textContent=noteText(source)});
+    translatePage(lang);
     try{window.dispatchEvent(new CustomEvent("bpl:lang",{detail:{lang:lang,manual:!!manual,source:source||""}}))}catch(e){}
     setTimeout(syncNews,60);
   }
