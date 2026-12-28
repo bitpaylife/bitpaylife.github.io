@@ -3569,6 +3569,267 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
   .brand-mark{width:32px;height:32px}
 }
 </style>
+
+<style>
+/* ===== BitPayLife Social — clean feed interface (Facebook-style layout,
+   original BitPayLife branding). White cards on grey in light theme,
+   dark cards in dark theme; full-width posts, edge-to-edge media. ===== */
+#social{--soc-bg:#18191a;--soc-card:#242526;--soc-text:#e4e6eb;--soc-muted:#b0b3b8;
+  --soc-line:#3e4042;--soc-hover:#3a3b3c;--soc-pill:#3a3b3c;--soc-accent:#38bdf8;
+  --soc-accent-soft:rgba(56,189,248,.18);--soc-shadow:none;
+  background:var(--soc-bg);color:var(--soc-text);padding:0 0 20px;
+  -webkit-tap-highlight-color:transparent}
+html[data-theme="light"] #social{--soc-bg:#f0f2f5;--soc-card:#ffffff;--soc-text:#050505;
+  --soc-muted:#65676b;--soc-line:#e4e6eb;--soc-hover:#f2f2f2;--soc-pill:#e4e6eb;
+  --soc-accent:#0284c7;--soc-accent-soft:#e7f3ff;--soc-shadow:0 1px 2px rgba(0,0,0,.14)}
+#social .wrap{width:min(680px,100%)}
+#social .s2-shell{max-width:none;padding-bottom:0}
+#social button,#social a{touch-action:manipulation}
+#social .hint{color:var(--soc-muted)!important}
+#social h3{color:var(--soc-text)}
+/* top bar: wordmark + round search / messenger / profile */
+#social .s2-head{position:sticky;top:62px;z-index:30;background:var(--soc-card);
+  border:0;border-bottom:1px solid var(--soc-line);border-radius:0;padding:7px 12px;
+  box-shadow:var(--soc-shadow);backdrop-filter:none}
+#social .s2-logo{width:36px;height:36px;border-radius:50%}
+#social .s2-title{font-family:inherit;font-size:1.28rem;font-weight:800;letter-spacing:-.02em;color:var(--soc-text)}
+#social .s2-title .s2-brandword{background:linear-gradient(92deg,#0284c7,#06b6d4 60%,#7c3aed);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+#social .s2-title span{color:var(--soc-text)}
+#social .s2-live{display:none}
+#social .s2-iconbtn{width:40px;height:40px;border:0;background:var(--soc-pill);color:var(--soc-text)}
+#social .s2-iconbtn:hover{background:var(--soc-hover);color:var(--soc-text)}
+#social .s2-pill{background:var(--soc-pill);border:0;color:var(--soc-text);font-family:inherit;font-weight:600;padding:5px 12px 5px 5px}
+#social .s2-pill .s2-ava{width:30px;height:30px}
+#social .s2-ticker{display:none}
+/* slim status line only when something needs attention */
+#social .s2-notice{margin:8px 12px 0;padding:9px 12px;font-size:.84rem;line-height:1.45;
+  background:var(--soc-card);color:var(--soc-text);border:1px solid var(--soc-line);border-radius:10px}
+#social .s2-notice[hidden]{display:none}
+#social .welcome-guide{display:none}
+#social .s2-dash{margin:8px 12px 0;background:var(--soc-card);border:1px solid var(--soc-line);
+  border-radius:12px;box-shadow:var(--soc-shadow)}
+#social .s2-dash-summary{padding:10px 12px;min-height:44px}
+#social .s2-dash-summary-title{font-family:inherit;color:var(--soc-text);font-size:.95rem}
+#social .s2-dash-summary small{color:var(--soc-muted)}
+#social .s2-dash-btn{border-top:1px solid var(--soc-line);color:var(--soc-text)}
+#social .s2-dash-btn:hover{background:var(--soc-hover)}
+#social .s2-dash-btn small{color:var(--soc-muted)}
+#social .s2-pagebar{margin:8px 12px 0;padding:8px 10px;background:var(--soc-card);
+  border-radius:12px;box-shadow:var(--soc-shadow)}
+#social .s2-pagebar[hidden]{display:none}
+#social .s2-pagebar b{font-family:inherit;color:var(--soc-text);font-size:1rem}
+#social .s2-pagebar a{color:var(--soc-accent)}
+/* cards everywhere in Social */
+#social .s2-glass,#social .soc-card{background:var(--soc-card);border:1px solid var(--soc-line);
+  border-radius:12px;box-shadow:var(--soc-shadow);backdrop-filter:none;color:var(--soc-text)}
+#social .s2-panel{padding-top:4px}
+#social .s2-panel>.s2-glass,#social .s2-panel>.soc-card{margin-left:12px;margin-right:12px}
+#social .s2-panel>.s2-compose-trigger{margin-left:0;margin-right:0}
+#social .s2-card h3{color:var(--soc-text)}
+#social .s2-input,#social .s2-textarea,#social .s2-select,
+#social .soc-field input,#social .soc-field textarea,#social .s2-comment-form input{
+  background:var(--soc-bg);border:1px solid var(--soc-line);color:var(--soc-text);border-radius:10px}
+#social .s2-btn{background:var(--soc-pill);border:0;color:var(--soc-text);border-radius:8px}
+#social .s2-btn.grad,#social .s2-btn.cyan{background:linear-gradient(92deg,#0284c7,#0891b2);color:#fff}
+#social .soc-tab{color:var(--soc-muted)}
+#social .soc-tab[aria-selected=true]{background:var(--soc-accent);color:#fff}
+#social .s2-provider{background:var(--soc-card);border:1px solid var(--soc-line);color:var(--soc-text)}
+#social .s2-chip{background:var(--soc-pill);border:0;color:var(--soc-muted);
+  font-family:inherit;font-weight:600;font-size:.85rem;min-height:36px;padding:7px 14px;white-space:nowrap}
+#social .s2-chip.on{background:var(--soc-accent-soft);color:var(--soc-accent)}
+/* feed filters: one swipeable row each, compact */
+#social .s2-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+  padding:8px 12px 0;margin:0;gap:8px}
+#social .s2-filters::-webkit-scrollbar{display:none}
+#social .s2-feed-main .s2-chip{flex:1;min-height:38px}
+#social #s2Panel-feed .s2-warn{display:none}
+/* stories as picture tiles */
+#social .s2-stories{gap:8px;padding:10px 12px 2px;scroll-snap-type:x proximity}
+#social .s2-story{width:104px;position:relative;scroll-snap-align:start;color:#fff;text-align:left}
+#social .s2-story .ring{width:104px;height:140px;margin:0;border-radius:12px;padding:0;
+  overflow:hidden;background:linear-gradient(160deg,#0284c7,#7c3aed);box-shadow:var(--soc-shadow)}
+#social .s2-story .ring img,#social .s2-story .ring span{width:100%;height:100%;border-radius:0;
+  object-fit:cover;background:transparent;display:grid;place-items:center;font-size:2rem;color:#fff}
+#social .s2-story small{position:absolute;left:8px;right:8px;bottom:7px;color:#fff;
+  font-size:.78rem;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.85)}
+/* composer + guest strip: full-width white strips */
+#social .s2-compose-trigger{margin:8px 0 0;width:100%;background:var(--soc-card);border:0;
+  border-radius:0;box-shadow:var(--soc-shadow);padding:10px 12px;color:var(--soc-muted);align-items:center}
+#social .s2-compose-trigger .s2-ava{width:40px;height:40px}
+#social #s2ComposeLabel{flex:1;min-width:0;background:var(--soc-bg);border:1px solid var(--soc-line);
+  border-radius:999px;padding:10px 14px;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#social .s2-compose-trigger .go{background:none;border:0;color:var(--soc-accent);
+  font-family:inherit;font-size:.88rem;font-weight:700;padding:6px 2px}
+#social .s2-guest-strip{display:flex;align-items:center;gap:10px;margin:8px 0 0;padding:10px 12px;
+  background:var(--soc-card);box-shadow:var(--soc-shadow);font-size:.9rem}
+#social .s2-guest-strip[hidden]{display:none}
+#social .s2-guest-strip b{flex:1;min-width:0}
+#social .s2-guest-strip small{display:block;color:var(--soc-muted);font-weight:400;margin-top:1px}
+#social .s2-guest-strip button{flex:none;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;
+  background:linear-gradient(92deg,#0284c7,#0891b2);color:#fff;font:inherit;font-weight:700;min-height:42px}
+/* posts: full-width cards, edge-to-edge media */
+#social .s2-post{background:var(--soc-card);border:0;border-radius:0;box-shadow:var(--soc-shadow);
+  padding:12px 12px 4px;margin:8px 0 0;color:var(--soc-text);
+  content-visibility:auto;contain-intrinsic-size:auto 460px}
+#social .s2-post:hover{border-color:transparent;transform:none}
+#social .s2-post-head{gap:10px;align-items:center}
+#social .s2-post-head .s2-ava{width:40px;height:40px;font-size:.85rem}
+#social .s2-post-head .nm{color:var(--soc-text);font-size:.95rem;gap:4px}
+#social .s2-meta{font-family:inherit;font-size:.8rem;color:var(--soc-muted)}
+#social .s2-cat{display:none}
+#social .s2-more-btn,#social .s2-hide-btn{width:36px;height:36px;border-radius:50%;border:0;
+  background:transparent;color:var(--soc-muted);font-size:1.25rem;line-height:1;cursor:pointer;padding:0;flex:none}
+#social .s2-more-btn:hover,#social .s2-hide-btn:hover{background:var(--soc-hover);color:var(--soc-text)}
+#social .s2-body{margin:8px 0 0;padding:0 2px;color:var(--soc-text);font-size:.95rem;line-height:1.45}
+#socFeed .s2-body,#s2VideoFeed .s2-body{-webkit-line-clamp:8}
+#social .s2-body button{color:var(--soc-accent)}
+#social .s2-photo,#social .s2-embed,#social .s2-video{width:calc(100% + 24px);max-width:none;
+  margin:10px -12px 0;border-radius:0;border:0;background:#000}
+#social .s2-photo{max-height:540px;object-fit:cover;display:block}
+#social .s2-post .s2-btn.wide{width:calc(100% + 24px);margin:10px -12px 0!important;
+  min-height:220px;border-radius:0;background:#000;color:#fff;font-size:1rem}
+#social .s2-snap{margin:10px 0 0;background:var(--soc-bg);border:1px solid var(--soc-line);color:var(--soc-text)}
+/* counts row, then Like / Comment / Share */
+#social .s2-counts{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 2px 8px;color:var(--soc-muted);font-size:.85rem}
+#social .s2-counts .likes{display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:none;border:0;color:inherit;font:inherit;padding:0}
+#social .s2-counts .thumb{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,#0284c7,#06b6d4);color:#fff}
+#social .s2-counts .thumb svg{width:11px;height:11px}
+#social .s2-counts .right{display:inline-flex;gap:14px}
+#social .s2-counts .right button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+#social .s2-actions{display:flex;gap:2px;margin:0;padding:4px 0;border-top:1px solid var(--soc-line);flex-wrap:nowrap}
+#social .s2-act{flex:1;min-width:0;min-height:40px;display:flex;align-items:center;justify-content:center;
+  gap:6px;border-radius:6px;color:var(--soc-muted);font-family:inherit;font-size:.88rem;font-weight:600;padding:6px 2px}
+#social .s2-act svg{width:20px;height:20px;flex:none}
+#social .s2-act:hover{background:var(--soc-hover);color:var(--soc-muted)}
+#social .s2-act.liked{color:var(--soc-accent)}
+#social .s2-act.tip{flex:.72;color:#b7791f}
+html[data-theme="dark"] #social .s2-act.tip{color:#fcd34d}
+#social .s2-act.repost{flex:.82}
+@media(max-width:430px){#social .s2-act{font-size:.8rem;gap:4px}#social .s2-act svg{width:18px;height:18px}}
+#social .s2-post-menu{background:var(--soc-card);border:1px solid var(--soc-line);
+  box-shadow:0 12px 32px rgba(0,0,0,.28)}
+#social .s2-menu-item{color:var(--soc-text)}
+#social .s2-menu-item:hover{background:var(--soc-hover)}
+#social .s2-menu-item small{color:var(--soc-muted)}
+#social .s2-menu-sep{background:var(--soc-line)}
+/* skeleton while the shared feed connects */
+#social .s2-skel{background:var(--soc-card);box-shadow:var(--soc-shadow);padding:14px 12px;margin-top:8px}
+#social .s2-skel .row{display:flex;gap:10px;align-items:center}
+#social .s2-skel .ava{width:40px;height:40px;border-radius:50%;flex:none}
+#social .s2-skel .bar{height:12px;border-radius:6px;margin-top:12px}
+#social .s2-skel .ava,#social .s2-skel .bar{background:var(--soc-pill);position:relative;overflow:hidden}
+#social .s2-skel .ava::after,#social .s2-skel .bar::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);
+  animation:socShimmer 1.3s infinite;transform:translateX(-100%)}
+@keyframes socShimmer{to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){#social .s2-skel .ava::after,#social .s2-skel .bar::after{animation:none}}
+#social .s2-empty2{margin:8px 12px 0;background:var(--soc-card);color:var(--soc-muted)}
+#social .s2-showmore{width:calc(100% - 24px);margin:12px 12px 0}
+/* comments, people, messages keep the same clean cards */
+#social .s2-comment .bubble{background:var(--soc-pill);border:0;color:var(--soc-text);border-radius:16px}
+#social .s2-comment .bubble button{color:var(--soc-text)!important}
+#social .s2-comment p{color:var(--soc-text)}
+#social .s2-person,#social .soc-thread{color:var(--soc-text)}
+#social .soc-chat{background:var(--soc-bg);border:1px solid var(--soc-line)}
+#social .soc-bubble.them{background:var(--soc-pill);border:0;color:var(--soc-text)}
+#social .s2-toast{background:var(--soc-card);color:var(--soc-text);border:1px solid var(--soc-line)}
+#social .s2-sheet{background:var(--soc-card);color:var(--soc-text);border:1px solid var(--soc-line)}
+#social .s2-sheet-head h3{color:var(--soc-text)}
+/* bottom tab bar: Home · Video · Friends · Shop · Alerts · Profile */
+#social{padding-bottom:150px}
+#social .s2-nav{position:fixed;left:50%;transform:translateX(-50%);width:min(680px,100%);
+  z-index:35;margin:0;padding:2px 2px 4px;border-radius:0;
+  background:var(--soc-card);border:0;border-top:1px solid var(--soc-line);box-shadow:none;
+  display:grid;grid-template-columns:repeat(6,1fr);backdrop-filter:none;
+  bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#social .s2-nav button,#social .s2-nav a{position:relative;background:none;border:0;color:var(--soc-muted);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:.66rem;font-weight:600;cursor:pointer;padding:6px 1px;border-radius:8px;
+  min-height:52px;text-decoration:none;font-family:inherit}
+#social .s2-nav button svg,#social .s2-nav a svg{width:23px;height:23px}
+#social .s2-nav button:hover,#social .s2-nav a:hover{background:var(--soc-hover)}
+#social .s2-nav button.on{color:var(--soc-accent);background:transparent;box-shadow:inset 0 3px 0 var(--soc-accent);border-radius:0}
+#social .s2-nav .s2-ava{width:24px;height:24px;font-size:.6rem}
+#social .s2-nav-badge{position:absolute;top:3px;left:calc(50% + 2px);min-width:17px;height:17px;
+  padding:0 5px;border-radius:999px;background:#e41e3f;color:#fff;font-size:.62rem;font-weight:700;
+  display:grid;place-items:center}
+#social .s2-nav-badge[hidden]{display:none}
+@media(min-width:641px){
+  #social .s2-post,#social .s2-compose-trigger,#social .s2-guest-strip,#social .s2-skel{
+    margin-left:12px;margin-right:12px;width:auto;border-radius:12px}
+  #social .s2-photo,#social .s2-embed,#social .s2-video{border-radius:0}
+  #social{padding-bottom:96px}
+  #social .s2-nav{width:min(656px,calc(100% - 24px));border-radius:12px;border:1px solid var(--soc-line);bottom:14px}
+  #social .s2-head{border-radius:0 0 12px 12px}
+}
+@media(max-width:560px){#social .s2-brandword{display:inline}#social .s2-pill{display:none}
+  #social .s2-title{font-size:1.22rem}}
+/* ===== X-style timeline mixed into the Facebook-style Social =====
+   Sticky For You / Following / New tabs, @handle + time, icon action
+   row with counts, trending + search row, blue compose FAB and an
+   optional compact timeline. Cards, media and bottom nav stay. */
+#social .s2-feed-main{position:sticky;top:117px;z-index:29;background:var(--soc-card);
+  border-bottom:1px solid var(--soc-line);padding:0;margin:0;gap:0;overflow:visible}
+#social .s2-feed-main .s2-chip{flex:1;background:none;border-radius:0;min-height:46px;
+  font-size:.95rem;font-weight:600;color:var(--soc-muted);position:relative;padding:12px 4px;
+  transition:color .18s,background .18s}
+#social .s2-feed-main .s2-chip:hover{background:var(--soc-hover);color:var(--soc-text)}
+#social .s2-feed-main .s2-chip.on{background:none;color:var(--soc-text);font-weight:800}
+#social .s2-feed-main .s2-chip.on::after{content:"";position:absolute;left:50%;bottom:0;
+  transform:translateX(-50%);width:56px;max-width:70%;height:4px;border-radius:99px;
+  background:linear-gradient(92deg,#0284c7,#0891b2)}
+#social .s2-meta .hdl{color:var(--soc-muted);font-weight:600}
+#social .s2-trendwrap{display:flex;align-items:flex-start;gap:7px;padding:9px 12px 1px}
+#social .s2-trend{display:flex;flex:1;flex-wrap:wrap;align-items:center;gap:7px;min-width:0}
+#social .s2-density{flex:none;border:1px solid var(--soc-line);cursor:pointer;font:inherit;
+  font-size:.82rem;font-weight:700;border-radius:999px;padding:6px 12px;background:var(--soc-card);
+  color:var(--soc-muted);transition:color .18s,background .18s}
+#social .s2-density:hover{color:var(--soc-accent);background:var(--soc-accent-soft)}
+#social .s2-trend .tlabel{font-size:.8rem;font-weight:800;letter-spacing:.02em;color:var(--soc-text)}
+#social .s2-trend .tnote{font-size:.8rem;color:var(--soc-muted)}
+#social .s2-trend button{border:0;cursor:pointer;font:inherit;font-size:.82rem;font-weight:700;
+  border-radius:999px;padding:6px 12px;background:var(--soc-pill);color:var(--soc-accent);
+  transition:background .18s,transform .12s}
+#social .s2-trend button:hover{background:var(--soc-accent-soft)}
+#social .s2-trend button:active{transform:scale(.95)}
+#social .s2-trend .tsearch{margin-left:auto;background:var(--soc-card);color:var(--soc-muted);
+  border:1px solid var(--soc-line);font-weight:600}
+#social .s2-actions .s2-act{gap:5px;font-size:.82rem;font-variant-numeric:tabular-nums;
+  transition:color .18s,background .18s,transform .12s}
+#social .s2-actions .s2-act svg{width:19px;height:19px}
+#social .s2-actions .s2-act:active{transform:scale(.92)}
+#social .s2-act.act-reply:hover,#social .s2-act.act-quote:hover,
+#social .s2-act.act-share:hover,#social .s2-act.act-views:hover{color:var(--soc-accent);background:var(--soc-accent-soft)}
+#social .s2-act.act-repost:hover{color:#059669;background:rgba(5,150,105,.12)}
+#social .s2-act.act-like:hover{color:#e0245e;background:rgba(224,36,94,.1)}
+#social .s2-act.act-like.liked{color:#e0245e}
+.s2-compose-fab{position:fixed;z-index:36;width:56px;height:56px;border:0;border-radius:50%;
+  cursor:pointer;display:none;place-items:center;color:#fff;
+  background:linear-gradient(140deg,#0284c7,#0891b2);box-shadow:0 10px 26px rgba(2,132,199,.45);
+  right:max(16px,calc(50% - 340px + 16px));
+  bottom:calc(148px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transition:transform .15s,box-shadow .15s}
+body:has(#social.page-active) .s2-compose-fab{display:grid}
+body:has(#s2Panel-compose.on) .s2-compose-fab{display:none}
+.s2-compose-fab svg{width:26px;height:26px}
+.s2-compose-fab:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(2,132,199,.55)}
+.s2-compose-fab:active{transform:scale(.93)}
+@media(min-width:641px){.s2-compose-fab{bottom:92px}}
+/* compact timeline density */
+#social.soc-compact .s2-post{padding:9px 12px 2px;margin-top:5px}
+#social.soc-compact .s2-post-head .s2-ava{width:34px;height:34px;font-size:.75rem}
+#social.soc-compact .s2-post-head .nm{font-size:.9rem}
+#social.soc-compact .s2-body{font-size:.9rem;line-height:1.38;margin-top:5px}
+#social.soc-compact .s2-photo{max-height:300px}
+#social.soc-compact .s2-actions .s2-act{min-height:34px}
+#social.soc-compact .s2-stories{display:none}
+@media(prefers-reduced-motion:reduce){
+  #social .s2-feed-main .s2-chip,#social .s2-trend button,
+  #social .s2-actions .s2-act,.s2-compose-fab{transition:none}}
+</style>
 </head>
 <body>
 
@@ -6224,7 +6485,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
           </div>
           <div class="s2-head-actions">
             <button class="s2-iconbtn" type="button" data-dash="explore" aria-label="Search people and posts" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
-            <button class="s2-iconbtn" type="button" data-dash="people" aria-label="Friends and people" title="Friends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.6 1.7 5.3 4.8"/></svg></button>
+            <button class="s2-iconbtn" type="button" data-dash="messages" aria-label="Messenger — private messages" title="Messenger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="m7.5 13.5 2.5-2.7 2 2 3-3.3"/></svg></button>
             <button class="s2-pill" id="s2ProfilePill" type="button" aria-label="My profile"><span class="s2-ava" id="s2PillAva">BP</span><span id="s2PillHandle">@guest</span></button>
           </div>
         </div>
@@ -6308,9 +6569,14 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
           <button class="s2-chip" type="button" data-filter="Vision 2030">Vision 2030</button>
           <button class="s2-chip" type="button" data-filter="saved">★ Saved</button>
         </div>
+        <div class="s2-trendwrap"><div class="s2-trend" id="s2Trend" aria-label="Trending on BitPayLife and search"></div><button class="s2-density" type="button" id="s2Density" aria-pressed="false" title="Switch between comfortable cards and a compact timeline">☰ Compact</button></div>
         <div class="s2-warn" role="note">⛔ <b>No adult / 18+ content.</b> Tap <b>⋯</b> on any post to report or block.</div>
         <div class="s2-stories" id="s2Stories" aria-label="Stories"></div>
         <div class="s2-glass s2-tagbar" id="s2TagBar" hidden><span id="s2TagText"></span><button class="s2-chip" id="s2ClearTag" type="button">Clear ✕</button></div>
+        <div class="s2-guest-strip" id="s2GuestStrip" hidden>
+          <b>Join BitPayLife Social<small>Free sign-in — post, follow and message members.</small></b>
+          <button type="button" data-dash="profile">Sign In</button>
+        </div>
         <button class="s2-glass s2-compose-trigger" id="s2ComposeTrigger" type="button">
           <span class="s2-ava" id="s2InlineAva">BP</span>
           <span id="s2ComposeLabel">Share a crypto signal, Vision 2030 update, or idea…</span>
@@ -6635,11 +6901,12 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
     </div>
 
       <nav class="s2-nav" aria-label="Social tabs">
-        <button type="button" data-s2tab="feed" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Feed</button>
-        <button type="button" data-s2tab="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Search</button>
-        <button type="button" class="s2-fab" id="s2Fab" aria-label="Create new post">+</button>
-        <button type="button" data-s2tab="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.6 1.7 5.3 4.8"/></svg>Friends</button>
-        <button type="button" data-s2tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
+        <button type="button" data-s2tab="feed" class="on" aria-label="Home feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Home</button>
+        <button type="button" data-s2tab="video" aria-label="Videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>Video</button>
+        <button type="button" data-s2tab="people" aria-label="Friends and people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.6 1.7 5.3 4.8"/></svg>Friends</button>
+        <a href="#/mall" aria-label="Shop — BitPayLife Mall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16l-1.2 4.2a2.4 2.4 0 0 1-4.6 0 2.4 2.4 0 0 1-4.4 0A2.4 2.4 0 0 1 5.2 11.2z"/><path d="M5.5 11.5V20h13v-8.5M9.5 20v-5h5v5"/></svg>Shop</a>
+        <button type="button" data-s2tab="alerts" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>Alerts<span class="s2-nav-badge" id="s2NavAlertBadge" hidden>0</span></button>
+        <button type="button" data-s2tab="profile" aria-label="My profile"><span class="s2-ava" id="s2NavAva">BP</span>Profile</button>
       </nav>
 
     </div></div>
@@ -6647,6 +6914,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
     <div class="s2-toast" id="s2Toast" hidden role="status"></div>
     <canvas id="s2Canvas" hidden></canvas>
   </section>
+  <button class="s2-compose-fab" id="s2Fab" type="button" aria-label="Compose a new post" title="New post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 
   
 
@@ -11629,7 +11897,7 @@ window.BPLLoadFirebase=function(cb,onErr){
   function escN(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function setNotice(html){
-    var n=$("s2Notice");if(!n)return;n.innerHTML=html;
+    var n=$("s2Notice");if(!n)return;n.innerHTML=html;n.hidden=!html;
     var r=$("s2RetryCloud");if(r)r.addEventListener("click",retryCloud);
     var rl=$("s2ReloadPage");if(rl)rl.addEventListener("click",function(){location.reload()});
   }
@@ -11639,22 +11907,19 @@ window.BPLLoadFirebase=function(cb,onErr){
   }
   function noticeCloud(){
     if(feedErr){noticeDegraded();return}
-    setNotice("<strong>Live community:</strong> sign in with Google or email to post, follow and message. BPL tips are community points, not real tokens.");
+    setNotice(""); /* live: no banner — the feed speaks for itself */
   }
   function noticeDegraded(){
-    setNotice("<strong>Sign-in is open:</strong> Google and email sign-in work normally. "+
-      "Only the shared feed could not load — exact error: <strong>"+escN(feedErr)+"</strong>. "+
+    setNotice("<strong>Feed could not load</strong> — sign-in still works. Exact error: <strong>"+escN(feedErr)+"</strong>. "+
       (cloudUser
         ?"Tap Retry; if it still says permission-denied, the Firestore rules need republishing once (owner: Admin Center → Rules &amp; Setup)."
-        :"Sign in first, then tap Retry — some rules only allow signed-in members to read the feed.")+
+        :"Sign in first, then tap Retry.")+
       noticeBtns());
   }
   function noticeLocal(reason){
-    setNotice("<strong>Local mode:</strong> the BitPayLife cloud sign-in library could not load"+
-      (reason?" — exact error: <strong>"+escN(reason)+"</strong>":"")+
-      ", so accounts and posts save <strong>only in this browser on this device</strong> for now. "+
-      "Use a local password here, never a real one. Tap Retry when you are back online for "+
-      "Google/email sign-in and the real shared feed. BPL tips are community points, not real tokens yet."+
+    setNotice("<strong>Local mode:</strong> cloud unreachable, so posts save <strong>only in this browser</strong>. "+
+      "Use a local password here, never a real one."+
+      (reason?" Exact error: <strong>"+escN(reason)+"</strong>.":"")+
       noticeBtns());
   }
   function hashPass(salt,pass){
@@ -11701,7 +11966,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     if(dash)dash.hidden=(name!=="feed");
     if(welcome)welcome.hidden=(name!=="feed");
     var auth=$("socAuthCard");
-    if(auth)auth.hidden=!!me()||!(name==="feed"||name==="profile"||name==="editprofile");
+    if(auth)auth.hidden=!!me()||!(name==="profile"||name==="editprofile");
     if(name==="explore"){renderMarkets();if(!Object.keys(markets).length)fetchMarkets()}
     if(name==="profile")renderProfile();
     if(name==="editprofile")fillEditProfile();
@@ -11862,7 +12127,7 @@ window.BPLLoadFirebase=function(cb,onErr){
   function badgeTypeOf(u){
     if(!u)return "";
     if(u.badgeStatus==="approved"&&BADGE_TYPES[u.badgeType])return u.badgeType;
-    if(u.id==="official"||u.handle==="bitpaylife")return "company";
+    if(u.id==="official")return "company"; /* never by handle — handles are member-chosen */
     if(u.id==="bpl01")return "creator";
     return "";
   }
@@ -11931,7 +12196,7 @@ window.BPLLoadFirebase=function(cb,onErr){
   Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(b){
     b.addEventListener("click",function(){
       activeFilter=b.getAttribute("data-filter");feedLimit=20;
-      Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(x){x.classList.toggle("on",x===b)});
+      Array.prototype.forEach.call(b.parentElement.querySelectorAll("[data-filter]"),function(x){x.classList.toggle("on",x===b)});
       renderFeed();
     });
   });
@@ -12057,6 +12322,59 @@ window.BPLLoadFirebase=function(cb,onErr){
     switchTab("autopost");
     toast("Loaded into Cross-Post — review each version, then share.");
   }
+  /* ===== X-style timeline helpers ===== */
+  function fmtCount(n){n=Number(n)||0;if(n<1000)return String(n);
+    if(n<1000000)return (n/1000).toFixed(n<10000?1:0).replace(/\.0$/,"")+"K";
+    return (n/1000000).toFixed(1).replace(/\.0$/,"")+"M"}
+  var viewedPosts={};
+  function countView(post){
+    if(!post||viewedPosts[post.id])return;viewedPosts[post.id]=1;
+    post.views=(post.views||0)+1;
+    if(mode==="cloud"&&fbDb){
+      fbDb.collection("posts").doc(post.id)
+        .update({views:firebase.firestore.FieldValue.increment(1)}).catch(function(){});
+    }else save();
+  }
+  function renderTrending(){
+    var box=$("s2Trend");if(!box)return;box.textContent="";
+    box.appendChild(el("span","tlabel","Trending"));
+    var tally={};
+    postsList().forEach(function(p){
+      var seen={};
+      String(p.text||"").replace(/(#[A-Za-z0-9_]+|\$[A-Z]{2,6})/g,function(m){
+        if(!seen[m]){seen[m]=1;tally[m]=(tally[m]||0)+1}return m});
+    });
+    var tags=Object.keys(tally).sort(function(a,b){return tally[b]-tally[a]}).slice(0,6);
+    if(!tags.length)box.appendChild(el("span","tnote","Post with #hashtag"));
+    tags.forEach(function(tag){
+      var b=el("button",null,tag+" · "+tally[tag]);b.type="button";
+      b.setAttribute("aria-label","Show posts about "+tag);
+      b.addEventListener("click",function(){
+        tagFilter=tag;feedLimit=20;$("s2TagText").textContent="Filtering by "+tag;
+        $("s2TagBar").hidden=false;renderFeed();
+      });
+      box.appendChild(b);
+    });
+    var sb=el("button","tsearch","⌕ Search");sb.type="button";
+    sb.setAttribute("aria-label","Search people and posts");
+    sb.addEventListener("click",function(){
+      switchTab("explore");
+      setTimeout(function(){var i=$("s2Search");if(i)i.focus()},220);
+    });
+    box.appendChild(sb);
+  }
+  (function initDensity(){
+    var btn=$("s2Density"),sec=$("social");if(!btn||!sec)return;
+    function apply(on){
+      sec.classList.toggle("soc-compact",on);
+      btn.setAttribute("aria-pressed",on?"true":"false");
+      btn.textContent=on?"▦ Comfort":"☰ Compact";
+      try{localStorage.setItem("bplSocDensity",on?"compact":"comfort")}catch(e){}
+    }
+    var saved="";try{saved=localStorage.getItem("bplSocDensity")||""}catch(e){}
+    apply(saved==="compact");
+    btn.addEventListener("click",function(){apply(!sec.classList.contains("soc-compact"))});
+  })();
   function postCard(post){
     var author=enrichAuthor(post.author||userById(post.userId)),current=me();
     var card=el("article","s2-glass s2-post");
@@ -12076,9 +12394,12 @@ window.BPLLoadFirebase=function(cb,onErr){
     var postBadge=badgeEl(author);if(postBadge)nm.appendChild(postBadge);
     var postAffil=affiliationEl(author);if(postAffil)nm.appendChild(postAffil);
     grow.appendChild(nm);
-    grow.appendChild(el("div","s2-meta","@"+(author.handle||"builder")+" · "+ago(post.ts)));
+    nameBtn.title="@"+(author.handle||"builder");
+    var meta=el("div","s2-meta");
+    meta.appendChild(el("span","hdl","@"+(author.handle||"member")));
+    meta.appendChild(document.createTextNode(" · "+ago(post.ts)+" · 🌐"+(post.category&&post.category!=="General"?" · "+post.category:"")));
+    grow.appendChild(meta);
     head.appendChild(grow);
-    head.appendChild(el("span","s2-cat",post.category||"General"));
     var moreWrap=el("div","s2-more-wrap");
     var moreBtn=el("button","s2-more-btn","⋯");moreBtn.type="button";
     moreBtn.setAttribute("aria-label","More options for this post");
@@ -12092,6 +12413,10 @@ window.BPLLoadFirebase=function(cb,onErr){
     });
     moreWrap.appendChild(moreBtn);moreWrap.appendChild(menu);
     head.appendChild(moreWrap);
+    var hideBtn=el("button","s2-hide-btn","×");hideBtn.type="button";
+    hideBtn.setAttribute("aria-label","Hide this post");hideBtn.title="Hide this post";
+    hideBtn.addEventListener("click",function(){hidePost(post)});
+    head.appendChild(hideBtn);
     card.appendChild(head);
     if(post.text){
       var bodyEl=richText(post.text);
@@ -12114,17 +12439,35 @@ window.BPLLoadFirebase=function(cb,onErr){
       snap.appendChild(left);snap.appendChild(right);card.appendChild(snap);
     }
     if(post.photo){
-      var ph=el("img","s2-photo s2-openpost");ph.src=post.photo;ph.alt="Photo posted by "+author.name;ph.loading="lazy";
+      var ph=el("img","s2-photo s2-openpost");ph.src=post.photo;ph.alt="Photo posted by "+author.name;ph.loading="lazy";ph.decoding="async";
       ph.title="Open this post on its own page";
       ph.addEventListener("click",function(){openPostPage(post.id)});
       card.appendChild(ph);
     }
     var vidEl=videoElFor(post);
     if(vidEl)card.appendChild(vidEl);
+    var counts=el("div","s2-counts");
+    var likeCount=el("button","likes");likeCount.type="button";
+    likeCount.setAttribute("aria-label",post.likes.length+" likes");
+    var thumb=el("span","thumb");
+    thumb.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21h3V9H2zM23 10c0-1.1-.9-2-2-2h-6.3l.95-4.6.03-.3c0-.4-.17-.8-.44-1.06L14.17 1 7.6 7.6C7.22 7.98 7 8.5 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73z"/></svg>';
+    likeCount.appendChild(thumb);
+    likeCount.appendChild(document.createTextNode(String(post.likes.length)));
+    likeCount.addEventListener("click",function(){openComments(post.id)});
+    counts.appendChild(likeCount);
+    var countsRight=el("span","right");
+    var ccBtn=el("button",null,post.comments.length+(post.comments.length===1?" comment":" comments"));
+    ccBtn.type="button";ccBtn.addEventListener("click",function(){openComments(post.id)});
+    countsRight.appendChild(ccBtn);
+    if(post.reposts)countsRight.appendChild(el("span",null,post.reposts+(post.reposts===1?" share":" shares")));
+    counts.appendChild(countsRight);
+    /* counts now live in the icon action row below */
     var actions=el("div","s2-actions");
     var liked=current&&post.likes.indexOf(current.id)>=0;
-    var likeBtn=el("button","s2-act"+(liked?" liked":""),(liked?"♥ ":"♡ ")+post.likes.length);
+    var likeBtn=el("button","s2-act act-like"+(liked?" liked":""));
+    likeBtn.innerHTML='<svg viewBox="0 0 24 24" fill="'+(liked?"currentColor":"none")+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg>'+(post.likes.length?'<span>'+fmtCount(post.likes.length)+'</span>':'');
     likeBtn.type="button";likeBtn.setAttribute("aria-pressed",liked?"true":"false");likeBtn.title="Like";
+    likeBtn.setAttribute("aria-label","Like, "+post.likes.length+" likes");
     likeBtn.addEventListener("click",function(){
       if(needLogin())return;
       if(mode==="cloud"){
@@ -12139,9 +12482,13 @@ window.BPLLoadFirebase=function(cb,onErr){
       if(i>=0)post.likes.splice(i,1);else post.likes.push(me().id);
       save();renderFeed();renderProfile();
     });
-    var commentBtn=el("button","s2-act","💬 "+post.comments.length);commentBtn.type="button";commentBtn.title="Comments";
+    var commentBtn=el("button","s2-act act-reply");commentBtn.type="button";commentBtn.title="Reply";
+    commentBtn.setAttribute("aria-label","Reply, "+post.comments.length+" replies");
+    commentBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>'+(post.comments.length?'<span>'+fmtCount(post.comments.length)+'</span>':'');
     commentBtn.addEventListener("click",function(){openComments(post.id)});
-    var repostBtn=el("button","s2-act","↻ "+(post.reposts||0));repostBtn.type="button";repostBtn.title="Repost";
+    var repostBtn=el("button","s2-act repost act-repost");repostBtn.type="button";repostBtn.title="Repost to the feed";
+    repostBtn.setAttribute("aria-label","Repost, "+(post.reposts||0)+" reposts");
+    repostBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2.5 3.5 3.5L17 9.5"/><path d="M20.5 6H8a4 4 0 0 0-4 4v1"/><path d="m7 21.5-3.5-3.5L7 14.5"/><path d="M3.5 18H16a4 4 0 0 0 4-4v-1"/></svg>'+(post.reposts?'<span>'+fmtCount(post.reposts)+'</span>':'');
     repostBtn.addEventListener("click",function(){
       if(needLogin())return;
       if(mode==="cloud"){
@@ -12152,7 +12499,8 @@ window.BPLLoadFirebase=function(cb,onErr){
       }
       post.reposts=(post.reposts||0)+1;save();renderFeed();renderProfile();toast("Reposted to the feed ↻");
     });
-    var tipBtn=el("button","s2-act tip","⚡ "+(post.tips||0)+" BPL");tipBtn.type="button";tipBtn.title="Tip 1 BPL community point";
+    var tipBtn=el("button","s2-act tip");tipBtn.type="button";tipBtn.title="Tip 1 BPL community point ("+(post.tips||0)+" so far)";
+    tipBtn.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg><span>Tip'+(post.tips?" "+post.tips:"")+'</span>';
     tipBtn.addEventListener("click",function(){
       if(needLogin())return;
       if(mode==="cloud"){
@@ -12181,13 +12529,28 @@ window.BPLLoadFirebase=function(cb,onErr){
       if(i>=0)store.saved.splice(i,1);else store.saved.push(post.id);
       save();renderFeed();toast(i>=0?"Removed from Saved.":"Saved ★ Find it under the Saved filter.");
     });
-    var shareBtn=el("button","s2-act","↗ Share");shareBtn.type="button";shareBtn.title="Share this post";
+    var shareBtn=el("button","s2-act act-share");shareBtn.type="button";shareBtn.title="Share this post";
+    shareBtn.setAttribute("aria-label","Share this post");
+    shareBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5.5 20 12l-7 6.5v-4C7 14.5 4 16 2.5 19 2 13.5 5.5 9.5 13 9.5z"/></svg>';
     shareBtn.addEventListener("click",function(){
       var text=(post.text||"BitPayLife Social post")+"\n\n— @"+(author.handle||"member")+" on BitPayLife Social · "+postUrl(post);
       if(navigator.share){navigator.share({title:"BitPayLife Social",text:text,url:postUrl(post)}).catch(function(){})}
       else copyText(text);
     });
-    [likeBtn,commentBtn,repostBtn,tipBtn,shareBtn].forEach(function(b){actions.appendChild(b)});
+    var quoteBtn=el("button","s2-act act-quote");quoteBtn.type="button";quoteBtn.title="Quote this post";
+    quoteBtn.setAttribute("aria-label","Quote this post");
+    quoteBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+    quoteBtn.addEventListener("click",function(){
+      if(needLogin())return;
+      var snippet=String(post.text||"").trim().slice(0,180);
+      openComposer({text:"\n\n— Quoting @"+(author.handle||"member")+(snippet?": \u201C"+snippet+"\u201D":"")+"\n"+postUrl(post)});
+      toast("Quote ready — write your words above it, then Publish.");
+    });
+    var viewsBtn=el("button","s2-act act-views");viewsBtn.type="button";viewsBtn.title="Views — open this post";
+    viewsBtn.setAttribute("aria-label",(post.views||0)+" views. Open this post");
+    viewsBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>'+(post.views?'<span>'+fmtCount(post.views)+'</span>':'');
+    viewsBtn.addEventListener("click",function(){openPostPage(post.id)});
+    [commentBtn,repostBtn,quoteBtn,likeBtn,viewsBtn,shareBtn].forEach(function(b){actions.appendChild(b)});
     card.appendChild(actions);
     /* Everything else lives in the ⋯ menu — the card stays clean. */
     var mine=!!(current&&current.id===post.userId);
@@ -12214,6 +12577,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     menuItem("🔗","Copy post link",null,function(){copyText(postUrl(post))});
     if(post.text)menuItem("⧉","Copy post text",null,function(){copyText(post.text)});
     menuItem(saved?"★":"☆",saved?"Remove from Saved":"Save post",null,function(){saveBtn.click()});
+    menuItem("⚡","Tip 1 BPL point",(post.tips||0)+" so far — community points, not tokens",function(){tipBtn.click()});
     menuItem("⇪","Cross-post…","X · Telegram · Facebook · Instagram · WhatsApp",function(){loadCrossPost(post)});
     if(post.photo||vidInfo){
       menuSep();
@@ -12248,7 +12612,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     return card;
   }
   function renderFeed(){
-    var feed=$("socFeed");feed.textContent="";
+    var feed=$("socFeed");feed.textContent="";renderTrending();
     var list=postsList().filter(function(p){return !isHiddenPost(p)});
     if(activeFilter==="saved")list=list.filter(function(p){return savedIds().indexOf(p.id)>=0});
     else if(activeFilter==="following"){
@@ -12260,7 +12624,20 @@ window.BPLLoadFirebase=function(cb,onErr){
     else if(activeFilter!=="foryou"&&activeFilter!=="new")list=list.filter(function(p){return p.category===activeFilter});
     if(tagFilter){var q=tagFilter.toLowerCase();list=list.filter(function(p){return (p.text||"").toLowerCase().indexOf(q)>=0})}
     if(!list.length){
-      if(mode==="connecting")feed.appendChild(emptyState("Connecting to BitPayLife Social","One moment while the shared community feed loads."));
+      if(mode==="connecting"){
+        for(var sk=0;sk<3;sk++){
+          var skel=el("div","s2-skel");skel.setAttribute("aria-hidden","true");
+          var skRow=el("div","row");skRow.appendChild(el("span","ava"));
+          var skBars=el("div");skBars.style.flex="1";
+          var b1=el("div","bar");b1.style.width="42%";b1.style.marginTop="0";
+          var b2=el("div","bar");b2.style.width="26%";b2.style.marginTop="8px";
+          skBars.appendChild(b1);skBars.appendChild(b2);skRow.appendChild(skBars);
+          skel.appendChild(skRow);
+          var b3=el("div","bar");b3.style.width="92%";skel.appendChild(b3);
+          var b4=el("div","bar");b4.style.width="74%";skel.appendChild(b4);
+          feed.appendChild(skel);
+        }
+      }
       else if(feedErr)feed.appendChild(emptyState("Shared feed could not load",
         "Sign-in still works — tap Continue with Google above. Exact error: "+feedErr,
         "↻ Retry cloud connection",retryCloud));
@@ -12306,6 +12683,7 @@ window.BPLLoadFirebase=function(cb,onErr){
         "🛡️ Open Safety",function(){switchTab("safety")}));
       renderComments();return;
     }
+    countView(post);
     box.appendChild(postCard(post));
     renderComments();
   }
@@ -12384,7 +12762,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     openComposer({category:(e.detail&&e.detail.category)||"News",text:(e.detail&&e.detail.text)||""});
     toast("News Room story ready — press Publish to post it.");
   });
-  $("s2Fab").addEventListener("click",function(){openComposer()});
+  var fabBtn=$("s2Fab");if(fabBtn)fabBtn.addEventListener("click",function(){openComposer()});
   $("s2ComposeTrigger").addEventListener("click",function(){openComposer()});
   $("s2CloseComposer").addEventListener("click",closeComposer);
   function setAttachedTicker(sym){
@@ -12448,7 +12826,7 @@ window.BPLLoadFirebase=function(cb,onErr){
         authorWallet:u.wallet||"",text:text,category:$("s2Category").value,
         ticker:attachedTicker||null,imageDataUrl:pendingPhoto||"",
         videoDataUrl:"",videoUrl:videoUrl||"",
-        likedBy:[],comments:[],reposts:0,tips:0,
+        likedBy:[],comments:[],reposts:0,tips:0,views:0,
         createdAt:firebase.firestore.FieldValue.serverTimestamp(),ts:Date.now()
       }).then(function(){
         $("socPostText").value="";$("socClearPhoto").click();$("socVideoUrl").value="";attachedTicker=null;
@@ -12463,7 +12841,7 @@ window.BPLLoadFirebase=function(cb,onErr){
       return;
     }
     var post={id:uid(),userId:me().id,text:text,photo:pendingPhoto,video:"",videoUrl:videoUrl,category:$("s2Category").value,
-      ticker:attachedTicker,likes:[],comments:[],reposts:0,tips:0,ts:Date.now()};
+      ticker:attachedTicker,likes:[],comments:[],reposts:0,tips:0,views:0,ts:Date.now()};
     store.posts.unshift(post);
     if(!save()){store.posts.shift();msg.textContent="Browser storage is full — try a smaller photo.";return}
     $("socPostText").value="";$("socClearPhoto").click();$("socVideoUrl").value="";attachedTicker=null;
@@ -12804,10 +13182,12 @@ window.BPLLoadFirebase=function(cb,onErr){
     if(cur&&cur.id===a.id){var selfPub=cloudPeople.filter(function(u){return u.id===a.id})[0]||{};
       return Object.assign({},a,{name:cur.name,handle:cur.handle,photo:cur.photo||a.photo||"",
         badgeType:selfPub.badgeType||"",badgeStatus:selfPub.badgeStatus||"",
-        badgeSince:selfPub.badgeSince||0,affiliation:selfPub.affiliation||cur.affiliation||null});}
+        badgeSince:selfPub.badgeSince||0,affiliation:selfPub.affiliation||null});}
     var cp=cloudPeople.filter(function(u){return u.id===a.id})[0];
     if(cp)return Object.assign({},a,{name:cp.name,handle:cp.handle,photo:cp.photo||a.photo||"",verified:cp.verified,
       badgeType:cp.badgeType||"",badgeStatus:cp.badgeStatus||"",badgeSince:cp.badgeSince||0,affiliation:cp.affiliation||null});
+    /* cloud: no public profile = no badge/affiliation, whatever a post snapshot claims */
+    if(mode==="cloud")return Object.assign({},a,{badgeType:"",badgeStatus:"",badgeSince:0,affiliation:null});
     return a;
   }
   function profilePosts(p,own){
@@ -12820,7 +13200,8 @@ window.BPLLoadFirebase=function(cb,onErr){
     /* badge + affiliation display copy lives in publicProfiles only */
     var pubCopy=cloudPeople.filter(function(x){return x.id===p.id})[0];
     if(pubCopy){p.badgeType=pubCopy.badgeType||"";p.badgeStatus=pubCopy.badgeStatus||"";
-      p.badgeSince=pubCopy.badgeSince||0;if(pubCopy.affiliation)p.affiliation=pubCopy.affiliation;}
+      p.badgeSince=pubCopy.badgeSince||0;p.affiliation=pubCopy.affiliation||null;}
+    else if(mode==="cloud"){p.badgeType="";p.badgeStatus="";p.badgeSince=0;p.affiliation=null;}
     var mine=profilePosts(p,own);
     var photos=mine.filter(function(x){return x.photo});
     var videos=mine.filter(function(x){return x.videoUrl||x.video});
@@ -13115,11 +13496,12 @@ window.BPLLoadFirebase=function(cb,onErr){
     var u=me();
     window.BPLIsOwner=mode==="cloud"&&!!(u&&u.email&&u.email.toLowerCase()==="mahfooz@bitpaylife.com");
     var admDash=$("s2AdminDash");if(admDash)admDash.hidden=!window.BPLIsOwner;
-    $("socAuthCard").hidden=!!u||!(currentPanel==="feed"||currentPanel==="profile"||currentPanel==="editprofile");
+    $("socAuthCard").hidden=!!u||!(currentPanel==="profile"||currentPanel==="editprofile");
+    var gs=$("s2GuestStrip");if(gs)gs.hidden=!!u;
     $("socLogout").hidden=true; /* the visible Log Out lives on the profile card */
     var name=u?u.name:"Guest",handle=u?u.handle:"guest";
     $("s2PillHandle").textContent="@"+handle;
-    [$("s2PillAva"),$("s2InlineAva")].forEach(function(av){
+    [$("s2PillAva"),$("s2InlineAva"),$("s2NavAva")].forEach(function(av){
       if(!av)return;av.textContent="";
       if(u&&u.photo){av.style.background="";var im=el("img");im.src=u.photo;im.alt="";im.referrerPolicy="no-referrer";av.appendChild(im)}
       else if(u){av.style.background=colorFor(u.name);av.textContent=initials(u.name)}
@@ -13664,9 +14046,10 @@ window.BPLLoadFirebase=function(cb,onErr){
     return out.sort(function(a,b){return b.ts-a.ts}).slice(0,40);
   }
   function renderAlertsBadge(){
-    var badge=$("s2AlertBadge");if(!badge)return;
     var n=me()?myAlerts().length:0;
-    badge.hidden=!n;badge.textContent=n>99?"99+":String(n);
+    [$("s2AlertBadge"),$("s2NavAlertBadge")].forEach(function(badge){
+      if(!badge)return;badge.hidden=!n;badge.textContent=n>99?"99+":String(n);
+    });
   }
   function renderAlerts(){
     var box=$("s2Alerts");if(!box)return;box.textContent="";
@@ -14021,7 +14404,6 @@ window.BPLLoadFirebase=function(cb,onErr){
     var u=me();if(!u||mode!=="cloud"||!fbDb)return Promise.resolve();
     var data={affiliation:aff||null};
     return fbDb.collection("publicProfiles").doc(u.id).set(data,{merge:true})
-      .then(function(){return fbDb.collection("users").doc(u.id).set(data,{merge:true}).catch(function(){})})
       .then(function(){
         if(cloudProfile)cloudProfile.affiliation=aff||null;
         var selfPub=cloudPeople.filter(function(x){return x.id===u.id})[0];
@@ -14473,7 +14855,14 @@ window.BPLLoadFirebase=function(cb,onErr){
 "      allow delete: if isOwner();",
 "    }",
 "    match /users/{uid} {",
-"      allow read, write: if isOwner() || (signedIn() && request.auth.uid == uid);",
+"      allow read: if isOwner() || (signedIn() && request.auth.uid == uid);",
+"      allow create: if signedIn() && request.auth.uid == uid",
+"        && !('badgeType' in request.resource.data) && !('badgeStatus' in request.resource.data)",
+"        && request.resource.data.get('affiliation', null) == null;",
+"      allow update: if isOwner()",
+"        || (signedIn() && request.auth.uid == uid && badgeUnchanged()",
+"            && request.resource.data.get('affiliation', null) == resource.data.get('affiliation', null));",
+"      allow delete: if isOwner();",
 "    }",
 "    match /verificationApplications/{uid} {",
 "      allow read: if isOwner() || (signedIn() && request.auth.uid == uid);",
@@ -14482,13 +14871,28 @@ window.BPLLoadFirebase=function(cb,onErr){
 "            && request.resource.data.status == 'pending');",
 "      allow delete: if isOwner();",
 "    }",
+"    function verifiedCompany(cid) {",
+"      let cp = get(/databases/$(database)/documents/publicProfiles/$(cid)).data;",
+"      return cp.get('badgeStatus','') == 'approved'",
+"        && cp.get('badgeType','') in ['company','government'];",
+"    }",
 "    match /affiliationRequests/{id} {",
 "      allow read: if isOwner() || (signedIn() && (resource.data.employeeId == request.auth.uid || resource.data.companyId == request.auth.uid));",
-"      allow create: if signedIn() && ((request.resource.data.employeeId == request.auth.uid && request.resource.data.status == 'requested')",
-"        || (request.resource.data.companyId == request.auth.uid && request.resource.data.status == 'invited'));",
+"      allow create: if isOwner()",
+"        || (signedIn() && verifiedCompany(request.resource.data.companyId)",
+"            && ((request.resource.data.employeeId == request.auth.uid && request.resource.data.status == 'requested')",
+"                || (request.resource.data.companyId == request.auth.uid && request.resource.data.status == 'invited')));",
 "      allow update: if isOwner()",
-"        || (signedIn() && resource.data.employeeId == request.auth.uid && request.resource.data.status in ['approved','declined','left'])",
-"        || (signedIn() && resource.data.companyId == request.auth.uid && request.resource.data.status in ['approved','declined','removed']);",
+"        || (signedIn() && resource.data.employeeId == request.auth.uid",
+"            && request.resource.data.employeeId == resource.data.employeeId",
+"            && request.resource.data.companyId == resource.data.companyId",
+"            && ((resource.data.status == 'invited' && request.resource.data.status in ['approved','declined'])",
+"                || request.resource.data.status == 'left'))",
+"        || (signedIn() && resource.data.companyId == request.auth.uid",
+"            && request.resource.data.employeeId == resource.data.employeeId",
+"            && request.resource.data.companyId == resource.data.companyId",
+"            && ((resource.data.status == 'requested' && request.resource.data.status in ['approved','declined'])",
+"                || request.resource.data.status == 'removed'));",
 "      allow delete: if isOwner();",
 "    }",
 "    match /reports/{id} {",
@@ -15154,7 +15558,7 @@ window.BPLLoadFirebase=function(cb,onErr){
       id:doc.id,userId:d.authorId||"",text:d.text||"",photo:d.imageDataUrl||"",video:d.videoDataUrl||"",videoUrl:d.videoUrl||"",
       category:d.category||"General",ticker:d.ticker||null,
       likes:Array.isArray(d.likedBy)?d.likedBy:[],
-      reposts:d.reposts||0,tips:d.tips||0,ts:ts,
+      reposts:d.reposts||0,tips:d.tips||0,views:d.views||0,ts:ts,
       author:{id:d.authorId||"",name:d.authorName||"BitPayLife Member",
         handle:d.authorHandle||"member",photo:d.authorPhoto||"",
         wallet:d.authorWallet||"",verified:false,bio:""},
