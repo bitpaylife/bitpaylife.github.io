@@ -3211,6 +3211,41 @@ html[data-theme="light"] .s2-iconbtn{background:#fff;border-color:rgba(8,90,140,
 .s2-nav{margin-top:14px;padding:6px;border-radius:16px}
 .s2-nav button{min-height:48px}
 @media(max-width:560px){.s2-brandword{display:none}.s2-pill{max-width:118px}}
+
+/* ===== Post clean: compact cards, ... menu, feed tabs ===== */
+.s2-feed-main .s2-chip{flex:1;min-height:38px;font-size:.82rem}
+.s2-post{position:relative;padding:13px 14px 9px;margin-top:10px}
+.s2-post-head{gap:9px;align-items:center}
+.s2-post-head .s2-ava{width:40px;height:40px}
+.s2-cat{padding:2px 8px;font-size:.62rem}
+@media(max-width:520px){.s2-cat{display:none}}
+.s2-body{margin-top:9px;line-height:1.52}
+#socFeed .s2-body,#s2VideoFeed .s2-body{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.s2-photo{max-height:360px;margin-top:10px}
+.s2-embed{margin-top:10px}
+.s2-snap{margin-top:10px}
+.s2-actions{gap:2px;margin-top:9px;padding-top:7px}
+.s2-act{min-width:0;min-height:40px;font-size:.8rem}
+.s2-more-wrap{position:relative;flex:none;margin-left:auto}
+.s2-more-btn{width:38px;height:38px;border-radius:50%;border:0;background:transparent;color:#c7d9ea;font-size:1.3rem;line-height:1;cursor:pointer;padding:0}
+.s2-more-btn:hover{background:rgba(148,197,255,.14);color:#fff}
+.s2-post-menu{position:absolute;right:0;top:42px;z-index:60;width:min(276px,84vw);padding:6px;border-radius:16px;background:rgba(10,18,36,.98);border:1px solid rgba(148,197,255,.38);box-shadow:0 22px 54px rgba(0,0,0,.55)}
+.s2-post-menu[hidden]{display:none}
+.s2-menu-item{display:flex;align-items:flex-start;gap:10px;width:100%;min-height:44px;padding:9px 11px;border:0;border-radius:11px;background:none;color:#eaf6ff;font:inherit;font-size:.9rem;font-weight:600;text-align:left;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.s2-menu-item:hover{background:rgba(0,240,255,.09)}
+.s2-menu-item .ic{flex:none;width:22px;text-align:center}
+.s2-menu-item small{display:block;color:#93aec4;font-weight:400;font-size:.74rem;margin-top:1px;line-height:1.35}
+.s2-menu-item.danger{color:#fda4af}
+.s2-menu-sep{height:1px;background:rgba(148,197,255,.16);margin:5px 4px}
+.s2-showmore{width:100%;margin-top:12px}
+html[data-theme="light"] .s2-more-btn{color:var(--muted)}
+html[data-theme="light"] .s2-more-btn:hover{background:rgba(3,105,161,.09);color:var(--ink)}
+html[data-theme="light"] .s2-post-menu{background:#fff;border-color:rgba(8,90,140,.28);box-shadow:0 22px 54px rgba(8,47,73,.28)}
+html[data-theme="light"] .s2-menu-item{color:var(--ink)}
+html[data-theme="light"] .s2-menu-item:hover{background:rgba(8,145,178,.09)}
+html[data-theme="light"] .s2-menu-item small{color:var(--muted)}
+html[data-theme="light"] .s2-menu-item.danger{color:#be123c}
+html[data-theme="light"] .s2-menu-sep{background:rgba(8,90,140,.16)}
 @media(prefers-reduced-motion:reduce){.welcome-guide summary::after,.s2-dash-summary::after{transition:none}}
 </style>
 <style>
@@ -6148,7 +6183,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
 
       <details class="s2-glass s2-dash" aria-label="BitPayLife Social menu">
         <summary class="s2-dash-summary"><span class="s2-dash-summary-title">☰ Menu</span><small>Videos · People · Messages · Alerts · AI · Cross-Post · Safety</small></summary>
-        <p class="hint">Facebook + Instagram + X in one dashboard — feed, photo stories, people, messages, notifications and your BPL-01 AI assistant. Write a post (up to 500 words) or share a photo. For video, paste a YouTube, Facebook or X video link — it plays here. Every button opens its own page.</p>
+        <p class="hint">Feed, stories, people, messages, alerts, BPL-01 AI and cross-post — every button opens its own page.</p>
         <div class="s2-dash-grid">
           <button class="s2-dash-btn" type="button" data-dash="feed"><span class="ic">🏠</span><b>Feed</b><small>Posts from everyone</small></button>
           <button class="s2-dash-btn" type="button" data-dash="video"><span class="ic">▶</span><b>Videos</b><small>YouTube · Facebook · X — paste a link, it plays here</small></button>
@@ -6197,16 +6232,19 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
 
       <!-- FEED -->
       <div class="s2-panel on" id="s2Panel-feed">
-        <div class="s2-filters" role="tablist" aria-label="Feed filters">
-          <button class="s2-chip on" type="button" data-filter="all">Global Live</button>
+        <div class="s2-filters s2-feed-main" role="tablist" aria-label="Feed">
+          <button class="s2-chip on" type="button" data-filter="foryou">For You</button>
           <button class="s2-chip" type="button" data-filter="following">Following</button>
+          <button class="s2-chip" type="button" data-filter="new">New</button>
+        </div>
+        <div class="s2-filters" aria-label="More feed filters">
           <button class="s2-chip" type="button" data-filter="photo">📷 Photos</button>
           <button class="s2-chip" type="button" data-filter="video">▶ Videos</button>
           <button class="s2-chip" type="button" data-filter="Crypto Signal">Crypto Signals</button>
           <button class="s2-chip" type="button" data-filter="Vision 2030">Vision 2030</button>
           <button class="s2-chip" type="button" data-filter="saved">★ Saved</button>
         </div>
-        <div class="s2-warn" role="note">⛔ <b>Warning — adult / 18+ content is not allowed on BitPayLife Social.</b> No sexual photos, videos, links or words, in posts, comments or messages. Such posts are blocked before publishing where detected, and members can ⚑ Report and 🚫 Block anyone who breaks this rule.</div>
+        <div class="s2-warn" role="note">⛔ <b>No adult / 18+ content.</b> Tap <b>⋯</b> on any post to report or block.</div>
         <div class="s2-stories" id="s2Stories" aria-label="Stories"></div>
         <div class="s2-glass s2-tagbar" id="s2TagBar" hidden><span id="s2TagText"></span><button class="s2-chip" id="s2ClearTag" type="button">Clear ✕</button></div>
         <button class="s2-glass s2-compose-trigger" id="s2ComposeTrigger" type="button">
@@ -6245,8 +6283,8 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
       <div class="s2-panel" id="s2Panel-video">
         <div class="s2-glass s2-card" style="margin-top:0">
           <h3>▶ Videos — YouTube · Facebook · X</h3>
-          <p class="hint">Paste a <b>YouTube, Facebook or X (Twitter) video link</b> in your post and it plays right here through that platform's own official embed. Your own direct MP4/WebM file link also plays here, with a real Download button. For YouTube/Facebook/X videos, downloading is only through that platform's own options on the original post — BitPayLife never bypasses a platform's download block.</p>
-          <div class="s2-warn" role="note">⛔ <b>No adult / 18+ videos.</b> Sexual video links are blocked before publishing where detected, and can be ⚑ Reported and the member 🚫 Blocked.</div>
+          <p class="hint">Paste a <b>YouTube, Facebook or X video link</b> in your post — it plays here. Download and other options are in the post's <b>⋯</b> menu.</p>
+          <div class="s2-warn" role="note">⛔ <b>No adult / 18+ videos.</b> Report or block from the post's <b>⋯</b> menu.</div>
           <div class="s2-row"><button class="s2-btn grad" id="s2VideoPostBtn" type="button">▶ Post a Video Link</button><a class="s2-btn" href="https://www.youtube.com/@bitpaylife" target="_blank" rel="noopener">YouTube ↗</a><a class="s2-btn" href="https://x.com/bitpaylife" target="_blank" rel="noopener">X ↗</a></div>
         </div>
         <div id="s2VideoFeed"></div>
@@ -6285,16 +6323,16 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
       <div class="s2-panel" id="s2Panel-autopost">
         <div class="s2-glass s2-card" style="margin-top:0">
           <h3>Multi-Platform Cross-Post Hub</h3>
-          <p class="hint">Write once, adapt for X, Telegram, Instagram and Facebook. Smart Draft works locally with templates + live prices — no AI key. You review and tap Post on each platform.</p>
+          <p class="hint">Write once, review each version, then tap share — each platform opens its own window and <b>you</b> press Post there. Nothing is posted automatically.</p>
           <label class="s2-label" for="s2AutoSource">Your post</label>
-          <textarea class="s2-textarea" id="s2AutoSource" rows="3" maxlength="1000" placeholder="Paste any post, or tap Cross-Post on a feed card…"></textarea>
+          <textarea class="s2-textarea" id="s2AutoSource" rows="3" maxlength="1000" placeholder="Paste any post, or tap ⋯ → Cross-post on a feed card…"></textarea>
           <div class="s2-row"><button class="s2-btn grad" id="s2AdaptBtn" type="button">✦ Smart Draft for All Platforms</button></div>
         </div>
         <div class="s2-grid2" style="margin-top:13px">
           <div class="s2-glass s2-card" style="margin-top:0">
             <div style="display:flex;justify-content:space-between;gap:8px"><strong>𝕏 (Twitter)</strong><span class="s2-meta" id="s2XCount">0/280</span></div>
             <textarea class="s2-textarea" id="s2AdaptX" rows="4" placeholder="X post with $cashtags…"></textarea>
-            <div class="s2-row"><button class="s2-btn white" id="s2PostX" type="button">Post to X ↗</button><button class="s2-btn" type="button" data-copy="s2AdaptX">Copy</button></div>
+            <div class="s2-row"><button class="s2-btn white" id="s2PostX" type="button">Open X post window ↗</button><button class="s2-btn" type="button" data-copy="s2AdaptX">Copy</button></div>
           </div>
           <div class="s2-glass s2-card" style="margin-top:0">
             <div style="display:flex;justify-content:space-between;gap:8px"><strong style="color:#38bdf8">✈ Telegram</strong><span class="s2-meta">share intent</span></div>
@@ -6302,19 +6340,24 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
             <div class="s2-row"><button class="s2-btn sky" id="s2PostTg" type="button">Share to Telegram ↗</button><button class="s2-btn" type="button" data-copy="s2AdaptTg">Copy</button></div>
           </div>
           <div class="s2-glass s2-card" style="margin-top:0">
-            <div style="display:flex;justify-content:space-between;gap:8px"><strong style="color:#f472b6">◎ Instagram</strong><span class="s2-meta">caption + card</span></div>
+            <div style="display:flex;justify-content:space-between;gap:8px"><strong style="color:#f472b6">◎ Instagram</strong><span class="s2-meta">no web post button</span></div>
             <textarea class="s2-textarea" id="s2AdaptIg" rows="4" placeholder="Instagram caption + hashtags…"></textarea>
-            <div class="s2-row"><button class="s2-btn pink" id="s2CardBtn" type="button">Download Card PNG</button><button class="s2-btn" type="button" data-share="s2AdaptIg">Share</button><button class="s2-btn" type="button" data-copy="s2AdaptIg">Copy</button></div>
+            <p class="hint" style="margin-top:8px">Instagram does not allow posting from a website. Download the card, copy the caption, then paste it in the Instagram app.</p><div class="s2-row"><button class="s2-btn pink" id="s2CardBtn" type="button">Download Card PNG</button><button class="s2-btn" id="s2OpenIg" type="button">Copy caption + open Instagram ↗</button></div>
           </div>
           <div class="s2-glass s2-card" style="margin-top:0">
-            <div style="display:flex;justify-content:space-between;gap:8px"><strong style="color:#60a5fa">f Facebook</strong><span class="s2-meta">long-form</span></div>
+            <div style="display:flex;justify-content:space-between;gap:8px"><strong style="color:#60a5fa">f Facebook</strong><span class="s2-meta">share window</span></div>
             <textarea class="s2-textarea" id="s2AdaptFb" rows="4" placeholder="Engaging Facebook post…"></textarea>
-            <div class="s2-row"><button class="s2-btn blue" type="button" data-share="s2AdaptFb">Share ↗</button><button class="s2-btn" type="button" data-copy="s2AdaptFb">Copy</button></div>
+            <p class="hint" style="margin-top:8px">Facebook opens its own share window — check the text there before posting. If Facebook drops the text, paste the copied version.</p><div class="s2-row"><button class="s2-btn blue" id="s2PostFb" type="button">Share on Facebook ↗</button><button class="s2-btn" type="button" data-copy="s2AdaptFb">Copy</button></div>
+          </div>
+          <div class="s2-glass s2-card" style="margin-top:0">
+            <div style="display:flex;justify-content:space-between;gap:8px"><strong style="color:#34d399">✆ WhatsApp</strong><span class="s2-meta">share intent</span></div>
+            <textarea class="s2-textarea" id="s2AdaptWa" rows="4" placeholder="WhatsApp message…"></textarea>
+            <div class="s2-row"><button class="s2-btn" id="s2PostWa" type="button">Share to WhatsApp ↗</button><button class="s2-btn" type="button" data-copy="s2AdaptWa">Copy</button></div>
           </div>
         </div>
         <div class="s2-glass s2-card">
-          <h3>Broadcast History</h3>
-          <p class="hint">Saved in this browser only. <span id="s2BroadcastCount">0 sent</span></p>
+          <h3>Cross-post history</h3>
+          <p class="hint">Windows you opened from here — saved in this browser only. <span id="s2BroadcastCount">0 opened</span></p>
           <div class="s2-log" id="s2BroadcastLog"></div>
         </div>
       </div>
@@ -6453,8 +6496,8 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
           <div class="s2-warn" role="note">⛔ <b>Warning: adult / 18+ content is NOT allowed on BitPayLife Social.</b> No sexual photos, videos, links or words — in posts, comments, messages, names or bios. This is a family-safe community.</div>
           <p class="hint" style="line-height:1.65">
             <b>Before publishing:</b> posts, replies and messages are checked for adult words and known adult-site links, and blocked if found. You must also confirm “no adult content” in the composer.<br>
-            <b>⚑ Report:</b> on any post — it is hidden for you at once and a report is copied so you can paste it to <a href="https://x.com/bitpaylife" target="_blank" rel="noopener" style="color:#7ceaff;font-weight:700">@bitpaylife on X ↗</a> for review and removal.<br>
-            <b>🚫 Block:</b> on any post, member page or People list — that member's posts, stories and messages disappear for you. Blocking is saved on this device (and synced to your account where the cloud allows). You can unblock below.<br>
+            <b>⚑ Report:</b> from the <b>⋯</b> menu on any post — it is hidden for you at once and a report is copied so you can paste it to <a href="https://x.com/bitpaylife" target="_blank" rel="noopener" style="color:#7ceaff;font-weight:700">@bitpaylife on X ↗</a> for review and removal.<br>
+            <b>🚫 Block / Hide:</b> from the <b>⋯</b> menu on any post, or on a member page / People list — that member's posts, stories and messages disappear for you. Blocking is saved on this device (and synced to your account where the cloud allows). You can unblock below.<br>
             <b>Never share</b> your password, OTP, seed phrase or money with anyone here. BitPayLife will never ask.
           </p>
         </div>
@@ -6466,7 +6509,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
         <div class="s2-glass s2-card">
           <h3>⚑ Reported posts</h3>
           <p class="hint" id="s2ReportedInfo">Posts you reported are hidden for you.</p>
-          <div class="s2-row"><a class="s2-btn grad" href="https://x.com/bitpaylife" target="_blank" rel="noopener">Message @bitpaylife on X ↗</a></div>
+          <div class="s2-row"><button class="s2-btn" id="s2UnhideAll" type="button" hidden>Unhide hidden posts</button><a class="s2-btn grad" href="https://x.com/bitpaylife" target="_blank" rel="noopener">Message @bitpaylife on X ↗</a></div>
         </div>
       </div>
 
@@ -6494,7 +6537,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
         </div>
         <label class="s2-label" for="socVideoUrl">▶ Video link — YouTube, Facebook or X (plays inside the post)</label>
         <input class="s2-input" id="socVideoUrl" type="url" placeholder="youtube.com/watch?v=… · facebook.com/…/videos/… · x.com/…/status/… · or your own .mp4 link">
-        <p class="hint" style="color:#93aec4;font-size:.8rem;margin:6px 0 0">No video upload here. Paste a <b>YouTube, Facebook or X video link</b> and it plays inside your post through that platform's official embed — or paste your own direct <b>.mp4/.webm</b> file link, which plays here with a Download button. Downloading YouTube/Facebook/X videos is only through that platform's own options; we never bypass a download block.</p>
+        <p class="hint" style="color:#93aec4;font-size:.8rem;margin:6px 0 0">No video upload — paste a <b>YouTube, Facebook, X or direct .mp4/.webm link</b> and it plays inside your post.</p>
         <div class="s2-warn" role="note">⛔ <b>Adult / 18+ content is not allowed.</b> No sexual photo, video, link or words. Adult words and known adult-site links are blocked before publishing.</div>
         <button class="s2-btn s2-confirm" id="s2AdultConfirm" type="button" aria-pressed="false">☐ I confirm: this post has NO adult / 18+ content</button>
         <p class="soc-msg" id="socPostMsg" role="status"></p>
@@ -10862,7 +10905,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
       return;
     }
     var url="";
-    if(kind==="x")url="https://twitter.com/intent/tweet?text="+encodeURIComponent(text);
+    if(kind==="x")url="https://x.com/intent/post?text="+encodeURIComponent(text);
     else if(kind==="facebook")url="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(a.url)+"&quote="+encodeURIComponent(a.title+" — via "+a.source+" #BitPayLife");
     else if(kind==="telegram")url="https://t.me/share/url?url="+encodeURIComponent(a.url)+"&text="+encodeURIComponent("📰 "+a.title+" — via "+a.source+" #BitPayLife");
     else if(kind==="whatsapp")url="https://wa.me/?text="+encodeURIComponent(text);
@@ -11292,7 +11335,7 @@ window.BPLLoadFirebase=function(cb,onErr){
   var KEY="bpl_social_v1";
   var PALETTE=["#00f0ff","#34d399","#f2c66d","#fb7185","#a78bfa","#38bdf8","#ffb26d"];
   var PAIRS=["BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT","XRPUSDT","DOGEUSDT"];
-  var markets={},activeFilter="all",tagFilter="",activeCommentId=null,pendingPhoto="",attachedTicker=null,activeThread="official";
+  var markets={},activeFilter="foryou",feedLimit=20,tagFilter="",activeCommentId=null,pendingPhoto="",attachedTicker=null,activeThread="official";
   /* cloud state: mode = "connecting" | "cloud" | "local" (labelled fallback) */
   var mode="connecting",fbAuth=null,fbDb=null,cloudUser=null,cloudProfile=null,cloudPosts=[],pendingSignupName="",cloudReady=false;
   var cloudPeople=[],cloudMessages=[],peopleState="idle",messagesState="idle",peopleUnsub=null,messagesUnsub=null,messagesUid="";
@@ -11326,6 +11369,7 @@ window.BPLLoadFirebase=function(cb,onErr){
   if(!Array.isArray(store.broadcasts))store.broadcasts=[];
   if(!Array.isArray(store.reported))store.reported=[];
   if(!Array.isArray(store.blocked))store.blocked=[]; /* [{id,name,handle}] blocked members */
+  if(!Array.isArray(store.hidden))store.hidden=[]; /* post ids hidden via the ... menu */
   var currentPanel="feed",adultConfirmed=false;
   if(!store.messages)store.messages={};
   store.users.forEach(function(u){
@@ -11405,6 +11449,7 @@ window.BPLLoadFirebase=function(cb,onErr){
   function isBlocked(id){return !!id&&blockedIds().indexOf(id)>=0}
   function isHiddenPost(post){
     if(!post)return true;
+    if(store.hidden.indexOf(post.id)>=0)return true;
     if(store.reported.indexOf(post.id)>=0)return true;
     var cur=me();
     if(cur&&post.userId===cur.id)return false;
@@ -11437,10 +11482,15 @@ window.BPLLoadFirebase=function(cb,onErr){
     var box=$("s2BlockedList");if(!box)return;box.textContent="";
     var ids=blockedIds();
     var info=$("s2ReportedInfo");
-    if(info)info.textContent=store.reported.length?
+    if(info)info.textContent=(store.reported.length?
       store.reported.length+" post(s) you reported are hidden for you. Paste the copied report to @bitpaylife on X for review and removal.":
-      "Posts you report are hidden for you at once.";
-    if(!ids.length){box.appendChild(emptyState("Nobody blocked","Tap 🚫 Block on a post or member and they will appear here."));return}
+      "Posts you report are hidden for you at once.")+
+      (store.hidden.length?" "+store.hidden.length+" post(s) hidden from the ⋯ menu.":"");
+    var unhide=$("s2UnhideAll");
+    if(unhide){unhide.hidden=!store.hidden.length;
+      unhide.textContent="Unhide "+store.hidden.length+" hidden post(s)";
+      unhide.onclick=function(){store.hidden=[];save();toast("Hidden posts can appear again.");renderAll()};}
+    if(!ids.length){box.appendChild(emptyState("Nobody blocked","Tap ⋯ → Block on a post and they will appear here."));return}
     ids.forEach(function(id){
       var saved=store.blocked.filter(function(b){return b.id===id})[0]||{};
       var u=userById(id);
@@ -11456,7 +11506,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     });
   }
   function setNotice(html){var n=$("s2Notice");if(n)n.innerHTML=html}
-  function noticeCloud(){setNotice("<strong>Real shared community — live:</strong> sign in with <strong>Google</strong> or email to post, follow real members and send private messages — everything is saved in the BitPayLife cloud (Firebase, free plan) and shared across devices. BPL tips are community points, not real tokens.")}
+  function noticeCloud(){setNotice("<strong>Live community:</strong> sign in with Google or email to post, follow and message. BPL tips are community points, not real tokens.")}
   function noticeLocal(reason){setNotice("<strong>Local mode:</strong> the BitPayLife cloud could not be reached"+(reason?" ("+reason+")":"")+", so accounts and posts save <strong>only in this browser on this device</strong> for now. Use a local password here, never a real one. Reload when you are back online for the real shared feed. BPL tips are community points, not real tokens yet.")}
   function hashPass(salt,pass){
     var text=salt+"::"+pass;
@@ -11642,7 +11692,7 @@ window.BPLLoadFirebase=function(cb,onErr){
       if(/^#[A-Za-z0-9_]+$/.test(part)||/^\$[A-Z]{2,6}$/.test(part)){
         var b=el("button",part.charAt(0)==="$"?"tick":"",part);b.type="button";
         b.addEventListener("click",function(){
-          tagFilter=part;$("s2TagText").textContent="Filtering by "+part;$("s2TagBar").hidden=false;
+          tagFilter=part;feedLimit=20;$("s2TagText").textContent="Filtering by "+part;$("s2TagBar").hidden=false;
           switchTab("feed");renderFeed();
         });
         p.appendChild(b);
@@ -11652,12 +11702,119 @@ window.BPLLoadFirebase=function(cb,onErr){
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(b){
     b.addEventListener("click",function(){
-      activeFilter=b.getAttribute("data-filter");
+      activeFilter=b.getAttribute("data-filter");feedLimit=20;
       Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(x){x.classList.toggle("on",x===b)});
       renderFeed();
     });
   });
-  $("s2ClearTag").addEventListener("click",function(){tagFilter="";$("s2TagBar").hidden=true;renderFeed()});
+  $("s2ClearTag").addEventListener("click",function(){tagFilter="";feedLimit=20;$("s2TagBar").hidden=true;renderFeed()});
+  /* ===== Feed algorithm: For You / Following / New =====
+     For You ranks by engagement (likes/comments/reposts/tips), freshness
+     decay, who you follow, authors/categories you liked or saved, and a
+     diversity pass so one author/category cannot fill the top. Following
+     is the same idea with stronger recency; New is strictly newest first. */
+  function postEngagement(p){
+    return (p.likes?p.likes.length:0)*3+(p.comments?p.comments.length:0)*5+(p.reposts||0)*4+(p.tips||0)*2;
+  }
+  function rankFeed(list,modeName){
+    var cur=me(),fol=cur?(cur.following||[]):[],saved=savedIds(),now=Date.now();
+    var affAuthor={},affCat={};
+    postsList().forEach(function(p){
+      var w=0;
+      if(cur&&(p.likes||[]).indexOf(cur.id)>=0)w+=2;
+      if(saved.indexOf(p.id)>=0)w+=3;
+      if(cur&&(p.comments||[]).some(function(c){return c.userId===cur.id}))w+=2;
+      if(w){affAuthor[p.userId]=(affAuthor[p.userId]||0)+w;
+        if(p.category)affCat[p.category]=(affCat[p.category]||0)+w;}
+    });
+    var halfLife=modeName==="following"?14:30;
+    var scored=list.map(function(p){
+      var ageH=Math.max(0,(now-(p.ts||now))/3600000);
+      var decay=Math.pow(0.5,ageH/halfLife);
+      var fresh=Math.exp(-ageH/10)*6;
+      var eng=Math.log1p(postEngagement(p))*4;
+      var score=eng*decay+fresh
+        +Math.min(4,(affAuthor[p.userId]||0)*0.7)
+        +Math.min(2,(affCat[p.category]||0)*0.35)
+        +(fol.indexOf(p.userId)>=0?3*decay+0.5:0)
+        +(cur&&p.userId===cur.id?1:0)
+        +((p.photo||parseVideoLink(p.videoUrl||p.text))?0.8:0);
+      return {p:p,score:score};
+    });
+    var out=[],authorCount={},catCount={},lastAuthor="";
+    while(scored.length){
+      var best=0,bestVal=-Infinity;
+      for(var i=0;i<scored.length;i++){
+        var it=scored[i];
+        var val=it.score-(authorCount[it.p.userId]||0)*2.4
+          -(catCount[it.p.category||"General"]||0)*0.45
+          -(it.p.userId===lastAuthor?3:0);
+        if(val>bestVal){bestVal=val;best=i}
+      }
+      var pick=scored.splice(best,1)[0].p;
+      out.push(pick);lastAuthor=pick.userId;
+      authorCount[pick.userId]=(authorCount[pick.userId]||0)+1;
+      var cat=pick.category||"General";catCount[cat]=(catCount[cat]||0)+1;
+    }
+    return out;
+  }
+  function sortFeed(list){
+    if(activeFilter==="new"||activeFilter==="saved")
+      return list.slice().sort(function(a,b){return (b.ts||0)-(a.ts||0)});
+    return rankFeed(list,activeFilter==="following"?"following":"foryou");
+  }
+  /* ===== Post ... menu helpers ===== */
+  function closePostMenus(){
+    Array.prototype.forEach.call(document.querySelectorAll(".s2-post-menu:not([hidden])"),function(m){m.hidden=true});
+    Array.prototype.forEach.call(document.querySelectorAll(".s2-more-btn[aria-expanded='true']"),function(b){b.setAttribute("aria-expanded","false")});
+  }
+  document.addEventListener("click",function(e){
+    if(!e.target||!e.target.closest||!e.target.closest(".s2-more-wrap"))closePostMenus();
+  });
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closePostMenus()});
+  function postUrl(post){return "https://bitpaylife.com/#/social/post/"+post.id}
+  function hidePost(post){
+    if(store.hidden.indexOf(post.id)<0)store.hidden.push(post.id);
+    save();toast("Post hidden for you. Unhide it on the Safety page.");
+    renderAll();if(currentPanel==="post")switchTab("feed");
+  }
+  function reportPost(post,author){
+    var cur=me();
+    var report="BitPayLife Social report\nPost ID: "+post.id+"\nAuthor: @"+(author.handle||"member")+" ("+author.name+")\nPost: "+String(post.text||"(photo/video post)").slice(0,280)+"\nVideo: "+(post.videoUrl||"-")+"\nPage: "+postUrl(post)+"\nPlease review and remove if it breaks the no-adult-content rule.";
+    copyText(report);
+    if(store.reported.indexOf(post.id)<0)store.reported.push(post.id);
+    save();
+    if(mode==="cloud"&&fbDb){
+      fbDb.collection("reports").add({postId:post.id,authorId:post.userId,authorHandle:author.handle||"",
+        reporterId:cur?cur.id:"guest",reason:"reported-from-post",ts:Date.now(),
+        createdAt:firebase.firestore.FieldValue.serverTimestamp()})
+        .then(function(){toast("⚑ Report sent and post hidden for you. Report also copied for @bitpaylife on X.")})
+        .catch(function(){toast("⚑ Post hidden for you. Report copied — paste it to @bitpaylife on X for removal.")});
+    }else toast("⚑ Post hidden for you. Report copied — paste it to @bitpaylife on X for removal.");
+    renderAll();if(currentPanel==="post")switchTab("feed");
+  }
+  function deleteOwnPost(post){
+    if(mode==="cloud"){
+      fbDb.collection("posts").doc(post.id).delete()
+        .then(function(){toast("Post deleted from the shared feed.")})
+        .catch(function(){toast("Delete failed — you can only delete your own posts.")});
+      return;
+    }
+    store.posts=store.posts.filter(function(x){return x.id!==post.id});
+    store.saved=store.saved.filter(function(id){return id!==post.id});
+    save();renderAll();toast("Post deleted.");
+    if(currentPanel==="post")switchTab("feed");
+  }
+  function loadCrossPost(post){
+    var src=(post.text||"").trim();
+    if(post.videoUrl&&src.indexOf(post.videoUrl)<0)src=(src?src+"\n":"")+post.videoUrl;
+    if(!src)src="BitPayLife Social post";
+    src+="\n"+postUrl(post);
+    $("s2AutoSource").value=src;
+    adaptAll(false);
+    switchTab("autopost");
+    toast("Loaded into Cross-Post — review each version, then share.");
+  }
   function postCard(post){
     var author=enrichAuthor(post.author||userById(post.userId)),current=me();
     var card=el("article","s2-glass s2-post");
@@ -11679,6 +11836,19 @@ window.BPLLoadFirebase=function(cb,onErr){
     grow.appendChild(el("div","s2-meta","@"+(author.handle||"builder")+" · "+ago(post.ts)));
     head.appendChild(grow);
     head.appendChild(el("span","s2-cat",post.category||"General"));
+    var moreWrap=el("div","s2-more-wrap");
+    var moreBtn=el("button","s2-more-btn","⋯");moreBtn.type="button";
+    moreBtn.setAttribute("aria-label","More options for this post");
+    moreBtn.setAttribute("aria-haspopup","menu");moreBtn.setAttribute("aria-expanded","false");
+    var menu=el("div","s2-post-menu");menu.setAttribute("role","menu");menu.hidden=true;
+    moreBtn.addEventListener("click",function(e){
+      e.stopPropagation();
+      var willOpen=menu.hidden;closePostMenus();
+      menu.hidden=!willOpen;
+      moreBtn.setAttribute("aria-expanded",willOpen?"true":"false");
+    });
+    moreWrap.appendChild(moreBtn);moreWrap.appendChild(menu);
+    head.appendChild(moreWrap);
     card.appendChild(head);
     if(post.text){
       var bodyEl=richText(post.text);
@@ -11705,11 +11875,6 @@ window.BPLLoadFirebase=function(cb,onErr){
       ph.title="Open this post on its own page";
       ph.addEventListener("click",function(){openPostPage(post.id)});
       card.appendChild(ph);
-      if(current&&current.id===post.userId){
-        var dlRow=el("div","s2-video-actions");
-        var dl=el("a","s2-btn","⬇ Download my photo");dl.href=post.photo;dl.download="bitpaylife-photo.jpg";
-        dlRow.appendChild(dl);card.appendChild(dlRow);
-      }
     }
     var vidEl=videoElFor(post);
     if(vidEl)card.appendChild(vidEl);
@@ -11773,48 +11938,69 @@ window.BPLLoadFirebase=function(cb,onErr){
       if(i>=0)store.saved.splice(i,1);else store.saved.push(post.id);
       save();renderFeed();toast(i>=0?"Removed from Saved.":"Saved ★ Find it under the Saved filter.");
     });
-    var crossBtn=el("button","s2-act cross","Cross-Post ↗");crossBtn.type="button";
-    crossBtn.addEventListener("click",function(){
-      $("s2AutoSource").value=post.text||"";
-      adaptAll(false);
-      switchTab("autopost");
-      toast("Loaded into Cross-Post Hub — review, then post.");
-    });
-    var reportBtn=el("button","s2-act","⚑ Report");reportBtn.type="button";reportBtn.title="Report this post (adult content, abuse, spam…)";
-    reportBtn.addEventListener("click",function(){
-      var cur=me();
-      if(cur&&cur.id===post.userId){toast("This is your own post — you can delete it from My Profile.");return}
-      var report="BitPayLife Social report\nPost ID: "+post.id+"\nAuthor: @"+(author.handle||"member")+" ("+author.name+")\nPost: "+String(post.text||"(photo/video post)").slice(0,280)+"\nVideo: "+(post.videoUrl||"-")+"\nPage: https://bitpaylife.com/#/social/post/"+post.id+"\nPlease review and remove if it breaks the no-adult-content rule.";
-      copyText(report);
-      if(store.reported.indexOf(post.id)<0)store.reported.push(post.id);
-      save();
-      if(mode==="cloud"&&fbDb){
-        fbDb.collection("reports").add({postId:post.id,authorId:post.userId,authorHandle:author.handle||"",
-          reporterId:cur?cur.id:"guest",reason:"reported-from-post",ts:Date.now(),
-          createdAt:firebase.firestore.FieldValue.serverTimestamp()})
-          .then(function(){toast("⚑ Report sent and post hidden for you. Report also copied for @bitpaylife on X.")})
-          .catch(function(){toast("⚑ Post hidden for you. Report copied — paste it to @bitpaylife on X for removal.")});
-      }else toast("⚑ Post hidden for you. Report copied — paste it to @bitpaylife on X for removal.");
-      renderAll();
-      if(currentPanel==="post")switchTab("feed");
-    });
-    var blockBtn=el("button","s2-act","🚫 Block");blockBtn.type="button";blockBtn.title="Block this member — their posts disappear for you";
-    blockBtn.addEventListener("click",function(){
-      blockUser(author);
-      if(currentPanel==="post"||currentPanel==="member")switchTab("feed");
-    });
-    var openBtn=el("button","s2-act","↗ Open");openBtn.type="button";openBtn.title="Open this post on its own page";
-    openBtn.addEventListener("click",function(){openPostPage(post.id)});
     var shareBtn=el("button","s2-act","↗ Share");shareBtn.type="button";shareBtn.title="Share this post";
     shareBtn.addEventListener("click",function(){
-      var text=(post.text||"BitPayLife Social post")+"\n\n— @"+(author.handle||"member")+" on BitPayLife Social · https://bitpaylife.com/#/social/post/"+post.id;
-      if(navigator.share){navigator.share({title:"BitPayLife Social",text:text}).catch(function(){})}
+      var text=(post.text||"BitPayLife Social post")+"\n\n— @"+(author.handle||"member")+" on BitPayLife Social · "+postUrl(post);
+      if(navigator.share){navigator.share({title:"BitPayLife Social",text:text,url:postUrl(post)}).catch(function(){})}
       else copyText(text);
     });
-    var actList=[likeBtn,commentBtn,repostBtn,tipBtn,saveBtn,shareBtn,openBtn,crossBtn];
-    if(!(current&&current.id===post.userId)){actList.push(reportBtn);actList.push(blockBtn)}
-    actList.forEach(function(b){actions.appendChild(b)});
+    [likeBtn,commentBtn,repostBtn,tipBtn,shareBtn].forEach(function(b){actions.appendChild(b)});
     card.appendChild(actions);
+    /* Everything else lives in the ⋯ menu — the card stays clean. */
+    var mine=!!(current&&current.id===post.userId);
+    var vidInfo=parseVideoLink(post.videoUrl||post.text);
+    function menuItem(icon,label,sub,fn,opts){
+      opts=opts||{};
+      var item=el(opts.href?"a":"button","s2-menu-item"+(opts.danger?" danger":""));
+      if(opts.href){item.href=opts.href;item.target="_blank";item.rel="noopener";
+        if(opts.download!=null)item.download=opts.download;}
+      else item.type="button";
+      item.setAttribute("role","menuitem");
+      item.appendChild(el("span","ic",icon));
+      var tx=el("span",null,label);
+      if(sub)tx.appendChild(el("small",null,sub));
+      item.appendChild(tx);
+      item.addEventListener("click",function(e){
+        if(fn&&fn(e,item,tx)===false)return; /* keep menu open (delete confirm) */
+        closePostMenus();
+      });
+      menu.appendChild(item);return item;
+    }
+    function menuSep(){menu.appendChild(el("div","s2-menu-sep"))}
+    menuItem("↗","Open post",null,function(){openPostPage(post.id)});
+    menuItem("🔗","Copy post link",null,function(){copyText(postUrl(post))});
+    if(post.text)menuItem("⧉","Copy post text",null,function(){copyText(post.text)});
+    menuItem(saved?"★":"☆",saved?"Remove from Saved":"Save post",null,function(){saveBtn.click()});
+    menuItem("⇪","Cross-post…","X · Telegram · Facebook · Instagram · WhatsApp",function(){loadCrossPost(post)});
+    if(post.photo||vidInfo){
+      menuSep();
+      if(post.photo)menuItem("⬇","Download photo",null,null,{href:post.photo,download:"bitpaylife-photo.jpg"});
+      if(vidInfo){
+        menuItem("▶","Open on "+vidInfo.label,null,null,{href:vidInfo.url});
+        menuItem("🔗","Copy video link",null,function(){copyText(vidInfo.url)});
+        if(vidInfo.platform==="file")
+          menuItem("⬇","Download video",null,null,{href:vidInfo.url,download:""});
+        else
+          menuItem("⬇","Download / save on "+vidInfo.label,
+            "Opens the original — use "+vidInfo.label+"'s own download option",null,{href:vidInfo.url});
+      }
+    }
+    menuSep();
+    if(mine){
+      var armed=false;
+      menuItem("🗑","Delete post",null,function(e,item,tx){
+        if(!armed){armed=true;tx.textContent="Tap again to delete";
+          tx.appendChild(el("small",null,"This cannot be undone"));return false}
+        deleteOwnPost(post);
+      },{danger:true});
+    }else{
+      menuItem("🙈","Hide this post","Only hidden for you",function(){hidePost(post)});
+      menuItem("⚑","Report post","Adult content, abuse, spam…",function(){reportPost(post,author)});
+      menuItem("🚫","Block @"+(author.handle||"member"),"Their posts disappear for you",function(){
+        blockUser(author);
+        if(currentPanel==="post"||currentPanel==="member")switchTab("feed");
+      },{danger:true});
+    }
     return card;
   }
   function renderFeed(){
@@ -11827,12 +12013,13 @@ window.BPLLoadFirebase=function(cb,onErr){
     }
     else if(activeFilter==="photo")list=list.filter(function(p){return !!p.photo});
     else if(activeFilter==="video")list=list.filter(function(p){return !!parseVideoLink(p.videoUrl||p.text)});
-    else if(activeFilter!=="all")list=list.filter(function(p){return p.category===activeFilter});
+    else if(activeFilter!=="foryou"&&activeFilter!=="new")list=list.filter(function(p){return p.category===activeFilter});
     if(tagFilter){var q=tagFilter.toLowerCase();list=list.filter(function(p){return (p.text||"").toLowerCase().indexOf(q)>=0})}
     if(!list.length){
       if(mode==="connecting")feed.appendChild(emptyState("Connecting to BitPayLife Social","One moment while the shared community feed loads."));
       else if(activeFilter==="saved"&&mode==="cloud"&&!me())feed.appendChild(emptyState("Sign in to see saved posts","Your saved posts live on your cloud profile, on every device.","Sign In",goSignIn));
-      else if(activeFilter==="saved")feed.appendChild(emptyState("No saved posts yet","Tap ☆ Save on any post and it will wait for you here."));
+      else if(activeFilter==="saved")feed.appendChild(emptyState("No saved posts yet","Tap ⋯ → Save post on any post and it will wait for you here."));
+      else if(activeFilter==="following"&&!me())feed.appendChild(emptyState("Sign in to see your Following feed","Follow members and their newest posts will fill this feed.","Sign In",goSignIn));
       else if(activeFilter==="following")feed.appendChild(emptyState("No posts from people you follow yet","Follow members from People and their posts will fill this feed.","👥 See People",function(){switchTab("people")}));
       else if(activeFilter==="photo")feed.appendChild(emptyState("No photo posts yet","Share the first photo with the community!","📷 Post a Photo",function(){openComposer({category:"Photo"})}));
       else if(activeFilter==="video")feed.appendChild(emptyState("No video posts yet","Paste a YouTube, Facebook or X video link — it plays here.","▶ Post a Video Link",function(){openComposer({category:"YouTube"})}));
@@ -11841,7 +12028,14 @@ window.BPLLoadFirebase=function(cb,onErr){
       else feed.appendChild(emptyState("No posts yet","The shared feed is live and ready. Be the first builder to post!","✦ Publish a Post",function(){openComposer()}));
       return;
     }
-    list.forEach(function(p){feed.appendChild(postCard(p))});
+    list=sortFeed(list);
+    list.slice(0,feedLimit).forEach(function(p){feed.appendChild(postCard(p))});
+    if(list.length>feedLimit){
+      var more=el("button","s2-btn s2-showmore","Show more posts ("+(list.length-feedLimit)+" more)");
+      more.type="button";
+      more.addEventListener("click",function(){feedLimit+=20;renderFeed()});
+      feed.appendChild(more);
+    }
     renderStories();renderAlertsBadge();
   }
   function openPostPage(postId){
@@ -11861,7 +12055,7 @@ window.BPLLoadFirebase=function(cb,onErr){
       renderComments();return;
     }
     if(isHiddenPost(post)){
-      box.appendChild(emptyState("Post hidden","You reported this post or blocked its author. Manage this on the Safety page.",
+      box.appendChild(emptyState("Post hidden","You hid or reported this post, or blocked its author. Manage this on the Safety page.",
         "🛡️ Open Safety",function(){switchTab("safety")}));
       renderComments();return;
     }
@@ -12009,8 +12203,8 @@ window.BPLLoadFirebase=function(cb,onErr){
       }).then(function(){
         $("socPostText").value="";$("socClearPhoto").click();$("socVideoUrl").value="";attachedTicker=null;
         $("s2AttachTicker").value="";$("s2TickerPreview").hidden=true;
-        activeFilter="all";tagFilter="";$("s2TagBar").hidden=true;
-        Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(x){x.classList.toggle("on",x.getAttribute("data-filter")==="all")});
+        activeFilter="new";feedLimit=20;tagFilter="";$("s2TagBar").hidden=true;
+        Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(x){x.classList.toggle("on",x.getAttribute("data-filter")==="new")});
         switchTab(videoUrl?"video":"feed");
         updateWordCount();toast("Published to the shared BitPayLife feed 🎉 Everyone can see it now.");
       }).catch(function(err){
@@ -12024,8 +12218,8 @@ window.BPLLoadFirebase=function(cb,onErr){
     if(!save()){store.posts.shift();msg.textContent="Browser storage is full — try a smaller photo.";return}
     $("socPostText").value="";$("socClearPhoto").click();$("socVideoUrl").value="";attachedTicker=null;
     $("s2AttachTicker").value="";$("s2TickerPreview").hidden=true;
-    activeFilter="all";tagFilter="";$("s2TagBar").hidden=true;
-    Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(x){x.classList.toggle("on",x.getAttribute("data-filter")==="all")});
+    activeFilter="new";feedLimit=20;tagFilter="";$("s2TagBar").hidden=true;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(x){x.classList.toggle("on",x.getAttribute("data-filter")==="new")});
     switchTab(videoUrl?"video":"feed");renderFeed();renderProfile();
     updateWordCount();toast("Published to BitPayLife Social (local mode) 🎉");
   });
@@ -12149,20 +12343,36 @@ window.BPLLoadFirebase=function(cb,onErr){
     if(/hologram|robot|ai\b/i.test(text))tags.push("#DigitalHolograms");
     return tags.join(" ");
   }
+  var crossLink="https://bitpaylife.com";
   function adaptAll(announce){
     var src=$("s2AutoSource").value.trim();
     if(!src){if(announce!==false)toast("Write or load a post first.");return false}
+    /* Keep the real link (post page or video) in every version. */
+    var urls=src.match(/https?:\/\/[^\s"'<>]+/g)||[];
+    var link="";
+    for(var i=0;i<urls.length;i++){
+      var u=urls[i].replace(/[),.;]+$/,"");
+      if(u.indexOf("bitpaylife.com/#/social/post/")>=0){link=u;break}
+      if(!link)link=u;
+    }
+    if(!link)link="https://bitpaylife.com";
+    crossLink=link;
+    var body=src.split(link).join("").replace(/[ \t]+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();
+    if(!body)body="BitPayLife Social";
     var coin=detectCoin(src),tags=hashtagsFor(src);
-    var x=src.replace(/\s+/g," ");
-    if(coin&&x.toLowerCase().indexOf("$"+coin[0].toLowerCase())<0)x="$"+coin[0]+" "+x;
-    var suffix=" "+tags;
-    if(x.length+suffix.length>280)x=x.slice(0,280-suffix.length-1).trim()+"…";
-    $("s2AdaptX").value=x+suffix;
+    var xBody=body.replace(/\s+/g," ");
+    if(coin&&xBody.toLowerCase().indexOf("$"+coin[0].toLowerCase())<0)xBody="$"+coin[0]+" "+xBody;
+    var suffix=" "+link+" "+tags;
+    if(xBody.length+suffix.length>280)
+      xBody=xBody.slice(0,Math.max(0,280-suffix.length-1)).trim()+"…";
+    $("s2AdaptX").value=xBody+suffix;
     $("s2XCount").textContent=$("s2AdaptX").value.length+"/280";
-    $("s2AdaptTg").value="🤖 BitPayLife Update\n\n"+src+(coin&&markets[coin[1]]?"\n\n📈 "+priceLine(coin):"")+"\n\n"+tags+"\n🌐 bitpaylife.com";
-    $("s2AdaptIg").value=src+"\n\nYour Life. Your Pay. 🚀\nFollow @bitpaylife for Vision 2030 updates.\n.\n.\n"+tags+" #Web3 #FutureTech #PayGrowLive";
-    $("s2AdaptFb").value=src+"\n\nThis is BitPayLife — building an autonomous blockchain, AI robotics and human-centric Web3 ecosystem for Vision 2030. Your Life. Your Pay.\n\nWhat do you think, builders? Tell us in the comments 👇\n"+tags;
-    if(announce!==false)toast("Adapted for X, Telegram, Instagram & Facebook ✦");
+    /* Telegram/Facebook take the link as a separate share parameter. */
+    $("s2AdaptTg").value=body+(coin&&markets[coin[1]]?"\n\n📈 "+priceLine(coin):"")+"\n\n"+tags;
+    $("s2AdaptIg").value=body+"\n\nYour Life. Your Pay.\nbitpaylife.com\n"+tags+" #Web3 #FutureTech";
+    $("s2AdaptFb").value=body+"\n\n"+link+"\n\nWhat do you think, builders? 👇\n"+tags;
+    $("s2AdaptWa").value=body+"\n\n"+link+"\n"+tags;
+    if(announce!==false)toast("Drafts ready — review each one, then share ✦");
     return true;
   }
   $("s2AdaptBtn").addEventListener("click",function(){adaptAll(true)});
@@ -12172,9 +12382,9 @@ window.BPLLoadFirebase=function(cb,onErr){
     store.broadcasts=store.broadcasts.slice(0,30);save();renderBroadcasts();
   }
   function renderBroadcasts(){
-    $("s2BroadcastCount").textContent=store.broadcasts.length+" sent";
+    $("s2BroadcastCount").textContent=store.broadcasts.length+" opened";
     var box=$("s2BroadcastLog");box.textContent="";
-    if(!store.broadcasts.length){box.appendChild(el("div",null,"No broadcasts yet. Adapt a post and share it."));return}
+    if(!store.broadcasts.length){box.appendChild(el("div",null,"Nothing opened yet. Adapt a post and share it."));return}
     store.broadcasts.forEach(function(b){
       var row=el("div");
       var left=el("span");var strong=el("b",null,b.platform+" ");strong.style.color="#00f0ff";
@@ -12183,33 +12393,57 @@ window.BPLLoadFirebase=function(cb,onErr){
       box.appendChild(row);
     });
   }
+  function crossText(id){
+    var t=$(id).value.trim();
+    if(t)return t;
+    t=$("s2AutoSource").value.trim();
+    if(t&&adaptAll(false))return $(id).value.trim();
+    return "";
+  }
   $("s2PostX").addEventListener("click",function(){
-    var t=$("s2AdaptX").value.trim()||$("s2AutoSource").value.trim();
-    if(!t)return toast("Nothing to post — adapt a post first.");
-    window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(t),"_blank","noopener");
-    logBroadcast("X (Twitter)",t,"LAUNCHED");
+    var t=crossText("s2AdaptX");
+    if(!t)return toast("Nothing to post — write or load a post first.");
+    window.open("https://x.com/intent/post?text="+encodeURIComponent(t),"_blank","noopener");
+    logBroadcast("X (Twitter)",t,"OPENED");
+    toast("X post window opened — press Post on X to publish.");
   });
   $("s2PostTg").addEventListener("click",function(){
-    var t=$("s2AdaptTg").value.trim()||$("s2AutoSource").value.trim();
-    if(!t)return toast("Nothing to share — adapt a post first.");
-    window.open("https://t.me/share/url?url="+encodeURIComponent("https://bitpaylife.com")+"&text="+encodeURIComponent(t),"_blank","noopener");
-    logBroadcast("Telegram",t,"LAUNCHED");
+    var t=crossText("s2AdaptTg");
+    if(!t)return toast("Nothing to share — write or load a post first.");
+    t=t.split(crossLink).join("").replace(/\n{3,}/g,"\n\n").trim();
+    window.open("https://t.me/share/url?url="+encodeURIComponent(crossLink)+"&text="+encodeURIComponent(t),"_blank","noopener");
+    logBroadcast("Telegram",t,"OPENED");
+    toast("Telegram share opened — choose where to send it.");
+  });
+  $("s2PostFb").addEventListener("click",function(){
+    var t=crossText("s2AdaptFb");
+    if(!t)return toast("Nothing to share — write or load a post first.");
+    var quote=t.split(crossLink).join("").replace(/\n{3,}/g,"\n\n").trim();
+    window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(crossLink)+
+      "&quote="+encodeURIComponent(quote),"_blank","noopener");
+    logBroadcast("Facebook",t,"OPENED");
+    toast("Facebook share window opened — check the text, then post.");
+  });
+  $("s2PostWa").addEventListener("click",function(){
+    var t=crossText("s2AdaptWa");
+    if(!t)return toast("Nothing to share — write or load a post first.");
+    window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener");
+    logBroadcast("WhatsApp",t,"OPENED");
+    toast("WhatsApp opened — choose who to send it to.");
+  });
+  $("s2OpenIg").addEventListener("click",function(){
+    var t=crossText("s2AdaptIg");
+    if(!t)return toast("Nothing to copy — write or load a post first.");
+    copyText(t);
+    window.open("https://www.instagram.com/","_blank","noopener");
+    logBroadcast("Instagram",t,"CAPTION COPIED");
+    toast("Caption copied — paste it in the Instagram app with your card/photo.");
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"),function(b){
     b.addEventListener("click",function(){
       var v=$(b.getAttribute("data-copy")).value.trim();
       if(!v)return toast("Nothing to copy yet — adapt a post first.");
       copyText(v);
-    });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-share]"),function(b){
-    b.addEventListener("click",function(){
-      var v=$(b.getAttribute("data-share")).value.trim();
-      if(!v)return toast("Nothing to share yet — adapt a post first.");
-      if(navigator.share){
-        navigator.share({title:"BitPayLife Social",text:v,url:"https://bitpaylife.com"})
-          .then(function(){logBroadcast("Web Share",v,"SHARED")}).catch(function(){});
-      }else copyText(v);
     });
   });
   $("s2CardBtn").addEventListener("click",function(){
@@ -12447,24 +12681,8 @@ window.BPLLoadFirebase=function(cb,onErr){
     function postList(list,emptyTitle,emptySub){
       if(!list.length){body.appendChild(emptyState(emptyTitle,emptySub,
         own?"✦ Create a Post":null,own?function(){openComposer()}:null));return}
-      list.slice(0,30).forEach(function(post){
+      list.slice().sort(function(a,b){return (b.ts||0)-(a.ts||0)}).slice(0,30).forEach(function(post){
         body.appendChild(postCard(post));
-        if(own&&post.userId===p.id){
-          var row=el("div","s2-row");
-          var del=el("button","s2-chip","🗑 Delete this post");del.type="button";del.style.color="#fb7185";
-          del.addEventListener("click",function(){
-            if(mode==="cloud"){
-              fbDb.collection("posts").doc(post.id).delete()
-                .then(function(){toast("Post deleted from the shared feed.")})
-                .catch(function(){toast("Delete failed — you can only delete your own posts.")});
-              return;
-            }
-            store.posts=store.posts.filter(function(x){return x.id!==post.id});
-            store.saved=store.saved.filter(function(id){return id!==post.id});
-            save();renderFeed();renderProfile();toast("Post deleted.");
-          });
-          row.appendChild(del);body.appendChild(row);
-        }
       });
     }
     if(tab==="posts")postList(mine,"No posts yet",own?"Share your first Vision 2030 update!":p.name+" has not posted yet.");
@@ -13000,7 +13218,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     var box=el("div");
     if(info.platform==="file"){
       var host="";try{host=new URL(info.url).hostname}catch(e){}
-      var loadBtn=el("button","s2-btn grad wide","▶ Play video from "+(host||"direct file link"));
+      var loadBtn=el("button","s2-btn grad wide","▶ Play video");
       loadBtn.type="button";loadBtn.style.marginTop="12px";loadBtn.style.minHeight="54px";
       loadBtn.addEventListener("click",function(){
         var v=document.createElement("video");
@@ -13013,7 +13231,6 @@ window.BPLLoadFirebase=function(cb,onErr){
         v.play().catch(function(){});
       });
       box.appendChild(loadBtn);
-      box.appendChild(el("p","s2-video-note","Direct file link — it loads only when you press Play, from "+(host||"the poster's host")+". Tap ⧉ Mini and it keeps playing in a small floating corner while you browse BitPayLife — drag its top bar or edges, ⇥ Hide tucks it to the side, and PiP floats it over other apps where your phone allows."));
     }else{
       var wrap=el("div","s2-embed"+(info.platform==="x"?" xembed":""));
       if(info.platform==="youtube"){
@@ -13029,7 +13246,7 @@ window.BPLLoadFirebase=function(cb,onErr){
         facade.appendChild(thumb);
         facade.appendChild(el("span","yt-shade"));
         facade.appendChild(el("span","yt-play","▶"));
-        facade.appendChild(el("span","yt-label","▶ Play here · YouTube — loads only when you tap"));
+        facade.appendChild(el("span","yt-label","▶ YouTube"));
         var ytFrame=null;
         var restoreFacade=function(){
           if(ytFrame&&ytFrame.parentNode===wrap){wrap.replaceChild(facade,ytFrame);ytFrame=null}
@@ -13053,7 +13270,7 @@ window.BPLLoadFirebase=function(cb,onErr){
         var facade2=el("button","s2-yt-facade");facade2.type="button";
         facade2.setAttribute("aria-label","Play this "+info.label+" video here");
         facade2.appendChild(el("span","yt-play","▶"));
-        facade2.appendChild(el("span","yt-label","▶ Play here · "+info.label+" — loads only when you tap"));
+        facade2.appendChild(el("span","yt-label","▶ "+info.label));
         facade2.addEventListener("click",function(){
           var frame=document.createElement("iframe");
           if(info.platform==="facebook")frame.src="https://www.facebook.com/plugins/video.php?href="+encodeURIComponent(info.url)+"&show_text=false&width=560";
@@ -13069,28 +13286,6 @@ window.BPLLoadFirebase=function(cb,onErr){
         wrap.appendChild(facade2);
       }
       box.appendChild(wrap);
-    }
-    var cur=me(),mine=cur&&cur.id===post.userId;
-    var actions=el("div","s2-video-actions");
-    var open=el("a","s2-btn","↗ Open on "+info.label);open.href=info.url;open.target="_blank";open.rel="noopener";
-    actions.appendChild(open);
-    var copy=el("button","s2-btn","🔗 Copy video link");copy.type="button";
-    copy.addEventListener("click",function(){copyText(info.url)});
-    actions.appendChild(copy);
-    if(info.platform==="file"){
-      var dl=el("a","s2-btn cyan","⬇ Download video");dl.href=info.url;dl.download="";
-      dl.target="_blank";dl.rel="noopener";actions.appendChild(dl);
-    }else if(mine){
-      var own=el("a","s2-btn cyan","⬇ Download my video on "+info.label+" ↗");
-      own.href=info.url;own.target="_blank";own.rel="noopener";actions.appendChild(own);
-    }
-    box.appendChild(actions);
-    if(info.platform==="youtube"){
-      box.appendChild(el("p","s2-video-note",
-        "Tap the picture and the video plays here — it loads only then, one video at a time, so the feed stays light. Tap ⧉ Mini on the video and it keeps playing in a floating corner while you browse other BitPayLife pages; drag its top bar or edges anywhere (it snaps to a corner), ⇥ Hide tucks it to the side while it keeps playing, ⤢ expands it back, ✕ closes it. YouTube cannot float over other apps from a website — tap ↗ YT app in the player to open it in YouTube. If YouTube still shows \u201CSign in to confirm you're not a bot\u201D, that is YouTube's own check on your connection and BitPayLife cannot bypass it: tap \u2197 Open on YouTube, sign in there once in this same browser, then come back and tap Play again. To download, use YouTube's own download/save option on the original post"+(mine?" (your own video)":"")+" — BitPayLife does not bypass any platform's download block."));
-    }else if(info.platform!=="file"){
-      box.appendChild(el("p","s2-video-note",
-        "Tap Play and it plays through "+info.label+"'s official embed. Tap ⧉ Mini on the video and it keeps playing in a floating corner while you browse other BitPayLife pages; drag its top bar or edges anywhere (it snaps to a corner), ⇥ Hide tucks it to the side while it keeps playing, ⤢ expands it back, ✕ closes it. To download, use "+info.label+"'s own download/save option on the original post"+(mine?" (your own video)":"")+" — BitPayLife does not bypass any platform's download block."));
     }
     return box;
   }
@@ -13131,7 +13326,7 @@ window.BPLLoadFirebase=function(cb,onErr){
         "▶ Post a Video Link",function(){openComposer({category:"YouTube"})}));
       return;
     }
-    list.forEach(function(p){box.appendChild(postCard(p))});
+    rankFeed(list,"foryou").slice(0,30).forEach(function(p){box.appendChild(postCard(p))});
   }
   function myAlerts(){
     var cur=me();if(!cur)return [];
