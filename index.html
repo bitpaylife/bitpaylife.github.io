@@ -1113,6 +1113,7 @@ html[data-theme="light"] .adm-ok{color:#047857}
 .s2-ava{background:linear-gradient(140deg,#00f0ff,#3b82f6 55%,#8b5cf6);box-shadow:0 0 0 2px rgba(0,240,255,.35),0 6px 16px rgba(0,0,0,.4)}
 .s2-ticker{color:#a9c2d8}
 .s2-notice{border-radius:16px;border-color:rgba(52,211,153,.42);background:linear-gradient(120deg,rgba(16,185,129,.13),rgba(0,240,255,.07));color:#dff7ec;line-height:1.55}
+#s2Notice .s2-chip{margin:8px 8px 2px 0}
 .s2-chip{color:#d7e7f5;border-color:rgba(148,197,255,.28);background:rgba(13,24,48,.88)}
 .s2-chip:hover{border-color:rgba(0,240,255,.65);color:#fff}
 .s2-chip.on{background:linear-gradient(92deg,#00f0ff,#34d399);color:#03131c;box-shadow:0 8px 20px rgba(0,240,255,.22)}
@@ -11411,19 +11412,30 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
      Social opens so the home page stays light on mobile. -->
 <script>
 window.BPLLoadFirebase=function(cb,onErr){
-  if(window.firebase&&firebase.initializeApp)return cb();
+  /* Load only the pieces that are missing. If the Firestore script fails,
+     still call back: Firebase Auth (Google/email sign-in) must stay
+     available even when Firestore cannot load or a read is denied. */
+  function missing(){
+    var base="https://www.gstatic.com/firebasejs/10.14.1/",u=[];
+    if(!(window.firebase&&firebase.initializeApp))u.push(base+"firebase-app-compat.js");
+    if(!(window.firebase&&firebase.auth))u.push(base+"firebase-auth-compat.js");
+    if(!(window.firebase&&firebase.firestore))u.push(base+"firebase-firestore-compat.js");
+    return u;
+  }
+  if(!missing().length)return cb();
   if(window.__bplFbLoading){window.__bplFbQueue.push([cb,onErr]);return}
   window.__bplFbLoading=true;window.__bplFbQueue=[[cb,onErr]];
-  var urls=["https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js",
-            "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js",
-            "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"];
+  var urls=missing();
   (function next(i){
     if(i>=urls.length){var q=window.__bplFbQueue;window.__bplFbQueue=[];
-      q.forEach(function(p){p[0]()});return}
+      window.__bplFbLoading=false;q.forEach(function(p){p[0]()});return}
     var sc=document.createElement("script");sc.src=urls[i];
     sc.onload=function(){next(i+1)};
-    sc.onerror=function(){var q=window.__bplFbQueue;window.__bplFbQueue=[];
-      window.__bplFbLoading=false;q.forEach(function(p){if(p[1])p[1]()})};
+    sc.onerror=function(){
+      if(urls[i].indexOf("firestore")>=0){next(i+1);return}
+      var q=window.__bplFbQueue;window.__bplFbQueue=[];
+      window.__bplFbLoading=false;
+      q.forEach(function(p){if(p[1])p[1](urls[i])})};
     document.head.appendChild(sc);
   })(0);
 };
@@ -11439,8 +11451,12 @@ window.BPLLoadFirebase=function(cb,onErr){
   var PALETTE=["#00f0ff","#34d399","#f2c66d","#fb7185","#a78bfa","#38bdf8","#ffb26d"];
   var PAIRS=["BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT","XRPUSDT","DOGEUSDT"];
   var markets={},activeFilter="foryou",feedLimit=20,tagFilter="",activeCommentId=null,pendingPhoto="",attachedTicker=null,activeThread="official";
-  /* cloud state: mode = "connecting" | "cloud" | "local" (labelled fallback) */
+  /* cloud state: mode = "connecting" | "cloud" | "local" (labelled fallback).
+     "cloud" starts as soon as Firebase Auth is ready — a denied/slow
+     Firestore feed read (feedErr) never disables Google/email sign-in.
+     "local" is only for when the Auth library itself cannot load. */
   var mode="connecting",fbAuth=null,fbDb=null,cloudUser=null,cloudProfile=null,cloudPosts=[],pendingSignupName="",cloudReady=false;
+  var feedErr="",postsUnsub=null,authReady=false,authWired=false;
   var cloudPeople=[],cloudMessages=[],peopleState="idle",messagesState="idle",peopleUnsub=null,messagesUnsub=null,messagesUid="";
   function uid(){return "u"+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
   function ago(ts){var s=Math.max(0,Math.floor((Date.now()-ts)/1000));if(s<60)return "just now";if(s<3600)return Math.floor(s/60)+"m ago";if(s<86400)return Math.floor(s/3600)+"h ago";return Math.floor(s/86400)+"d ago"}
@@ -11610,9 +11626,37 @@ window.BPLLoadFirebase=function(cb,onErr){
       row.appendChild(btn);box.appendChild(row);
     });
   }
-  function setNotice(html){var n=$("s2Notice");if(n)n.innerHTML=html}
-  function noticeCloud(){setNotice("<strong>Live community:</strong> sign in with Google or email to post, follow and message. BPL tips are community points, not real tokens.")}
-  function noticeLocal(reason){setNotice("<strong>Local mode:</strong> the BitPayLife cloud could not be reached"+(reason?" ("+reason+")":"")+", so accounts and posts save <strong>only in this browser on this device</strong> for now. Use a local password here, never a real one. Reload when you are back online for the real shared feed. BPL tips are community points, not real tokens yet.")}
+  function escN(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function setNotice(html){
+    var n=$("s2Notice");if(!n)return;n.innerHTML=html;
+    var r=$("s2RetryCloud");if(r)r.addEventListener("click",retryCloud);
+    var rl=$("s2ReloadPage");if(rl)rl.addEventListener("click",function(){location.reload()});
+  }
+  function noticeBtns(){
+    return ' <button class="s2-chip" id="s2RetryCloud" type="button">↻ Retry cloud connection</button>'+
+           ' <button class="s2-chip" id="s2ReloadPage" type="button">Reload page</button>';
+  }
+  function noticeCloud(){
+    if(feedErr){noticeDegraded();return}
+    setNotice("<strong>Live community:</strong> sign in with Google or email to post, follow and message. BPL tips are community points, not real tokens.");
+  }
+  function noticeDegraded(){
+    setNotice("<strong>Sign-in is open:</strong> Google and email sign-in work normally. "+
+      "Only the shared feed could not load — exact error: <strong>"+escN(feedErr)+"</strong>. "+
+      (cloudUser
+        ?"Tap Retry; if it still says permission-denied, the Firestore rules need republishing once (owner: Admin Center → Rules &amp; Setup)."
+        :"Sign in first, then tap Retry — some rules only allow signed-in members to read the feed.")+
+      noticeBtns());
+  }
+  function noticeLocal(reason){
+    setNotice("<strong>Local mode:</strong> the BitPayLife cloud sign-in library could not load"+
+      (reason?" — exact error: <strong>"+escN(reason)+"</strong>":"")+
+      ", so accounts and posts save <strong>only in this browser on this device</strong> for now. "+
+      "Use a local password here, never a real one. Tap Retry when you are back online for "+
+      "Google/email sign-in and the real shared feed. BPL tips are community points, not real tokens yet."+
+      noticeBtns());
+  }
   function hashPass(salt,pass){
     var text=salt+"::"+pass;
     if(window.crypto&&crypto.subtle&&window.TextEncoder){
@@ -11714,7 +11758,12 @@ window.BPLLoadFirebase=function(cb,onErr){
     return "Sign-in failed"+(c?" ("+c+")":"")+". Please try again.";
   }
   $("s2GoogleBtn").addEventListener("click",function(){
-    if(mode!=="cloud"||!fbAuth){authMsg("Google sign-in needs the BitPayLife cloud, which is unreachable right now. Use the local sign-in below, or reload when online.");return}
+    if(!fbAuth){
+      authMsg("Google sign-in is still loading — the cloud sign-in library is not ready yet"+
+        (feedErr?" (exact error: "+feedErr+")":"")+
+        ". Tap ↻ Retry cloud connection above, wait a few seconds, then tap Continue with Google again.");
+      retryCloud();return;
+    }
     var provider=new firebase.auth.GoogleAuthProvider();
     provider.setCustomParameters({prompt:"select_account"});
     authMsg("Opening Google sign-in…",true);
@@ -11732,7 +11781,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     e.preventDefault();
     var name=$("socName").value.trim(),email=$("socEmail").value.trim().toLowerCase(),pass=$("socPass").value;
     if(name.length<2)return authMsg("Please write your name.");
-    if(mode==="cloud"&&fbAuth){
+    if(fbAuth){
       pendingSignupName=name;
       authMsg("Creating your account…",true);
       fbAuth.createUserWithEmailAndPassword(email,pass).then(function(cred){
@@ -11758,7 +11807,7 @@ window.BPLLoadFirebase=function(cb,onErr){
   $("socLoginForm").addEventListener("submit",function(e){
     e.preventDefault();
     var email=$("socLoginEmail").value.trim().toLowerCase(),pass=$("socLoginPass").value;
-    if(mode==="cloud"&&fbAuth){
+    if(fbAuth){
       authMsg("Signing you in…",true);
       fbAuth.signInWithEmailAndPassword(email,pass).then(function(){
         authMsg("",true);
@@ -11773,7 +11822,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     });
   });
   $("socLogout").addEventListener("click",function(){
-    if(mode==="cloud"&&fbAuth){
+    if(fbAuth){
       fbAuth.signOut().then(function(){toast("Signed out. See you soon, builder.")})
         .catch(function(){toast("Sign-out failed — try again.")});
       return;
@@ -11782,7 +11831,7 @@ window.BPLLoadFirebase=function(cb,onErr){
   });
   function needLogin(){
     if(me())return false;
-    toast(mode==="cloud"?"Sign in with Google or email first — it is free.":"Log in or create a free local account first.");
+    toast(fbAuth?"Sign in with Google or email first — it is free.":"Log in or create a free local account first.");
     goSignIn();
     return true;
   }
@@ -12212,6 +12261,9 @@ window.BPLLoadFirebase=function(cb,onErr){
     if(tagFilter){var q=tagFilter.toLowerCase();list=list.filter(function(p){return (p.text||"").toLowerCase().indexOf(q)>=0})}
     if(!list.length){
       if(mode==="connecting")feed.appendChild(emptyState("Connecting to BitPayLife Social","One moment while the shared community feed loads."));
+      else if(feedErr)feed.appendChild(emptyState("Shared feed could not load",
+        "Sign-in still works — tap Continue with Google above. Exact error: "+feedErr,
+        "↻ Retry cloud connection",retryCloud));
       else if(activeFilter==="saved"&&mode==="cloud"&&!me())feed.appendChild(emptyState("Sign in to see saved posts","Your saved posts live on your cloud profile, on every device.","Sign In",goSignIn));
       else if(activeFilter==="saved")feed.appendChild(emptyState("No saved posts yet","Tap ⋯ → Save post on any post and it will wait for you here."));
       else if(activeFilter==="following"&&!me())feed.appendChild(emptyState("Sign in to see your Following feed","Follow members and their newest posts will fill this feed.","Sign In",goSignIn));
@@ -12387,6 +12439,7 @@ window.BPLLoadFirebase=function(cb,onErr){
       else if(vidInfo.platform==="x")catSel.value="X Video";
       else if(vidInfo.platform==="youtube"&&catSel.value==="General")catSel.value="YouTube";
     }
+    if(mode==="cloud"&&!fbDb){msg.textContent="Cloud database library did not load — tap ↻ Retry cloud connection or Reload page above, then publish again. Exact error: "+feedErr;return}
     if(mode==="cloud"){
       var u=me(),btn=$("socPublish");
       btn.disabled=true;btn.textContent="Publishing to the shared feed…";
@@ -12405,7 +12458,7 @@ window.BPLLoadFirebase=function(cb,onErr){
         switchTab(videoUrl?"video":"feed");
         updateWordCount();toast("Published to the shared BitPayLife feed 🎉 Everyone can see it now.");
       }).catch(function(err){
-        msg.textContent="Publish failed"+(err&&err.code?" ("+err.code+")":"")+" — check your connection and try again.";
+        msg.textContent="Publish failed — exact error: "+((err&&err.code)?err.code+" — ":"")+((err&&err.message)||err)+". Check your connection and try again.";
       }).then(function(){btn.disabled=false;btn.textContent="Publish to Feed"});
       return;
     }
@@ -13159,6 +13212,7 @@ window.BPLLoadFirebase=function(cb,onErr){
       toast("Profile saved, @"+handle+" ✓");
       myProfileTab="about";switchTab("profile");renderAll();
     }
+    if(mode==="cloud"&&!fbDb){msg.textContent="Cloud database library did not load — tap ↻ Retry cloud connection or Reload page above, then save again. Exact error: "+feedErr;return}
     if(mode==="cloud"){
       var btn=$("s2SaveProfile");btn.disabled=true;
       msg.textContent="Saving to your cloud profile…";
@@ -13182,7 +13236,7 @@ window.BPLLoadFirebase=function(cb,onErr){
           });
       }).catch(function(err){
         btn.disabled=false;
-        msg.textContent="Profile could not be saved"+(err&&err.code?" ("+err.code+")":"")+" — check your connection.";
+        msg.textContent="Profile could not be saved — exact error: "+((err&&err.code)?err.code+" — ":"")+((err&&err.message)||err)+". Check your connection.";
       });
       return;
     }
@@ -14974,7 +15028,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     }
     /* Rules & Setup */
     list.appendChild(el("h3",null,"🔐 Rules & Setup — do this once"));
-    list.appendChild(el("p","hint","Why: right now the database may block you from reading other people's applications (permission-denied). These rules let only you, the owner, approve badges — and stop anyone from giving themselves a checkmark. Free Firebase Spark plan, no payment."));
+    list.appendChild(el("p","hint","Why: right now the database may block you from reading other people's applications (permission-denied). These rules let only you, the owner, approve badges — and stop anyone from giving themselves a checkmark. Free Firebase Spark plan, no payment. Sign-in (Google/email) never depends on these rules: if members can sign in but the feed or these lists say permission-denied, republishing the exact rules below once is required."));
     var ol=el("ol","vf-steps");
     ["Tap Copy Firestore Rules below.",
      "Open Firebase Console in your browser and sign in with mahfooz@bitpaylife.com.",
@@ -14985,7 +15039,7 @@ window.BPLLoadFirebase=function(cb,onErr){
      "Tap ↻ Refresh All, then open Applications — pending people will load and Approve will work."]
      .forEach(function(t){ol.appendChild(el("li",null,t))});
     list.appendChild(ol);
-    list.appendChild(el("p","hint","Safety: these rules keep posts, messages, visitors counting and governance votes working. Badge fields become owner-only. If Publish shows a red error, do not force it — copy the exact error text and send it to Lux."));
+    list.appendChild(el("p","hint","Safety: this is the complete current rules text — publicProfiles, users, verificationApplications, affiliationRequests, reports, posts (guest read), messages, governanceVotes, visitorStats and visitorPresence. If the published rules differ from this text in any line, replace them with this text and Publish: that one republish is required for guest feed reading and owner review to both work. Badge fields become owner-only. If Publish shows a red error, do not force it — copy the exact error text and send it to Lux."));
     var rrow=el("div","s2-row");
     rrow.appendChild(admBtn("⧉ Copy Firestore Rules","grad",function(){copyText(VF_FIRESTORE_RULES)}));
     rrow.appendChild(admBtn("Open Firebase Console ↗","cyan",function(){
@@ -15049,6 +15103,10 @@ window.BPLLoadFirebase=function(cb,onErr){
     }
     var testId="__bpl_owner_test__";
     var steps=[
+      ["Read feed (posts — guest read)",function(){
+        return fbDb.collection("posts").limit(1).get()}],
+      ["Read people (publicProfiles — guest read)",function(){
+        return fbDb.collection("publicProfiles").limit(1).get()}],
       ["Read applications (verificationApplications)",function(){
         return fbDb.collection("verificationApplications").limit(1).get()}],
       ["Read employees (affiliationRequests)",function(){
@@ -15196,6 +15254,7 @@ window.BPLLoadFirebase=function(cb,onErr){
   }
   var profileUnsub=null,ensuringProfile=false;
   function ensureCloudProfile(user){
+    if(!fbDb)return; /* Auth-only: profile shows from the Google/email account */
     if(ensuringProfile)return;ensuringProfile=true;
     var ref=fbDb.collection("users").doc(user.uid);
     var provider=(user.providerData&&user.providerData[0]&&user.providerData[0].providerId)||"password";
@@ -15235,77 +15294,136 @@ window.BPLLoadFirebase=function(cb,onErr){
       },function(){});
     }).catch(function(err){
       ensuringProfile=false;
-      toast("Signed in, but your cloud profile could not be saved"+(err&&err.code?" ("+err.code+")":"")+".");
+      toast("Signed in, but your cloud profile could not be saved — exact error: "+
+        ((err&&err.code)?err.code+" — ":"")+((err&&err.message)||err)+".");
     });
   }
+  function errText(err){
+    return err?((err.code?err.code+" — ":"")+(err.message||String(err))):"unknown error";
+  }
   function goLocal(reason){
-    if(mode==="cloud")return;
+    /* Local mode ONLY when the Firebase Auth library itself cannot load/init.
+       A Firestore read error (e.g. permission-denied on posts) must never
+       disable Google/email sign-in or sign a member out. */
+    if(fbAuth)return;
     mode="local";cloudUser=null;cloudProfile=null;
     if(peopleUnsub){peopleUnsub();peopleUnsub=null}
     stopMessagesListener();cloudPeople=[];peopleState="idle";
     if(activeThread!=="official"&&activeThread!=="bpl01")activeThread="official";
+    feedErr=reason||"";
     noticeLocal(reason);
     renderAll();
   }
+  function startPostsListener(){
+    if(!fbDb){
+      feedErr="Firestore library did not load (firebase-firestore-compat.js) — sign-in still works; tap Retry or Reload page for the feed.";
+      noticeDegraded();renderFeed();return;
+    }
+    if(postsUnsub){try{postsUnsub()}catch(e){}postsUnsub=null}
+    var settled=false;
+    var timer=setTimeout(function(){
+      if(settled)return;
+      feedErr="feed connection timed out after 20 seconds (slow network?) — sign-in still works; the feed keeps trying in the background, or tap Retry.";
+      noticeDegraded();renderFeed();
+    },20000);
+    /* posts: guest read in the published rules (allow read: if true).
+       If an older ruleset denies guests, the error is shown exactly and
+       sign-in stays open; the listener restarts after sign-in. */
+    postsUnsub=fbDb.collection("posts").orderBy("createdAt","desc").limit(100)
+      .onSnapshot(function(snap){
+        settled=true;clearTimeout(timer);
+        var wasErr=!!feedErr;
+        feedErr="";cloudReady=true;
+        cloudPosts=snap.docs.map(normalizeCloudPost)
+          .sort(function(x,y){return y.ts-x.ts});
+        noticeCloud();
+        if(cloudUser){startPeopleListener();startMessagesListener(cloudUser);
+          if(!cloudProfile)ensureCloudProfile(cloudUser)}
+        if(wasErr)toast("BitPayLife cloud connected — shared feed is live ✓");
+        renderAll();
+        if(currentPanel==="verify")renderVerify();
+        if(currentPanel==="admin")renderAdmin(true);
+      },function(err){
+        settled=true;clearTimeout(timer);postsUnsub=null;
+        feedErr=errText(err);
+        noticeDegraded();
+        renderAll();
+        if(currentPanel==="verify")renderVerify();
+        if(currentPanel==="admin")renderAdmin(true);
+      });
+  }
+  function retryCloud(){
+    setNotice("<strong>Retrying cloud connection…</strong> Google and email sign-in stay open while this runs."+noticeBtns());
+    if(fbAuth&&fbDb){
+      feedErr="";startPostsListener();
+      if(cloudUser){startPeopleListener();startMessagesListener(cloudUser);
+        if(!cloudProfile)ensureCloudProfile(cloudUser)}
+      return;
+    }
+    if(window.__bplFbLoading)return;
+    fbStarted=false;startFirebaseOnce();
+  }
   function initFirebase(){
     if(typeof firebase==="undefined"||!firebase.initializeApp){
-      goLocal("cloud library blocked");
-      return;
+      goLocal("cloud library blocked (firebase-app-compat.js did not load)");return;
     }
     try{
       if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
-      fbAuth=firebase.auth();
-      fbDb=firebase.firestore();
-    }catch(e){goLocal("cloud init failed");return}
-    var settled=false;
-    var timer=setTimeout(function(){if(!settled)goLocal("connection timed out")},12000);
+      if(!fbAuth)fbAuth=firebase.auth();
+      if(!fbDb&&firebase.firestore)fbDb=firebase.firestore();
+    }catch(e){
+      if(!fbAuth){goLocal("cloud init failed — "+errText(e));return}
+      feedErr=errText(e);
+    }
+    /* Auth is ready: cloud mode from here, whatever Firestore does. */
+    var wasLocal=mode==="local";
+    mode="cloud";authReady=true;
+    if(wasLocal)toast("BitPayLife cloud sign-in is open ✓");
+    if(!fbDb){
+      feedErr="Firestore library did not load (firebase-firestore-compat.js) — sign-in still works; tap Retry or Reload page for the feed.";
+      noticeDegraded();
+    }else if(!feedErr)noticeCloud();
+    if(authWired){startPostsListener();renderAll();return}
+    authWired=true;
     fbAuth.getRedirectResult().catch(function(err){
       if(err&&err.code)authMsg(friendlyAuthError(err));
     });
     fbAuth.onAuthStateChanged(function(user){
       cloudUser=user||null;
-      if(user&&mode==="cloud"){
+      if(user){
         ensureCloudProfile(user);
         startPeopleListener();
         startMessagesListener(user);
-      }
-      if(!user){
+        /* Signed-in may satisfy rules that denied the guest feed read. */
+        if(feedErr||!postsUnsub)startPostsListener();
+        else noticeCloud();
+      }else{
         cloudProfile=null;
         if(profileUnsub){profileUnsub();profileUnsub=null}
         stopMessagesListener();
         if(peopleUnsub){peopleUnsub();peopleUnsub=null}
         cloudPeople=[];peopleState="idle";
         if(activeThread!=="official")activeThread="";
+        if(feedErr)startPostsListener();
       }
       renderProfile();renderPeople();renderThreads();renderChat();renderFeed();
       if(currentPanel==="verify")renderVerify();
-        if(currentPanel==="admin")renderAdmin(true);
+      if(currentPanel==="admin")renderAdmin(true);
     });
-    fbDb.collection("posts").orderBy("createdAt","desc").limit(100)
-      .onSnapshot(function(snap){
-        settled=true;clearTimeout(timer);
-        var wasLocal=mode==="local";
-        mode="cloud";cloudReady=true;
-        cloudPosts=snap.docs.map(normalizeCloudPost)
-          .sort(function(a,b){return b.ts-a.ts});
-        noticeCloud();
-        if(cloudUser){startPeopleListener();startMessagesListener(cloudUser);if(!cloudProfile)ensureCloudProfile(cloudUser)}
-        if(wasLocal)toast("BitPayLife cloud connected — shared feed is live ✓");
-        renderAll();
-        if(currentPanel==="verify")renderVerify();
-        if(currentPanel==="admin")renderAdmin(true);
-      },function(err){
-        settled=true;clearTimeout(timer);
-        goLocal(err&&err.code==="permission-denied"?"cloud permission not granted yet":"cloud unreachable");
-      });
+    startPostsListener();
+    renderAll();
   }
   renderAll();
   var fbStarted=false;
   function startFirebaseOnce(){
     if(fbStarted)return;fbStarted=true;
-    if(typeof firebase!=="undefined"&&firebase.initializeApp)initFirebase();
-    else if(window.BPLLoadFirebase)BPLLoadFirebase(initFirebase,function(){goLocal("cloud library blocked")});
-    else goLocal("cloud library blocked");
+    if(typeof firebase!=="undefined"&&firebase.initializeApp&&firebase.auth&&firebase.firestore)initFirebase();
+    else if(window.BPLLoadFirebase)BPLLoadFirebase(initFirebase,function(failedUrl){
+      if(typeof firebase!=="undefined"&&firebase.initializeApp&&firebase.auth){initFirebase();return}
+      fbStarted=false;
+      goLocal("cloud library blocked — "+(failedUrl||"Firebase script")+" did not load");
+    });
+    else goLocal("cloud library blocked — Firebase loader missing");
   }
   function onSocialPage(){return window.BPLRouter&&(BPLRouter.current()==="social"||BPLRouter.current().indexOf("social-")===0)}
   if(onSocialPage()){startFirebaseOnce();applySocialPage(BPLRouter.current(),BPLRouter.section?BPLRouter.section():"")}
