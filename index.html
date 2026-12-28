@@ -997,6 +997,19 @@ html[data-theme="light"] .bpl-badge-chip.creator{color:#7e22ce}
 .vf-steps{margin:10px 0 0;padding-left:20px;line-height:1.7;font-size:.93rem}
 .vf-admin-row{padding:12px 0;border-bottom:1px solid rgba(148,197,255,.16)}
 .vf-admin-row:last-child{border-bottom:0}
+.adm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-top:12px}
+.adm-stat{padding:14px;border-radius:16px;border:1px solid rgba(148,197,255,.25);background:rgba(56,189,248,.06)}
+.adm-stat b{display:block;font-size:1.65rem;line-height:1.1}
+.adm-stat small{opacity:.82;line-height:1.4;display:block;margin-top:3px}
+.adm-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.adm-filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:640px){.adm-filters{grid-template-columns:1fr}}
+.adm-confirm{border:1px solid rgba(242,198,109,.65);background:rgba(242,198,109,.10);border-radius:16px;padding:14px;margin-top:13px}
+.adm-err{color:#fda4af;white-space:pre-wrap;word-break:break-word}
+.adm-ok{color:#6ee7b7;white-space:pre-wrap;word-break:break-word}
+.adm-pre{white-space:pre-wrap;word-break:break-word;font-size:.72rem;line-height:1.5;background:rgba(3,8,18,.85);color:#e2e8f0;border:1px solid rgba(148,197,255,.3);border-radius:12px;padding:12px;max-height:380px;overflow:auto}
+html[data-theme="light"] .adm-err{color:#be123c}
+html[data-theme="light"] .adm-ok{color:#047857}
 .bpl-affil{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;border-radius:.32em;margin-left:5px;vertical-align:-.28em;overflow:hidden;background:linear-gradient(135deg,#eab308,#b45309);color:#1c1005;font-size:.72em;font-weight:900;cursor:pointer;border:1px solid rgba(234,179,8,.65);padding:0;flex:none}
 .bpl-affil img{width:100%;height:100%;object-fit:cover;display:block}
 .bpl-affil.big{width:34px;height:34px;font-size:1rem;border-radius:9px;margin-left:0}
@@ -6243,6 +6256,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
           <button class="s2-dash-btn" type="button" data-dash="explore"><span class="ic">🔍</span><b>Explore</b><small>Search people &amp; posts</small></button>
           <button class="s2-dash-btn" type="button" data-dash="profile"><span class="ic">👤</span><b>My Profile</b><small>Photo, cover, bio, details &amp; posts</small></button>
           <button class="s2-dash-btn" type="button" data-dash="verify"><span class="ic">✔️</span><b>Verified Badge</b><small>Blue · Gold · Grey · Purple checkmark — first 100,000 people free</small></button>
+          <button class="s2-dash-btn" type="button" data-dash="admin" id="s2AdminDash" hidden><span class="ic">🛡️</span><b>Owner Admin Center</b><small>Applications · companies · employees · reports · rules — owner only</small></button>
           <button class="s2-dash-btn" type="button" data-dash="safety"><span class="ic">🛡️</span><b>Safety &amp; Block</b><small>No adult content · report · blocked list</small></button>
         </div>
       </details>
@@ -6544,6 +6558,16 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
           <div class="s2-glass s2-card" style="margin-top:0">
             <h3>✔️ BitPayLife Verified Badges</h3>
             <p class="hint" style="line-height:1.65">Four checkmarks, like the big platforms: <b style="color:#38bdf8">blue for a person</b>, <b style="color:#eab308">gold for a company</b>, <b style="color:#9ca3af">grey for government</b> and <b style="color:#c084fc">purple for a creator</b>. The first <b>100,000 people</b> get the blue person badge <b>free</b> after AI identity pre-check and review. Loading your status…</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- OWNER ADMIN CENTER (own page, owner only) -->
+      <div class="s2-panel" id="s2Panel-admin">
+        <div id="s2AdminPage">
+          <div class="s2-glass s2-card" style="margin-top:0">
+            <h3>🛡️ Owner Admin Center</h3>
+            <p class="hint" style="line-height:1.65">One place to review verified-badge applications, companies, employees and reports. <b>Owner only</b> — sign in with the owner email to open it.</p>
           </div>
         </div>
       </div>
@@ -7926,6 +7950,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
             <li><strong>Four badge types:</strong> <a href="#/social/verify">Verified Badge page</a> — blue for a person, gold for a company, grey for government, purple for a creator, each with its own shape beside the name on profiles, posts, comments, people and search.</li>
             <li><strong>First 100,000 people free:</strong> the blue person badge is free for the first one lakh approved people, with a live claimed/remaining counter. Company, government and creator badges are free to apply for with document review.</li>
             <li><strong>AI identity pre-check, honestly:</strong> profile readiness score plus on-device ID reading (name match, document type, face similarity estimate) — the ID photo never leaves the member's device and is never stored. Then human review: pending, approve, reject or revoke. No badge is auto-granted.</li>
+            <li><strong>Owner Admin Center:</strong> one owner-only page (<a href="#/social/admin">#/social/admin</a>) to manually review everything — pending/approved/rejected/revoked counters, first-100,000 count, Applications / Companies / Employees / Reports / Rules &amp; Setup tabs, search and filters, approve/reject/revoke with confirmation, employee approve/remove, impersonation reports, copy-ready Firestore rules with a step-by-step publish guide and a permission test that shows the exact error. Everyone else sees a locked page.</li>
             <li><strong>Company employees:</strong> a verified company admin can invite/approve/remove employees; accepted employees carry the company logo beside their name linking to the company profile, and leaving revokes it. Impersonation can be reported from any profile or post menu.</li>
           </ul>
         </article>
@@ -8980,6 +9005,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
     "social-member":"Member · BitPayLife Social",
     "social-safety":"Safety, Report & Block · BitPayLife Social",
     "social-verify":"Verified Badge — Blue, Gold, Grey, Purple Checkmark · BitPayLife Social",
+    "social-admin":"Owner Admin Center · BitPayLife Social",
     join:"Join Vision 2030 · BitPayLife",
     start:"Start Here — 60-Second Guide · BitPayLife",
     progress:"Progress & Changelog · BitPayLife",
@@ -9034,6 +9060,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
     "social-videos":"BitPayLife Social Videos — YouTube, Facebook and X video links play here through official embeds. No adult content.",
     "social-safety":"BitPayLife Social Safety — adult / 18+ content is not allowed. How to report a post and block a member.",
     "social-verify":"BitPayLife Verified Badges — blue checkmark for a person (first 100,000 free), gold for a company, grey for government, purple for a creator. AI identity pre-check on your device, then review. No badge is auto-granted.",
+    "social-admin":"BitPayLife Owner Admin Center — review verified-badge applications, companies, employees and reports in one place. Owner only.",
     market:"20 cryptocurrencies at live prices — prices only. Every AI trading system lives in its own page inside AI Vision. Paper only — no real money, no real orders.",
     botdesk:"BitPayLife Bot Desk in its own page: live chart, order book and trade tape at Binance live prices. Paper session — no real orders.",
     autonomous:"Autonomous Mode: 10 AI agents scan 20 live cryptos and paper-trade a $1,000 session, with risk limits and a Kill Switch.",
@@ -9118,7 +9145,7 @@ header{box-shadow:0 1px 0 rgba(56,214,255,.28),0 10px 28px rgba(0,20,45,.28)}
       }
       if(parts[0]==="agents"&&parts[1])return{page:"agent-"+parts[1],section:""};
       if(parts[0]==="social"&&parts[1]){ /* #/social/<page> — every Social click its own page */
-        var SOC={feed:"social",videos:"social-videos",video:"social-videos",people:"social-people",messages:"social-messages",alerts:"social-alerts",notifications:"social-alerts",ai:"social-ai",explore:"social-explore",profile:"social-profile","edit-profile":"social-edit-profile",editprofile:"social-edit-profile",crosspost:"social-crosspost",autopost:"social-crosspost",compose:"social-compose",create:"social-compose",safety:"social-safety",block:"social-safety",report:"social-safety",verify:"social-verify",verified:"social-verify",badge:"social-verify",checkmark:"social-verify"};
+        var SOC={feed:"social",videos:"social-videos",video:"social-videos",people:"social-people",messages:"social-messages",alerts:"social-alerts",notifications:"social-alerts",ai:"social-ai",explore:"social-explore",profile:"social-profile","edit-profile":"social-edit-profile",editprofile:"social-edit-profile",crosspost:"social-crosspost",autopost:"social-crosspost",compose:"social-compose",create:"social-compose",safety:"social-safety",block:"social-safety",report:"social-safety",verify:"social-verify",verified:"social-verify",badge:"social-verify",checkmark:"social-verify",admin:"social-admin",owner:"social-admin","admin-center":"social-admin"};
         if(SOC[parts[1]])return{page:SOC[parts[1]],section:""};
         if(parts[1]==="post"&&parts[2])return{page:"social-post",section:decodeURIComponent(parts[2])};
         if(parts[1]==="member"&&parts[2])return{page:"social-member",section:decodeURIComponent(parts[2])};
@@ -11600,15 +11627,15 @@ window.BPLLoadFirebase=function(cb,onErr){
   var PANEL_PAGE={feed:"social",video:"social-videos",people:"social-people",messages:"social-messages",
     alerts:"social-alerts",ai:"social-ai",explore:"social-explore",profile:"social-profile",
     autopost:"social-crosspost",compose:"social-compose",safety:"social-safety",editprofile:"social-edit-profile",
-    post:"social-post",member:"social-member",verify:"social-verify"};
+    post:"social-post",member:"social-member",verify:"social-verify",admin:"social-admin"};
   var PAGE_PANEL={"social":"feed","social-videos":"video","social-people":"people","social-messages":"messages",
     "social-alerts":"alerts","social-ai":"ai","social-explore":"explore","social-profile":"profile",
     "social-crosspost":"autopost","social-compose":"compose","social-safety":"safety","social-edit-profile":"editprofile",
-    "social-post":"post","social-member":"member","social-verify":"verify"};
+    "social-post":"post","social-member":"member","social-verify":"verify","social-admin":"admin"};
   var PANEL_TITLE={feed:"Community Feed",video:"Videos — YouTube · Facebook · X",people:"People & Follow",
     messages:"Messages",alerts:"Notifications",ai:"BPL-01 Social Assistant",explore:"Explore",
     profile:"My Profile",editprofile:"Edit Profile",autopost:"Cross-Post Studio",compose:"Create Post",safety:"Safety, Report & Block",
-    post:"Post",member:"Member",verify:"Verified Badge ✔"};
+    post:"Post",member:"Member",verify:"Verified Badge ✔",admin:"🛡️ Owner Admin Center"};
   function switchTab(name){
     var page=PANEL_PAGE[name]||"social";
     if(window.BPLRouter){
@@ -11641,6 +11668,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     if(name==="ai")renderAiChat();
     if(name==="safety")renderBlocked();
     if(name==="verify")renderVerify();
+    if(name==="admin")renderAdmin(true);
     if(name==="feed"){renderFeed();renderStories()}
   }
   function applySocialPage(page,section){
@@ -12783,7 +12811,14 @@ window.BPLLoadFirebase=function(cb,onErr){
       var outBtn=el("button",null,"Log Out");outBtn.type="button";
       outBtn.addEventListener("click",function(){menu.open=false;$("socLogout").click()});
       pop.appendChild(outBtn);menu.appendChild(dots);menu.appendChild(pop);
-      actions.appendChild(editBtn);actions.appendChild(postBtn);actions.appendChild(pubBtn);actions.appendChild(menu);
+      actions.appendChild(editBtn);actions.appendChild(postBtn);actions.appendChild(pubBtn);
+      if((p.email||"").toLowerCase()==="mahfooz@bitpaylife.com"){
+        var admBtn=el("button","s2-btn grad","🛡️ Owner Admin");admBtn.type="button";
+        admBtn.title="Open the Owner Admin Center — applications, companies, employees, reports";
+        admBtn.addEventListener("click",function(){switchTab("admin")});
+        actions.appendChild(admBtn);
+      }
+      actions.appendChild(menu);
     }else if(isBlocked(p.id)){
       var ub=el("button","s2-btn cyan","Unblock");ub.type="button";
       ub.addEventListener("click",function(){unblockUser(p.id)});
@@ -13025,6 +13060,8 @@ window.BPLLoadFirebase=function(cb,onErr){
   }
   function renderProfile(){
     var u=me();
+    window.BPLIsOwner=mode==="cloud"&&!!(u&&u.email&&u.email.toLowerCase()==="mahfooz@bitpaylife.com");
+    var admDash=$("s2AdminDash");if(admDash)admDash.hidden=!window.BPLIsOwner;
     $("socAuthCard").hidden=!!u||!(currentPanel==="feed"||currentPanel==="profile"||currentPanel==="editprofile");
     $("socLogout").hidden=true; /* the visible Log Out lives on the profile card */
     var name=u?u.name:"Guest",handle=u?u.handle:"guest";
@@ -14201,7 +14238,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     box.appendChild(c4);
     box.appendChild(vfAffiliationCard(u));
     box.appendChild(vfProcessCard());
-    if(vfIsOwner())box.appendChild(vfAdminCard());
+    if(vfIsOwner())box.appendChild(admLinkCard());
     vfSyncAffiliation();
   }
   function vfProcessCard(){
@@ -14375,7 +14412,8 @@ window.BPLLoadFirebase=function(cb,onErr){
 "    match /publicProfiles/{uid} {",
 "      allow read: if true;",
 "      allow create: if signedIn() && request.auth.uid == uid",
-"        && !('badgeType' in request.resource.data) && !('badgeStatus' in request.resource.data);",
+"        && !('badgeType' in request.resource.data) && !('badgeStatus' in request.resource.data)",
+"        && request.resource.data.get('affiliation', null) == null;",
 "      allow update: if isOwner()",
 "        || (signedIn() && request.auth.uid == uid && badgeUnchanged() && affiliationValid(uid));",
 "      allow delete: if isOwner();",
@@ -14386,7 +14424,8 @@ window.BPLLoadFirebase=function(cb,onErr){
 "    match /verificationApplications/{uid} {",
 "      allow read: if isOwner() || (signedIn() && request.auth.uid == uid);",
 "      allow create, update: if isOwner()",
-"        || (signedIn() && request.auth.uid == uid && request.resource.data.status == 'pending');",
+"        || (signedIn() && request.auth.uid == uid && request.resource.data.uid == uid",
+"            && request.resource.data.status == 'pending');",
 "      allow delete: if isOwner();",
 "    }",
 "    match /affiliationRequests/{id} {",
@@ -14412,92 +14451,39 @@ window.BPLLoadFirebase=function(cb,onErr){
 "      allow read, update, delete: if signedIn() && request.auth.uid in resource.data.participants;",
 "      allow create: if signedIn() && request.auth.uid in request.resource.data.participants;",
 "    }",
+"    match /governanceVotes/{uid} {",
+"      allow read: if isOwner() || (signedIn() && request.auth.uid == uid);",
+"      allow create, update: if signedIn() && request.auth.uid == uid;",
+"      allow delete: if isOwner();",
+"    }",
+"    match /visitorStats/{doc} {",
+"      allow read: if true;",
+"      allow create: if request.resource.data.keys()",
+"        .hasOnly(['visits','pageViews','seconds','countries','states',",
+"                  'cities','pages','devices','browsers','langs','refs',",
+"                  'hours','date','updatedAt']);",
+"      allow update: if request.resource.data.keys()",
+"          .hasOnly(['visits','pageViews','seconds','countries','states',",
+"                    'cities','pages','devices','browsers','langs','refs',",
+"                    'hours','date','updatedAt'])",
+"        && request.resource.data.get('visits', 0) >= resource.data.get('visits', 0)",
+"        && request.resource.data.get('pageViews', 0) >= resource.data.get('pageViews', 0)",
+"        && request.resource.data.get('seconds', 0) >= resource.data.get('seconds', 0)",
+"        && request.resource.data.get('countries', {}).size() >= resource.data.get('countries', {}).size();",
+"      allow delete: if false;",
+"    }",
+"    match /visitorPresence/{sid} {",
+"      allow read: if true;",
+"      allow create, update: if request.resource.data.keys().hasOnly(['lastSeen']);",
+"      allow delete: if true;",
+"    }",
 "  }",
 "}"
   ].join("\n");
-  function vfAdminCard(){
-    var c=vfCard("🛡️ Owner review — approve / reject / revoke");
-    var status=el("p","soc-msg");status.setAttribute("role","status");
-    c.appendChild(el("p","hint","You are signed in as the owner ("+OWNER_EMAIL+"). Approving writes the badge to the member's public profile; it then shows everywhere. If Firestore rules block reading applications here, approve manually in the Firebase console: set publicProfiles/{uid} badgeType + badgeStatus=\"approved\" + badgeSince, and verificationApplications/{uid} status=\"approved\". Revoke = badgeStatus=\"revoked\", badgeType=\"\"."));
-    var loadRow=el("div","s2-row");
-    var loadBtn=el("button","s2-btn cyan","Load Pending Applications");loadBtn.type="button";
-    loadBtn.addEventListener("click",function(){
-      if(mode!=="cloud"||!fbDb){status.textContent="Cloud not connected.";return}
-      status.textContent="Loading applications…";
-      fbDb.collection("verificationApplications").where("status","==","pending").limit(50).get()
-        .then(function(snap){
-          vf.adminApps=snap.docs.map(function(d){var a=d.data()||{};a.id=d.id;return a});
-          vf.adminErr="";renderVerify();
-        }).catch(function(err){
-          vf.adminApps=[];vf.adminErr="Could not read applications"+(err&&err.code?" ("+err.code+")":"")+
-            " — Firestore rules likely only allow each user their own document. Use the Firebase console steps above, or allow the owner email to read verificationApplications in rules.";
-          renderVerify();
-        });
-    });
-    loadRow.appendChild(loadBtn);c.appendChild(loadRow);
-    if(vf.adminErr)c.appendChild(el("p","hint",vf.adminErr));
-    if(vf.adminApps&&!vf.adminApps.length&&!vf.adminErr)
-      c.appendChild(el("p","hint","No pending applications right now."));
-    (vf.adminApps||[]).forEach(function(app){
-      var row=el("div","vf-admin-row");
-      var head=el("b");
-      var ic=el("span","bpl-badge");ic.innerHTML=badgeSvg(BADGE_TYPES[app.type]?app.type:"person");
-      head.appendChild(ic);
-      head.appendChild(document.createTextNode(" "+(app.name||"Member")+" (@"+(app.handle||"")+") — "+
-        (BADGE_TYPES[app.type]?BADGE_TYPES[app.type].label:app.type)+(app.freeClaim?" · FREE 100k claim":"")));
-      row.appendChild(head);
-      row.appendChild(el("p","hint",
-        (app.orgName?"Organisation: "+app.orgName+" · ":"")+
-        (app.website?"Website: "+app.website+" · ":"")+
-        (app.role?"Role: "+app.role+" · ":"")+
-        (app.channel?"Channel: "+app.channel+" · ":"")+
-        "AI profile "+(app.aiProfileScore!=null?app.aiProfileScore:"-")+"/100 · AI document "+(app.aiDocScore!=null?app.aiDocScore:"-")+
-        "/100 · name match "+(app.aiNameMatch==null?"-":app.aiNameMatch+"%")+
-        " · face "+(app.aiFaceMatch==null?"-":app.aiFaceMatch+"%")+
-        " · doc "+(app.aiDocKind||"-")+" · posts "+(app.posts||0)+" · followers "+(app.followers||0)+
-        (app.note?" · Note: "+app.note:"")));
-      var reason=el("input","s2-input");reason.placeholder="Reject reason (optional)";
-      row.appendChild(reason);
-      var rr=el("div","s2-row");rr.style.marginTop="10px";
-      var apb=el("button","s2-btn grad","✔ Approve Badge");apb.type="button";
-      apb.addEventListener("click",function(){vfAdminDecide(app,true,"",status)});
-      var rjb=el("button","s2-btn","Reject");rjb.type="button";
-      rjb.addEventListener("click",function(){vfAdminDecide(app,false,reason.value.trim(),status)});
-      var vpb=el("button","s2-btn cyan","View Profile");vpb.type="button";
-      vpb.addEventListener("click",function(){viewProfile({id:app.uid||app.id,name:app.name,handle:app.handle})});
-      rr.appendChild(apb);rr.appendChild(rjb);rr.appendChild(vpb);row.appendChild(rr);
-      c.appendChild(row);
-    });
-    var rulesBox=el("details");rulesBox.style.marginTop="14px";
-    var rulesSum=el("summary",null,"🔐 Firestore rules — publish these once so nobody can self-grant a badge");
-    rulesSum.style.cursor="pointer";rulesSum.style.fontWeight="800";
-    rulesBox.appendChild(rulesSum);
-    rulesBox.appendChild(el("p","hint","Firebase console → Firestore Database → Rules → paste → Publish. Until these rules are published, badge/affiliation fields on a member's own profile are only protected by review, not by the database. These rules make badge fields owner-only and allow an employee logo only when a matching approved affiliation request exists."));
-    var rulesPre=el("pre");rulesPre.style.cssText="white-space:pre-wrap;word-break:break-word;font-size:.72rem;line-height:1.5;background:rgba(3,8,18,.85);border:1px solid rgba(148,197,255,.3);border-radius:12px;padding:12px;max-height:340px;overflow:auto";
-    rulesPre.textContent=VF_FIRESTORE_RULES;
-    rulesBox.appendChild(rulesPre);
-    var rulesRow=el("div","s2-row");
-    var copyRules=el("button","s2-btn cyan","Copy Firestore Rules");copyRules.type="button";
-    copyRules.addEventListener("click",function(){copyText(VF_FIRESTORE_RULES)});
-    rulesRow.appendChild(copyRules);rulesBox.appendChild(rulesRow);
-    c.appendChild(rulesBox);
-    var rl=el("label","s2-label","Revoke badge by @handle");c.appendChild(rl);
-    var rInp=el("input","s2-input");rInp.placeholder="handle to revoke";c.appendChild(rInp);
-    var rrow=el("div","s2-row");rrow.style.marginTop="10px";
-    var rvb=el("button","s2-btn","Revoke Badge");rvb.type="button";
-    rvb.addEventListener("click",function(){
-      var handle=rInp.value.trim().replace(/^@+/,"").toLowerCase();
-      var person=cloudPeople.filter(function(x){return (x.handle||"").toLowerCase()===handle})[0];
-      if(!person){status.textContent="No loaded member with @"+handle+".";return}
-      vfAdminRevoke(person,status);
-    });
-    rrow.appendChild(rvb);c.appendChild(rrow);c.appendChild(status);
-    return c;
-  }
   function vfAdminDecide(app,approve,reason,statusEl){
-    if(mode!=="cloud"||!fbDb)return;
+    if(mode!=="cloud"||!fbDb){if(!statusEl)admFail("Decision",{message:"cloud not connected"});return}
     var uid=app.uid||app.id;
-    statusEl.textContent=(approve?"Approving":"Rejecting")+" @"+(app.handle||"")+"…";
+    if(statusEl)statusEl.textContent=(approve?"Approving":"Rejecting")+" @"+(app.handle||"")+"…";
     var pub=approve?{badgeType:app.type,badgeStatus:"approved",badgeSince:Date.now()}
                    :{badgeType:"",badgeStatus:"rejected"};
     fbDb.collection("publicProfiles").doc(uid).set(pub,{merge:true})
@@ -14513,19 +14499,24 @@ window.BPLLoadFirebase=function(cb,onErr){
       .then(function(){
         vf.adminApps=(vf.adminApps||[]).filter(function(a){return a.id!==app.id});
         vf.freeClaimed=null;
-        toast(approve?"✔ Badge approved for @"+(app.handle||"member"):"Application rejected.");
-        renderVerify();renderPeople();renderFeed();
+        var msg=approve?"✔ Badge approved for @"+(app.handle||"member")+" — checkmark is live everywhere."
+                       :"Application rejected for @"+(app.handle||"member")+".";
+        toast(msg);
+        renderPeople();renderFeed();
+        if(currentPanel==="admin")admDone(msg);else renderVerify();
       })
       .catch(function(err){
-        statusEl.textContent="Could not write the decision"+(err&&err.code?" ("+err.code+")":"")+
-          " — Firestore rules block owner writes to other profiles. In the Firebase console set publicProfiles/"+uid+
+        var text="Could not write the decision. Exact error: "+admErrText(err)+
+          " — Firestore rules block owner writes to other profiles. Publish the rules in Admin Center → Rules & Setup, or in the Firebase console set publicProfiles/"+uid+
           " badgeType=\""+(approve?app.type:"")+"\", badgeStatus=\""+(approve?"approved":"rejected")+"\""+
-          (approve?", badgeSince="+Date.now():"")+", or update rules to allow the owner email.";
+          (approve?", badgeSince="+Date.now():"")+".";
+        if(statusEl)statusEl.textContent=text;
+        else{adm.msg=text;adm.msgOk=false;adm.confirm=null;adm.busy=false;renderAdmin()}
       });
   }
   function vfAdminRevoke(person,statusEl){
-    if(mode!=="cloud"||!fbDb)return;
-    statusEl.textContent="Revoking badge for @"+person.handle+"…";
+    if(mode!=="cloud"||!fbDb){if(!statusEl)admFail("Revoke",{message:"cloud not connected"});return}
+    if(statusEl)statusEl.textContent="Revoking badge for @"+person.handle+"…";
     fbDb.collection("publicProfiles").doc(person.id).set(
       {badgeType:"",badgeStatus:"revoked",badgeSince:0},{merge:true})
       .then(function(){
@@ -14534,13 +14525,555 @@ window.BPLLoadFirebase=function(cb,onErr){
       })
       .then(function(){
         person.badgeType="";person.badgeStatus="revoked";vf.freeClaimed=null;
-        toast("Badge revoked for @"+person.handle+".");
-        renderVerify();renderPeople();renderFeed();renderProfile();
+        var msg="⛔ Badge revoked for @"+person.handle+" — checkmark removed everywhere.";
+        toast(msg);
+        renderPeople();renderFeed();renderProfile();
+        if(currentPanel==="admin")admDone(msg);else renderVerify();
       })
       .catch(function(err){
-        statusEl.textContent="Revoke blocked"+(err&&err.code?" ("+err.code+")":"")+
-          " — set publicProfiles/"+person.id+" badgeType=\"\", badgeStatus=\"revoked\" in the Firebase console, or allow the owner email in Firestore rules.";
+        var text="Revoke blocked. Exact error: "+admErrText(err)+
+          " — publish the rules in Admin Center → Rules & Setup, or set publicProfiles/"+person.id+
+          " badgeType=\"\", badgeStatus=\"revoked\" in the Firebase console.";
+        if(statusEl)statusEl.textContent=text;
+        else{adm.msg=text;adm.msgOk=false;adm.confirm=null;adm.busy=false;renderAdmin()}
       });
+  }
+
+  /* ===== Owner Admin Center (#/social/admin) — one manual place =====
+     Owner only (mahfooz@bitpaylife.com). Dashboard counters, tabs for
+     Applications / Companies / Employees / Reports / Rules & Setup,
+     search + filters, approve / reject / revoke with an in-page confirm,
+     affiliation approve / remove, impersonation reports, copy-ready
+     Firestore rules with a publish guide and a permission test that shows
+     the exact error. Non-owners only ever see the locked page; no admin
+     data is loaded for them. The member verify flow is unchanged. */
+  var adm={tab:"applications",q:"",status:"all",type:"all",apps:null,affs:null,
+           reports:null,freeClaimed:null,errors:{},loading:false,loadedAt:0,
+           confirm:null,msg:"",msgOk:false,testLines:null,reasons:{},busy:false};
+  function admIsOwner(){return mode==="cloud"&&vfIsOwner()}
+  function admLinkCard(){
+    var c=vfCard("🛡️ Owner Admin Center");
+    c.appendChild(el("p","hint","All manual review is now in one place: applications, companies, employees, reports and the Firestore rules setup."));
+    var row=el("div","s2-row");
+    var b=el("button","s2-btn grad","Open Owner Admin Center");b.type="button";
+    b.addEventListener("click",function(){switchTab("admin")});
+    row.appendChild(b);c.appendChild(row);
+    return c;
+  }
+  function admErrText(err){
+    if(!err)return "unknown error";
+    return (err.code?err.code+" — ":"")+(err.message||String(err));
+  }
+  function admDate(ts){
+    if(!ts)return "";
+    var d=new Date(ts);
+    return isNaN(d.getTime())?"":d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+  }
+  function admTs(x){
+    if(!x)return 0;
+    if(x.ts)return x.ts;
+    if(x.createdAt&&x.createdAt.toMillis)return x.createdAt.toMillis();
+    return 0;
+  }
+  function admLoad(){
+    if(!admIsOwner()||adm.loading)return;
+    if(mode!=="cloud"||!fbDb){adm.msg="Cloud is not connected yet. Wait a few seconds, then tap Refresh.";adm.msgOk=false;renderAdmin();return}
+    adm.loading=true;adm.errors={};
+    function grab(name,key){
+      return fbDb.collection(name).limit(200).get().then(function(snap){
+        adm[key]=snap.docs.map(function(d){var a=d.data()||{};a.id=d.id;return a})
+          .filter(function(a){return String(a.id).indexOf("__")!==0})
+          .sort(function(a,b){return admTs(b)-admTs(a)});
+      }).catch(function(err){adm[key]=null;adm.errors[key]=admErrText(err)});
+    }
+    Promise.all([
+      grab("verificationApplications","apps"),
+      grab("affiliationRequests","affs"),
+      grab("reports","reports"),
+      fbDb.collection("publicProfiles").where("badgeStatus","==","approved")
+        .where("badgeType","==","person").get()
+        .then(function(snap){adm.freeClaimed=snap.size;vf.freeClaimed=snap.size})
+        .catch(function(err){adm.freeClaimed=null;adm.errors.free=admErrText(err)})
+    ]).then(function(){
+      adm.loading=false;adm.loadedAt=Date.now();
+      var bad=Object.keys(adm.errors);
+      if(bad.length){
+        adm.msg="Some lists could not be loaded ("+bad.join(", ")+"). Exact error is shown under each tab. If it says permission-denied, open Rules & Setup, publish the rules once, then tap Test Permissions.";
+        adm.msgOk=false;
+      }else if(!adm.msg){adm.msg="Loaded. Everything below is live from the cloud.";adm.msgOk=true}
+      if(currentPanel==="admin")renderAdmin();
+    });
+  }
+  function admCount(status){
+    if(!adm.apps)return "—";
+    return adm.apps.filter(function(a){return a.status===status}).length;
+  }
+  function admAsk(label,fn){
+    adm.confirm={label:label,fn:fn};renderAdmin();
+    var box=$("s2AdminConfirm");
+    if(box)box.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+  function admDone(msg){
+    adm.msg=msg;adm.msgOk=true;adm.confirm=null;adm.busy=false;
+    toast(msg);
+    admLoad();
+    renderAdmin();
+  }
+  function admFail(what,err){
+    adm.msg=what+" failed. Exact error: "+admErrText(err)+
+      " — if this is permission-denied, publish the rules in Rules & Setup, then run Test Permissions.";
+    adm.msgOk=false;adm.confirm=null;adm.busy=false;
+    renderAdmin();
+  }
+  function admMatches(text){
+    if(!adm.q)return true;
+    return String(text||"").toLowerCase().indexOf(adm.q.toLowerCase())>=0;
+  }
+  function admStatusOk(status){
+    return adm.status==="all"||status===adm.status;
+  }
+  function admBtn(label,cls,fn){
+    var b=el("button","s2-btn "+(cls||""),label);b.type="button";
+    b.addEventListener("click",fn);return b;
+  }
+  function admViewBtn(id,name,handle){
+    return admBtn("View Profile","cyan",function(){
+      viewProfile({id:id,name:name||"Member",handle:handle||"member"});
+    });
+  }
+  function renderAdmin(auto){
+    var box=$("s2AdminPage");if(!box)return;
+    box.textContent="";
+    var u=me();
+    if(!admIsOwner()){
+      var lock=vfCard(null);lock.style.marginTop="0";
+      lock.appendChild(el("h3",null,"🔒 Owner Admin Center — locked"));
+      lock.appendChild(el("p","hint",mode!=="cloud"
+        ?"Waiting for cloud sign-in confirmation… the Admin Center only opens for the owner signed in through the BitPayLife cloud (Google/email), never in local mode."
+        :"This page is only for the BitPayLife owner ("+OWNER_EMAIL+"). "+
+         (u?"You are signed in as "+(u.email||"@"+u.handle)+", so applications, companies, employees and reports stay hidden here."
+           :"Sign in with the owner email to open it. Members use the Verified Badge page to apply.")+
+         " Nothing was loaded for this account."));
+      var lrow=el("div","s2-row");
+      if(!u&&mode!=="connecting")lrow.appendChild(admBtn("Sign In","grad",goSignIn));
+      lrow.appendChild(admBtn("✔️ Verified Badge Page","cyan",function(){switchTab("verify")}));
+      lrow.appendChild(admBtn("← Social Feed","",function(){switchTab("feed")}));
+      lock.appendChild(lrow);box.appendChild(lock);
+      return;
+    }
+    if(auto&&adm.apps===null&&!adm.loading&&mode==="cloud")admLoad();
+    /* header + manual */
+    var head=vfCard(null);head.style.marginTop="0";
+    head.appendChild(el("h3",null,"🛡️ Owner Admin Center — one place, manual review"));
+    head.appendChild(el("p","hint","Signed in as owner ("+OWNER_EMAIL+"). "+
+      (adm.loadedAt?"Last loaded "+new Date(adm.loadedAt).toLocaleTimeString("en-GB")+". ":"")+
+      "ID photos are never uploaded — you only see AI scores. No badge is auto-approved; every decision here is yours."));
+    var hrow=el("div","s2-row");
+    var refresh=admBtn(adm.loading?"Loading…":"↻ Refresh All","grad",function(){adm.msg="";admLoad();renderAdmin()});
+    refresh.disabled=adm.loading;
+    hrow.appendChild(refresh);
+    hrow.appendChild(admBtn("✔️ Member Verify Page","cyan",function(){switchTab("verify")}));
+    head.appendChild(hrow);
+    if(adm.msg){
+      var mp=el("p",adm.msgOk?"adm-ok":"adm-err",adm.msg);
+      mp.setAttribute("role","status");mp.style.marginTop="10px";head.appendChild(mp);
+    }
+    /* dashboard counters */
+    var grid=el("div","adm-grid");
+    [["⏳ Pending",admCount("pending"),"waiting for your decision"],
+     ["✔ Approved",admCount("approved"),"badges given"],
+     ["✖ Rejected",admCount("rejected"),"applications refused"],
+     ["⛔ Revoked",admCount("revoked"),"badges taken back"],
+     ["🔵 First 100,000",adm.freeClaimed==null?"—":adm.freeClaimed.toLocaleString("en-US"),
+       adm.freeClaimed==null?"free person badges claimed":"claimed · "+Math.max(0,FREE_PERSON_LIMIT-adm.freeClaimed).toLocaleString("en-US")+" still free"],
+     ["🎭 Reports",adm.reports?adm.reports.length:"—","post + impersonation reports"]
+    ].forEach(function(st){
+      var d=el("div","adm-stat");
+      d.appendChild(el("small",null,st[0]));
+      d.appendChild(el("b",null,String(st[1])));
+      d.appendChild(el("small",null,st[2]));
+      grid.appendChild(d);
+    });
+    head.appendChild(grid);
+    var manual=el("details");manual.style.marginTop="14px";
+    var msum=el("summary",null,"📖 How to use — simple steps");
+    msum.style.cursor="pointer";msum.style.fontWeight="800";
+    manual.appendChild(msum);
+    var ol=el("ol","vf-steps");
+    ["Tap ↻ Refresh All. The counters above show pending, approved, rejected and revoked.",
+     "Open Applications. Pending people are first. Check the name, @handle, AI profile score, AI document score, name match and face match. Tap View Profile to see their page, photo and posts.",
+     "Happy? Tap ✔ Approve, then Confirm. The checkmark appears beside their name everywhere at once. Not happy? Write a short reason, tap Reject, then Confirm.",
+     "Companies tab: gold company and grey government applications, plus already-verified organisations. You can revoke a badge there.",
+     "Employees tab: approve a worker so the company logo shows beside their name, or Remove them when they leave the company.",
+     "Reports tab: check impersonation and post reports. View the account, revoke its badge if it is fake, then Mark Reviewed.",
+     "If any list says permission-denied, open Rules & Setup: copy the rules, publish them once in Firebase, come back and tap Test Permissions. The exact error is always shown — nothing is hidden.",
+     "First 100,000 blue person badges are free. Never take money, password, OTP or seed phrase for a badge."]
+     .forEach(function(t){ol.appendChild(el("li",null,t))});
+    manual.appendChild(ol);head.appendChild(manual);
+    box.appendChild(head);
+    /* confirm bar */
+    if(adm.confirm){
+      var cc=el("div","adm-confirm");cc.id="s2AdminConfirm";
+      cc.appendChild(el("b",null,"Are you sure?"));
+      cc.appendChild(el("p","hint",adm.confirm.label));
+      var crow=el("div","s2-row");
+      var yes=admBtn(adm.busy?"Working…":"✔ Yes, Confirm","grad",function(){
+        if(adm.busy)return;adm.busy=true;renderAdmin();
+        adm.confirm.fn();
+      });
+      yes.disabled=adm.busy;
+      crow.appendChild(yes);
+      crow.appendChild(admBtn("Cancel","",function(){adm.confirm=null;renderAdmin()}));
+      cc.appendChild(crow);box.appendChild(cc);
+    }
+    /* tabs */
+    var tabsCard=vfCard(null);
+    var tabs=el("div","adm-tabs");tabs.setAttribute("role","tablist");
+    [["applications","📥 Applications"],["companies","🏢 Companies"],
+     ["employees","👥 Employees"],["reports","🎭 Reports"],
+     ["rules","🔐 Rules & Setup"]].forEach(function(t){
+      var b=el("button","s2-chip"+(adm.tab===t[0]?" on":""),t[1]);b.type="button";
+      b.setAttribute("role","tab");
+      b.setAttribute("aria-selected",adm.tab===t[0]?"true":"false");
+      b.addEventListener("click",function(){adm.tab=t[0];adm.confirm=null;renderAdmin()});
+      tabs.appendChild(b);
+    });
+    tabsCard.appendChild(tabs);
+    if(adm.tab!=="rules"){
+      var filters=el("div","adm-filters");
+      var search=el("input","s2-input");
+      search.type="search";search.placeholder="Search name, @handle, company, email…";
+      search.value=adm.q;search.setAttribute("aria-label","Search admin lists");
+      search.addEventListener("input",function(){adm.q=search.value;admRenderList()});
+      filters.appendChild(search);
+      var statusSel=el("select","s2-select");
+      statusSel.setAttribute("aria-label","Filter by status");
+      [["all","All statuses"],["open","Open (reports)"],["pending","Pending"],["approved","Approved"],
+       ["rejected","Rejected"],["revoked","Revoked"],["requested","Requested"],
+       ["invited","Invited"],["removed","Removed"],["declined","Declined"],
+       ["left","Left"],["reviewed","Reviewed"],["dismissed","Dismissed"]]
+       .forEach(function(o){
+         var opt=el("option",null,o[1]);opt.value=o[0];
+         if(adm.status===o[0])opt.selected=true;
+         statusSel.appendChild(opt);
+       });
+      statusSel.addEventListener("change",function(){adm.status=statusSel.value;admRenderList()});
+      filters.appendChild(statusSel);
+      var typeSel=el("select","s2-select");
+      typeSel.setAttribute("aria-label","Filter by badge or report type");
+      [["all","All types"],["person","🔵 Person"],["company","🟡 Company"],
+       ["government","⚪ Government"],["creator","🟣 Creator"],
+       ["impersonation","🎭 Impersonation"],["post","⚑ Post report"]]
+       .forEach(function(o){
+         var opt=el("option",null,o[1]);opt.value=o[0];
+         if(adm.type===o[0])opt.selected=true;
+         typeSel.appendChild(opt);
+       });
+      typeSel.addEventListener("change",function(){adm.type=typeSel.value;admRenderList()});
+      filters.appendChild(typeSel);
+      tabsCard.appendChild(filters);
+    }
+    var list=el("div");list.id="s2AdminList";
+    tabsCard.appendChild(list);
+    box.appendChild(tabsCard);
+    admRenderList();
+  }
+  function admEmpty(list,title,sub){
+    list.appendChild(emptyState(title,sub));
+  }
+  function admErrorBox(list,key,what){
+    if(!adm.errors[key])return false;
+    var p=el("p","adm-err","Could not load "+what+". Exact error: "+adm.errors[key]+
+      "\nFix: open Rules & Setup, publish the rules once in Firebase, then tap ↻ Refresh All.");
+    p.style.marginTop="12px";list.appendChild(p);
+    return true;
+  }
+  function admAppRow(app){
+    var row=el("div","vf-admin-row");
+    var head=el("b");
+    var ic=el("span","bpl-badge");
+    ic.innerHTML=badgeSvg(BADGE_TYPES[app.type]?app.type:"person");
+    head.appendChild(ic);
+    head.appendChild(document.createTextNode(" "+(app.name||"Member")+" (@"+(app.handle||"")+") — "+
+      (BADGE_TYPES[app.type]?BADGE_TYPES[app.type].label:app.type||"Badge")+
+      " · "+String(app.status||"pending").toUpperCase()+
+      (app.freeClaim?" · FREE first-100k claim":"")));
+    row.appendChild(head);
+    row.appendChild(el("p","hint",
+      (app.orgName?"Organisation: "+app.orgName+" · ":"")+
+      (app.website?"Website: "+app.website+" · ":"")+
+      (app.role?"Role: "+app.role+" · ":"")+
+      (app.channel?"Channel: "+app.channel+" · ":"")+
+      (app.email?"Email: "+app.email+" · ":"")+
+      "AI profile "+(app.aiProfileScore!=null?app.aiProfileScore:"-")+"/100 · AI document "+
+      (app.aiDocScore!=null?app.aiDocScore:"-")+"/100 · name match "+
+      (app.aiNameMatch==null?"-":app.aiNameMatch+"%")+" · face "+
+      (app.aiFaceMatch==null?"-":app.aiFaceMatch+"%")+" · doc "+(app.aiDocKind||"-")+
+      " · posts "+(app.posts||0)+" · followers "+(app.followers||0)+
+      (admTs(app)?" · applied "+admDate(admTs(app)):"")+
+      (app.reason?" · Reason: "+app.reason:"")+
+      (app.note?" · Note: "+app.note:"")));
+    var rr=el("div","s2-row");rr.style.marginTop="10px";
+    if(app.status==="pending"||app.status==="rejected"||app.status==="revoked"){
+      rr.appendChild(admBtn("✔ Approve Badge","grad",function(){
+        admAsk("Approve the "+(BADGE_TYPES[app.type]?BADGE_TYPES[app.type].label:"badge")+
+          " for "+(app.name||"Member")+" (@"+(app.handle||"")+ ")? The checkmark will show beside their name everywhere.",
+          function(){vfAdminDecide(app,true,"",null)});
+      }));
+    }
+    if(app.status==="pending"||app.status==="approved"){
+      var reason=el("input","s2-input");
+      reason.placeholder="Reject reason (optional) — member sees this";
+      reason.value=adm.reasons[app.id]||"";
+      reason.addEventListener("input",function(){adm.reasons[app.id]=reason.value});
+      row.appendChild(reason);
+      rr.appendChild(admBtn("✖ Reject","",function(){
+        admAsk("Reject the application from "+(app.name||"Member")+" (@"+(app.handle||"")+")? They can fix the problem and apply again free.",
+          function(){vfAdminDecide(app,false,(adm.reasons[app.id]||"").trim(),null)});
+      }));
+    }
+    if(app.status==="approved"){
+      rr.appendChild(admBtn("⛔ Revoke Badge","",function(){
+        admAsk("Revoke the badge from "+(app.name||"Member")+" (@"+(app.handle||"")+")? The checkmark will disappear everywhere.",
+          function(){vfAdminRevoke({id:app.uid||app.id,name:app.name,handle:app.handle},null)});
+      }));
+    }
+    rr.appendChild(admViewBtn(app.uid||app.id,app.name,app.handle));
+    row.appendChild(rr);
+    return row;
+  }
+  function admRenderList(){
+    var list=$("s2AdminList");if(!list||!admIsOwner())return;
+    list.textContent="";
+    if(adm.loading&&adm.apps===null&&adm.tab!=="rules"){
+      list.appendChild(el("p","hint","Loading from the cloud…"));return;
+    }
+    if(adm.tab==="applications"||adm.tab==="companies"){
+      if(admErrorBox(list,"apps","applications"))return;
+      var apps=(adm.apps||[]).filter(function(a){
+        if(adm.tab==="companies"&&a.type!=="company"&&a.type!=="government")return false;
+        if(adm.type!=="all"&&a.type!==adm.type)return false;
+        if(!admStatusOk(a.status||"pending"))return false;
+        return admMatches([a.name,a.handle,a.email,a.orgName,a.website,a.type,a.status].join(" "));
+      }).sort(function(a,b){
+        var rank={pending:0,approved:1,rejected:2,revoked:3};
+        return ((rank[a.status]!=null?rank[a.status]:9)-(rank[b.status]!=null?rank[b.status]:9))||admTs(b)-admTs(a);
+      });
+      list.appendChild(el("p","hint",adm.tab==="companies"
+        ?"Company (gold) and government (grey) applications. After approval, their employees can join in the Employees tab."
+        :"All badge applications — pending first. Approve only when name, profile and AI scores look real."));
+      if(!apps.length)admEmpty(list,"Nothing here","No application matches this search/filter. Tap ↻ Refresh All, or clear the search.");
+      apps.forEach(function(app){list.appendChild(admAppRow(app))});
+      if(adm.tab==="companies"){
+        var orgs=cloudPeople.filter(function(x){
+          var t=badgeTypeOf(x);
+          return (t==="company"||t==="government")&&admMatches(x.name+" "+x.handle);
+        });
+        if(orgs.length){
+          list.appendChild(el("h3",null,"Verified organisations ("+orgs.length+")"));
+          orgs.forEach(function(org){
+            var row=el("div","vf-admin-row");
+            row.appendChild(nameLine(org.name,org));
+            var team=cloudPeople.filter(function(x){
+              var a=affiliationOf(x);return a&&a.companyId===org.id;
+            }).length;
+            row.appendChild(el("p","hint","@"+org.handle+" · "+BADGE_TYPES[badgeTypeOf(org)].label+
+              " · "+team+" employee(s) showing the logo"));
+            var rr=el("div","s2-row");
+            rr.appendChild(admBtn("⛔ Revoke Badge","",function(){
+              admAsk("Revoke the organisation badge from "+org.name+" (@"+org.handle+")?",
+                function(){vfAdminRevoke(org,null)});
+            }));
+            rr.appendChild(admViewBtn(org.id,org.name,org.handle));
+            row.appendChild(rr);list.appendChild(row);
+          });
+        }
+      }
+      return;
+    }
+    if(adm.tab==="employees"){
+      if(admErrorBox(list,"affs","employee affiliations"))return;
+      list.appendChild(el("p","hint","Employee logo badges. Approve a requested worker, or Remove someone who left. The logo appears beside the employee's name and links to the company profile."));
+      var affs=(adm.affs||[]).filter(function(r){
+        if(!admStatusOk(r.status||""))return false;
+        return admMatches([r.employeeName,r.employeeHandle,r.companyName,r.companyHandle,r.role,r.status].join(" "));
+      });
+      if(!affs.length)admEmpty(list,"No employee requests","When a worker asks to join a verified company, or a company invites a worker, it will appear here.");
+      affs.forEach(function(req){
+        var row=el("div","vf-admin-row");
+        row.appendChild(el("b",null,(req.employeeName||"@"+(req.employeeHandle||"member"))+
+          " → "+(req.companyName||"@"+(req.companyHandle||"company"))+
+          " · "+String(req.status||"").toUpperCase()));
+        row.appendChild(el("p","hint","@"+(req.employeeHandle||"")+" · role: "+(req.role||"Employee")+
+          " · company @"+(req.companyHandle||"")+(admTs(req)?" · "+admDate(admTs(req)):"")));
+        var rr=el("div","s2-row");
+        if(req.status==="requested"||req.status==="invited"){
+          rr.appendChild(admBtn("✔ Approve Employee","grad",function(){
+            admAsk("Approve "+(req.employeeName||"this employee")+" at "+(req.companyName||"the company")+
+              "? The company logo will show beside their name.",
+              function(){admAffAction(req,"approved")});
+          }));
+        }
+        if(req.status==="approved"||req.status==="requested"||req.status==="invited"){
+          rr.appendChild(admBtn(req.status==="approved"?"⛔ Remove Employee":"Decline","",function(){
+            admAsk((req.status==="approved"?"Remove ":"Decline ")+(req.employeeName||"this employee")+
+              " from "+(req.companyName||"the company")+"? The company logo will be taken back.",
+              function(){admAffAction(req,req.status==="approved"?"removed":"declined")});
+          }));
+        }
+        rr.appendChild(admViewBtn(req.employeeId,req.employeeName,req.employeeHandle));
+        rr.appendChild(admViewBtn(req.companyId,req.companyName,req.companyHandle));
+        row.appendChild(rr);list.appendChild(row);
+      });
+      return;
+    }
+    if(adm.tab==="reports"){
+      if(admErrorBox(list,"reports","reports"))return;
+      list.appendChild(el("p","hint","Impersonation and post reports from members. Check the account, revoke a fake badge, then Mark Reviewed."));
+      var reps=(adm.reports||[]).filter(function(r){
+        var kind=r.type==="impersonation"||r.reason==="impersonation"?"impersonation":"post";
+        if(adm.type!=="all"&&kind!==adm.type)return false;
+        if(adm.status!=="all"&&(r.status||"open")!==adm.status)return false;
+        return admMatches([r.targetHandle,r.authorHandle,r.reason,r.type,r.postId].join(" "));
+      });
+      if(!reps.length)admEmpty(list,"No reports here","No report matches this search/filter. Good — or tap ↻ Refresh All.");
+      reps.forEach(function(rep){
+        var imp=rep.type==="impersonation"||rep.reason==="impersonation";
+        var targetId=rep.targetId||rep.authorId||"";
+        var target=cloudPeople.filter(function(x){return x.id===targetId})[0];
+        var handle=rep.targetHandle||rep.authorHandle||(target?target.handle:"");
+        var row=el("div","vf-admin-row");
+        row.appendChild(el("b",null,(imp?"🎭 Impersonation report":"⚑ Post report")+
+          " — @"+(handle||"member")+" · "+String(rep.status||"open").toUpperCase()));
+        row.appendChild(el("p","hint","Reason: "+(rep.reason||rep.type||"-")+
+          (rep.postId?" · Post ID: "+rep.postId:"")+
+          (target&&badgeTypeOf(target)?" · Badge shown: "+BADGE_TYPES[badgeTypeOf(target)].label:" · No badge shown")+
+          (admTs(rep)?" · "+admDate(admTs(rep)):"")));
+        var rr=el("div","s2-row");
+        if(targetId)rr.appendChild(admViewBtn(targetId,target?target.name:"Member",handle));
+        if(rep.postId)rr.appendChild(admBtn("Open Post","cyan",function(){openPostPage(rep.postId)}));
+        if(target&&badgeTypeOf(target)){
+          rr.appendChild(admBtn("⛔ Revoke Their Badge","",function(){
+            admAsk("Revoke the badge from @"+handle+" because of this report?",
+              function(){vfAdminRevoke(target,null)});
+          }));
+        }
+        if((rep.status||"open")==="open"){
+          rr.appendChild(admBtn("✔ Mark Reviewed","grad",function(){
+            admAsk("Mark this report about @"+(handle||"member")+" as reviewed?",
+              function(){admReportAction(rep,"reviewed")});
+          }));
+          rr.appendChild(admBtn("Dismiss","",function(){
+            admAsk("Dismiss this report about @"+(handle||"member")+" without action?",
+              function(){admReportAction(rep,"dismissed")});
+          }));
+        }
+        row.appendChild(rr);list.appendChild(row);
+      });
+      return;
+    }
+    /* Rules & Setup */
+    list.appendChild(el("h3",null,"🔐 Rules & Setup — do this once"));
+    list.appendChild(el("p","hint","Why: right now the database may block you from reading other people's applications (permission-denied). These rules let only you, the owner, approve badges — and stop anyone from giving themselves a checkmark. Free Firebase Spark plan, no payment."));
+    var ol=el("ol","vf-steps");
+    ["Tap Copy Firestore Rules below.",
+     "Open Firebase Console in your browser and sign in with mahfooz@bitpaylife.com.",
+     "Open the BitPayLife project → Build → Firestore Database → Rules tab.",
+     "Select everything in the rules box, delete it, paste the copied rules.",
+     "Tap Publish. Wait for “Rules published” / the success message.",
+     "Come back here, tap Test Permissions. Every line should say OK.",
+     "Tap ↻ Refresh All, then open Applications — pending people will load and Approve will work."]
+     .forEach(function(t){ol.appendChild(el("li",null,t))});
+    list.appendChild(ol);
+    list.appendChild(el("p","hint","Safety: these rules keep posts, messages, visitors counting and governance votes working. Badge fields become owner-only. If Publish shows a red error, do not force it — copy the exact error text and send it to Lux."));
+    var rrow=el("div","s2-row");
+    rrow.appendChild(admBtn("⧉ Copy Firestore Rules","grad",function(){copyText(VF_FIRESTORE_RULES)}));
+    rrow.appendChild(admBtn("Open Firebase Console ↗","cyan",function(){
+      window.open("https://console.firebase.google.com/project/bitpaylife-c4c11/firestore/rules","_blank","noopener");
+    }));
+    rrow.appendChild(admBtn("▶ Test Permissions","violet",admTestPermissions));
+    list.appendChild(rrow);
+    if(adm.testLines){
+      var tbox=el("div","adm-confirm");
+      tbox.appendChild(el("b",null,"Permission test result"));
+      adm.testLines.forEach(function(line){
+        var p=el("p",line.ok?"adm-ok":"adm-err",(line.ok?"✔ ":"✖ ")+line.text);
+        p.style.margin="6px 0";tbox.appendChild(p);
+      });
+      list.appendChild(tbox);
+    }
+    var pre=el("pre","adm-pre");pre.textContent=VF_FIRESTORE_RULES;
+    list.appendChild(pre);
+  }
+  function admAffAction(req,status){
+    if(mode!=="cloud"||!fbDb){admFail("Employee update",{message:"cloud not connected"});return}
+    var patch={status:status,reviewedAt:Date.now(),reviewer:OWNER_EMAIL};
+    if(status==="approved")patch.approvedAt=Date.now();
+    fbDb.collection("affiliationRequests").doc(req.id).set(patch,{merge:true})
+      .then(function(){
+        /* write the display copy too, so the logo changes at once */
+        var aff=status==="approved"
+          ?{companyId:req.companyId,companyHandle:req.companyHandle||"",
+            companyName:req.companyName||"",companyPhoto:req.companyPhoto||"",
+            role:req.role||"",status:"approved",since:Date.now()}
+          :null;
+        return fbDb.collection("publicProfiles").doc(req.employeeId)
+          .set({affiliation:aff},{merge:true})
+          .then(function(){return ""})
+          .catch(function(err){return " Request saved, but the logo copy could not be written ("+
+            admErrText(err)+") — it will sync when the employee next opens Social."});
+      })
+      .then(function(note){
+        admDone((status==="approved"?"✔ Employee approved — company logo is on.":"Employee "+status+" — company logo taken back.")+note);
+      })
+      .catch(function(err){admFail("Employee update",err)});
+  }
+  function admReportAction(rep,status){
+    if(mode!=="cloud"||!fbDb){admFail("Report update",{message:"cloud not connected"});return}
+    fbDb.collection("reports").doc(rep.id)
+      .set({status:status,reviewedAt:Date.now(),reviewer:OWNER_EMAIL},{merge:true})
+      .then(function(){admDone("Report marked "+status+".")})
+      .catch(function(err){admFail("Report update",err)});
+  }
+  function admTestPermissions(){
+    if(!admIsOwner())return;
+    adm.testLines=[{ok:true,text:"Testing…"}];renderAdmin();
+    var lines=[];
+    function line(ok,text){lines.push({ok:ok,text:text});adm.testLines=lines.slice();if(currentPanel==="admin")renderAdmin()}
+    var u=me();
+    line(!!u&&u.email&&u.email.toLowerCase()===OWNER_EMAIL,
+      "Signed in as owner: "+(u?(u.email||"@"+u.handle):"nobody"));
+    if(mode!=="cloud"||!fbDb){
+      line(false,"Cloud connection: not connected (mode="+mode+"). Reload on Social, sign in, then test again.");
+      return;
+    }
+    var testId="__bpl_owner_test__";
+    var steps=[
+      ["Read applications (verificationApplications)",function(){
+        return fbDb.collection("verificationApplications").limit(1).get()}],
+      ["Read employees (affiliationRequests)",function(){
+        return fbDb.collection("affiliationRequests").limit(1).get()}],
+      ["Read reports (reports)",function(){
+        return fbDb.collection("reports").limit(1).get()}],
+      ["Owner write test (temporary doc, deleted after)",function(){
+        return fbDb.collection("verificationApplications").doc(testId)
+          .set({uid:testId,status:"permission-test",ts:Date.now()},{merge:true})}],
+      ["Owner delete test (removes the temporary doc)",function(){
+        return fbDb.collection("verificationApplications").doc(testId).delete()}]
+    ];
+    var chain=Promise.resolve();
+    steps.forEach(function(step){
+      chain=chain.then(function(){
+        return step[1]().then(function(){line(true,step[0]+": OK")},
+          function(err){line(false,step[0]+": "+admErrText(err))});
+      });
+    });
+    chain.then(function(){
+      var allOk=lines.every(function(l){return l.ok});
+      line(allOk,allOk
+        ?"All good — Refresh All and approve from Applications."
+        :"Not ready yet — publish the rules above in Firebase, wait 1 minute, then test again. Send Lux the exact ✖ line if it still fails.");
+    });
   }
 
   function renderAll(){renderProfile();renderPeople();renderFeed();renderThreads();renderChat();renderBroadcasts();renderMarkets();renderStories();renderVideoFeed();renderAlertsBadge();renderBlocked();
@@ -14746,6 +15279,7 @@ window.BPLLoadFirebase=function(cb,onErr){
       }
       renderProfile();renderPeople();renderThreads();renderChat();renderFeed();
       if(currentPanel==="verify")renderVerify();
+        if(currentPanel==="admin")renderAdmin(true);
     });
     fbDb.collection("posts").orderBy("createdAt","desc").limit(100)
       .onSnapshot(function(snap){
@@ -14759,6 +15293,7 @@ window.BPLLoadFirebase=function(cb,onErr){
         if(wasLocal)toast("BitPayLife cloud connected — shared feed is live ✓");
         renderAll();
         if(currentPanel==="verify")renderVerify();
+        if(currentPanel==="admin")renderAdmin(true);
       },function(err){
         settled=true;clearTimeout(timer);
         goLocal(err&&err.code==="permission-denied"?"cloud permission not granted yet":"cloud unreachable");
@@ -19080,6 +19615,7 @@ window.BPLLoadMaps=function(cb,onErr){
       leaf("Videos — YouTube · Facebook · X","Video links play inside Social","bolt",{go:"social-videos"}),
       leaf("Safety, Report & Block","No adult content — report and block","users",{go:"social-safety"}),
       leaf("Verified Badge ✔","Blue person · gold company · grey government · purple creator — first 100,000 people free","users",{go:"social-verify"}),
+      leaf("Owner Admin Center 🛡️","Applications · companies · employees · reports · rules — owner only","users",{go:"social-admin",ownerOnly:true}),
       folder("Messenger","P2P chat, voice & video call — connect with a friend’s ID","users",[
         leaf("Live Messenger","Chat, photo, voice & video call — peer-to-peer","users",{go:"messenger"}),
         leaf("Make a Video Call","Enter a friend's BPL ID, direct video call","bolt",{go:"messenger"}),
@@ -19299,6 +19835,7 @@ window.BPLLoadMaps=function(cb,onErr){
       var hits=[];
       (function walk(nodes,path){
         nodes.forEach(function(node){
+          if(node.act&&node.act.ownerOnly&&!window.BPLIsOwner)return;
           if(node.children)walk(node.children,path.concat(node.label));
           else if((node.label+" "+node.sub+" "+path.join(" ")).toLowerCase().indexOf(q)>=0)
             hits.push({node:node,path:path.join(" › ")});
@@ -19324,7 +19861,7 @@ window.BPLLoadMaps=function(cb,onErr){
       tree.appendChild(back);
     }
     var nodes=menuStack.length?menuStack[menuStack.length-1].children:MENU;
-    nodes.forEach(function(node){tree.appendChild(menuItem(node,""))});
+    nodes.forEach(function(node){if(node.act&&node.act.ownerOnly&&!window.BPLIsOwner)return;tree.appendChild(menuItem(node,""))});
   }
   var lastFocus=null;
   function openMenu(){
