@@ -2313,6 +2313,14 @@ html[data-theme="light"] .s2-warn b{color:#7f1d2d}
 html[data-theme="light"] .s2-pagebar b{color:var(--ink)}
 .s2-alert{display:flex;gap:12px;padding:13px 2px;border-bottom:1px solid rgba(148,197,255,.14);align-items:flex-start}
 .s2-alert:last-child{border-bottom:0}
+.s2-alert-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:2px 2px 10px;border-bottom:1px solid rgba(148,197,255,.14)}
+.s2-alert-head .st{font-weight:700;font-size:.92rem}
+.s2-alert-head .s2-chip{margin:0}
+.s2-new-pill{flex:none;background:#e41e3f;color:#fff;border-radius:999px;padding:2px 9px;font-size:.68rem;font-weight:800;letter-spacing:.02em}
+.s2-iconbtn{position:relative}
+.s2-icon-badge{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 5px;border-radius:999px;background:#e41e3f;color:#fff;font-size:.62rem;font-weight:700;display:grid;place-items:center}
+.s2-icon-badge[hidden]{display:none}
+.s2-thread-unread{flex:none;background:#e41e3f;color:#fff;border-radius:999px;padding:2px 9px;font-size:.68rem;font-weight:800}
 .s2-alert .grow{flex:1;min-width:0}
 .s2-alert b{color:#fff}
 .s2-alert small{color:#a9c2d8;display:block;margin-top:2px;line-height:1.45}
@@ -6540,7 +6548,7 @@ body:has(#social.page-active) #bplBotRestore{
           </div>
           <div class="s2-head-actions">
             <button class="s2-iconbtn" type="button" data-dash="explore" aria-label="Search people and posts" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
-            <button class="s2-iconbtn" type="button" data-dash="messages" aria-label="Messenger — private messages" title="Messenger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="m7.5 13.5 2.5-2.7 2 2 3-3.3"/></svg></button>
+            <button class="s2-iconbtn" type="button" data-dash="messages" aria-label="Messenger — private messages" title="Messenger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="m7.5 13.5 2.5-2.7 2 2 3-3.3"/></svg><span class="s2-icon-badge" id="s2MsgIconBadge" hidden>0</span></button>
             <button class="s2-iconbtn" type="button" data-open-menu aria-haspopup="dialog" aria-controls="appMenu" aria-label="Open BitPayLife menu" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
             <button class="s2-pill" id="s2ProfilePill" type="button" aria-label="My profile"><span class="s2-ava" id="s2PillAva">BP</span><span id="s2PillHandle">@guest</span></button>
           </div>
@@ -6567,7 +6575,7 @@ body:has(#social.page-active) #bplBotRestore{
           <button class="s2-dash-btn" type="button" data-dash="feed"><span class="ic">🏠</span><b>Feed</b><small>Posts from everyone</small></button>
           <button class="s2-dash-btn" type="button" data-dash="video"><span class="ic">▶</span><b>Videos</b><small>YouTube · Facebook · X — paste a link, it plays here</small></button>
           <button class="s2-dash-btn" type="button" data-dash="people"><span class="ic">👥</span><b>People</b><small>Follow members</small></button>
-          <button class="s2-dash-btn" type="button" data-dash="messages"><span class="ic">💬</span><b>Messages</b><small>Private chat</small></button>
+          <button class="s2-dash-btn" type="button" data-dash="messages"><span class="ic">💬</span><b>Messages</b><small>Private chat</small><span class="bdg" id="s2MsgBadge" hidden>0</span></button>
           <button class="s2-dash-btn" type="button" data-dash="alerts"><span class="ic">🔔</span><b>Notifications</b><small>Likes, replies, follows</small><span class="bdg" id="s2AlertBadge" hidden>0</span></button>
           <button class="s2-dash-btn" type="button" data-dash="ai"><span class="ic">🤖</span><b>BPL-01 AI</b><small>Caption, hashtag, help</small></button>
           <button class="s2-dash-btn" type="button" data-dash="autopost"><span class="ic">⚡</span><b>Cross-Post</b><small>X · Telegram · Instagram · Facebook</small></button>
@@ -12038,7 +12046,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     if(name==="profile")renderProfile();
     if(name==="editprofile")fillEditProfile();
     if(name==="people")renderPeople();
-    if(name==="messages"){renderThreads();renderChat()}
+    if(name==="messages"){renderThreads();renderChat();markThreadRead(activeThread)}
     if(name==="video")renderVideoFeed();
     if(name==="alerts")renderAlerts();
     if(name==="ai")renderAiChat();
@@ -13861,6 +13869,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     grow.appendChild(nameLine(u.name,u));
     grow.appendChild(el("small",null,lastText||("Say hello to "+u.name)));
     btn.appendChild(grow);
+    if(isThreadUnread(u.id))btn.appendChild(el("span","s2-thread-unread","New"));
     btn.addEventListener("click",function(){openThread(u.id)});
     return btn;
   }
@@ -13947,7 +13956,7 @@ window.BPLLoadFirebase=function(cb,onErr){
   function openThread(id){
     if(isBlocked(id)){toast("🚫 This member is blocked. Unblock on the Safety page to message them.");switchTab("safety");return}
     if(mode==="cloud"&&!me()){needLogin();return}
-    activeThread=id;switchTab("messages");renderThreads();renderChat();
+    activeThread=id;switchTab("messages");renderThreads();renderChat();markThreadRead(id);
     var input=$("socChatInput");if(input)setTimeout(function(){input.focus()},80);
   }
   $("socChatForm").addEventListener("submit",function(e){
@@ -14126,40 +14135,151 @@ window.BPLLoadFirebase=function(cb,onErr){
     }
     rankFeed(list,"foryou").slice(0,30).forEach(function(p){box.appendChild(postCard(p))});
   }
+  /* ===== Notification read state =====
+     Every alert has a stable key. Opening Notifications marks the alerts
+     shown as read and clears the badge at once; the read map persists per
+     user in the cloud profile (users/{uid}.alertsRead) and on this device,
+     so it survives reloads and follows the account. A new like / reply /
+     follower / message after that is a new key or a changed signature, so
+     the badge counts it again. Opening a chat marks its message alert read,
+     which keeps the Alerts and Messages badges in step. */
+  var alertsReadCache={uid:"",map:{}};
+  function alertsReadKey(uid){return "bpl_alerts_read_v1_"+uid}
+  function mergeAlertsRead(a,b){
+    var out={},k;
+    a=a||{};b=b||{};
+    for(k in a)out[k]=a[k];
+    for(k in b){
+      if(!(k in out)){out[k]=b[k];continue}
+      if(Array.isArray(out[k])&&Array.isArray(b[k])){
+        var u=out[k].slice();
+        b[k].forEach(function(x){if(u.indexOf(x)<0)u.push(x)});
+        out[k]=u;
+      }else if(typeof out[k]==="number"&&typeof b[k]==="number"){
+        out[k]=Math.max(out[k],b[k]);
+      }else if(typeof out[k]==="string"&&typeof b[k]==="string"){
+        if((parseInt(b[k],10)||0)>(parseInt(out[k],10)||0))out[k]=b[k];
+      }
+    }
+    return out;
+  }
+  function alertsReadMap(){
+    var cur=me();if(!cur)return {};
+    if(alertsReadCache.uid===cur.id)return alertsReadCache.map;
+    var map={};
+    try{map=JSON.parse(localStorage.getItem(alertsReadKey(cur.id))||"{}")||{}}catch(e){map={}}
+    if(mode==="cloud"&&cloudProfile&&cloudProfile.alertsRead)
+      map=mergeAlertsRead(map,cloudProfile.alertsRead);
+    alertsReadCache={uid:cur.id,map:map};
+    return map;
+  }
+  function syncAlertsReadFromCloud(){
+    var cur=me();
+    if(!cur||mode!=="cloud"||!cloudProfile||!cloudProfile.alertsRead)return;
+    var map=mergeAlertsRead(alertsReadMap(),cloudProfile.alertsRead);
+    alertsReadCache={uid:cur.id,map:map};
+    try{localStorage.setItem(alertsReadKey(cur.id),JSON.stringify(map))}catch(e){}
+  }
+  function alertUnread(a,map){
+    if(!(a.key in map))return true;
+    if(a.likers){
+      var seen=Array.isArray(map[a.key])?map[a.key]:[];
+      return a.likers.some(function(id){return seen.indexOf(id)<0});
+    }
+    if(typeof a.count==="number")return a.count>(map[a.key]||0);
+    if(a.sig)return map[a.key]!==a.sig;
+    return false;
+  }
+  function markAlertsRead(list,prune){
+    var cur=me();if(!cur)return;
+    var map=alertsReadMap();
+    if(prune){
+      var keep={};
+      list.forEach(function(a){keep[a.key]=1});
+      Object.keys(map).forEach(function(k){if(!keep[k])delete map[k]});
+    }
+    list.forEach(function(a){
+      map[a.key]=a.likers?a.likers.slice()
+        :(typeof a.count==="number"?a.count:(a.sig||1));
+    });
+    alertsReadCache={uid:cur.id,map:map};
+    try{localStorage.setItem(alertsReadKey(cur.id),JSON.stringify(map))}catch(e){}
+    renderAlertsBadge();
+    if(mode==="cloud"&&fbDb){
+      if(cloudProfile)cloudProfile.alertsRead=map;
+      fbDb.collection("users").doc(cur.id).set({alertsRead:map},{merge:true})
+        .catch(function(){/* device copy above still keeps the badge clear */});
+    }
+  }
+  function isThreadUnread(id){
+    if(!id||!me())return false;
+    var a=myAlerts().filter(function(x){return x.thread===id})[0];
+    return !!a&&alertUnread(a,alertsReadMap());
+  }
+  function markThreadRead(id){
+    var cur=me();
+    if(!cur||!id||id==="official"||id===cur.id){renderAlertsBadge();return}
+    var a=myAlerts().filter(function(x){return x.thread===id})[0];
+    if(a&&alertUnread(a,alertsReadMap())){markAlertsRead([a],false);renderThreads()}
+    else renderAlertsBadge();
+  }
   function myAlerts(){
     var cur=me();if(!cur)return [];
     var out=[];
     postsList().filter(function(p){return p.userId===cur.id}).forEach(function(p){
-      if(p.likes.length)out.push({icon:"♥",ts:p.ts,
+      if(p.likes.length)out.push({icon:"♥",ts:p.ts,key:"like:"+p.id,likers:p.likes.slice(),
         title:p.likes.length+(p.likes.length===1?" like":" likes")+" on your post",
-        sub:"“"+(p.text||"(photo post)").slice(0,90)+"”"});
+        sub:"\u201c"+(p.text||"(photo post)").slice(0,90)+"\u201d"});
       (p.comments||[]).forEach(function(c){
         if(c.userId===cur.id)return;
         var ca=c.author||userById(c.userId);
         out.push({icon:"💬",ts:c.ts||p.ts,
-          title:ca.name+" replied to your post",sub:"“"+String(c.text||"").slice(0,110)+"”"});
+          key:"comment:"+p.id+":"+(c.id||(c.userId+"_"+(c.ts||p.ts))),
+          title:ca.name+" replied to your post",sub:"\u201c"+String(c.text||"").slice(0,110)+"\u201d"});
       });
-      if(p.reposts)out.push({icon:"↻",ts:p.ts,title:p.reposts+" repost"+(p.reposts===1?"":"s")+" of your post",
-        sub:"“"+(p.text||"(photo/video post)").slice(0,90)+"”"});
+      if(p.reposts)out.push({icon:"↻",ts:p.ts,key:"repost:"+p.id,count:p.reposts,
+        title:p.reposts+" repost"+(p.reposts===1?"":"s")+" of your post",
+        sub:"\u201c"+(p.text||"(photo/video post)").slice(0,90)+"\u201d"});
     });
     if(mode==="cloud"){
       cloudPeople.filter(function(u){return u.id!==cur.id&&(u.following||[]).indexOf(cur.id)>=0})
         .forEach(function(u){
-          out.push({icon:"👥",ts:Date.now()-3600000,title:u.name+" follows you",
+          out.push({icon:"👥",ts:Date.now()-3600000,key:"follow:"+u.id,
+            title:u.name+" follows you",
             sub:"@"+(u.handle||"member")+" · "+(u.bio||"BitPayLife member"),person:u});
         });
       cloudConversations().forEach(function(c){
         if(c.last.senderId===cur.id)return;
         var other=userById(c.otherId);
-        out.push({icon:"✉️",ts:c.ts,title:"Message from "+other.name,
+        out.push({icon:"✉️",ts:c.ts,key:"msg:"+c.otherId,
+          sig:String(c.ts)+":"+(c.last.id||""),
+          title:"Message from "+other.name,
           sub:String(c.last.text||"").slice(0,110),thread:c.otherId});
+      });
+    }else{
+      Object.keys(store.messages||{}).forEach(function(k){
+        var parts=k.split("|");
+        if(parts.indexOf(cur.id)<0)return;
+        var otherId=parts.filter(function(x){return x!==cur.id})[0];
+        var msgs=store.messages[k]||[],last=msgs[msgs.length-1];
+        if(!otherId||!last||last.from===cur.id)return;
+        var other=userById(otherId);
+        out.push({icon:"✉️",ts:last.ts||0,key:"msg:"+otherId,
+          sig:String(last.ts||0)+":"+msgs.length,
+          title:"Message from "+other.name,
+          sub:String(last.text||"").slice(0,110),thread:otherId});
       });
     }
     return out.sort(function(a,b){return b.ts-a.ts}).slice(0,40);
   }
   function renderAlertsBadge(){
-    var n=me()?myAlerts().length:0;
-    [$("s2AlertBadge"),$("s2NavAlertBadge")].forEach(function(badge){
+    var list=me()?myAlerts():[],map=alertsReadMap();
+    var unread=list.filter(function(a){return alertUnread(a,map)});
+    var msgUnread=unread.filter(function(a){return !!a.thread}).length;
+    [[$("s2AlertBadge"),unread.length],[$("s2NavAlertBadge"),unread.length],
+     [$("s2MsgBadge"),msgUnread],[$("s2MsgIconBadge"),msgUnread]
+    ].forEach(function(pair){
+      var badge=pair[0],n=pair[1];
       if(!badge)return;badge.hidden=!n;badge.textContent=n>99?"99+":String(n);
     });
   }
@@ -14167,12 +14287,28 @@ window.BPLLoadFirebase=function(cb,onErr){
     var box=$("s2Alerts");if(!box)return;box.textContent="";
     if(!me()){
       box.appendChild(emptyState("Sign in for notifications","Likes, replies, followers and messages appear here after a free sign-in.","Sign In",goSignIn));
+      renderAlertsBadge();
       return;
     }
-    var list=myAlerts();
+    var list=myAlerts(),map=alertsReadMap();
+    var unreadCount=list.filter(function(a){return alertUnread(a,map)}).length;
+    var head=el("div","s2-alert-head");
+    head.appendChild(el("span","st",unreadCount
+      ?unreadCount+" new notification"+(unreadCount===1?"":"s")
+      :"All caught up ✓"));
+    var markBtn=el("button","s2-chip","✓ Mark all read");markBtn.type="button";
+    markBtn.addEventListener("click",function(){
+      var fresh=myAlerts(),freshMap=alertsReadMap();
+      var had=fresh.some(function(a){return alertUnread(a,freshMap)});
+      renderAlerts();
+      toast(had?"All notifications marked read ✓":"All caught up ✓");
+    });
+    head.appendChild(markBtn);
+    box.appendChild(head);
     if(!list.length){
       box.appendChild(emptyState("No notifications yet","Post a photo or video — likes, replies and followers will flash here. 🔔",
         "✦ Create a Post",function(){openComposer()}));
+      renderAlertsBadge();
       return;
     }
     list.forEach(function(a){
@@ -14182,6 +14318,7 @@ window.BPLLoadFirebase=function(cb,onErr){
       grow.appendChild(el("b",null,a.title));
       grow.appendChild(el("small",null,a.sub+" · "+ago(a.ts)));
       row.appendChild(grow);
+      if(alertUnread(a,map))row.appendChild(el("span","s2-new-pill","New"));
       if(a.person){
         var vb=el("button","s2-chip","View");vb.type="button";
         vb.addEventListener("click",function(){viewProfile(a.person)});
@@ -14194,7 +14331,10 @@ window.BPLLoadFirebase=function(cb,onErr){
       }
       box.appendChild(row);
     });
-    renderAlertsBadge();
+    /* Opening Notifications reads everything shown: badge clears now and
+       stays clear (cloud + device) until something new arrives. */
+    var dataReady=mode!=="cloud"||(cloudReady&&peopleState==="ready"&&messagesState==="ready");
+    markAlertsRead(list,dataReady);
   }
   var activeMemberId="",memberPreview=false;
   function viewProfile(person,preview){
@@ -15760,6 +15900,8 @@ window.BPLLoadFirebase=function(cb,onErr){
         cloudMessages=snap.docs.map(normalizeCloudMessage)
           .sort(function(a,b){return a.ts-b.ts});
         renderThreads();renderChat();
+        if(currentPanel==="messages")markThreadRead(activeThread);
+        renderAlertsBadge();
       },function(){
         messagesState="error";messagesUnsub=null;messagesUid="";
         renderThreads();renderChat();
@@ -15805,7 +15947,8 @@ window.BPLLoadFirebase=function(cb,onErr){
       if(profileUnsub)profileUnsub();
       profileUnsub=ref.onSnapshot(function(snap){
         cloudProfile=snap.exists?snap.data():null;
-        renderProfile();renderFeed();renderPeople();
+        syncAlertsReadFromCloud();
+        renderProfile();renderFeed();renderPeople();renderAlertsBadge();
         vfSyncAffiliation();
         if(currentPanel==="verify")renderVerify();
       },function(){});
@@ -15923,7 +16066,7 @@ window.BPLLoadFirebase=function(cb,onErr){
         if(activeThread!=="official")activeThread="";
         if(feedErr)startPostsListener();
       }
-      renderProfile();renderPeople();renderThreads();renderChat();renderFeed();
+      renderProfile();renderPeople();renderThreads();renderChat();renderFeed();renderAlertsBadge();
       if(currentPanel==="verify")renderVerify();
       if(currentPanel==="admin")renderAdmin(true);
     });
