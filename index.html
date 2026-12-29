@@ -3738,7 +3738,7 @@ html[data-theme="dark"] #social .s2-act.tip{color:#fcd34d}
 #social .s2-toast{background:var(--soc-card);color:var(--soc-text);border:1px solid var(--soc-line)}
 #social .s2-sheet{background:var(--soc-card);color:var(--soc-text);border:1px solid var(--soc-line)}
 #social .s2-sheet-head h3{color:var(--soc-text)}
-/* bottom tab bar: Home · Video · Friends · Shop · Alerts · Profile */
+/* bottom tab bar: Home · Video · Friends · Explore · Alerts · Profile */
 #social{padding-bottom:150px}
 #social .s2-nav{position:fixed;left:50%;transform:translateX(-50%);width:min(680px,100%);
   z-index:35;margin:0;padding:2px 2px 4px;border-radius:0;
@@ -3797,6 +3797,13 @@ html[data-theme="dark"] #social .s2-act.tip{color:#fcd34d}
 #social .s2-trend button:active{transform:scale(.95)}
 #social .s2-trend .tsearch{margin-left:auto;background:var(--soc-card);color:var(--soc-muted);
   border:1px solid var(--soc-line);font-weight:600}
+#social .s2-explore-trend{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+#social .s2-explore-trend button{border:0;cursor:pointer;font:inherit;font-size:.85rem;font-weight:700;
+  border-radius:999px;padding:7px 13px;background:var(--soc-pill);color:var(--soc-accent);
+  transition:background .18s,transform .12s}
+#social .s2-explore-trend button:hover{background:var(--soc-accent-soft)}
+#social .s2-explore-trend button:active{transform:scale(.95)}
+#social .s2-explore-trend .tnote{font-size:.85rem;color:var(--soc-muted)}
 #social .s2-actions .s2-act{gap:5px;font-size:.82rem;font-variant-numeric:tabular-nums;
   transition:color .18s,background .18s,transform .12s}
 #social .s2-actions .s2-act svg{width:19px;height:19px}
@@ -6634,12 +6641,23 @@ body:has(#social.page-active) #bplBotRestore{
         <div id="socFeed" aria-label="Social feed"></div>
       </div>
 
-      <!-- EXPLORE -->
+      <!-- EXPLORE: search · trending · people -->
       <div class="s2-panel" id="s2Panel-explore">
         <div class="s2-glass s2-card" style="margin-top:0">
-          <label class="s2-label" for="s2Search" style="margin-top:0">Search posts</label>
-          <input class="s2-input" id="s2Search" type="search" placeholder="Keyword, #hashtag, $BTC, or @handle…">
+          <label class="s2-label" for="s2Search" style="margin-top:0">Search people &amp; posts</label>
+          <input class="s2-input" id="s2Search" type="search" placeholder="Name, @handle, keyword, #hashtag or $BTC…">
           <div id="s2SearchResults"></div>
+        </div>
+        <div class="s2-glass s2-card">
+          <h3>Trending on BitPayLife</h3>
+          <p class="hint">Hashtags and coins members are posting about most. Tap one to see those posts.</p>
+          <div class="s2-explore-trend" id="s2ExploreTrend" aria-label="Trending hashtags"></div>
+        </div>
+        <div class="s2-glass s2-card">
+          <h3>People to follow</h3>
+          <p class="hint">Real BitPayLife members — follow them and say hello.</p>
+          <div id="s2ExplorePeople"></div>
+          <div class="s2-row" style="margin-top:10px"><button class="s2-btn" type="button" data-dash="people">See all Friends &amp; People →</button></div>
         </div>
         <div class="s2-glass s2-card">
           <h3>✦ Daily Market Brief</h3>
@@ -6953,7 +6971,7 @@ body:has(#social.page-active) #bplBotRestore{
         <button type="button" data-s2tab="feed" class="on" aria-label="Home feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Home</button>
         <button type="button" data-s2tab="video" aria-label="Videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>Video</button>
         <button type="button" data-s2tab="people" aria-label="Friends and people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.6 1.7 5.3 4.8"/></svg>Friends</button>
-        <a href="#/mall" aria-label="Shop — BitPayLife Mall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16l-1.2 4.2a2.4 2.4 0 0 1-4.6 0 2.4 2.4 0 0 1-4.4 0A2.4 2.4 0 0 1 5.2 11.2z"/><path d="M5.5 11.5V20h13v-8.5M9.5 20v-5h5v5"/></svg>Shop</a>
+        <button type="button" data-s2tab="explore" aria-label="Explore — search, trending and people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Explore</button>
         <button type="button" data-s2tab="alerts" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>Alerts<span class="s2-nav-badge" id="s2NavAlertBadge" hidden>0</span></button>
         <button type="button" data-s2tab="profile" aria-label="My profile"><span class="s2-ava" id="s2NavAva">BP</span>Profile</button>
       </nav>
@@ -12016,7 +12034,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     if(welcome)welcome.hidden=(name!=="feed");
     var auth=$("socAuthCard");
     if(auth)auth.hidden=!!me()||!(name==="profile"||name==="editprofile");
-    if(name==="explore"){renderMarkets();if(!Object.keys(markets).length)fetchMarkets()}
+    if(name==="explore"){renderExplore();renderMarkets();if(!Object.keys(markets).length)fetchMarkets()}
     if(name==="profile")renderProfile();
     if(name==="editprofile")fillEditProfile();
     if(name==="people")renderPeople();
@@ -12411,6 +12429,51 @@ window.BPLLoadFirebase=function(cb,onErr){
       setTimeout(function(){var i=$("s2Search");if(i)i.focus()},220);
     });
     box.appendChild(sb);
+  }
+  /* Explore tab: trending hashtags + people to follow (search lives above) */
+  function renderExplore(){
+    var trend=$("s2ExploreTrend");
+    if(trend){
+      trend.textContent="";
+      var tally={};
+      postsList().forEach(function(p){
+        if(isHiddenPost(p))return;
+        var seen={};
+        String(p.text||"").replace(/(#[A-Za-z0-9_]+|\$[A-Z]{2,6})/g,function(m){
+          if(!seen[m]){seen[m]=1;tally[m]=(tally[m]||0)+1}return m});
+      });
+      var tags=Object.keys(tally).sort(function(a,b){return tally[b]-tally[a]}).slice(0,10);
+      if(!tags.length)trend.appendChild(el("span","tnote","Nothing trending yet — post with a #hashtag and it will appear here."));
+      tags.forEach(function(tag){
+        var b=el("button",null,tag+" · "+tally[tag]);b.type="button";
+        b.setAttribute("aria-label","Show posts about "+tag);
+        b.addEventListener("click",function(){
+          tagFilter=tag;feedLimit=20;$("s2TagText").textContent="Filtering by "+tag;
+          $("s2TagBar").hidden=false;switchTab("feed");
+        });
+        trend.appendChild(b);
+      });
+    }
+    var people=$("s2ExplorePeople");
+    if(people){
+      people.textContent="";
+      var cur=me();
+      if(mode==="cloud"&&!cur){
+        people.appendChild(emptyState("Sign in to see members","Real members and follows open after a free sign-in.","Sign In",goSignIn));
+      }else if(mode==="connecting"){
+        people.appendChild(emptyState("Connecting…","Loading the BitPayLife community."));
+      }else if(mode==="cloud"&&peopleState==="loading"&&!cloudPeople.length){
+        people.appendChild(emptyState("Loading members…","Fetching real signed-up BitPayLife members."));
+      }else if(mode==="cloud"&&peopleState==="error"){
+        people.appendChild(emptyState("Members could not be loaded","The member directory could not be reached right now. Check your connection and reload."));
+      }else{
+        var list=(mode==="cloud"?cloudPeople:store.users).filter(function(u){
+          return (!cur||u.id!==cur.id)&&!isBlocked(u.id);
+        }).slice(0,5);
+        if(!list.length)people.appendChild(emptyState("No other members yet","You are one of the first builders here. Invite friends to join BitPayLife Social!"));
+        list.forEach(function(u){people.appendChild(personRow(u))});
+      }
+    }
   }
   (function initDensity(){
     var btn=$("s2Density"),sec=$("social");if(!btn||!sec)return;
@@ -15589,6 +15652,7 @@ window.BPLLoadFirebase=function(cb,onErr){
 
   function renderAll(){renderProfile();renderPeople();renderFeed();renderThreads();renderChat();renderBroadcasts();renderMarkets();renderStories();renderVideoFeed();renderAlertsBadge();renderBlocked();
     if(currentPanel==="post")renderPostPage();
+    if(currentPanel==="explore")renderExplore();
     if(currentPanel==="member")renderMemberPage(activeMemberId);}
 
   /* ===== Firebase: real shared auth + feed (free Spark plan) ===== */
