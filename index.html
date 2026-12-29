@@ -1010,9 +1010,12 @@ html[data-theme="light"] .bpl-badge-chip.creator{color:#7e22ce}
 .adm-pre{white-space:pre-wrap;word-break:break-word;font-size:.72rem;line-height:1.5;background:rgba(3,8,18,.85);color:#e2e8f0;border:1px solid rgba(148,197,255,.3);border-radius:12px;padding:12px;max-height:380px;overflow:auto}
 html[data-theme="light"] .adm-err{color:#be123c}
 html[data-theme="light"] .adm-ok{color:#047857}
-.bpl-affil{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;border-radius:.32em;margin-left:5px;vertical-align:-.28em;overflow:hidden;background:linear-gradient(135deg,#eab308,#b45309);color:#1c1005;font-size:.72em;font-weight:900;cursor:pointer;border:1px solid rgba(234,179,8,.65);padding:0;flex:none}
+/* Company logo affiliation badge: small 18px square beside the name, like X.
+   min-height/min-width override the global button min-height (2.25rem),
+   which was stretching the logo into a tall narrow rectangle. */
+.bpl-affil{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;min-width:18px;min-height:18px;max-width:18px;max-height:18px;aspect-ratio:1/1;border-radius:4px;margin-left:4px;vertical-align:-3px;overflow:hidden;background:linear-gradient(135deg,#eab308,#b45309);color:#1c1005;font-size:10px;line-height:1;font-weight:900;cursor:pointer;border:1px solid rgba(234,179,8,.65);padding:0;flex:none}
 .bpl-affil img{width:100%;height:100%;object-fit:cover;display:block}
-.bpl-affil.big{width:34px;height:34px;font-size:1rem;border-radius:9px;margin-left:0}
+.bpl-affil.big{width:18px;height:18px;min-width:18px;min-height:18px;font-size:10px;border-radius:4px;margin-left:0}
 .s2-meta{font-family:ui-monospace,monospace;font-size:.72rem;color:#94a3b8}
 .s2-cat{padding:3px 10px;border-radius:999px;background:#1e293b;border:1px solid #334155;color:#cbd5e1;font-family:ui-monospace,monospace;font-size:.66rem;flex:none}
 .s2-body{margin:12px 0 0;white-space:pre-wrap;word-break:break-word;color:#f1f5f9}
@@ -12412,6 +12415,10 @@ window.BPLLoadFirebase=function(cb,onErr){
   }
   function affiliationOf(u){
     var a=u&&u.affiliation;
+    /* A company is never its own employee: ignore a self-affiliation
+       (companyId === own id) so the company does not show its own logo
+       badge beside its name or appear in its own team list. */
+    if(u&&u.id&&a&&a.companyId===u.id)return null;
     return (a&&a.status==="approved"&&a.companyId)?a:null;
   }
   function affiliationEl(u,big){
@@ -15116,7 +15123,7 @@ window.BPLLoadFirebase=function(cb,onErr){
   }
   function vfPendingEmployees(){
     if(typeof vf==="undefined"||!vf||!vf.affCompany)return [];
-    return vf.affCompany.filter(function(r){return r.status==="requested"});
+    return vf.affCompany.filter(function(r){return r.status==="requested"&&r.employeeId!==r.companyId});
   }
   var vfAffCompanyAt=0;
   function vfLoadCompanyRequests(force){
@@ -15663,7 +15670,7 @@ window.BPLLoadFirebase=function(cb,onErr){
       });
       leaveRow.appendChild(leaveBtn);c.appendChild(leaveRow);
     }
-    var mine=vf.affMine||[];
+    var mine=(vf.affMine||[]).filter(function(r){return r.employeeId!==r.companyId});
     var invites=mine.filter(function(r){return r.status==="invited"});
     invites.forEach(function(req){
       var row=el("div","vf-admin-row");
@@ -15679,7 +15686,8 @@ window.BPLLoadFirebase=function(cb,onErr){
     mine.filter(function(r){return r.status==="requested"}).forEach(function(req){
       c.appendChild(el("p","hint","⏳ Join request pending with "+(req.companyName||"@"+(req.companyHandle||"company"))+" — the company admin approves it."));
     });
-    if(!aff&&!invites.length){
+    var ownOrgType=(typeof vfBadgeTypeFor==="function")?vfBadgeTypeFor(u):badgeTypeOf(u);
+    if(!aff&&!invites.length&&ownOrgType!=="company"&&ownOrgType!=="government"){
       c.appendChild(el("p","hint","Work for a verified company? Request to join — after the company admin approves, their logo appears beside your name. The company must already have a gold (or grey government) badge."));
       var hl=el("label","s2-label","Company @handle");c.appendChild(hl);
       var hInp=el("input","s2-input");hInp.placeholder="e.g. bitpaylife";c.appendChild(hInp);
@@ -15691,6 +15699,7 @@ window.BPLLoadFirebase=function(cb,onErr){
         var handle=hInp.value.trim().replace(/^@+/,"").toLowerCase();
         var company=cloudPeople.filter(function(x){return (x.handle||"").toLowerCase()===handle})[0];
         if(!company){status.textContent="No member found with @"+handle+" in the loaded directory. Check the handle.";return}
+        if(company.id===u.id){status.textContent="This is your own company account — a company cannot join itself as an employee. Employees request from their personal accounts.";return}
         var ct=badgeTypeOf(company);
         if(ct!=="company"&&ct!=="government"){
           status.textContent="@"+handle+" does not have a verified company/government badge yet, so employees cannot affiliate. The company must get verified first.";
@@ -15749,6 +15758,7 @@ window.BPLLoadFirebase=function(cb,onErr){
         var handle=iInp.value.trim().replace(/^@+/,"").toLowerCase();
         var emp=cloudPeople.filter(function(x){return (x.handle||"").toLowerCase()===handle})[0];
         if(!emp){status.textContent="No member found with @"+handle+". They must join BitPayLife Social first.";return}
+        if(emp.id===u.id){status.textContent="This is your own company account — invite an employee's personal account instead. The company itself is not an employee.";return}
         if(mode!=="cloud"||!fbDb){status.textContent="Affiliation needs cloud sign-in.";return}
         fbDb.collection("affiliationRequests").doc(vfAffReqId(u.id,emp.id)).set({
           companyId:u.id,companyHandle:u.handle,companyName:u.name,companyPhoto:u.photo||"",
@@ -15765,7 +15775,7 @@ window.BPLLoadFirebase=function(cb,onErr){
         });
       });
       irow.appendChild(ib2);adm.appendChild(irow);
-      var team=cloudPeople.filter(function(x){var a=affiliationOf(x);return a&&a.companyId===u.id});
+      var team=cloudPeople.filter(function(x){var a=affiliationOf(x);return x.id!==u.id&&a&&a.companyId===u.id});
       if(team.length){
         adm.appendChild(el("p","hint","Current team ("+team.length+"):")); 
         team.forEach(function(emp){
@@ -15782,7 +15792,7 @@ window.BPLLoadFirebase=function(cb,onErr){
           rr.appendChild(rb);row.appendChild(rr);adm.appendChild(row);
         });
       }
-      (vf.affCompany||[]).filter(function(r){return r.status==="invited"}).forEach(function(req){
+      (vf.affCompany||[]).filter(function(r){return r.status==="invited"&&r.employeeId!==u.id&&r.employeeId!==r.companyId}).forEach(function(req){
         var row=el("div","vf-admin-row");
         row.appendChild(el("b",null,(req.employeeName||"@"+(req.employeeHandle||"member"))+" — invite sent, waiting for them to accept"));
         row.appendChild(el("p","hint","@"+(req.employeeHandle||"")+" · role: "+(req.role||"Employee")));
@@ -16307,7 +16317,7 @@ window.BPLLoadFirebase=function(cb,onErr){
             var row=el("div","vf-admin-row");
             row.appendChild(nameLine(org.name,org));
             var team=cloudPeople.filter(function(x){
-              var a=affiliationOf(x);return a&&a.companyId===org.id;
+              var a=affiliationOf(x);return x.id!==org.id&&a&&a.companyId===org.id;
             }).length;
             row.appendChild(el("p","hint","@"+org.handle+" · "+BADGE_TYPES[badgeTypeOf(org)].label+
               " · "+team+" employee(s) showing the logo"));
@@ -16327,6 +16337,7 @@ window.BPLLoadFirebase=function(cb,onErr){
       if(admErrorBox(list,"affs","employee affiliations"))return;
       list.appendChild(el("p","hint","Employee logo badges. Approve a requested worker, or Remove someone who left. The logo appears beside the employee's name and links to the company profile."));
       var affs=(adm.affs||[]).filter(function(r){
+        if(r.employeeId&&r.employeeId===r.companyId)return false; /* company is not its own employee */
         if(!admStatusOk(r.status||""))return false;
         return admMatches([r.employeeName,r.employeeHandle,r.companyName,r.companyHandle,r.role,r.status].join(" "));
       });
