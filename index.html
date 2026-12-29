@@ -4022,6 +4022,105 @@ body:has(#social.page-active) #bplBotRestore{
 #reelPlayer .rp-langrow button.on{background:#1877f2;color:#fff;border-color:#1877f2}
 @media(prefers-reduced-motion:reduce){#reelPlayer.open{animation:none}
   #reelPlayer .rp-loading{animation:none}#reelPlayer .rp-flash{transition:none}}
+/* ===== X-style profile + light bottom bar (compact) =====
+   Cover banner at 3:1, round photo overlapping it by half, clean
+   name/handle/bio, small pill buttons, counters on one text line,
+   underline tabs. Bottom tab bar, FAB and BPL-01 pill slimmed so
+   the page does not look crowded. Uses the Social theme vars, so
+   light and dark both stay readable. */
+#social .s2-head{padding:5px 12px}
+#social .s2-logo{width:32px;height:32px}
+#social .s2-title{font-size:1.15rem}
+#social .s2-iconbtn{width:36px;height:36px}
+#social .s2-pagebar{margin:6px 10px 0;padding:5px 8px}
+#social .s2-pagebar b{font-size:.95rem}
+#social .s2-pagebar .s2-chip{min-height:30px;padding:4px 10px;font-size:.8rem}
+#social .s2-pagebar a{font-size:.85rem}
+#social .s2-feed-main .s2-chip{min-height:42px;padding:9px 4px}
+/* profile card: edge-to-edge cover like X */
+#social .s2-prof{margin-top:6px;border-left:0;border-right:0;border-radius:0;box-shadow:none}
+#social .s2-prof-cover{height:auto;aspect-ratio:3/1;max-height:210px}
+#social .s2-prof-cover .cov-tag{display:none}
+#social .s2-prof-main{padding:0 16px 10px}
+#social .s2-prof-top{margin-top:-48px;align-items:flex-start;gap:8px}
+#social .s2-prof-ava{width:96px;height:96px;border:4px solid var(--soc-card);box-shadow:none;font-size:1.7rem}
+#social .s2-prof-actions{padding-top:54px;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#social .s2-prof-actions .s2-btn,#social .s2-prof-actions .s2-follow{
+  flex:none;min-height:32px;height:32px;padding:0 14px;font-size:.83rem;font-weight:700;border-radius:999px}
+#social .s2-prof-menu>summary{width:32px;height:32px;border-radius:50%;background:var(--soc-pill);
+  border:0;color:var(--soc-text);font-size:1rem}
+#social .s2-prof-menu .menu-pop{top:38px;background:var(--soc-card);border-color:var(--soc-line)}
+#social .s2-prof-name{font-family:inherit;font-size:1.25rem;font-weight:800;color:var(--soc-text);
+  margin-top:6px;line-height:1.2}
+#social .s2-prof-main>div:has(>.bpl-badge-chip){margin:4px 0 2px!important}
+#social .bpl-badge-chip{font-size:.72rem;padding:2px 9px 2px 5px}
+#social .s2-prof-handle{font-family:inherit;font-size:.9rem;color:var(--soc-muted);margin-top:1px}
+#social .s2-prof-headline{color:var(--soc-text);font-size:.95rem;margin-top:8px}
+#social .s2-prof-bio{color:var(--soc-text);font-size:.95rem;line-height:1.45;margin-top:6px}
+#social .s2-prof-meta{gap:4px 14px;margin-top:8px}
+#social .s2-prof-meta span,#social .s2-prof-meta a{border:0;background:none;padding:0;
+  color:var(--soc-muted);font-size:.88rem;border-radius:0}
+#social .s2-prof-meta a{color:var(--soc-accent)}
+#social .s2-complete{margin-top:10px;padding:8px 10px;font-size:.8rem;border-radius:10px}
+#social .s2-complete .bar{height:5px;margin-top:5px}
+/* counters: one inline text line, no boxes */
+#social .s2-prof-stats{display:flex;flex-wrap:nowrap;gap:2px 16px;margin-top:10px;text-align:left;overflow:hidden}
+#social .s2-prof-stats button{background:none;border:0;border-radius:0;padding:2px 0;color:var(--soc-muted);
+  white-space:nowrap;min-width:0;flex:0 1 auto}
+#social .s2-prof-stats button:hover{border-color:transparent;color:var(--soc-text)}
+#social .s2-prof-stats b{display:inline;font-family:inherit;font-size:.95rem;color:var(--soc-text)}
+#social .s2-prof-stats span{font-size:.88rem;margin-left:4px}
+/* underline tabs like X */
+#social .s2-prof-tabs{gap:2px;margin-top:8px;padding-top:0;border-top:0;
+  border-bottom:1px solid var(--soc-line)}
+#social .s2-prof-tab{background:none;border:0;border-radius:0;color:var(--soc-muted);
+  padding:10px 12px;font-size:.9rem;font-weight:600;min-height:40px}
+#social .s2-prof-tab.on{background:none;color:var(--soc-text);font-weight:800;
+  box-shadow:inset 0 -3px 0 var(--soc-accent)}
+#social .s2-prof-body{margin-top:8px}
+/* edit-profile preview matches the real profile sizes */
+#social .s2-edit-coverprev{height:auto;aspect-ratio:3/1;max-height:180px}
+#social .s2-edit-avaprev{width:72px;height:72px;margin-top:-36px;border:3px solid var(--soc-card)}
+/* bottom bar: smaller and lighter */
+#social .s2-nav{padding:1px 2px}
+#social .s2-nav button,#social .s2-nav a{min-height:44px;padding:3px 1px 2px;gap:1px;font-size:.6rem}
+#social .s2-nav button svg,#social .s2-nav a svg{width:20px;height:20px}
+#social .s2-nav .s2-ava{width:20px;height:20px;font-size:.55rem}
+#social .s2-nav button.on{box-shadow:inset 0 2px 0 var(--soc-accent)}
+#social .s2-nav-badge{top:2px;min-width:15px;height:15px;font-size:.58rem}
+.s2-compose-fab{width:50px;height:50px}
+.s2-compose-fab svg{width:23px;height:23px}
+body:has(#social.page-active) #bplBotRestore{bottom:70px;padding:4px 11px 4px 4px;font-size:.74rem}
+body:has(#social.page-active) #bplBotRestore img{width:28px;height:28px}
+@media(max-width:640px){
+  #social .s2-prof-cover{max-height:150px}
+  #social .s2-prof-main{padding:0 14px 10px}
+  #social .s2-prof-top{margin-top:-42px}
+  #social .s2-prof-ava{width:84px;height:84px;font-size:1.5rem}
+  #social .s2-prof-actions{padding-top:48px}
+}
+@media(max-width:420px){
+  #social .s2-prof-actions .s2-btn,#social .s2-prof-actions .s2-follow{padding:0 10px;font-size:.78rem}
+  #social .s2-prof-name{font-size:1.18rem}
+  #social .s2-prof-bio,#social .s2-prof-headline{font-size:.92rem}
+  #social .s2-prof-stats{gap:2px 10px}
+  #social .s2-prof-stats b{font-size:.85rem}
+  #social .s2-prof-stats span{font-size:.76rem;margin-left:3px}
+}
+@media(max-width:360px){
+  #social .s2-prof-stats{gap:2px 7px}
+  #social .s2-prof-stats b{font-size:.8rem}
+  #social .s2-prof-stats span{font-size:.7rem}
+}
+@media(max-width:860px){
+  body:has(#social.page-active){
+    padding-bottom:calc(48px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #social{padding-bottom:calc(62px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #social .s2-nav{padding:1px 2px calc(2px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .s2-compose-fab{bottom:calc(60px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body:has(#social.page-active) #bplBotRestore{
+    bottom:calc(60px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
 </style>
 </head>
 <body>
