@@ -3829,6 +3829,53 @@ body:has(#s2Panel-compose.on) .s2-compose-fab{display:none}
 @media(prefers-reduced-motion:reduce){
   #social .s2-feed-main .s2-chip,#social .s2-trend button,
   #social .s2-actions .s2-act,.s2-compose-fab{transition:none}}
+/* ===== Social single chrome: one top header, one bottom bar =====
+   On Social routes the main site header and main bottom bar step aside.
+   The Social header (back · B · BitPayLife Social · search · messenger ·
+   menu) sticks to the very top, and the Social tab bar alone sits at the
+   bottom. Above it, one right-hand dock column with clear gaps:
+   Social nav → compose FAB → BPL-01 pill, so nothing overlaps. */
+body:has(#social.page-active)>header{display:none}
+/* no entry transform on Social: it would trap the fixed tab bar inside
+   the section until the animation ends, making the bar jump */
+#social.page-active{animation:none}
+body:has(#social.page-active) #bottomNav{display:none!important}
+html:has(#social.page-active){scroll-padding-top:58px}
+#social .s2-head{top:0;padding:6px 10px}
+#social .s2-head-row{gap:6px}
+#social .s2-brand{gap:7px;flex:1;min-width:0}
+#social .s2-logo{width:34px;height:34px;flex:none}
+#social .s2-title{font-size:1.14rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#social .s2-head-actions{gap:6px;flex:none}
+#social .s2-iconbtn{width:38px;height:38px;flex:none}
+#social a.s2-iconbtn{display:grid;place-items:center;text-decoration:none}
+#social .s2-feed-main{top:51px}
+body:has(#social.page-active) .s2-toast{top:60px}
+/* BPL-01 restore pill docks above the compose FAB, aligned to its column */
+body:has(#social.page-active) #bplBotRestore{
+  right:max(12px,calc(50% - 340px + 12px));bottom:160px;
+  border-radius:999px;border-right:1px solid var(--line2);padding:5px 12px 5px 5px}
+@media(max-width:860px){
+  body:has(#social.page-active){
+    padding-bottom:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #social{padding-bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  /* Social tab bar alone at the bottom edge */
+  #social .s2-nav{bottom:0;
+    padding:2px 2px calc(4px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  /* compose FAB floats clear above the Social nav */
+  .s2-compose-fab{
+    bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  /* BPL-01 pill clear above the FAB — never over it or the views count */
+  body:has(#social.page-active) #bplBotRestore{right:12px;
+    bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media(max-width:430px){
+  #social .s2-title{font-size:1.02rem}
+  #social .s2-logo{width:32px;height:32px}
+  #social .s2-iconbtn{width:36px;height:36px}
+  #social .s2-feed-main{top:49px}
+}
+@media(max-width:380px){#social .s2-brandword{display:none}}
 </style>
 </head>
 <body>
@@ -6480,12 +6527,14 @@ body:has(#s2Panel-compose.on) .s2-compose-fab{display:none}
       <div class="s2-head">
         <div class="s2-head-row">
           <div class="s2-brand">
+            <a class="s2-iconbtn" href="#/home" aria-label="Back to BitPayLife home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></a>
             <span class="s2-logo" aria-hidden="true"><span class="s2-bmark">B</span></span>
             <div class="s2-title"><span class="s2-brandword">BitPayLife </span><span>Social</span><span class="s2-live"><i></i>LIVE</span></div>
           </div>
           <div class="s2-head-actions">
             <button class="s2-iconbtn" type="button" data-dash="explore" aria-label="Search people and posts" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
             <button class="s2-iconbtn" type="button" data-dash="messages" aria-label="Messenger — private messages" title="Messenger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="m7.5 13.5 2.5-2.7 2 2 3-3.3"/></svg></button>
+            <button class="s2-iconbtn" type="button" data-open-menu aria-haspopup="dialog" aria-controls="appMenu" aria-label="Open BitPayLife menu" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
             <button class="s2-pill" id="s2ProfilePill" type="button" aria-label="My profile"><span class="s2-ava" id="s2PillAva">BP</span><span id="s2PillHandle">@guest</span></button>
           </div>
         </div>
@@ -15917,9 +15966,9 @@ window.BPLLoadFirebase=function(cb,onErr){
     var w=bot.offsetWidth||58,h=bot.offsetHeight||66;
     var header=document.querySelector("header");
     var top=(header?header.offsetHeight:64)+16;
-    /* bottom reserve: page bar (~76px) + Social tab bar above it when on Social */
-    var reserve=16;
-    if(vw<=860)reserve=onSocial()?176:96;
+    /* bottom reserve: page bar (~76px) normally; on Social the single
+       Social tab bar + compose FAB dock, so BPL-01 stays clear above it */
+    var reserve=onSocial()?(vw<=860?150:170):(vw<=860?96:16);
     return{
       minX:12,maxX:Math.max(12,vw-w-12),
       minY:top,maxY:Math.max(top,vh-h-reserve)
