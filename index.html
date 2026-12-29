@@ -3891,6 +3891,111 @@ body:has(#social.page-active) #bplBotRestore{
   #social .s2-feed-main{top:49px}
 }
 @media(max-width:380px){#social .s2-brandword{display:none}}
+/* ===== Reel Chamber (#/social/reels): paste a link, post a reel — no upload.
+   Vertical snap-scroll feed, official embeds only, original credit always. ===== */
+#social .reel-hero{background:linear-gradient(140deg,#0b1730,#1b1040 55%,#3b0f2e);color:#fff;border:1px solid rgba(167,139,250,.4)}
+#social .reel-hero h3{color:#fff;font-size:1.35rem;margin:0 0 6px}
+#social .reel-hero p{color:#dbeafe;margin:0;line-height:1.55;font-size:.94rem}
+#social .reel-hero .hint{color:#c4b5fd!important}
+#social .reel-platforms{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+#social .reel-platforms button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;
+  border-radius:999px;padding:8px 13px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;min-height:40px}
+#social .reel-platforms button:hover{background:rgba(255,255,255,.18)}
+#social .reel-hero-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+#social .reel-hero-row .s2-btn{min-height:48px}
+#social .reel-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+@media(max-width:760px){#social .reel-grid{grid-template-columns:minmax(0,1fr)}}
+#social .reel-detect{margin:8px 0 0;font-size:.9rem;line-height:1.5;color:var(--soc-muted)}
+#social .reel-detect.ok{color:#059669;font-weight:700}
+#social .reel-detect.err{color:#e11d48;font-weight:700}
+#social .reel-preview{position:relative;width:min(320px,100%);aspect-ratio:9/16;max-height:560px;margin:6px auto 0;
+  border-radius:20px;overflow:hidden;background:#050b18;border:1px solid var(--soc-line)}
+#social .reel-preview iframe,#social .reel-preview video{position:absolute;inset:0;width:100%;height:100%;border:0}
+#social .reel-facade{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;display:block;
+  color:#fff;font:inherit;text-align:center;background:linear-gradient(165deg,#0b1730,#050b18)}
+#social .reel-facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#social .reel-facade[data-platform="instagram"]{background:linear-gradient(160deg,#833ab4,#fd1d1d 55%,#fcb045)}
+#social .reel-facade[data-platform="tiktok"]{background:linear-gradient(160deg,#010101,#123 55%,#3d0a24)}
+#social .reel-facade[data-platform="facebook"]{background:linear-gradient(160deg,#1877f2,#0a2a5e)}
+#social .reel-facade[data-platform="youtube"]{background:linear-gradient(160deg,#3a0a12,#12060a)}
+#social .reel-facade[data-platform="x"],#social .reel-facade[data-platform="threads"]{background:linear-gradient(160deg,#1c1c1e,#000)}
+#social .reel-facade .rf-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55))}
+#social .reel-facade .rf-mark{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);font-size:2.6rem;font-weight:900;
+  letter-spacing:.02em;text-shadow:0 4px 24px rgba(0,0,0,.6);max-width:90%;overflow-wrap:anywhere}
+#social .reel-facade .rf-play{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;
+  background:rgba(255,255,255,.94);color:#111;display:grid;place-items:center;font-size:30px;box-shadow:0 12px 34px rgba(0,0,0,.5)}
+#social .reel-facade .rf-label{position:absolute;left:14px;right:14px;bottom:14px;font-weight:800;font-size:.95rem;
+  text-shadow:0 1px 10px rgba(0,0,0,.85);line-height:1.4}
+#social .reel-facade:focus-visible{outline:3px solid #38d6ff;outline-offset:-3px}
+#social .reel-preview-empty{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;
+  color:#cbd5e1;line-height:1.6;font-size:.95rem}
+#social .reel-tagsug{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+#social .reel-tagsug button{border:0;cursor:pointer;font:inherit;font-size:.83rem;font-weight:700;border-radius:999px;
+  padding:7px 12px;background:var(--soc-pill);color:var(--soc-accent);min-height:36px}
+#social .reel-dup{margin:12px 0;padding:13px 15px;border-radius:14px;border:1px solid rgba(245,158,11,.65);
+  background:rgba(245,158,11,.12);color:var(--soc-text);font-size:.9rem;line-height:1.55}
+#social .reel-dup[hidden]{display:none}
+#social .reel-dup label{display:flex;gap:9px;align-items:flex-start;margin-top:9px;font-weight:700;cursor:pointer}
+#social .reel-dup input{width:20px;height:20px;flex:none;margin-top:1px}
+#social .reel-draft{display:flex;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--soc-line);flex-wrap:wrap}
+#social .reel-draft:first-of-type{border-top:0}
+#social .reel-draft .grow{flex:1;min-width:180px}
+#social .reel-draft b{color:var(--soc-text);display:block;overflow-wrap:anywhere}
+#social .reel-draft small{color:var(--soc-muted);display:block;margin-top:2px;line-height:1.45;overflow-wrap:anywhere}
+#social .reel-due{display:inline-block;background:#e11d48;color:#fff;border-radius:999px;padding:2px 9px;
+  font-size:.72rem;font-weight:800;margin-left:7px;vertical-align:2px}
+#social .reel-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 12px 10px}
+#social .reel-controls .spacer{flex:1}
+#social .reel-counter{font-variant-numeric:tabular-nums;color:var(--soc-muted);font-weight:700;font-size:.88rem}
+#social .reel-feed{height:min(78dvh,740px,calc(100dvh - 150px));min-height:min(520px,calc(100dvh - 150px));overflow-y:auto;scroll-snap-type:y mandatory;
+  border-radius:20px;background:#000;margin:0 12px;scrollbar-width:none;overscroll-behavior:contain}
+#social .reel-feed::-webkit-scrollbar{display:none}
+@media(max-width:640px){#social .reel-feed{height:min(72dvh,calc(100dvh - 172px));min-height:min(480px,calc(100dvh - 172px));margin:0;border-radius:0}
+  #social .reel-controls{margin-left:8px;margin-right:8px}}
+#social .reel-card{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;
+  display:grid;place-items:center;background:radial-gradient(90% 70% at 50% 0%,#1e293b,#000 70%);overflow:hidden}
+#social .reel-media{position:relative;width:min(430px,100%);height:100%;background:#000}
+#social .reel-media iframe,#social .reel-media video.reel-frame{position:absolute;inset:0;width:100%;height:100%;border:0}
+#social .reel-info{position:absolute;left:14px;right:86px;bottom:14px;z-index:3;color:#fff;pointer-events:none}
+#social .reel-info a,#social .reel-info button{pointer-events:auto}
+#social .reel-author{display:flex;align-items:center;gap:9px;min-width:0}
+#social .reel-author .s2-ava{width:40px;height:40px;flex:none;border:2px solid rgba(255,255,255,.85)}
+#social .reel-author .nm{font-weight:800;text-shadow:0 1px 8px rgba(0,0,0,.8);display:flex;align-items:center;gap:5px;min-width:0}
+#social .reel-author .nm button{background:none;border:0;padding:0;color:#fff;font:inherit;font-weight:800;cursor:pointer;
+  text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#social .reel-author small{display:block;color:#e2e8f0;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+#social .reel-caption{margin:9px 0 0;line-height:1.45;font-size:.95rem;text-shadow:0 1px 8px rgba(0,0,0,.85);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#social .reel-caption.open{-webkit-line-clamp:unset;max-height:38dvh;overflow-y:auto}
+#social .reel-credit{margin-top:8px;font-size:.83rem;line-height:1.5;color:#e2e8f0;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+#social .reel-credit a{color:#7dd3fc;font-weight:800}
+#social .reel-cat{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);
+  border-radius:999px;padding:2px 10px;font-size:.74rem;font-weight:800;margin-top:8px}
+#social .reel-mini{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap}
+#social .reel-mini button{background:none;border:0;padding:4px 0;color:#cbd5e1;font:inherit;font-size:.8rem;
+  font-weight:700;cursor:pointer;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+#social .reel-rail{position:absolute;right:10px;bottom:88px;z-index:3;display:flex;flex-direction:column;gap:14px;align-items:center}
+#social .reel-act{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;cursor:pointer;
+  color:#fff;font:inherit;font-size:.74rem;font-weight:800;text-shadow:0 1px 8px rgba(0,0,0,.85);padding:0}
+#social .reel-act .ic{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(15,23,42,.62);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px)}
+#social .reel-act svg{width:24px;height:24px}
+#social .reel-act.liked{color:#fb7185}
+#social .reel-act.liked .ic{background:rgba(225,29,72,.75)}
+#social .reel-act.saved{color:#fbbf24}
+#social .reel-act:active .ic{transform:scale(.92)}
+#social .reel-heart{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:4;font-size:92px;color:#fb7185;
+  text-shadow:0 10px 40px rgba(0,0,0,.6);pointer-events:none;animation:reelHeart .8s ease-out both}
+@keyframes reelHeart{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}
+  100%{opacity:0;transform:translate(-50%,-64%) scale(1)}}
+#social .s2-embed.tall{aspect-ratio:9/16;max-height:640px}
+#social .s2-credit{margin:8px 2px 0;font-size:.82rem;color:var(--soc-muted);line-height:1.5}
+#social .s2-credit a{color:var(--soc-accent);font-weight:700}
+body:has(#s2Panel-reels.on) .s2-compose-fab{display:none}
+#social .reel-card .rf-label{display:none}
+/* immersive reel feed: BPL-01 pill steps aside so it never covers the action rail */
+body:has(#s2Panel-reels.on) #bplBotRestore,body:has(#s2Panel-reels.on) #bplBot.min{display:none!important}
+@media(prefers-reduced-motion:reduce){#social .reel-heart{animation:none}#social .reel-feed{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -6569,11 +6674,12 @@ body:has(#social.page-active) #bplBotRestore{
       </details>
 
       <details class="s2-glass s2-dash" aria-label="BitPayLife Social menu">
-        <summary class="s2-dash-summary"><span class="s2-dash-summary-title">☰ Menu</span><small>Videos · People · Messages · Alerts · AI · Cross-Post · Safety</small></summary>
+        <summary class="s2-dash-summary"><span class="s2-dash-summary-title">☰ Menu</span><small>Reels · Videos · People · Messages · Alerts · AI · Cross-Post · Safety</small></summary>
         <p class="hint">Feed, stories, people, messages, alerts, BPL-01 AI and cross-post — every button opens its own page.</p>
         <div class="s2-dash-grid">
           <button class="s2-dash-btn" type="button" data-dash="feed"><span class="ic">🏠</span><b>Feed</b><small>Posts from everyone</small></button>
-          <button class="s2-dash-btn" type="button" data-dash="video"><span class="ic">▶</span><b>Videos</b><small>YouTube · Facebook · X — paste a link, it plays here</small></button>
+          <button class="s2-dash-btn" type="button" data-dash="reels"><span class="ic">🎬</span><b>Reel Chamber</b><small>Paste any reel link — no upload, post your reel</small></button>
+          <button class="s2-dash-btn" type="button" data-dash="video"><span class="ic">▶</span><b>Videos</b><small>YouTube · Instagram · TikTok · Facebook · X — paste a link, it plays here</small></button>
           <button class="s2-dash-btn" type="button" data-dash="people"><span class="ic">👥</span><b>People</b><small>Follow members</small></button>
           <button class="s2-dash-btn" type="button" data-dash="messages"><span class="ic">💬</span><b>Messages</b><small>Private chat</small><span class="bdg" id="s2MsgBadge" hidden>0</span></button>
           <button class="s2-dash-btn" type="button" data-dash="alerts"><span class="ic">🔔</span><b>Notifications</b><small>Likes, replies, follows</small><span class="bdg" id="s2AlertBadge" hidden>0</span></button>
@@ -6629,6 +6735,7 @@ body:has(#social.page-active) #bplBotRestore{
         <div class="s2-filters" aria-label="More feed filters">
           <button class="s2-chip" type="button" data-filter="photo">📷 Photos</button>
           <button class="s2-chip" type="button" data-filter="video">▶ Videos</button>
+          <button class="s2-chip" type="button" data-filter="reel">🎬 Reels</button>
           <button class="s2-chip" type="button" data-filter="Crypto Signal">Crypto Signals</button>
           <button class="s2-chip" type="button" data-filter="Vision 2030">Vision 2030</button>
           <button class="s2-chip" type="button" data-filter="saved">★ Saved</button>
@@ -6684,15 +6791,103 @@ body:has(#social.page-active) #bplBotRestore{
         <div class="s2-grid2" id="s2Markets" style="margin-top:12px"></div>
       </div>
 
-      <!-- VIDEOS: YouTube / Facebook / X embeds (no video upload here) -->
+      <!-- VIDEOS: official embeds only (no video upload here) -->
       <div class="s2-panel" id="s2Panel-video">
         <div class="s2-glass s2-card" style="margin-top:0">
-          <h3>▶ Videos — YouTube · Facebook · X</h3>
-          <p class="hint">Paste a <b>YouTube, Facebook or X video link</b> in your post — it plays here. Download and other options are in the post's <b>⋯</b> menu.</p>
+          <h3>▶ Videos — YouTube · Instagram · TikTok · Facebook · X · Threads</h3>
+          <p class="hint">Paste a <b>video or reel link</b> in your post — it plays here through the platform's official embed. Nothing is uploaded to or stored by BitPayLife. For vertical reels, open the <b>Reel Chamber</b>.</p>
           <div class="s2-warn" role="note">⛔ <b>No adult / 18+ videos.</b> Report or block from the post's <b>⋯</b> menu.</div>
-          <div class="s2-row"><button class="s2-btn grad" id="s2VideoPostBtn" type="button">▶ Post a Video Link</button><a class="s2-btn" href="https://www.youtube.com/@bitpaylife" target="_blank" rel="noopener">YouTube ↗</a><a class="s2-btn" href="https://x.com/bitpaylife" target="_blank" rel="noopener">X ↗</a></div>
+          <div class="s2-row"><button class="s2-btn grad" type="button" data-dash="reels">🎬 Open Reel Chamber</button><button class="s2-btn" id="s2VideoPostBtn" type="button">▶ Post a Video Link</button><a class="s2-btn" href="https://www.youtube.com/@bitpaylife" target="_blank" rel="noopener">YouTube ↗</a><a class="s2-btn" href="https://x.com/bitpaylife" target="_blank" rel="noopener">X ↗</a></div>
         </div>
         <div id="s2VideoFeed"></div>
+      </div>
+
+      <!-- REEL CHAMBER: paste any social reel link, post it as a reel. No upload. -->
+      <div class="s2-panel" id="s2Panel-reels">
+        <div class="s2-glass s2-card reel-hero" style="margin-top:0">
+          <h3>🎬 Reel Chamber</h3>
+          <p><b>No uploading.</b> Copy your reel link from any social app, paste it here, add a caption — your reel posts to the BitPayLife feed and plays here through that platform's <b>official embed</b>. The video stays on its own platform, with full credit and a link to the original. BitPayLife never downloads or re-hosts it.</p>
+          <div class="reel-platforms" aria-label="Supported reel platforms — tap one for copy steps">
+            <button type="button" data-reel-help="YouTube Shorts">▶ YouTube Shorts</button>
+            <button type="button" data-reel-help="Instagram Reel">◎ Instagram Reel</button>
+            <button type="button" data-reel-help="Facebook Reel">f Facebook Reel</button>
+            <button type="button" data-reel-help="TikTok">♪ TikTok</button>
+            <button type="button" data-reel-help="X video">𝕏 X Video</button>
+            <button type="button" data-reel-help="Threads">＠ Threads</button>
+          </div>
+          <p class="hint" id="reelHelp" style="margin-top:10px">Tap a platform above for the exact copy steps, or just paste your link below — we detect the platform automatically.</p>
+          <div class="reel-hero-row">
+            <button class="s2-btn grad" type="button" id="reelGoPost">＋ Post Your Reel</button>
+            <button class="s2-btn" type="button" id="reelGoWatch">▶ Watch Reels ↓</button>
+          </div>
+        </div>
+
+        <div class="s2-glass s2-card" id="reelComposeCard">
+          <h3>Post your reel — paste the link</h3>
+          <div class="reel-grid">
+            <div>
+              <label class="s2-label" for="reelUrl" style="margin-top:0">Reel / video link</label>
+              <div style="display:flex;gap:8px">
+                <input class="s2-input" id="reelUrl" type="url" inputmode="url" autocomplete="off" placeholder="Paste YouTube Shorts, Instagram, Facebook, TikTok, X or Threads link…" style="flex:1;min-width:0">
+                <button class="s2-btn" id="reelPasteBtn" type="button" style="flex:none">Paste</button>
+              </div>
+              <p class="reel-detect" id="reelDetect" role="status">Paste a link — platform, reel ID and preview appear automatically. Shared text with a link inside also works.</p>
+              <div class="reel-dup" id="reelDup" hidden></div>
+              <label class="s2-label" for="reelCaption">Caption</label>
+              <textarea class="s2-textarea" id="reelCaption" rows="3" maxlength="1000" placeholder="Write your caption — what is this reel about?"></textarea>
+              <label class="s2-label" for="reelTags">Hashtags</label>
+              <input class="s2-input" id="reelTags" type="text" placeholder="#BitPayLife #Reels">
+              <div class="reel-tagsug" id="reelTagSug" aria-label="Suggested hashtags"></div>
+              <div class="s2-grid2" style="margin-top:6px">
+                <div><label class="s2-label" for="reelCategory">Category</label>
+                  <select class="s2-select" id="reelCategory"><option>General</option><option>Comedy</option><option>Tech</option><option>Crypto</option><option>Vision 2030</option><option>News</option><option>Life</option><option>Music</option><option>Sports</option><option>Food</option><option>Travel</option><option>Education</option><option>Motivation</option></select></div>
+                <div><label class="s2-label" for="reelWhen">Schedule draft (optional)</label>
+                  <input class="s2-input" id="reelWhen" type="datetime-local"></div>
+              </div>
+              <p class="hint">A scheduled draft is saved <b>on this device</b> and marked ready at your time — open the Reel Chamber and tap Post. Nothing posts by itself, so you always confirm first.</p>
+              <div class="s2-warn" role="note">⛔ <b>Adult / 18+ content is not allowed.</b> Adult words and known adult-site links are blocked before publishing. Only post reels you have the right to share — credit stays with the original creator.</div>
+              <button class="s2-btn s2-confirm" id="reelAdultConfirm" type="button" aria-pressed="false">☐ I confirm: this reel has NO adult / 18+ content</button>
+              <p class="soc-msg" id="reelMsg" role="status"></p>
+              <div class="s2-row">
+                <button class="s2-btn grad" id="reelPostBtn" type="button" style="flex:1;min-height:54px;font-size:1rem">🎬 Post Reel to Feed</button>
+                <button class="s2-btn" id="reelDraftBtn" type="button" style="min-height:54px">Save Draft</button>
+              </div>
+            </div>
+            <div>
+              <span class="s2-label" style="margin-top:0">Preview — official embed</span>
+              <div class="reel-preview" id="reelPreview">
+                <div class="reel-preview-empty">Your reel preview will appear here.<br>Paste a link to see it exactly as members will.</div>
+              </div>
+              <p class="hint" style="text-align:center;margin-top:9px">Tap the preview to play it here before posting.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="s2-glass s2-card" id="reelDraftsCard" hidden>
+          <h3>Your drafts on this device</h3>
+          <p class="hint">Drafts and scheduled reels live only in this browser. Post one now, edit it, or delete it.</p>
+          <div id="reelDrafts"></div>
+        </div>
+
+        <div class="reel-controls" aria-label="Reel feed controls">
+          <button class="s2-chip on" type="button" data-reelfilter="all">For You</button>
+          <button class="s2-chip" type="button" data-reelfilter="new">New</button>
+          <button class="s2-chip" type="button" data-reelfilter="following">Following</button>
+          <button class="s2-chip" type="button" data-reelfilter="saved">★ Saved</button>
+          <select class="s2-select" id="reelFeedCat" aria-label="Reel category" style="width:auto;min-height:40px;padding:7px 10px">
+            <option>All categories</option><option>General</option><option>Comedy</option><option>Tech</option><option>Crypto</option><option>Vision 2030</option><option>News</option><option>Life</option><option>Music</option><option>Sports</option><option>Food</option><option>Travel</option><option>Education</option><option>Motivation</option>
+          </select>
+          <span class="spacer"></span>
+          <span class="reel-counter" id="reelCounter" aria-live="polite"></span>
+          <button class="s2-chip" type="button" id="reelMuteBtn" aria-pressed="false">🔊 Sound on</button>
+          <button class="s2-chip" type="button" id="reelPrevBtn" aria-label="Previous reel">↑ Prev</button>
+          <button class="s2-chip" type="button" id="reelNextBtn" aria-label="Next reel">↓ Next</button>
+        </div>
+        <div class="reel-feed" id="reelFeed" aria-label="Reels — scroll up or down, one reel at a time" tabindex="0"></div>
+        <div class="s2-glass s2-card">
+          <h3>How the Reel Chamber protects creators</h3>
+          <p class="hint" style="line-height:1.65">Every reel plays through the <b>official embed</b> of YouTube, Instagram, Facebook, TikTok or X — views, likes and credit stay with the original creator, and <b>Open original</b> is on every reel. BitPayLife does not download, copy or re-host anyone's video, and there is no download button here. Threads and short links open on their own platform. See a reel that breaks the rules? Tap <b>⚑ Report</b> on it — it hides for you at once and the report is sent for review.</p>
+        </div>
       </div>
 
       <!-- NOTIFICATIONS -->
@@ -6951,7 +7146,7 @@ body:has(#social.page-active) #bplBotRestore{
         <div style="display:flex;gap:8px"><input class="s2-input" id="s2AiTopic" placeholder="e.g. BTC pump, hologram assistant…" style="flex:1;min-width:0"><button class="s2-btn violet" id="s2AiWrite" type="button" style="flex:none">✦ Draft</button></div>
         <div class="s2-grid2" style="margin-top:6px">
           <div><label class="s2-label" for="s2Category">Category</label>
-            <select class="s2-select" id="s2Category"><option>General</option><option>Photo</option><option>YouTube</option><option>Facebook Video</option><option>X Video</option><option>Life</option><option>Crypto Signal</option><option>Vision 2030</option><option>News</option></select></div>
+            <select class="s2-select" id="s2Category"><option>General</option><option>Photo</option><option>Reel</option><option>YouTube</option><option>Facebook Video</option><option>X Video</option><option>Life</option><option>Crypto Signal</option><option>Vision 2030</option><option>News</option></select></div>
           <div><label class="s2-label" for="s2AttachTicker">Attach live price</label>
             <select class="s2-select" id="s2AttachTicker"><option value="">No price card</option><option value="BTCUSDT">Live $BTC price</option><option value="ETHUSDT">Live $ETH price</option><option value="SOLUSDT">Live $SOL price</option><option value="BNBUSDT">Live $BNB price</option></select></div>
         </div>
@@ -6965,9 +7160,9 @@ body:has(#social.page-active) #bplBotRestore{
           <input id="socPostPhoto" type="file" accept="image/*" hidden>
           <button class="s2-btn" id="socClearPhoto" type="button" hidden>Remove Photo</button>
         </div>
-        <label class="s2-label" for="socVideoUrl">▶ Video link — YouTube, Facebook or X (plays inside the post)</label>
-        <input class="s2-input" id="socVideoUrl" type="url" placeholder="youtube.com/watch?v=… · facebook.com/…/videos/… · x.com/…/status/… · or your own .mp4 link">
-        <p class="hint" style="color:#93aec4;font-size:.8rem;margin:6px 0 0">No video upload — paste a <b>YouTube, Facebook, X or direct .mp4/.webm link</b> and it plays inside your post.</p>
+        <label class="s2-label" for="socVideoUrl">▶ Video / reel link — YouTube, Instagram, TikTok, Facebook, X, Threads</label>
+        <input class="s2-input" id="socVideoUrl" type="url" placeholder="Paste any reel or video link — or your own .mp4 link">
+        <p class="hint" style="color:#93aec4;font-size:.8rem;margin:6px 0 0">No video upload — paste a <b>reel or video link</b> and it plays inside your post through the official embed. Vertical reels also appear in the <b>Reel Chamber</b>.</p>
         <div class="s2-warn" role="note">⛔ <b>Adult / 18+ content is not allowed.</b> No sexual photo, video, link or words. Adult words and known adult-site links are blocked before publishing.</div>
         <button class="s2-btn s2-confirm" id="s2AdultConfirm" type="button" aria-pressed="false">☐ I confirm: this post has NO adult / 18+ content</button>
         <p class="soc-msg" id="socPostMsg" role="status"></p>
@@ -8285,8 +8480,18 @@ body:has(#social.page-active) #bplBotRestore{
     <div class="wrap">
       <p class="eyebrow">Progress · Changelog</p>
       <h2>Built in the open, day by day</h2>
-      <p class="lead">Real updates with real dates — what actually shipped on bitpaylife.com. Last updated 28 December 2026.</p>
+      <p class="lead">Real updates with real dates — what actually shipped on bitpaylife.com. Last updated 29 December 2026.</p>
       <div class="log">
+        <article class="log-entry">
+          <span class="bp-pill live"><i></i>29 December 2026 · Reel Chamber</span>
+          <h3>Reel Chamber is live — paste a link, post your reel, no upload</h3>
+          <ul>
+            <li><strong>Its own page:</strong> <a href="#/social/reels">Reel Chamber</a> inside Social (also from the Video page, the Social menu and the main MENU). Paste a YouTube Shorts, Instagram Reel, Facebook Reel, TikTok, X video or Threads link — the platform and reel ID are detected automatically, with a live preview before you post.</li>
+            <li><strong>No uploading, no re-hosting:</strong> reels play through each platform's official embed, credit and “Open original” stay on every reel, and there is no download button. Threads and short links open on their own platform.</li>
+            <li><strong>Vertical reel feed:</strong> one reel at a time with snap scrolling, like, comment, share, save, mute and next/previous — plus For You, New, Following, Saved and category filters.</li>
+            <li><strong>Smarter posting:</strong> paste detection (shared text works too), duplicate check, caption with suggested hashtags, category, and drafts with an optional schedule time saved on your device. Adult-content checks and report/block work exactly as in the feed.</li>
+          </ul>
+        </article>
         <article class="log-entry">
           <span class="bp-pill live"><i></i>28 December 2026 · Verified badges</span>
           <h3>Verified checkmarks are live — blue, gold, grey and purple</h3>
@@ -9335,7 +9540,8 @@ body:has(#social.page-active) #bplBotRestore{
     disclaimer:"Disclaimer · BitPayLife — No Investment, No Token Sale",
     token:"BPL Token — 21 Billion Fixed Supply, Not Live, No Sale · BitPayLife",
     social:"BitPayLife Social — Community Feed",
-    "social-videos":"Videos — YouTube, Facebook & X · BitPayLife Social",
+    "social-videos":"Videos — YouTube, Instagram, TikTok, Facebook & X · BitPayLife Social",
+    "social-reels":"Reel Chamber — Paste a Link, Post Your Reel · BitPayLife Social",
     "social-people":"People & Follow · BitPayLife Social",
     "social-messages":"Messages · BitPayLife Social",
     "social-alerts":"Notifications · BitPayLife Social",
@@ -9401,7 +9607,8 @@ body:has(#social.page-active) #bplBotRestore{
     home:"BitPayLife by Mahfooz Alam Khan — a free community website building AI, news, social and Web3 tools in the open. No investment, no token sale. Not affiliated with BitPay.",
     news:"Live world, crypto, space and tech news plus country, state and district newspapers in English by default — real publisher headlines, refreshed automatically.",
     social:"BitPayLife Social — free community feed with real members. Sign in with Google or email, post, follow people and message them. Adult content is not allowed; report and block on every post.",
-    "social-videos":"BitPayLife Social Videos — YouTube, Facebook and X video links play here through official embeds. No adult content.",
+    "social-videos":"BitPayLife Social Videos — YouTube, Instagram, TikTok, Facebook, X and Threads links play here through official embeds. No adult content.",
+    "social-reels":"BitPayLife Reel Chamber — paste any YouTube Shorts, Instagram, Facebook, TikTok, X or Threads reel link and post it as a reel. No upload; official embeds with original credit. No adult content.",
     "social-safety":"BitPayLife Social Safety — adult / 18+ content is not allowed. How to report a post and block a member.",
     "social-verify":"BitPayLife Verified Badges — blue checkmark for a person (first 100,000 free), gold for a company, grey for government, purple for a creator. AI identity pre-check on your device, then review. No badge is auto-granted.",
     "social-admin":"BitPayLife Owner Admin Center — review verified-badge applications, companies, employees and reports in one place. Owner only.",
@@ -9472,7 +9679,7 @@ body:has(#social.page-active) #bplBotRestore{
     if(h.charAt(0)==="/"){
       var parts=h.split("/").filter(Boolean);parts[0]=(parts[0]||"").split("?")[0];
       if(parts[0]==="demos")parts[0]="vision"; /* old #/demos links land on AI Vision */
-      var ALIAS={"face-scan":"facescan","face":"facescan","emotion-detection":"emotion","happiness-detection":"happiness","eye":"blink","head-pose":"headpose","age":"agegender","biometric":"agegender","video":"videostudio","studio":"videostudio","video-studio":"videostudio","quantum-video":"videostudio","ai":"assistant","bpl01":"assistant","bpl-01":"assistant","assistant-chat":"assistant","chat":"messenger","call":"messenger","live-messenger":"messenger","app":"install","download-app":"install","store":"appstore","playstore":"appstore","app-store":"appstore","hub":"apphub","app-hub":"apphub","apphub":"apphub","hand":"hands","body":"pose","colour":"color","text":"ocr","learn":"academy","course":"academy","bpltube":"tube","videos":"tube","staking":"treasury","supply":"treasury","farm":"agriculture","farming":"agriculture","kheti":"agriculture","hubs":"smarthubs","villages":"smarthubs","robot":"robotzone","robots":"robotzone","vote":"governance","voting":"governance","dao":"governance","content":"blueprint","architecture":"hologram","city2050":"hologram","2050":"hologram","holo":"hologram","hologram-city":"hologram","about-us":"about","language":"languages","bhasha":"languages","translator":"languages","overtime":"worker-saathi","worker":"worker-saathi","saathi":"worker-saathi","global-worker":"worker-saathi","companion":"companion","voice":"voice-bpl01","camera":"camera-translator","rooms":"hologram-rooms","faqs":"faq","privacy-policy":"privacy","terms-of-service":"terms","contact-us":"contact","donate":"support","donation":"support","support-us":"support","cookie-policy":"cookie","cookies":"cookie","bpl":"token","bpl-token":"token","legal":"disclaimer","quant":"quantdesk","quant-desk":"quantdesk","testnet":"quantdesk","khoj":"search","search-everything":"search","bpl-search":"search","start-here":"start","guide":"start","changelog":"progress","updates":"progress"};
+      var ALIAS={"face-scan":"facescan","face":"facescan","emotion-detection":"emotion","happiness-detection":"happiness","eye":"blink","head-pose":"headpose","age":"agegender","biometric":"agegender","video":"videostudio","studio":"videostudio","video-studio":"videostudio","quantum-video":"videostudio","ai":"assistant","bpl01":"assistant","bpl-01":"assistant","assistant-chat":"assistant","chat":"messenger","call":"messenger","live-messenger":"messenger","app":"install","download-app":"install","store":"appstore","playstore":"appstore","app-store":"appstore","hub":"apphub","app-hub":"apphub","apphub":"apphub","hand":"hands","body":"pose","colour":"color","text":"ocr","learn":"academy","course":"academy","bpltube":"tube","videos":"tube","staking":"treasury","supply":"treasury","farm":"agriculture","farming":"agriculture","kheti":"agriculture","hubs":"smarthubs","villages":"smarthubs","robot":"robotzone","robots":"robotzone","vote":"governance","voting":"governance","dao":"governance","content":"blueprint","architecture":"hologram","city2050":"hologram","2050":"hologram","holo":"hologram","hologram-city":"hologram","about-us":"about","language":"languages","bhasha":"languages","translator":"languages","overtime":"worker-saathi","worker":"worker-saathi","saathi":"worker-saathi","global-worker":"worker-saathi","companion":"companion","voice":"voice-bpl01","camera":"camera-translator","rooms":"hologram-rooms","reels":"social-reels","reel-chamber":"social-reels","faqs":"faq","privacy-policy":"privacy","terms-of-service":"terms","contact-us":"contact","donate":"support","donation":"support","support-us":"support","cookie-policy":"cookie","cookies":"cookie","bpl":"token","bpl-token":"token","legal":"disclaimer","quant":"quantdesk","quant-desk":"quantdesk","testnet":"quantdesk","khoj":"search","search-everything":"search","bpl-search":"search","start-here":"start","guide":"start","changelog":"progress","updates":"progress"};
       if(ALIAS[parts[0]])parts[0]=ALIAS[parts[0]];
       if(parts[0]==="roadmap"&&parts[1]){ /* #/roadmap/phase-1 .. phase-4: each phase its own page */
         var PH={"phase-1":"roadmap1","phase1":"roadmap1","1":"roadmap1","phase-2":"roadmap2","phase2":"roadmap2","2":"roadmap2","phase-3":"roadmap3","phase3":"roadmap3","3":"roadmap3","phase-4":"roadmap4","phase4":"roadmap4","4":"roadmap4","structure":"structure"};
@@ -9489,7 +9696,7 @@ body:has(#social.page-active) #bplBotRestore{
       }
       if(parts[0]==="agents"&&parts[1])return{page:"agent-"+parts[1],section:""};
       if(parts[0]==="social"&&parts[1]){ /* #/social/<page> — every Social click its own page */
-        var SOC={feed:"social",videos:"social-videos",video:"social-videos",people:"social-people",messages:"social-messages",alerts:"social-alerts",notifications:"social-alerts",ai:"social-ai",explore:"social-explore",profile:"social-profile","edit-profile":"social-edit-profile",editprofile:"social-edit-profile",crosspost:"social-crosspost",autopost:"social-crosspost",compose:"social-compose",create:"social-compose",safety:"social-safety",block:"social-safety",report:"social-safety",verify:"social-verify",verified:"social-verify",badge:"social-verify",checkmark:"social-verify",admin:"social-admin",owner:"social-admin","admin-center":"social-admin"};
+        var SOC={feed:"social",videos:"social-videos",video:"social-videos",reels:"social-reels",reel:"social-reels","reel-chamber":"social-reels",chamber:"social-reels",people:"social-people",messages:"social-messages",alerts:"social-alerts",notifications:"social-alerts",ai:"social-ai",explore:"social-explore",profile:"social-profile","edit-profile":"social-edit-profile",editprofile:"social-edit-profile",crosspost:"social-crosspost",autopost:"social-crosspost",compose:"social-compose",create:"social-compose",safety:"social-safety",block:"social-safety",report:"social-safety",verify:"social-verify",verified:"social-verify",badge:"social-verify",checkmark:"social-verify",admin:"social-admin",owner:"social-admin","admin-center":"social-admin"};
         if(SOC[parts[1]])return{page:SOC[parts[1]],section:""};
         if(parts[1]==="post"&&parts[2])return{page:"social-post",section:decodeURIComponent(parts[2])};
         if(parts[1]==="member"&&parts[2])return{page:"social-member",section:decodeURIComponent(parts[2])};
@@ -12008,15 +12215,15 @@ window.BPLLoadFirebase=function(cb,onErr){
   }
   function fallbackHash(text){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0;i<text.length;i++){var c=text.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}return (h2>>>0).toString(16)+(h1>>>0).toString(16)}
   /* Every Social click opens its own page (hash route). */
-  var PANEL_PAGE={feed:"social",video:"social-videos",people:"social-people",messages:"social-messages",
+  var PANEL_PAGE={feed:"social",video:"social-videos",reels:"social-reels",people:"social-people",messages:"social-messages",
     alerts:"social-alerts",ai:"social-ai",explore:"social-explore",profile:"social-profile",
     autopost:"social-crosspost",compose:"social-compose",safety:"social-safety",editprofile:"social-edit-profile",
     post:"social-post",member:"social-member",verify:"social-verify",admin:"social-admin"};
-  var PAGE_PANEL={"social":"feed","social-videos":"video","social-people":"people","social-messages":"messages",
+  var PAGE_PANEL={"social":"feed","social-videos":"video","social-reels":"reels","social-people":"people","social-messages":"messages",
     "social-alerts":"alerts","social-ai":"ai","social-explore":"explore","social-profile":"profile",
     "social-crosspost":"autopost","social-compose":"compose","social-safety":"safety","social-edit-profile":"editprofile",
     "social-post":"post","social-member":"member","social-verify":"verify","social-admin":"admin"};
-  var PANEL_TITLE={feed:"Community Feed",video:"Videos — YouTube · Facebook · X",people:"People & Follow",
+  var PANEL_TITLE={feed:"Community Feed",video:"Videos",reels:"🎬 Reel Chamber",people:"People & Follow",
     messages:"Messages",alerts:"Notifications",ai:"BPL-01 Social Assistant",explore:"Explore",
     profile:"My Profile",editprofile:"Edit Profile",autopost:"Cross-Post Studio",compose:"Create Post",safety:"Safety, Report & Block",
     post:"Post",member:"Member",verify:"Verified Badge ✔",admin:"🛡️ Owner Admin Center"};
@@ -12033,7 +12240,8 @@ window.BPLLoadFirebase=function(cb,onErr){
       var panel=$("s2Panel-"+n);if(panel)panel.classList.toggle("on",n===name);
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-s2tab]"),function(b){
-      b.classList.toggle("on",b.getAttribute("data-s2tab")===name);
+      var tab=b.getAttribute("data-s2tab");
+      b.classList.toggle("on",tab===name||(name==="reels"&&tab==="video"));
     });
     var bar=$("s2PageBar");
     if(bar){bar.hidden=(name==="feed");$("s2PageTitle").textContent=PANEL_TITLE[name]||"Social"}
@@ -12048,6 +12256,8 @@ window.BPLLoadFirebase=function(cb,onErr){
     if(name==="people")renderPeople();
     if(name==="messages"){renderThreads();renderChat();markThreadRead(activeThread)}
     if(name==="video")renderVideoFeed();
+    if(name==="reels"){renderReels();renderReelDrafts();checkReelDraftsDue(false)}
+    else stopReelPlayback();
     if(name==="alerts")renderAlerts();
     if(name==="ai")renderAiChat();
     if(name==="safety")renderBlocked();
@@ -12741,6 +12951,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     }
     else if(activeFilter==="photo")list=list.filter(function(p){return !!p.photo});
     else if(activeFilter==="video")list=list.filter(function(p){return !!parseVideoLink(p.videoUrl||p.text)});
+    else if(activeFilter==="reel")list=list.filter(function(p){return isReelPost(p)});
     else if(activeFilter!=="foryou"&&activeFilter!=="new")list=list.filter(function(p){return p.category===activeFilter});
     if(tagFilter){var q=tagFilter.toLowerCase();list=list.filter(function(p){return (p.text||"").toLowerCase().indexOf(q)>=0})}
     if(!list.length){
@@ -12766,7 +12977,8 @@ window.BPLLoadFirebase=function(cb,onErr){
       else if(activeFilter==="following"&&!me())feed.appendChild(emptyState("Sign in to see your Following feed","Follow members and their newest posts will fill this feed.","Sign In",goSignIn));
       else if(activeFilter==="following")feed.appendChild(emptyState("No posts from people you follow yet","Follow members from People and their posts will fill this feed.","👥 See People",function(){switchTab("people")}));
       else if(activeFilter==="photo")feed.appendChild(emptyState("No photo posts yet","Share the first photo with the community!","📷 Post a Photo",function(){openComposer({category:"Photo"})}));
-      else if(activeFilter==="video")feed.appendChild(emptyState("No video posts yet","Paste a YouTube, Facebook or X video link — it plays here.","▶ Post a Video Link",function(){openComposer({category:"YouTube"})}));
+      else if(activeFilter==="video")feed.appendChild(emptyState("No video posts yet","Paste a YouTube, Instagram, TikTok, Facebook, X or Threads link — it plays here.","▶ Post a Video Link",function(){openComposer({category:"YouTube"})}));
+      else if(activeFilter==="reel")feed.appendChild(emptyState("No reels yet 🎬","Paste any reel link in the Reel Chamber — no upload needed.","🎬 Open Reel Chamber",function(){switchTab("reels")}));
       else if(tagFilter)feed.appendChild(emptyState("Nothing for "+tagFilter+" yet","Be the first builder to post about it.","✦ Publish a Post",function(){openComposer()}));
       else if(mode==="cloud"&&!me())feed.appendChild(emptyState("No posts yet — start the conversation","Sign in with Google or email and publish the first post for the whole community.","Sign In to Post",goSignIn));
       else feed.appendChild(emptyState("No posts yet","The shared feed is live and ready. Be the first builder to post!","✦ Publish a Post",function(){openComposer()}));
@@ -12928,13 +13140,14 @@ window.BPLLoadFirebase=function(cb,onErr){
     if(countWords(text)>500){msg.textContent="Post is over 500 words ("+countWords(text)+" words). Make it a little shorter — the limit is 500 words.";updateWordCount();return}
     if(adultHit(text)||adultHit(videoUrl)){msg.textContent=adultBlockMsg();return}
     var vidInfo=videoUrl?parseVideoLink(videoUrl):null;
-    if(videoUrl&&!vidInfo){msg.textContent="That video link is not supported. Paste a YouTube, Facebook or X video link, or your own direct .mp4/.webm file link.";return}
-    if(!text&&!pendingPhoto&&!videoUrl){msg.textContent="Write something (up to 500 words), add a photo, or paste a YouTube / Facebook / X video link.";return}
+    if(videoUrl&&!vidInfo){msg.textContent="That link is not supported. Paste a YouTube, Instagram, TikTok, Facebook, X or Threads reel/video link, or your own direct .mp4/.webm file link.";return}
+    if(!text&&!pendingPhoto&&!videoUrl){msg.textContent="Write something (up to 500 words), add a photo, or paste a reel / video link.";return}
     if(!adultConfirmed){msg.textContent="⛔ Please tap “I confirm: this post has NO adult / 18+ content” before publishing. Adult content is not allowed here.";return}
     if(vidInfo){
       var catSel=$("s2Category");
-      if(vidInfo.platform==="facebook")catSel.value="Facebook Video";
-      else if(vidInfo.platform==="x")catSel.value="X Video";
+      if(isReelInfo(vidInfo)&&catSel.value==="General")catSel.value="Reel";
+      else if(vidInfo.platform==="facebook"&&catSel.value==="General")catSel.value="Facebook Video";
+      else if(vidInfo.platform==="x"&&catSel.value==="General")catSel.value="X Video";
       else if(vidInfo.platform==="youtube"&&catSel.value==="General")catSel.value="YouTube";
     }
     if(mode==="cloud"&&!fbDb){msg.textContent="Cloud database library did not load — tap ↻ Retry cloud connection or Reload page above, then publish again. Exact error: "+feedErr;return}
@@ -12953,7 +13166,7 @@ window.BPLLoadFirebase=function(cb,onErr){
         $("s2AttachTicker").value="";$("s2TickerPreview").hidden=true;
         activeFilter="new";feedLimit=20;tagFilter="";$("s2TagBar").hidden=true;
         Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(x){x.classList.toggle("on",x.getAttribute("data-filter")==="new")});
-        switchTab(videoUrl?"video":"feed");
+        switchTab(videoUrl?(isReelInfo(vidInfo)?"reels":"video"):"feed");
         updateWordCount();toast("Published to the shared BitPayLife feed 🎉 Everyone can see it now.");
       }).catch(function(err){
         msg.textContent="Publish failed — exact error: "+((err&&err.code)?err.code+" — ":"")+((err&&err.message)||err)+". Check your connection and try again.";
@@ -12968,7 +13181,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     $("s2AttachTicker").value="";$("s2TickerPreview").hidden=true;
     activeFilter="new";feedLimit=20;tagFilter="";$("s2TagBar").hidden=true;
     Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(x){x.classList.toggle("on",x.getAttribute("data-filter")==="new")});
-    switchTab(videoUrl?"video":"feed");renderFeed();renderProfile();
+    switchTab(videoUrl?(isReelInfo(vidInfo)?"reels":"video"):"feed");renderFeed();renderProfile();
     updateWordCount();toast("Published to BitPayLife Social (local mode) 🎉");
   });
   function detectCoin(text){
@@ -13995,28 +14208,104 @@ window.BPLLoadFirebase=function(cb,onErr){
 
   /* ===== dashboard: photo stories, YouTube posts, notifications, profile viewer, BPL-01 AI ===== */
   function youtubeId(text){
-    var m=String(text||"").match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,20})/);
+    var m=String(text||"").match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?v=|shorts\/|embed\/|live\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{6,20})/);
     return m?m[1]:"";
   }
-  /* Official embeds only — YouTube, Facebook, X; direct own file plays natively.
-     No download bypass: platform videos download only via that platform. */
+  function extractUrl(text){
+    var m=String(text||"").match(/https?:\/\/[^\s"'<>]+/i);
+    if(!m)return "";
+    return m[0].replace(/[)\].,;!?]+$/,"");
+  }
+  /* Official embeds only — YouTube, Instagram, Facebook, TikTok, X; Threads and
+     short links open on their own platform; a direct own file plays natively.
+     No download bypass and no re-hosting: the video stays on its platform,
+     credit and "Open original" stay with the creator. */
   function parseVideoLink(text){
     var t=String(text||"").trim();
     if(!t)return null;
-    var urlMatch=t.match(/https?:\/\/[^\s"'<>]+/i);
-    var url=urlMatch?urlMatch[0]:t;
+    var url=extractUrl(t)||t;
+    if(/^www\./i.test(url))url="https://"+url;
     var yt=youtubeId(url);
-    if(yt)return{platform:"youtube",id:yt,url:"https://www.youtube.com/watch?v="+yt,label:"YouTube"};
-    if(/(?:facebook\.com|fb\.watch|m\.facebook\.com)/i.test(url)&&
-       /(?:\/videos\/|\/reel\/|\/watch|fb\.watch\/|video\.php|\/share\/v\/)/i.test(url)){
-      return{platform:"facebook",url:url,label:"Facebook"};
+    if(yt){
+      var isShort=/youtube(?:-nocookie)?\.com\/shorts\//i.test(url);
+      return{platform:"youtube",id:yt,url:"https://www.youtube.com/watch?v="+yt,label:"YouTube",
+        vertical:isShort,kind:isShort?"YouTube Short":"YouTube video"};
     }
-    var xm=url.match(/(?:x\.com|twitter\.com)\/[^\s/]+\/status\/(\d+)/i);
-    if(xm)return{platform:"x",id:xm[1],url:"https://x.com/i/status/"+xm[1],label:"X"};
+    var ig=url.match(/instagram\.com\/(reel|reels|p|tv)\/([A-Za-z0-9_-]+)/i);
+    if(ig)return{platform:"instagram",id:ig[2],url:"https://www.instagram.com/reel/"+ig[2]+"/",
+      label:"Instagram",vertical:true,kind:"Instagram Reel"};
+    if(/instagram\.com\/(share|reel|reels|p|tv)\//i.test(url))
+      return{platform:"instagram",id:"",url:url,label:"Instagram",vertical:true,short:true,kind:"Instagram Reel (short link)"};
+    var tt=url.match(/tiktok\.com\/@([^\/\s?#]+)\/video\/(\d+)/i);
+    if(tt)return{platform:"tiktok",id:tt[2],user:tt[1],
+      url:"https://www.tiktok.com/@"+tt[1]+"/video/"+tt[2],label:"TikTok",vertical:true,kind:"TikTok video"};
+    var tt2=url.match(/tiktok\.com\/(?:embed\/v2\/|video\/)(\d+)/i);
+    if(tt2)return{platform:"tiktok",id:tt2[1],url:"https://www.tiktok.com/video/"+tt2[1],
+      label:"TikTok",vertical:true,kind:"TikTok video"};
+    if(/(?:vm|vt)\.tiktok\.com\/|tiktok\.com\/t\//i.test(url))
+      return{platform:"tiktok",id:"",url:url,label:"TikTok",vertical:true,short:true,kind:"TikTok (short link)"};
+    var th=url.match(/threads\.(?:net|com)\/@([^\/\s?#]+)\/post\/([A-Za-z0-9_-]+)/i);
+    if(th)return{platform:"threads",id:th[2],user:th[1],
+      url:"https://www.threads.com/@"+th[1]+"/post/"+th[2],label:"Threads",vertical:true,kind:"Threads post"};
+    var th2=url.match(/threads\.(?:net|com)\/t\/([A-Za-z0-9_-]+)/i);
+    if(th2)return{platform:"threads",id:th2[1],url:"https://www.threads.com/t/"+th2[1],
+      label:"Threads",vertical:true,kind:"Threads post"};
+    if(/(?:facebook\.com|fb\.watch|m\.facebook\.com)/i.test(url)&&
+       /(?:\/videos\/|\/reel\/|\/watch|fb\.watch\/|video\.php|\/share\/(?:v|r)\/)/i.test(url)){
+      var fbId=url.match(/\/reel\/(\d+)/i);
+      var fbVertical=/\/reel\/|\/share\/r\//i.test(url);
+      return{platform:"facebook",id:fbId?fbId[1]:"",url:url,label:"Facebook",
+        vertical:fbVertical,kind:fbVertical?"Facebook Reel":"Facebook video",
+        short:/fb\.watch\/|\/share\//i.test(url)&&!fbId};
+    }
+    var xm=url.match(/(?:x\.com|twitter\.com)\/[^\/\s]+\/status\/(\d+)/i);
+    if(xm)return{platform:"x",id:xm[1],url:"https://x.com/i/status/"+xm[1],label:"X",kind:"X video post"};
     if(/^https:\/\/[^\s]+\.(mp4|webm)(\?[^\s]*)?$/i.test(url)){
-      return{platform:"file",url:url,label:"Video file"};
+      return{platform:"file",url:url,label:"Video file",kind:"Direct video file"};
     }
     return null;
+  }
+  /* The official embed URL for a parsed link, or "" when the platform only
+     plays on its own site/app (Threads, short links, direct files). */
+  function embedUrlFor(info,muted){
+    if(!info||info.short)return "";
+    if(info.platform==="youtube")
+      return "https://www.youtube.com/embed/"+encodeURIComponent(info.id)+
+        "?autoplay=1&rel=0&playsinline=1"+(muted?"&mute=1":"");
+    if(info.platform==="instagram")
+      return "https://www.instagram.com/reel/"+encodeURIComponent(info.id)+"/embed/";
+    if(info.platform==="tiktok")
+      return "https://www.tiktok.com/embed/v2/"+encodeURIComponent(info.id);
+    if(info.platform==="facebook")
+      return "https://www.facebook.com/plugins/video.php?href="+encodeURIComponent(info.url)+
+        "&show_text=false&width=560"+(muted?"&mute=1":"");
+    if(info.platform==="x")
+      return "https://platform.twitter.com/embed/Tweet.html?id="+encodeURIComponent(info.id)+"&theme=dark";
+    return "";
+  }
+  function isReelInfo(info){
+    return !!info&&(!!info.vertical||info.platform==="instagram"||info.platform==="tiktok");
+  }
+  function isReelPost(post){
+    if(!post)return false;
+    if(/^Reel\b/i.test(post.category||""))return true;
+    if(post.kind==="reel")return true;
+    return isReelInfo(parseVideoLink(post.videoUrl||post.text));
+  }
+  function reelKey(info){
+    return info?info.platform+":"+(info.id||String(info.url||"").toLowerCase()):"";
+  }
+  function creditEl(info){
+    var c=el("p","s2-credit");
+    if(info.platform==="file"){
+      c.appendChild(document.createTextNode("Direct video file link shared by the member."));
+      return c;
+    }
+    c.appendChild(document.createTextNode("🎬 Original on "+info.label+" — shared via official embed, not uploaded to BitPayLife. "));
+    var a=el("a",null,"Open original ↗");
+    a.href=info.url;a.target="_blank";a.rel="noopener";
+    c.appendChild(a);
+    return c;
   }
   var activeYtRestore=null; /* only one YouTube player loads at a time */
   function videoElFor(post){
@@ -14038,8 +14327,9 @@ window.BPLLoadFirebase=function(cb,onErr){
         v.play().catch(function(){});
       });
       box.appendChild(loadBtn);
+      box.appendChild(creditEl(info));
     }else{
-      var wrap=el("div","s2-embed"+(info.platform==="x"?" xembed":""));
+      var wrap=el("div","s2-embed"+(info.platform==="x"?" xembed":"")+(info.vertical?" tall":""));
       if(info.platform==="youtube"){
         /* Thumbnail facade: no YouTube iframe (and no bot sign-in wall) until
            the member taps Play. Then the official youtube.com embed loads,
@@ -14061,7 +14351,7 @@ window.BPLLoadFirebase=function(cb,onErr){
         facade.addEventListener("click",function(){
           if(activeYtRestore&&activeYtRestore!==restoreFacade)activeYtRestore();
           ytFrame=document.createElement("iframe");
-          ytFrame.src="https://www.youtube.com/embed/"+encodeURIComponent(info.id)+"?autoplay=1&rel=0&playsinline=1";
+          ytFrame.src=embedUrlFor(info,false);
           ytFrame.title="YouTube video shared on BitPayLife Social";
           ytFrame.allowFullscreen=true;
           ytFrame.setAttribute("allow","accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen");
@@ -14075,13 +14365,15 @@ window.BPLLoadFirebase=function(cb,onErr){
         /* Same tap-to-play facade as YouTube: the official embed loads only
            on tap, straight into the floating player, one video at a time. */
         var facade2=el("button","s2-yt-facade");facade2.type="button";
-        facade2.setAttribute("aria-label","Play this "+info.label+" video here");
+        var canEmbed=!!embedUrlFor(info,false);
+        facade2.setAttribute("aria-label",canEmbed?("Play this "+info.label+" video here"):("Open this "+info.label+" video on "+info.label));
         facade2.appendChild(el("span","yt-play","▶"));
-        facade2.appendChild(el("span","yt-label","▶ "+info.label));
+        facade2.appendChild(el("span","yt-label","▶ "+(info.kind||info.label)+(canEmbed?"":" · Open on "+info.label+" ↗")));
         facade2.addEventListener("click",function(){
+          var src=embedUrlFor(info,false);
+          if(!src){window.open(info.url,"_blank","noopener");return}
           var frame=document.createElement("iframe");
-          if(info.platform==="facebook")frame.src="https://www.facebook.com/plugins/video.php?href="+encodeURIComponent(info.url)+"&show_text=false&width=560";
-          else frame.src="https://platform.twitter.com/embed/Tweet.html?id="+info.id+"&theme=dark";
+          frame.src=src;
           frame.title=info.label+" video shared on BitPayLife Social";
           frame.loading="lazy";frame.allowFullscreen=true;
           frame.setAttribute("allow","accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen");
@@ -14093,6 +14385,7 @@ window.BPLLoadFirebase=function(cb,onErr){
         wrap.appendChild(facade2);
       }
       box.appendChild(wrap);
+      box.appendChild(creditEl(info));
     }
     return box;
   }
@@ -14129,12 +14422,775 @@ window.BPLLoadFirebase=function(cb,onErr){
     var list=postsList().filter(function(p){return !isHiddenPost(p)&&!!parseVideoLink(p.videoUrl||p.text)});
     if(!list.length){
       box.appendChild(emptyState("No video posts yet ▶",
-        "Paste a YouTube, Facebook or X video link in a post — it plays here for all members.",
-        "▶ Post a Video Link",function(){openComposer({category:"YouTube"})}));
+        "Paste a YouTube, Instagram, TikTok, Facebook, X or Threads link in a post — it plays here for all members.",
+        "🎬 Open Reel Chamber",function(){switchTab("reels")}));
       return;
     }
     rankFeed(list,"foryou").slice(0,30).forEach(function(p){box.appendChild(postCard(p))});
   }
+  /* ===== Reel Chamber (#/social/reels) =====
+     Paste any social reel link — no upload. Platform + ID are detected,
+     preview uses the official embed, the post goes to the same shared
+     cloud feed as every other post (category "Reel · …"), and the vertical
+     snap-scroll feed plays reels one at a time with like / comment /
+     share / save / mute / next / prev. Credit + Open original on every
+     reel; nothing is downloaded or re-hosted. Drafts + schedule times are
+     saved on this device only and never post by themselves. */
+  var reelFilter="all",reelCatFilter="All categories",reelMuted=false;
+  var reelActiveIdx=0,reelPlayingId="",reelAdultOk=false,reelDupPost=null;
+  var reelLoadedDraftId="",reelObserver=null,reelRestoreMap={},reelDueNotified={},reelFeedSig="";
+  var REEL_HELP={
+    "YouTube Shorts":"YouTube Shorts: open your Short → Share → Copy link → paste it below. It plays here in the official YouTube player.",
+    "Instagram Reel":"Instagram Reel: open the reel → Share (paper plane) → Copy link → paste it below. It plays here in the official Instagram embed.",
+    "Facebook Reel":"Facebook Reel: open the reel → Share → Copy link → paste it below. It plays here in the official Facebook player.",
+    "TikTok":"TikTok: open the video → Share → Copy link → paste it below. A full tiktok.com/@name/video/… link plays here; a vm.tiktok.com short link opens on TikTok.",
+    "X video":"X video: open the post with the video → Share → Copy link → paste it below. The post plays here in the official X embed.",
+    "Threads":"Threads: open the post → Share → Copy link → paste it below. Threads reels open on Threads itself, with your caption and credit here."
+  };
+  function reelMsg(text,ok){
+    var m=$("reelMsg");if(!m)return;
+    m.textContent=text||"";m.className="soc-msg"+(ok?" ok":"");
+  }
+  function reelCurrentInfo(){return parseVideoLink($("reelUrl").value)}
+  function reelFacade(info,big){
+    var f=el("button","reel-facade");f.type="button";
+    f.setAttribute("data-platform",info.platform);
+    var canEmbed=!!embedUrlFor(info,reelMuted)||info.platform==="file";
+    f.setAttribute("aria-label",canEmbed?("Play this "+(info.kind||info.label)+" here"):("Open this "+(info.kind||info.label)+" on "+info.label));
+    if(info.platform==="youtube"&&info.id){
+      var thumb=el("img");
+      thumb.src="https://i.ytimg.com/vi/"+encodeURIComponent(info.id)+"/hqdefault.jpg";
+      thumb.alt="";thumb.loading="lazy";thumb.referrerPolicy="no-referrer";
+      thumb.addEventListener("error",function(){thumb.remove()});
+      f.appendChild(thumb);
+    }else{
+      var marks={instagram:"◎",tiktok:"♪",facebook:"f",x:"𝕏",threads:"＠",youtube:"▶",file:"▶"};
+      f.appendChild(el("span","rf-mark",marks[info.platform]||"▶"));
+    }
+    f.appendChild(el("span","rf-shade"));
+    f.appendChild(el("span","rf-play","▶"));
+    f.appendChild(el("span","rf-label",(info.kind||info.label)+(canEmbed?" · Tap to play":" · Tap to open on "+info.label+" ↗")));
+    return f;
+  }
+  function reelPlayInto(media,info,postId,onRestore){
+    var src=embedUrlFor(info,reelMuted);
+    if(info.platform!=="file"&&!src){window.open(info.url,"_blank","noopener");return false}
+    var facade=media.querySelector(".reel-facade");
+    var player;
+    if(info.platform==="file"){
+      player=document.createElement("video");
+      player.className="reel-frame";player.controls=true;player.loop=true;
+      player.muted=reelMuted;player.src=info.url;
+      player.setAttribute("playsinline","");
+    }else{
+      player=document.createElement("iframe");
+      player.className="reel-frame";player.src=src;
+      player.title=(info.kind||info.label)+" shared on BitPayLife Social";
+      player.loading="lazy";player.allowFullscreen=true;
+      player.setAttribute("allow","accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen");
+      player.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
+    }
+    if(facade)media.replaceChild(player,facade);else media.appendChild(player);
+    if(postId)reelPlayingId=postId;
+    var restore=function(){
+      if(player.parentNode===media){
+        var fresh=reelFacade(info);
+        fresh.addEventListener("click",function(){
+          if(postId)reelTapPlay(media,info,postId);
+          else reelPlayInto(media,info,postId,onRestore);
+        });
+        media.replaceChild(fresh,player);
+      }
+      if(postId&&reelPlayingId===postId)reelPlayingId="";
+      if(onRestore)onRestore();
+    };
+    if(postId)reelRestoreMap[postId]=restore;
+    media._reelInfo=info;media._reelPostId=postId||"";
+    if(info.platform==="file")player.play().catch(function(){});
+    return true;
+  }
+  /* Single tap plays (after a short wait), double tap likes — the wait is
+     how the two are told apart, like every reel player. */
+  function reelTapPlay(media,info,postId){
+    if(media._tapTimer){clearTimeout(media._tapTimer);media._tapTimer=null;return}
+    media._tapTimer=setTimeout(function(){
+      media._tapTimer=null;
+      reelPlayInto(media,info,postId,null);
+    },240);
+  }
+  function stopReelPlayback(){
+    Object.keys(reelRestoreMap).forEach(function(id){
+      try{reelRestoreMap[id]()}catch(e){}
+    });
+    reelRestoreMap={};reelPlayingId="";
+  }
+  function reelTagList(){
+    var raw=$("reelTags").value||"";
+    var seen={},out=[];
+    raw.split(/[\s,]+/).forEach(function(w){
+      w=w.replace(/^#+/,"").replace(/[^A-Za-z0-9_]/g,"");
+      if(!w)return;
+      var tag="#"+w;
+      if(!seen[tag.toLowerCase()]){seen[tag.toLowerCase()]=1;out.push(tag)}
+    });
+    return out.slice(0,12);
+  }
+  function renderReelTagSug(info){
+    var box=$("reelTagSug");if(!box)return;box.textContent="";
+    var cat=$("reelCategory").value;
+    var sug=["#BitPayLife","#Reels","#Vision2030"];
+    if(cat&&cat!=="General")sug.push("#"+cat.replace(/[^A-Za-z0-9]/g,""));
+    if(info){
+      var platTag={youtube:"#Shorts",instagram:"#InstagramReels",facebook:"#FacebookReels",
+        tiktok:"#TikTok",x:"#XVideo",threads:"#Threads"}[info.platform];
+      if(platTag)sug.push(platTag);
+    }
+    var have=reelTagList().map(function(x){return x.toLowerCase()});
+    sug.forEach(function(tag){
+      if(have.indexOf(tag.toLowerCase())>=0)return;
+      var b=el("button",null,"+ "+tag);b.type="button";
+      b.addEventListener("click",function(){
+        var cur=$("reelTags").value.trim();
+        $("reelTags").value=(cur?cur+" ":"")+tag;
+        renderReelTagSug(reelCurrentInfo());
+      });
+      box.appendChild(b);
+    });
+  }
+  function findReelDuplicate(info){
+    if(!info)return null;
+    var key=reelKey(info);
+    var list=postsList();
+    for(var i=0;i<list.length;i++){
+      var p=list[i];
+      if(isHiddenPost(p))continue;
+      var other=parseVideoLink(p.videoUrl||p.text);
+      if(other&&reelKey(other)===key)return p;
+    }
+    return null;
+  }
+  function renderReelPreview(){
+    var detect=$("reelDetect"),preview=$("reelPreview"),dupBox=$("reelDup");
+    if(!detect||!preview)return;
+    var raw=$("reelUrl").value.trim();
+    var info=raw?parseVideoLink(raw):null;
+    reelDupPost=null;
+    if(dupBox){dupBox.hidden=true;dupBox.textContent=""}
+    preview.textContent="";
+    if(!raw){
+      detect.className="reel-detect";
+      detect.textContent="Paste a link — platform, reel ID and preview appear automatically. Shared text with a link inside also works.";
+      var empty=el("div","reel-preview-empty");
+      empty.innerHTML="Your reel preview will appear here.<br>Paste a link to see it exactly as members will.";
+      preview.appendChild(empty);
+      renderReelTagSug(null);
+      return;
+    }
+    if(adultHit(raw)){
+      detect.className="reel-detect err";
+      detect.textContent=adultBlockMsg();
+      var blocked=el("div","reel-preview-empty","⛔ This link is blocked — adult / 18+ content is not allowed here.");
+      preview.appendChild(blocked);
+      renderReelTagSug(null);
+      return;
+    }
+    if(!info){
+      detect.className="reel-detect err";
+      detect.textContent="That link is not a supported reel yet. Paste a YouTube Shorts, Instagram Reel, Facebook Reel, TikTok, X video or Threads link — copy it with Share → Copy link in that app.";
+      var nope=el("div","reel-preview-empty","Link not recognised yet.<br>Check you copied the full reel link.");
+      preview.appendChild(nope);
+      renderReelTagSug(null);
+      return;
+    }
+    detect.className="reel-detect ok";
+    var note="✓ Detected: "+(info.kind||info.label)+(info.id?" · ID "+info.id:"");
+    if(info.short)note+=" · Short link: it will open on "+info.label+". For in-page play, paste the full link from Share → Copy link.";
+    else if(info.platform==="threads")note+=" · Threads plays on Threads — your caption, credit and link post here.";
+    else if(info.platform==="file")note+=" · Direct file link plays here.";
+    else note+=" · Plays here through the official "+info.label+" embed. No upload, credit stays with the creator.";
+    detect.textContent=note;
+    var facade=reelFacade(info,true);
+    facade.addEventListener("click",function(){reelPlayInto(preview,info,"",null)});
+    preview.appendChild(facade);
+    renderReelTagSug(info);
+    var dup=findReelDuplicate(info);
+    if(dup&&dupBox){
+      reelDupPost=dup;
+      var author=enrichAuthor(dup.author||userById(dup.userId));
+      dupBox.hidden=false;
+      var head=el("div");
+      head.appendChild(el("b",null,"⚠ This reel is already on BitPayLife"));
+      head.appendChild(document.createTextNode(" — posted by "+author.name+" (@"+(author.handle||"member")+") "+ago(dup.ts)+". Posting it again makes a duplicate. "));
+      var view=el("button","s2-chip","View existing reel");view.type="button";
+      view.addEventListener("click",function(){openPostPage(dup.id)});
+      head.appendChild(view);
+      dupBox.appendChild(head);
+      var lab=el("label");
+      var chk=document.createElement("input");
+      chk.type="checkbox";chk.id="reelDupOk";
+      lab.appendChild(chk);
+      lab.appendChild(document.createTextNode("I still want to post it again (for example, it is my own reel with a new caption)."));
+      dupBox.appendChild(lab);
+    }
+  }
+  function cleanReelUrlInput(){
+    var input=$("reelUrl");
+    var found=extractUrl(input.value);
+    if(found&&found!==input.value.trim()){
+      input.value=found;
+      var info=parseVideoLink(found);
+      if(info)toast("Link detected: "+(info.kind||info.label)+" ✓");
+    }
+  }
+  /* ---- drafts + schedule (this device only, never auto-posts) ---- */
+  function reelDrafts(){
+    try{
+      var list=JSON.parse(localStorage.getItem("bpl_reel_drafts_v1")||"[]");
+      return Array.isArray(list)?list:[];
+    }catch(e){return[]}
+  }
+  function saveReelDrafts(list){
+    try{localStorage.setItem("bpl_reel_drafts_v1",JSON.stringify(list.slice(0,30)));return true}
+    catch(e){return false}
+  }
+  function loadReelDraft(d){
+    reelLoadedDraftId=d.id;
+    $("reelUrl").value=d.url||"";
+    $("reelCaption").value=d.caption||"";
+    $("reelTags").value=d.tags||"";
+    $("reelCategory").value=d.category||"General";
+    $("reelWhen").value=d.when||"";
+    renderReelPreview();
+    reelMsg("Draft loaded — confirm no adult content, then tap Post Reel.",true);
+    var card=$("reelComposeCard");
+    if(card)card.scrollIntoView({behavior:"smooth",block:"start"});
+    setTimeout(function(){$("reelCaption").focus()},320);
+  }
+  function renderReelDrafts(){
+    var card=$("reelDraftsCard"),box=$("reelDrafts");
+    if(!card||!box)return;
+    var list=reelDrafts().slice().sort(function(a,b){
+      return (a.when||"9999").localeCompare(b.when||"9999")||(b.ts-a.ts);
+    });
+    card.hidden=!list.length;
+    box.textContent="";
+    list.forEach(function(d){
+      var info=parseVideoLink(d.url);
+      var row=el("div","reel-draft");
+      var grow=el("div","grow");
+      var title=el("b",null,(info?(info.kind||info.label):"Reel link")+(d.caption?" — "+d.caption.slice(0,70):""));
+      if(d.when&&new Date(d.when).getTime()<=Date.now()){
+        var due=el("span","reel-due","READY TO POST");
+        title.appendChild(due);
+      }
+      grow.appendChild(title);
+      var sub=(d.category||"General")+" · saved "+ago(d.ts)+
+        (d.when?" · scheduled "+new Date(d.when).toLocaleString():"")+
+        " · "+String(d.url||"").slice(0,80);
+      grow.appendChild(el("small",null,sub));
+      row.appendChild(grow);
+      var post=el("button","s2-btn grad","Post now");post.type="button";
+      post.addEventListener("click",function(){loadReelDraft(d)});
+      var edit=el("button","s2-btn","Edit");edit.type="button";
+      edit.addEventListener("click",function(){loadReelDraft(d)});
+      var del=el("button","s2-btn","Delete");del.type="button";
+      del.addEventListener("click",function(){
+        saveReelDrafts(reelDrafts().filter(function(x){return x.id!==d.id}));
+        if(reelLoadedDraftId===d.id)reelLoadedDraftId="";
+        renderReelDrafts();toast("Draft deleted.");
+      });
+      row.appendChild(post);row.appendChild(edit);row.appendChild(del);
+      box.appendChild(row);
+    });
+  }
+  function checkReelDraftsDue(announce){
+    var now=Date.now(),due=reelDrafts().filter(function(d){
+      return d.when&&new Date(d.when).getTime()<=now;
+    });
+    if(announce){
+      due.forEach(function(d){
+        if(!reelDueNotified[d.id]){
+          reelDueNotified[d.id]=1;
+          toast("🎬 A scheduled reel draft is ready — open the Reel Chamber and tap Post.");
+        }
+      });
+    }
+    if(currentPanel==="reels")renderReelDrafts();
+    return due.length;
+  }
+  function saveCurrentReelDraft(){
+    var info=reelCurrentInfo();
+    if(!info){reelMsg("Paste a supported reel link first, then save the draft.");$("reelUrl").focus();return}
+    if(adultHit($("reelUrl").value)||adultHit($("reelCaption").value)){reelMsg(adultBlockMsg());return}
+    var when=$("reelWhen").value||"";
+    var list=reelDrafts();
+    var draft={
+      id:reelLoadedDraftId||uid(),url:info.url,
+      caption:$("reelCaption").value.trim(),tags:reelTagList().join(" "),
+      category:$("reelCategory").value,when:when,ts:Date.now()
+    };
+    var replaced=false;
+    list=list.map(function(d){
+      if(d.id===draft.id){replaced=true;return draft}
+      return d;
+    });
+    if(!replaced)list.unshift(draft);
+    if(!saveReelDrafts(list)){reelMsg("Browser storage is full — draft could not be saved on this device.");return}
+    reelLoadedDraftId=draft.id;
+    renderReelDrafts();
+    reelMsg(when
+      ?"Scheduled draft saved on this device for "+new Date(when).toLocaleString()+". Open the Reel Chamber then and tap Post — nothing posts by itself."
+      :"Draft saved on this device. Find it under “Your drafts” below.",true);
+    toast("Reel draft saved 🎬");
+  }
+  /* ---- publish to the shared cloud feed (same posts collection) ---- */
+  function publishReel(){
+    if(needLogin())return;
+    var info=reelCurrentInfo();
+    var caption=$("reelCaption").value.trim();
+    var tags=reelTagList();
+    if(!info){reelMsg("Paste a supported reel link first — YouTube Shorts, Instagram, Facebook, TikTok, X or Threads.");$("reelUrl").focus();return}
+    if(adultHit(caption)||adultHit(tags.join(" "))||adultHit(info.url)){reelMsg(adultBlockMsg());return}
+    if(reelDupPost){
+      var ok=$("reelDupOk");
+      if(!ok||!ok.checked){
+        reelMsg("⚠ This reel is already posted. View the existing reel, or tick “I still want to post it again” above.");
+        return;
+      }
+    }
+    if(!reelAdultOk){
+      reelMsg("⛔ Please tap “I confirm: this reel has NO adult / 18+ content” before posting.");
+      return;
+    }
+    var text=caption;
+    if(tags.length)text=(text?text+"\n":"")+tags.join(" ");
+    if(!text)text="🎬 "+(info.kind||info.label)+" shared on BitPayLife";
+    if(countWords(text)>500){reelMsg("Caption is over 500 words. Make it a little shorter.");return}
+    var cat=$("reelCategory").value||"General";
+    var category=cat==="General"?"Reel":"Reel · "+cat;
+    var btn=$("reelPostBtn");
+    function done(local){
+      if(reelLoadedDraftId){
+        saveReelDrafts(reelDrafts().filter(function(d){return d.id!==reelLoadedDraftId}));
+        reelLoadedDraftId="";
+      }
+      $("reelUrl").value="";$("reelCaption").value="";$("reelTags").value="";$("reelWhen").value="";
+      reelAdultOk=false;
+      var ac=$("reelAdultConfirm");
+      ac.setAttribute("aria-pressed","false");
+      ac.textContent="☐ I confirm: this reel has NO adult / 18+ content";
+      reelFilter="new";
+      Array.prototype.forEach.call(document.querySelectorAll("[data-reelfilter]"),function(x){
+        x.classList.toggle("on",x.getAttribute("data-reelfilter")==="new");
+      });
+      reelActiveIdx=0;
+      renderReelPreview();renderReelDrafts();renderReels();
+      var feed=$("reelFeed");
+      if(feed){feed.scrollTop=0;feed.scrollIntoView({behavior:"smooth",block:"start"})}
+      reelMsg(local?"Reel posted (local mode) 🎬":"Reel posted to the shared BitPayLife feed 🎬 Everyone can watch it now.",true);
+      toast("🎬 Your reel is live in the Reel Chamber!");
+    }
+    if(mode==="cloud"){
+      if(!fbDb){reelMsg("Cloud database library did not load — tap ↻ Retry cloud connection or Reload page above, then post again. Exact error: "+feedErr);return}
+      var u=me();
+      btn.disabled=true;btn.textContent="Posting your reel…";
+      fbDb.collection("posts").add({
+        authorId:u.id,authorName:u.name,authorHandle:u.handle,authorPhoto:u.photo||"",
+        authorWallet:u.wallet||"",text:text,category:category,
+        ticker:null,imageDataUrl:"",videoDataUrl:"",videoUrl:info.url,
+        kind:"reel",reelPlatform:info.platform,reelId:info.id||"",reelCategory:cat,
+        likedBy:[],comments:[],reposts:0,tips:0,views:0,
+        createdAt:firebase.firestore.FieldValue.serverTimestamp(),ts:Date.now()
+      }).then(function(){done(false)}).catch(function(err){
+        reelMsg("Post failed — exact error: "+((err&&err.code)?err.code+" — ":"")+((err&&err.message)||err)+". Check your connection and try again.");
+      }).then(function(){btn.disabled=false;btn.textContent="🎬 Post Reel to Feed"});
+      return;
+    }
+    var post={id:uid(),userId:me().id,text:text,photo:"",video:"",videoUrl:info.url,
+      category:category,kind:"reel",reelPlatform:info.platform,reelId:info.id||"",reelCategory:cat,
+      ticker:null,likes:[],comments:[],reposts:0,tips:0,views:0,ts:Date.now()};
+    store.posts.unshift(post);
+    if(!save()){store.posts.shift();reelMsg("Browser storage is full — reel could not be saved.");return}
+    renderFeed();renderProfile();
+    done(true);
+  }
+  /* ---- vertical snap-scroll reel feed ---- */
+  function reelPosts(){
+    var list=postsList().filter(function(p){
+      return !isHiddenPost(p)&&isReelPost(p)&&!!parseVideoLink(p.videoUrl||p.text);
+    });
+    if(reelCatFilter!=="All categories"){
+      list=list.filter(function(p){
+        var cat=p.reelCategory||String(p.category||"").replace(/^Reel\s*·\s*/,"");
+        if(cat==="Reel")cat="General";
+        return cat===reelCatFilter;
+      });
+    }
+    if(reelFilter==="saved"){
+      list=list.filter(function(p){return savedIds().indexOf(p.id)>=0});
+      return list.slice().sort(function(a,b){return (b.ts||0)-(a.ts||0)});
+    }
+    if(reelFilter==="following"){
+      var cur=me(),fol=cur?(cur.following||[]):[];
+      list=list.filter(function(p){return fol.indexOf(p.userId)>=0||(cur&&p.userId===cur.id)});
+      return rankFeed(list,"following");
+    }
+    if(reelFilter==="new")
+      return list.slice().sort(function(a,b){return (b.ts||0)-(a.ts||0)});
+    return rankFeed(list,"foryou");
+  }
+  function reelSvg(path,filled){
+    return '<svg viewBox="0 0 24 24" fill="'+(filled?"currentColor":"none")+'" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
+  }
+  function reelLike(post,btn,countEl){
+    if(needLogin())return;
+    var cur=me();
+    var liked=post.likes.indexOf(cur.id)>=0;
+    if(liked)post.likes.splice(post.likes.indexOf(cur.id),1);
+    else post.likes.push(cur.id);
+    btn.classList.toggle("liked",!liked);
+    btn.setAttribute("aria-pressed",liked?"false":"true");
+    btn.querySelector(".ic").innerHTML=reelSvg('<path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/>',!liked);
+    countEl.textContent=fmtCount(post.likes.length);
+    if(mode==="cloud"){
+      fbDb.collection("posts").doc(post.id).update({
+        likedBy:liked?firebase.firestore.FieldValue.arrayRemove(cur.id)
+                      :firebase.firestore.FieldValue.arrayUnion(cur.id)
+      }).catch(function(){toast("Like could not be saved — check your connection.")});
+    }else{save();renderFeed()}
+  }
+  function reelCard(post,idx,total){
+    var info=parseVideoLink(post.videoUrl||post.text);
+    var author=enrichAuthor(post.author||userById(post.userId));
+    var cur=me();
+    var card=el("article","reel-card");
+    card.setAttribute("data-reel-id",post.id);
+    card.setAttribute("data-reel-idx",String(idx));
+    var media=el("div","reel-media");
+    var facade=reelFacade(info);
+    facade.addEventListener("click",function(){reelTapPlay(media,info,post.id)});
+    media.appendChild(facade);
+    media.addEventListener("dblclick",function(e){
+      if(media._tapTimer){clearTimeout(media._tapTimer);media._tapTimer=null}
+      if(e.target.closest&&e.target.closest(".reel-rail,.reel-info"))return;
+      var heart=el("span","reel-heart","♥");
+      media.appendChild(heart);
+      setTimeout(function(){heart.remove()},850);
+      if(cur&&post.likes.indexOf(cur.id)<0){
+        var likeBtn=card.querySelector(".reel-act-like");
+        if(likeBtn)likeBtn.click();
+      }else if(!cur)needLogin();
+    });
+    /* info overlay */
+    var infoBox=el("div","reel-info");
+    var authorRow=el("div","reel-author");
+    var avaBtn=el("button");avaBtn.type="button";
+    avaBtn.style.cssText="background:none;border:0;padding:0;cursor:pointer;flex:none";
+    avaBtn.setAttribute("aria-label","Open profile of "+author.name);
+    avaBtn.appendChild(avatarEl(author));
+    avaBtn.addEventListener("click",function(){viewProfile(author)});
+    authorRow.appendChild(avaBtn);
+    var who=el("div");who.style.minWidth="0";
+    var nm=el("div","nm");
+    var nameBtn=el("button",null,author.name);nameBtn.type="button";
+    nameBtn.addEventListener("click",function(){viewProfile(author)});
+    nm.appendChild(nameBtn);
+    var bdg=badgeEl(author);if(bdg)nm.appendChild(bdg);
+    who.appendChild(nm);
+    who.appendChild(el("small",null,"@"+(author.handle||"member")+" · "+ago(post.ts)+" · "+(info.kind||info.label)));
+    authorRow.appendChild(who);
+    infoBox.appendChild(authorRow);
+    if(post.text){
+      var cap=el("p","reel-caption",post.text);
+      cap.title="Tap to expand caption";
+      cap.addEventListener("click",function(){cap.classList.toggle("open")});
+      infoBox.appendChild(cap);
+    }
+    var catLabel=post.reelCategory||String(post.category||"").replace(/^Reel\s*·\s*/,"");
+    if(catLabel&&catLabel!=="Reel"&&catLabel!=="General")
+      infoBox.appendChild(el("span","reel-cat",catLabel));
+    var credit=el("div","reel-credit");
+    credit.appendChild(document.createTextNode("Original on "+info.label+" · official embed · "));
+    var orig=el("a",null,"Open original ↗");
+    orig.href=info.url;orig.target="_blank";orig.rel="noopener";
+    credit.appendChild(orig);
+    infoBox.appendChild(credit);
+    var mini=el("div","reel-mini");
+    var report=el("button",null,"⚑ Report");report.type="button";
+    report.addEventListener("click",function(){reportPost(post,author)});
+    var hide=el("button",null,"Hide");hide.type="button";
+    hide.addEventListener("click",function(){hidePost(post)});
+    var copy=el("button",null,"Copy reel link");copy.type="button";
+    copy.addEventListener("click",function(){copyText(postUrl(post))});
+    mini.appendChild(report);mini.appendChild(hide);mini.appendChild(copy);
+    infoBox.appendChild(mini);
+    media.appendChild(infoBox);
+    /* action rail: like · comment · share · save · mute */
+    var rail=el("div","reel-rail");
+    function act(cls,svg,label,count){
+      var b=el("button","reel-act "+cls);b.type="button";
+      var ic=el("span","ic");ic.innerHTML=svg;b.appendChild(ic);
+      var c=el("span",null,count);b.appendChild(c);
+      b.setAttribute("aria-label",label);
+      rail.appendChild(b);
+      return {btn:b,count:c};
+    }
+    var liked=!!(cur&&post.likes.indexOf(cur.id)>=0);
+    var like=act("reel-act-like"+(liked?" liked":""),
+      reelSvg('<path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/>',liked),
+      "Like this reel",fmtCount(post.likes.length));
+    like.btn.setAttribute("aria-pressed",liked?"true":"false");
+    like.btn.addEventListener("click",function(){reelLike(post,like.btn,like.count)});
+    var comment=act("reel-act-comment",
+      reelSvg('<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/>'),
+      "Comment on this reel",fmtCount(post.comments.length));
+    comment.btn.addEventListener("click",function(){openComments(post.id)});
+    var share=act("reel-act-share",
+      reelSvg('<path d="M13 5.5 20 12l-7 6.5v-4C7 14.5 4 16 2.5 19 2 13.5 5.5 9.5 13 9.5z"/>'),
+      "Share this reel","Share");
+    share.btn.addEventListener("click",function(){
+      var text=(post.text||"Reel on BitPayLife")+"\n\n— @"+(author.handle||"member")+
+        " on BitPayLife Reel Chamber · "+postUrl(post)+"\nOriginal: "+info.url;
+      if(navigator.share)navigator.share({title:"BitPayLife Reel",text:text,url:postUrl(post)}).catch(function(){});
+      else copyText(text);
+    });
+    var isSaved=savedIds().indexOf(post.id)>=0;
+    var saveAct=act("reel-act-save"+(isSaved?" saved":""),
+      reelSvg('<path d="M6 3.5h12V21l-6-4.2L6 21z"/>',isSaved),
+      isSaved?"Remove from saved":"Save this reel",isSaved?"Saved":"Save");
+    saveAct.btn.addEventListener("click",function(){
+      if(mode==="cloud"){
+        if(needLogin())return;
+        var nowSaved=savedIds().indexOf(post.id)>=0;
+        if(cloudProfile){
+          if(!Array.isArray(cloudProfile.savedPosts))cloudProfile.savedPosts=[];
+          if(nowSaved)cloudProfile.savedPosts=cloudProfile.savedPosts.filter(function(x){return x!==post.id});
+          else cloudProfile.savedPosts.push(post.id);
+        }
+        saveAct.btn.classList.toggle("saved",!nowSaved);
+        saveAct.count.textContent=nowSaved?"Save":"Saved";
+        fbDb.collection("users").doc(me().id).set({
+          savedPosts:nowSaved?firebase.firestore.FieldValue.arrayRemove(post.id)
+                              :firebase.firestore.FieldValue.arrayUnion(post.id)
+        },{merge:true}).then(function(){
+          toast(nowSaved?"Removed from Saved.":"Saved ★ Find it under the Saved filter.");
+        }).catch(function(){toast("Save failed — check your connection.")});
+        return;
+      }
+      var i=store.saved.indexOf(post.id);
+      if(i>=0)store.saved.splice(i,1);else store.saved.push(post.id);
+      save();
+      saveAct.btn.classList.toggle("saved",i<0);
+      saveAct.count.textContent=i>=0?"Save":"Saved";
+      toast(i>=0?"Removed from Saved.":"Saved ★ Find it under the Saved filter.");
+    });
+    var mute=act("reel-act-mute",
+      reelSvg(reelMuted
+        ?'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m16 9 6 6M22 9l-6 6"/>'
+        :'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'),
+      reelMuted?"Unmute reels":"Mute reels",reelMuted?"Muted":"Sound");
+    mute.btn.setAttribute("aria-pressed",reelMuted?"true":"false");
+    mute.btn.addEventListener("click",function(){setReelMuted(!reelMuted)});
+    media.appendChild(rail);
+    card.appendChild(media);
+    return card;
+  }
+  function setReelMuted(on){
+    reelMuted=!!on;
+    var btn=$("reelMuteBtn");
+    if(btn){
+      btn.textContent=reelMuted?"🔇 Muted":"🔊 Sound on";
+      btn.setAttribute("aria-pressed",reelMuted?"true":"false");
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("#reelFeed .reel-act-mute"),function(b){
+      b.setAttribute("aria-pressed",reelMuted?"true":"false");
+      b.querySelector(".ic").innerHTML=reelSvg(reelMuted
+        ?'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m16 9 6 6M22 9l-6 6"/>'
+        :'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>');
+      b.lastChild.textContent=reelMuted?"Muted":"Sound";
+    });
+    /* Reload the playing embed with the new mute state where the platform
+       supports it (YouTube / Facebook / direct file). */
+    if(reelPlayingId){
+      var card=document.querySelector('#reelFeed [data-reel-id="'+reelPlayingId+'"]');
+      var post=postsList().filter(function(p){return p.id===reelPlayingId})[0];
+      if(card&&post){
+        var info=parseVideoLink(post.videoUrl||post.text);
+        var media=card.querySelector(".reel-media");
+        var frame=media.querySelector("iframe.reel-frame,video.reel-frame");
+        if(frame&&frame.tagName==="VIDEO"){frame.muted=reelMuted}
+        else if(frame&&(info.platform==="youtube"||info.platform==="facebook")){
+          frame.src=embedUrlFor(info,reelMuted);
+        }else if(frame){
+          toast(info.label+" controls its own sound — use the player's volume, or Open original.");
+        }
+      }
+    }
+  }
+  function reelGoTo(idx){
+    var feed=$("reelFeed");if(!feed)return;
+    var cards=feed.querySelectorAll(".reel-card");
+    if(!cards.length)return;
+    idx=Math.max(0,Math.min(cards.length-1,idx));
+    reelActiveIdx=idx;
+    cards[idx].scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function renderReels(){
+    var feed=$("reelFeed");if(!feed)return;
+    var list=reelPosts().slice(0,40);
+    var counter=$("reelCounter");
+    /* Same reels as last time (a like/save/new snapshot): update counts in
+       place instead of rebuilding, so the feed never jumps while watching. */
+    var sig=list.map(function(p){return p.id}).join(",")+"|"+reelFilter+"|"+reelCatFilter;
+    if(sig===reelFeedSig&&feed.querySelector(".reel-card")){
+      var cards=feed.querySelectorAll(".reel-card");
+      list.forEach(function(p,i){
+        var card=cards[i];if(!card)return;
+        var likeCount=card.querySelector(".reel-act-like");
+        if(likeCount&&likeCount.children[1])likeCount.children[1].textContent=fmtCount(p.likes.length);
+        var commentCount=card.querySelector(".reel-act-comment");
+        if(commentCount&&commentCount.children[1])commentCount.children[1].textContent=fmtCount(p.comments.length);
+      });
+      return;
+    }
+    reelFeedSig=list.length?sig:"";
+    var prevIdx=reelActiveIdx;
+    stopReelPlayback();
+    if(reelObserver){reelObserver.disconnect();reelObserver=null}
+    feed.textContent="";
+    if(!list.length){
+      if(counter)counter.textContent="";
+      var empty;
+      if(mode==="connecting")
+        empty=emptyState("Connecting to the Reel Chamber…","One moment while the shared feed loads.");
+      else if(reelFilter==="saved"&&mode==="cloud"&&!me())
+        empty=emptyState("Sign in to see saved reels","Your saved reels live on your cloud profile.","Sign In",goSignIn);
+      else if(reelFilter==="saved")
+        empty=emptyState("No saved reels yet","Tap Save on any reel and it will wait for you here.");
+      else if(reelFilter==="following"&&!me())
+        empty=emptyState("Sign in for your Following reels","Follow members and their reels will fill this feed.","Sign In",goSignIn);
+      else if(reelFilter==="following")
+        empty=emptyState("No reels from people you follow yet","Follow members from People, or watch For You reels.");
+      else if(reelCatFilter!=="All categories")
+        empty=emptyState("No "+reelCatFilter+" reels yet","Be the first — paste a reel link above and post it.","＋ Post Your Reel",function(){
+          $("reelComposeCard").scrollIntoView({behavior:"smooth",block:"start"});
+        });
+      else
+        empty=emptyState("No reels yet 🎬","Paste any YouTube Shorts, Instagram, Facebook, TikTok, X or Threads link above — no upload — and post the first reel.","＋ Post Your Reel",function(){
+          $("reelComposeCard").scrollIntoView({behavior:"smooth",block:"start"});
+          setTimeout(function(){$("reelUrl").focus()},320);
+        });
+      empty.style.margin="18px";
+      feed.appendChild(empty);
+      return;
+    }
+    list.forEach(function(p,i){feed.appendChild(reelCard(p,i,list.length))});
+    reelActiveIdx=Math.max(0,Math.min(prevIdx,list.length-1));
+    if(counter)counter.textContent=(reelActiveIdx+1)+" / "+list.length;
+    if(reelActiveIdx>0)feed.scrollTop=reelActiveIdx*feed.clientHeight;
+    if("IntersectionObserver" in window){
+      reelObserver=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(!entry.isIntersecting||entry.intersectionRatio<0.6)return;
+          var idx=Number(entry.target.getAttribute("data-reel-idx"))||0;
+          reelActiveIdx=idx;
+          if(counter)counter.textContent=(idx+1)+" / "+list.length;
+          var post=list[idx];
+          if(post)countView(post);
+          /* only the reel on screen may play — unload the others */
+          Object.keys(reelRestoreMap).forEach(function(id){
+            if(post&&id!==post.id){
+              try{reelRestoreMap[id]()}catch(e){}
+              delete reelRestoreMap[id];
+            }
+          });
+        });
+      },{root:feed,threshold:[0.6]});
+      Array.prototype.forEach.call(feed.querySelectorAll(".reel-card"),function(c){
+        reelObserver.observe(c);
+      });
+    }
+  }
+  /* ---- Reel Chamber wiring ---- */
+  (function initReelChamber(){
+    if(!$("reelFeed"))return;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-reel-help]"),function(b){
+      b.addEventListener("click",function(){
+        var help=$("reelHelp");
+        if(help)help.textContent=REEL_HELP[b.getAttribute("data-reel-help")]||"";
+        $("reelUrl").focus();
+      });
+    });
+    $("reelGoPost").addEventListener("click",function(){
+      $("reelComposeCard").scrollIntoView({behavior:"smooth",block:"start"});
+      setTimeout(function(){$("reelUrl").focus()},320);
+    });
+    $("reelGoWatch").addEventListener("click",function(){
+      $("reelFeed").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    var urlInput=$("reelUrl");
+    urlInput.addEventListener("input",renderReelPreview);
+    urlInput.addEventListener("paste",function(){
+      setTimeout(function(){cleanReelUrlInput();renderReelPreview()},30);
+    });
+    urlInput.addEventListener("change",function(){cleanReelUrlInput();renderReelPreview()});
+    $("reelPasteBtn").addEventListener("click",function(){
+      if(navigator.clipboard&&navigator.clipboard.readText){
+        navigator.clipboard.readText().then(function(text){
+          if(text){urlInput.value=text;cleanReelUrlInput();renderReelPreview()}
+          else toast("Clipboard is empty — copy a reel link first.");
+        }).catch(function(){
+          urlInput.focus();
+          toast("Tap and hold the link box, then Paste.");
+        });
+      }else{
+        urlInput.focus();
+        toast("Tap and hold the link box, then Paste.");
+      }
+    });
+    $("reelCategory").addEventListener("change",function(){renderReelTagSug(reelCurrentInfo())});
+    $("reelTags").addEventListener("input",function(){renderReelTagSug(reelCurrentInfo())});
+    var adultBtn=$("reelAdultConfirm");
+    adultBtn.addEventListener("click",function(){
+      reelAdultOk=!reelAdultOk;
+      this.setAttribute("aria-pressed",reelAdultOk?"true":"false");
+      this.textContent=reelAdultOk
+        ?"☑ Confirmed: NO adult / 18+ content in this reel"
+        :"☐ I confirm: this reel has NO adult / 18+ content";
+    });
+    $("reelPostBtn").addEventListener("click",publishReel);
+    $("reelDraftBtn").addEventListener("click",saveCurrentReelDraft);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-reelfilter]"),function(b){
+      b.addEventListener("click",function(){
+        reelFilter=b.getAttribute("data-reelfilter");reelActiveIdx=0;
+        Array.prototype.forEach.call(document.querySelectorAll("[data-reelfilter]"),function(x){
+          x.classList.toggle("on",x===b);
+        });
+        renderReels();
+        $("reelFeed").scrollTop=0;
+      });
+    });
+    $("reelFeedCat").addEventListener("change",function(){
+      reelCatFilter=this.value;reelActiveIdx=0;
+      renderReels();
+      $("reelFeed").scrollTop=0;
+    });
+    $("reelMuteBtn").addEventListener("click",function(){setReelMuted(!reelMuted)});
+    $("reelPrevBtn").addEventListener("click",function(){reelGoTo(reelActiveIdx-1)});
+    $("reelNextBtn").addEventListener("click",function(){reelGoTo(reelActiveIdx+1)});
+    document.addEventListener("keydown",function(e){
+      if(currentPanel!=="reels")return;
+      var tag=e.target&&e.target.tagName;
+      if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")return;
+      if(e.key==="ArrowDown"){e.preventDefault();reelGoTo(reelActiveIdx+1)}
+      else if(e.key==="ArrowUp"){e.preventDefault();reelGoTo(reelActiveIdx-1)}
+      else if(e.key==="m"||e.key==="M")setReelMuted(!reelMuted);
+    });
+    setInterval(function(){checkReelDraftsDue(true)},60000);
+    renderReelPreview();
+    renderReelDrafts();
+  })();
+
   /* ===== Notification read state =====
      Every alert has a stable key. Opening Notifications marks the alerts
      shown as read and clears the badge at once; the read map persists per
@@ -14381,7 +15437,7 @@ window.BPLLoadFirebase=function(cb,onErr){
       return {text:"Hashtags for your post ＃\n\n#BitPayLife #Vision2030 #DigitalHolograms #NewWorld #PayGrowLive #FutureTech\n\nFor a crypto post add $BTC $ETH too — a price card appears in the feed."};
     }
     if(/video|reel|youtube/.test(t)){
-      return {text:"Video does not upload here ▶\n\n1) Copy a YouTube, Facebook or X video link (or your own .mp4 link)\n2) Here press + Post and paste it in the “Video link” box\n3) Confirm no adult content and Publish\n\nThe video plays right here through the official embed. Downloading is only through that platform's own options — no bypass. Adult / 18+ videos are not allowed."};
+      return {text:"Video does not upload here ▶\n\nFor a reel: open the Reel Chamber (Social → Video → Reel Chamber, or #/social/reels), paste your YouTube Shorts, Instagram, Facebook, TikTok, X or Threads link, add a caption and post.\n\nFor a normal video post: press + Post and paste the link in the “Video / reel link” box.\n\nConfirm no adult content and Publish — it plays here through the official embed, with credit to the original. Downloading is only through that platform's own options — no bypass. Adult / 18+ videos are not allowed."};
     }
     if(/market|brief|btc|bitcoin|crypto|price/.test(t)){
       var lines=PAIRS.filter(function(sym){return markets[sym]}).map(function(sym){
@@ -15791,6 +16847,7 @@ window.BPLLoadFirebase=function(cb,onErr){
   }
 
   function renderAll(){renderProfile();renderPeople();renderFeed();renderThreads();renderChat();renderBroadcasts();renderMarkets();renderStories();renderVideoFeed();renderAlertsBadge();renderBlocked();
+    if(currentPanel==="reels"&&!reelPlayingId)renderReels();
     if(currentPanel==="post")renderPostPage();
     if(currentPanel==="explore")renderExplore();
     if(currentPanel==="member")renderMemberPage(activeMemberId);}
@@ -15810,6 +16867,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     return {
       id:doc.id,userId:d.authorId||"",text:d.text||"",photo:d.imageDataUrl||"",video:d.videoDataUrl||"",videoUrl:d.videoUrl||"",
       category:d.category||"General",ticker:d.ticker||null,
+      kind:d.kind||"",reelPlatform:d.reelPlatform||"",reelId:d.reelId||"",reelCategory:d.reelCategory||"",
       likes:Array.isArray(d.likedBy)?d.likedBy:[],
       reposts:d.reposts||0,tips:d.tips||0,views:d.views||0,ts:ts,
       author:{id:d.authorId||"",name:d.authorName||"BitPayLife Member",
@@ -20390,7 +21448,8 @@ window.BPLLoadMaps=function(cb,onErr){
       leaf("Community Feed","Real shared posts from members","users",{go:"social"}),
       leaf("People & Follow","Member directory with follow","users",{go:"social-people"}),
       leaf("Private Messages","Message any member","users",{go:"social-messages"}),
-      leaf("Videos — YouTube · Facebook · X","Video links play inside Social","bolt",{go:"social-videos"}),
+      leaf("Reel Chamber","Paste any reel link — no upload, post your reel","bolt",{go:"social-reels"}),
+      leaf("Videos — YouTube · Instagram · TikTok · Facebook · X","Video links play inside Social","bolt",{go:"social-videos"}),
       leaf("Safety, Report & Block","No adult content — report and block","users",{go:"social-safety"}),
       leaf("Verified Badge ✔","Blue person · gold company · grey government · purple creator — first 100,000 people free","users",{go:"social-verify"}),
       leaf("Owner Admin Center 🛡️","Applications · companies · employees · reports · rules — owner only","users",{go:"social-admin",ownerOnly:true}),
@@ -26124,6 +27183,7 @@ window.BPLLoadMaps=function(cb,onErr){
     ["💬 Live Messenger","page","#/messenger","chat call message"],
     ["📺 BPL Tube","page","#/tube","videos youtube"],
     ["🎬 Video Studio","page","#/videostudio","video edit create"],
+    ["🎬 Reel Chamber","page","#/social/reels","reel reels shorts instagram tiktok facebook youtube link post video"],
     ["🎬 Vision Videos","folder","videos","video videos farm school robot lab coin vision folder"],
     ["😊 Face Scan","page","#/facescan","face mesh 478"],
     ["🎭 Emotion & Stress","page","#/emotion","emotion happiness"],
@@ -29737,7 +30797,7 @@ window.BPLMega={open:openMega,close:closeMega};
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
   function fmtNum(n){return (Number(n)||0).toLocaleString("en-US")}
   function fmtDur(sec){sec=Math.max(0,Math.round(sec||0));if(sec<60)return sec+"s";var m=Math.floor(sec/60),s=sec%60;if(m<60)return m+":"+pad(s);return Math.floor(m/60)+"h "+pad(m%60)+"m"}
-  var PAGE_LABELS={home:"Home",news:"News",social:"Social",market:"Market",vision:"AI Vision",superai:"Super AI",assistant:"BPL-01 Assistant",hologram:"Hologram World",map:"Live Map",mall:"Shopping Mall",messenger:"Messenger",videostudio:"Video Studio",academy:"Academy",tube:"BPL Tube",search:"BPL Search",languages:"Multiple Languages",companion:"Language Companion","voice-bpl01":"Voice BPL-01","camera-translator":"Camera Translator","audio-news":"Daily Audio News","hologram-rooms":"Hologram Rooms","worker-saathi":"Global Worker Saathi",botdesk:"Bot Desk",autonomous:"Autonomous Mode",agents:"10 AI Agents",portfolio:"Paper Portfolio",positions:"Open Positions",history:"Trade History",manualtrade:"Manual Trade",fxcalc:"Exchange Calculator",quantdesk:"Quant Desk",facescan:"Face Scan",emotion:"Emotion Detection",happiness:"Happiness Detection",blink:"Blink Tracker",headpose:"Head Pose",agegender:"Age & Mood Analyzer",hands:"Hand Tracker",pose:"Pose Tracker",color:"Color Detector",qr:"QR Scanner",ocr:"Text Reader (OCR)",token:"BPL Token",whitepapers:"Whitepapers",roadmap:"Roadmap",structure:"Structure",blueprint:"Blueprint",about:"About",faq:"FAQ",join:"Join Vision 2030",start:"Start Here",progress:"Progress",visitors:"Visitors","social-videos":"Social Videos","social-people":"Social People","social-messages":"Social Messages","social-profile":"Social Profile","social-edit-profile":"Edit Profile","social-safety":"Social Safety","social-post":"Social Post","social-member":"Social Member","social-compose":"Create Post",install:"Install App",apphub:"App Hub",appstore:"App Store",marketplace:"Marketplace",treasury:"Treasury",wallet:"Wallet",exchange:"Exchange",agriculture:"Robotic Agriculture",smarthubs:"Smart Hubs",robotzone:"Robot Zone",governance:"Governance",contact:"Contact",support:"Support",privacy:"Privacy Policy",terms:"Terms",cookie:"Cookie Policy",disclaimer:"Disclaimer"};
+  var PAGE_LABELS={home:"Home",news:"News",social:"Social",market:"Market",vision:"AI Vision",superai:"Super AI",assistant:"BPL-01 Assistant",hologram:"Hologram World",map:"Live Map",mall:"Shopping Mall",messenger:"Messenger",videostudio:"Video Studio",academy:"Academy",tube:"BPL Tube",search:"BPL Search",languages:"Multiple Languages",companion:"Language Companion","voice-bpl01":"Voice BPL-01","camera-translator":"Camera Translator","audio-news":"Daily Audio News","hologram-rooms":"Hologram Rooms","worker-saathi":"Global Worker Saathi",botdesk:"Bot Desk",autonomous:"Autonomous Mode",agents:"10 AI Agents",portfolio:"Paper Portfolio",positions:"Open Positions",history:"Trade History",manualtrade:"Manual Trade",fxcalc:"Exchange Calculator",quantdesk:"Quant Desk",facescan:"Face Scan",emotion:"Emotion Detection",happiness:"Happiness Detection",blink:"Blink Tracker",headpose:"Head Pose",agegender:"Age & Mood Analyzer",hands:"Hand Tracker",pose:"Pose Tracker",color:"Color Detector",qr:"QR Scanner",ocr:"Text Reader (OCR)",token:"BPL Token",whitepapers:"Whitepapers",roadmap:"Roadmap",structure:"Structure",blueprint:"Blueprint",about:"About",faq:"FAQ",join:"Join Vision 2030",start:"Start Here",progress:"Progress",visitors:"Visitors","social-videos":"Social Videos","social-reels":"Reel Chamber","social-people":"Social People","social-messages":"Social Messages","social-profile":"Social Profile","social-edit-profile":"Edit Profile","social-safety":"Social Safety","social-post":"Social Post","social-member":"Social Member","social-compose":"Create Post",install:"Install App",apphub:"App Hub",appstore:"App Store",marketplace:"Marketplace",treasury:"Treasury",wallet:"Wallet",exchange:"Exchange",agriculture:"Robotic Agriculture",smarthubs:"Smart Hubs",robotzone:"Robot Zone",governance:"Governance",contact:"Contact",support:"Support",privacy:"Privacy Policy",terms:"Terms",cookie:"Cookie Policy",disclaimer:"Disclaimer"};
   function pageLabel(id){return PAGE_LABELS[id]||id}
 
   /* ---- this visitor (anonymous) ---- */
