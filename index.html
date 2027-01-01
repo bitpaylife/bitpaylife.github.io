@@ -131,6 +131,9 @@ window.addEventListener("appinstalled",function(){
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="dns-prefetch" href="https://data-api.binance.vision">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preconnect" href="https://corsproxy.link">
+<link rel="preconnect" href="https://api.rss2json.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Public+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
 <!-- Map stylesheet (~69KB) loads on demand with the map library, not on every page. -->
 <style>
@@ -8845,7 +8848,7 @@ section[data-page="messenger"]{padding:12px 0 88px}
     .bt-pillbtn.on{background:#eaf6ff;color:#04101f}
     .bt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:26px 16px}
     .bt-card{text-align:left;min-width:0;position:relative}
-    .bt-thumb{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9;border:1px solid rgba(56,214,255,.14)}
+    .bt-thumb{display:block;width:100%;position:relative;border-radius:16px;overflow:hidden;background:#0a1f38;aspect-ratio:16/9;border:1px solid rgba(56,214,255,.14)}
     .bt-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
     .bt-card:hover .bt-thumb img{transform:scale(1.045)}
     .bt-card:hover .bt-thumb{border-color:var(--bt-line2);box-shadow:0 14px 34px rgba(0,20,50,.55),0 0 0 1px rgba(56,214,255,.25)}
@@ -12975,9 +12978,11 @@ section[data-page="messenger"]{padding:12px 0 88px}
     });
     return rssQueue;
   }
-  function fetchText(url,ms){
+  function fetchText(url,ms,ext){
     var ctrl=("AbortController" in window)?new AbortController():null;
     var t=ctrl?setTimeout(function(){ctrl.abort()},ms||12000):null;
+    if(ctrl&&ext){if(ext.aborted)ctrl.abort();
+      else ext.addEventListener("abort",function(){ctrl.abort()})}
     return fetch(url,ctrl?{signal:ctrl.signal}:{}).then(function(r){
       if(t)clearTimeout(t);
       if(!r.ok)throw new Error("HTTP "+r.status);
@@ -13039,12 +13044,13 @@ section[data-page="messenger"]{padding:12px 0 88px}
   function rssRoutes(feed,source){
     var enc=encodeURIComponent(feed),routes=[];
     if(/amarujala\.com|rss\.dw\.com/.test(feed))
-      routes.push(function(){return fetchText(feed,12000).then(function(t){return parseRssXml(t,source)})});
-    routes.push(function(){return rssSpace().then(function(){
-      return fetchText("https://corsproxy.link/?url="+enc,14000);
+      routes.push(function(sig){return fetchText(feed,12000,sig).then(function(t){return parseRssXml(t,source)})});
+    routes.push(function(sig){return rssSpace().then(function(){
+      return fetchText("https://corsproxy.link/?url="+enc,14000,sig);
     }).then(function(t){return parseRssXml(t,source)})});
-    routes.push(function(){return rssSpace().then(function(){
-      return fetchJson("https://api.rss2json.com/v1/api.json?rss_url="+enc,9000);
+    routes.push(function(sig){return rssSpace().then(function(){
+      return fetchText("https://api.rss2json.com/v1/api.json?rss_url="+enc,9000,sig)
+        .then(function(t){return JSON.parse(t)});
     }).then(function(d){
       if(!d||d.status!=="ok"||!d.items||!d.items.length)throw new Error("empty");
       return d.items.map(function(a){
@@ -13059,11 +13065,11 @@ section[data-page="messenger"]{padding:12px 0 88px}
           ts:isFinite(ts)?ts:Date.now(),image:safeUrl(img)};
       }).filter(function(a){return a.title&&a.url});
     }).then(function(list){if(!list.length)throw new Error("empty");return list})});
-    routes.push(function(){return fetchText("https://api.allorigins.win/raw?url="+enc,9000)
+    routes.push(function(sig){return fetchText("https://api.allorigins.win/raw?url="+enc,9000,sig)
       .then(function(t){return parseRssXml(t,source)})});
-    routes.push(function(){return fetchText("https://api.codetabs.com/v1/proxy?quest="+enc,9000)
+    routes.push(function(sig){return fetchText("https://api.codetabs.com/v1/proxy?quest="+enc,9000,sig)
       .then(function(t){return parseRssXml(t,source)})});
-    routes.push(function(){return fetchText(feed,9000)
+    routes.push(function(sig){return fetchText(feed,9000,sig)
       .then(function(t){return parseRssXml(t,source)})});
     return routes;
   }
@@ -13078,12 +13084,17 @@ section[data-page="messenger"]{padding:12px 0 88px}
          slow or rate-limited proxy can no longer stall the wire for a minute.
          Last-good cache still answers if every route fails. */
       return new Promise(function(resolve,reject){
-        var pending=routes.length,done=false;
+        var pending=routes.length,done=false,ctrls=[];
         routes.forEach(function(route,i){
           setTimeout(function(){
             if(done)return;
-            route().then(function(list){
+            var ctrl=("AbortController" in window)?new AbortController():null;
+            if(ctrl)ctrls.push(ctrl);
+            route(ctrl?ctrl.signal:null).then(function(list){
               if(done)return;done=true;
+              /* winner arrived: stop the losing downloads at once so
+                 they stop eating the phone's bandwidth */
+              ctrls.forEach(function(c){try{c.abort()}catch(e){}});
               list=list.slice(0,100);
               rssMem[feed]={ts:Date.now(),items:list};
               rssCacheSave(feed,list);
@@ -28319,6 +28330,24 @@ window.BPLLoadMaps=function(cb,onErr){
   if(btRoot&&btMain){
   var BT_SEED={id:"UCTPGUBJqpePqI73xnyB3YaQ",handle:"@bitpaylife",name:"BIT PAY LIFE",
     avatar:"https://yt3.googleusercontent.com/uXuicKlrwUEhUBWk9X4W4LuVyxAh9BFryAIBsqEMv1PxLvFgXPM095eyAPvFzvtswEKlxtlx=s176-c-k-c0x00ffffff-no-rj",subs:""};
+  /* Instant first paint: the channel's real latest videos, baked in, so
+     Tube never opens on skeletons — fresh feed replaces them in seconds. */
+  var BT_SEED_VIDEOS=[
+    {id:"xU4lYddDmJc",title:"A Robot Folding Your Laundry? 🤖 #Shorts",ts:1798823895000},
+    {id:"ndRhZontrxM",title:"A Robot Cleaning Your Home? 🤖 #Shorts",ts:1798737418000},
+    {id:"FArqQdnPhDI",title:"A Robot Nurse at Home? 🤖 #Shorts",ts:1798651077000},
+    {id:"hdjFWVtN37k",title:"A Live Concert in Your Living Room? 🎤 #Shorts",ts:1798564631000},
+    {id:"E8Gp1_9sgZE",title:"A Robot Chef in Your Kitchen? 🤖 #Shorts",ts:1798478550000},
+    {id:"RLFGPdt0xYo",title:"Your Teacher Is AI?! 🤖 #Shorts",ts:1798391846000},
+    {id:"N2OaqOdB5v8",title:"A Robot Like a Human? 🤖 #Shorts",ts:1798305487000},
+    {id:"yaPryjq_YEA",title:"A Home Printed in 24 Hours? 🤖 #Shorts",ts:1798219051000},
+    {id:"Pb7zKTi39eg",title:"Quantum Computers 1000x Faster? 🤖 #Shorts",ts:1798133022000},
+    {id:"8u8YrV8CYyo",title:"BITPAYLIFE — Digital Holograms · New World #Shorts",ts:1798099835000}];
+  function btSeedList(){
+    return BT_SEED_VIDEOS.filter(function(v){return !btHidden[v.id]}).map(function(v){
+      return {id:v.id,title:v.title,ts:v.ts,short:true,channel:BT_SEED.name,
+        channelId:BT_SEED.id,handle:BT_SEED.handle,avatar:BT_SEED.avatar,
+        views:"",time:"",dur:""}})}
   var btSubs=store("bt_subs_v1")||[BT_SEED];
   if(!btSubs.length)btSubs=[BT_SEED];
   var btHist=store("bt_hist_v1")||[],btLiked=store("bt_liked_v1")||{},btSaved=store("bt_saved_v1")||{},
@@ -28339,7 +28368,7 @@ window.BPLLoadMaps=function(cb,onErr){
   function btToast(msg){var old=document.querySelector(".bt-toast");if(old)old.remove();
     var t=document.createElement("div");t.className="bt-toast";t.textContent=msg;
     document.body.appendChild(t);setTimeout(function(){t.remove()},2600)}
-  function btThumb(id,short){return "https://i.ytimg.com/vi/"+id+"/"+(short?"oardefault":(btSet.saver?"mqdefault":"hqdefault"))+".jpg"}
+  function btThumb(id,short){return "https://i.ytimg.com/vi/"+id+"/"+(short?"oardefault":((btSet.saver||window.innerWidth<900)?"mqdefault":"hqdefault"))+".jpg"}
   function btAbs(u){u=String(u||"");if(u.indexOf("//")===0)return "https:"+u;return u}
   function btRuns(t){if(!t)return "";if(t.simpleText)return t.simpleText;
     if(t.runs)return t.runs.map(function(r){return r.text||""}).join("");
@@ -28387,13 +28416,23 @@ window.BPLLoadMaps=function(cb,onErr){
     return res}
 
   /* ---------- data routes ---------- */
-  function btFetchText(url,ms){
+  function btFetchText(url,ms,ext){
     var ctrl=("AbortController" in window)?new AbortController():null;
     var t=ctrl?setTimeout(function(){ctrl.abort()},ms||20000):null;
+    if(ctrl&&ext){if(ext.aborted)ctrl.abort();
+      else ext.addEventListener("abort",function(){ctrl.abort()})}
     return fetch(url,ctrl?{signal:ctrl.signal}:{}).then(function(r){
       if(t)clearTimeout(t);if(!r.ok)throw new Error("HTTP "+r.status);return r.text()},
       function(e){if(t)clearTimeout(t);throw e})}
+  var btYtFlight={};
   function btYtPage(path,attempt){
+    /* same page asked twice at once (home + bell + up-next) = one download */
+    if(!attempt&&btYtFlight[path])return btYtFlight[path];
+    var pr=btYtPageRace(path,attempt);
+    if(!attempt){btYtFlight[path]=pr;
+      pr.then(function(){delete btYtFlight[path]},function(){delete btYtFlight[path]})}
+    return pr}
+  function btYtPageRace(path,attempt){
     var url="https://www.youtube.com"+path,enc=encodeURIComponent(url);
     var routes=["https://corsproxy.link/?url="+enc,
       "https://api.allorigins.win/raw?url="+enc,
@@ -28401,21 +28440,29 @@ window.BPLLoadMaps=function(cb,onErr){
       "https://api.allorigins.win/get?url="+enc];
     if(attempt)routes=routes.slice(0,2);
     return new Promise(function(resolve,reject){
-      var pending=routes.length,done=false;
+      var pending=routes.length,done=false,ctrls=[];
       function fail(){if(!done&&--pending===0){
-        if(!attempt)setTimeout(function(){btYtPage(path,1).then(resolve,reject)},700);
+        if(!attempt)setTimeout(function(){btYtPageRace(path,1).then(resolve,reject)},700);
         else reject(new Error("busy"))}}
       routes.forEach(function(r,i){
+        /* A YouTube page is ~1.35 MB. Routes start 1.4s apart and the
+           moment one wins the rest are aborted — before, every losing
+           route kept downloading the full page and starved the feed
+           thumbnails on mobile data. That was the slow loading. */
         setTimeout(function(){if(done)return;
-          btFetchText(r,12000).then(function(html){
+          var ctrl=("AbortController" in window)?new AbortController():null;
+          if(ctrl)ctrls.push(ctrl);
+          btFetchText(r,10000,ctrl?ctrl.signal:null).then(function(html){
             if(done)return;
             if(html&&html.charAt(0)==="{"){try{var w=JSON.parse(html);
               if(w&&w.contents)html=w.contents}catch(e){}}
             var data=btParseInitial(html);
             if(!data){fail();return}
-            done=true;resolve(data);
+            done=true;
+            ctrls.forEach(function(c){try{c.abort()}catch(e){}});
+            resolve(data);
           },fail);
-        },i*900)});
+        },i*1400)});
     })}
   function btParseInitial(html){
     if(!html)return null;
@@ -28571,16 +28618,37 @@ window.BPLLoadMaps=function(cb,onErr){
       banner:banner,desc:desc,subs:subsLine}}
   function btSearch(q){
     return btYtPage("/results?search_query="+encodeURIComponent(q)).then(btCollect)}
-  function btChannelRss(ch){
-    if(!window.BPLFetchRss||!ch.id)return Promise.resolve([]);
-    return window.BPLFetchRss("https://www.youtube.com/feeds/videos.xml?channel_id="+ch.id,ch.name)
-      .then(function(items){return items.map(function(it){
+  function btRssItems(ch,items){
+    return items.map(function(it){
         var m=String(it.url||"").match(/(?:shorts\/|watch\?v=|youtu\.be\/)([\w-]{6,20})/);
         if(!m)return null;
         return {id:m[1],title:it.title,channel:ch.name,channelId:ch.id,handle:ch.handle,
           avatar:ch.avatar,views:"",time:"",ts:it.ts,dur:"",
           short:/\/shorts\//.test(it.url||"")||/#shorts/i.test(it.title||"")}})
-        .filter(Boolean)},function(){return[]})}
+        .filter(Boolean)}
+  function btChannelRss(ch){
+    if(!ch.id)return Promise.resolve([]);
+    /* Fresh-enough copy on the device opens instantly, no network at all. */
+    var cached=store("bt_rss_"+ch.id);
+    if(cached&&cached.list&&cached.list.length&&Date.now()-cached.ts<600000)
+      return Promise.resolve(cached.list);
+    function keep(list){
+      if(list&&list.length)store("bt_rss_"+ch.id,{ts:Date.now(),list:btStrip(list)});
+      return list||[]}
+    /* Light route first: rss2json answers ~20 KB of JSON with CORS, so a
+       channel loads in about a second instead of racing five proxies. */
+    return btFetchText("https://api.rss2json.com/v1/api.json?rss_url="+
+        encodeURIComponent("https://www.youtube.com/feeds/videos.xml?channel_id="+ch.id),7000)
+      .then(function(t){var d=JSON.parse(t);
+        if(!d||d.status!=="ok"||!d.items||!d.items.length)throw new Error("empty");
+        return keep(btRssItems(ch,d.items.map(function(a){
+          return {url:a.link,title:a.title,
+            ts:Date.parse(String(a.pubDate||"").replace(" ","T")+"Z")||0}})))})
+      .catch(function(){
+        if(!window.BPLFetchRss)return cached?cached.list:[];
+        return window.BPLFetchRss("https://www.youtube.com/feeds/videos.xml?channel_id="+ch.id,ch.name)
+          .then(function(items){return keep(btRssItems(ch,items))},
+            function(){return cached?cached.list:[]})})}
 
   /* One slow proxy must never hold the whole feed hostage: every source
      gets a time cap, whatever arrived renders first, the rest joins in. */
@@ -28600,10 +28668,10 @@ window.BPLLoadMaps=function(cb,onErr){
     return (c&&c.list&&c.list.length)?c:null}
 
   /* ---------- cards ---------- */
-  function btCard(v){
+  function btCard(v,i){
     return '<article class="bt-card" data-bt-video="'+esc(v.id)+'">'+
       '<button type="button" class="bt-thumb" data-bt-play="'+esc(v.id)+'" aria-label="Play '+esc(v.title)+'">'+
-      '<img loading="lazy" src="'+btThumb(v.id)+'" alt="" data-bt-hover="'+esc(v.id)+'" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+esc(v.id)+'/mqdefault.jpg\'">'+
+      '<img '+(i<2?'loading="eager" fetchpriority="high"':'loading="lazy"')+' decoding="async" src="'+btThumb(v.id)+'" alt="" data-bt-hover="'+esc(v.id)+'" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+esc(v.id)+'/mqdefault.jpg\'">'+
       (v.live?'<span class="bt-live">🔴 LIVE</span>':'')+
       (v.dur?'<span class="bt-dur">'+esc(v.dur)+'</span>':'')+'</button>'+
       '<div class="bt-meta">'+
@@ -28633,7 +28701,7 @@ window.BPLLoadMaps=function(cb,onErr){
     return Math.round(h/8760)+"y ago"}
   function btShortCard(v,i){
     return '<button type="button" class="bt-short" data-bt-short="'+i+'">'+
-      '<span class="bt-sthumb" style="display:block"><img loading="lazy" src="'+btThumb(v.id,true)+
+      '<span class="bt-sthumb" style="display:block"><img loading="lazy" decoding="async" src="'+btThumb(v.id)+
       '" onerror="this.src=\''+btThumb(v.id)+'\'" alt=""></span>'+
       '<h3>'+esc(v.title)+'</h3><p>'+esc(v.views||"")+'</p></button>'}
   function btSkeleton(n){
@@ -28677,7 +28745,7 @@ window.BPLLoadMaps=function(cb,onErr){
   function btHomeJobs(){
     var jobs=[];
     btSubs.slice(0,8).forEach(function(c){
-      jobs.push(btCap(btChannelRss(c),10000))});
+      jobs.push(btCap(btChannelRss(c),8000))});
     var topKw=Object.keys(btAff.kw).sort(function(a,b){return btAff.kw[b]-btAff.kw[a]}).slice(0,2);
     var topics=topKw.length?topKw.concat([BT_TOPICS[btTopicIdx%BT_TOPICS.length]])
       :[BT_TOPICS[btTopicIdx%BT_TOPICS.length],BT_TOPICS[(btTopicIdx+3)%BT_TOPICS.length]];
@@ -28685,17 +28753,20 @@ window.BPLLoadMaps=function(cb,onErr){
        scroll (btLoadMore) brings the rest — fewer proxy fights, faster load */
     if(btSubs.length>=3)topics=topics.slice(0,1);
     topics.forEach(function(t,i){
-      jobs.push(btCap(btDelay(500+i*700).then(function(){return btSearch(t)})
+      jobs.push(btCap(btDelay(900+i*900).then(function(){return btSearch(t)})
         .then(function(r){
           var seenS={};btShortsPool=btShortsPool.concat(r.shorts).filter(function(x){
             if(seenS[x.id])return false;seenS[x.id]=1;return true});
-          return r.videos}),14000))});
+          return r.videos}),11000))});
     return jobs}
   function btRenderFeed(append){
-    var grid=$("btFeedGrid");if(!grid)return;
+    /* First paint has no grid yet — this function creates it below.
+       Returning early here (the old code) meant the home feed never
+       rendered at all: skeletons forever, however fast the data came. */
+    var grid=$("btFeedGrid");if(append&&!grid)return;
     var html="",list=append?btFeed.slice(append):btFeed;
     list.forEach(function(v,i){
-      html+=btCard(v);
+      html+=btCard(v,append?99:i);
       if(!append&&i===7&&btShortsPool.length){
         html+='</div><div class="bt-shelf"><h2><span class="bt-zap">⚡</span>Shorts</h2>'+
           '<div class="bt-shortsrow">'+btShortsPool.slice(0,14).map(function(s,j){
@@ -28728,13 +28799,18 @@ window.BPLLoadMaps=function(cb,onErr){
       btFeed.forEach(function(v){btSeenIds[v.id]=1});
       btMain.innerHTML=btChipsHtml()+'<div id="btFeedWrap"></div>';
       btRenderFeed(0);rendered=true;fromCache=true;
+    }else if(btChip==="All"||btChip==="For You"){
+      btFeed=btSeedList();btShortsPool=btFeed.slice();
+      btFeed.forEach(function(v){btSeenIds[v.id]=1});
+      btMain.innerHTML=btChipsHtml()+'<div id="btFeedWrap"></div>';
+      btRenderFeed(0);rendered=true;fromCache=true;
     }else{
       btMain.innerHTML=btChipsHtml()+'<div id="btFeedWrap">'+btSkeleton(6)+
-        '<div class="bt-status" style="padding:14px">📺 Loading your channels…</div></div>'}
+        '<div class="bt-status" style="padding:14px">📺 Loading…</div></div>'}
     btLoading=true;
     var jobs=(btChip==="All"||btChip==="For You")?btHomeJobs()
       :[btCap(btSearch(BT_CHIPQ[btChip]||btChip).then(function(r){
-          btShortsPool=r.shorts;return r.videos}),14000)];
+          btShortsPool=r.shorts;return r.videos}),11000)];
     var pending=jobs.length;
     function settle(){
       if(gen!==btHomeGen)return;
@@ -28801,9 +28877,13 @@ window.BPLLoadMaps=function(cb,onErr){
       btFeed=cached.list;btShortsPool=btFeed.filter(function(v){return v.short});
       btMain.innerHTML=head+'<div class="bt-grid">'+btFeed.map(btCard).join("")+'</div></div>';
       rendered=true;
+    }else if(btIsSub(BT_SEED.id)){
+      btFeed=btSeedList();btShortsPool=btFeed.slice();
+      btMain.innerHTML=head+'<div class="bt-grid">'+btFeed.map(btCard).join("")+'</div></div>';
+      rendered=true;
     }else btMain.innerHTML=head+btSkeleton(6)+
       '<div class="bt-status" style="padding:14px">📺 Loading your channels…</div></div>';
-    var jobs=btSubs.slice(0,12).map(function(c){return btCap(btChannelRss(c),10000)});
+    var jobs=btSubs.slice(0,12).map(function(c){return btCap(btChannelRss(c),8000)});
     var pending=jobs.length;
     function draw(){
       var list=pool.slice().sort(function(a,b){return (b.ts||0)-(a.ts||0)});
