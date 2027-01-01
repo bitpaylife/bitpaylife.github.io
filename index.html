@@ -721,41 +721,6 @@ html{scroll-padding-top:84px}
   #bplBotRestore{bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   footer{padding-bottom:30px}
 }
-/* ===== Floating BPL Tube entry: front of the website, one tap in =====
-   Sits bottom-right above the page bar so anyone landing on the site
-   sees BPL Tube immediately. It steps aside inside Tube itself, on
-   Social (compose button owns that corner), while a video is already
-   floating, in the full-screen Shorts/Reel players, and when the menu
-   drawer is open. If BPL-01 is hidden to its restore pill in the same
-   corner, the Tube pill stacks above it instead of covering it. */
-#tubeFloatBtn{position:fixed;right:14px;z-index:65;display:inline-flex;align-items:center;gap:10px;
-  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  padding:8px 18px 8px 8px;border-radius:999px;text-decoration:none;color:#fff;
-  background:linear-gradient(135deg,#ff2d55,#7c3aed 55%,#0ea5e9);
-  border:1px solid rgba(255,255,255,.4);
-  box-shadow:0 18px 42px rgba(124,58,237,.45),0 8px 22px rgba(0,10,30,.45);
-  font-weight:800;line-height:1.15;transition:transform .2s ease,box-shadow .2s ease;
-  -webkit-tap-highlight-color:transparent}
-#tubeFloatBtn:hover{transform:translateY(-2px);box-shadow:0 22px 48px rgba(124,58,237,.55),0 10px 24px rgba(0,10,30,.5)}
-#tubeFloatBtn:focus-visible{outline:3px solid #38d6ff;outline-offset:3px}
-#tubeFloatBtn .tf-play{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
-  background:rgba(255,255,255,.24);font-size:15px;padding-left:3px}
-#tubeFloatBtn b{font-size:1rem;letter-spacing:.02em}
-#tubeFloatBtn small{display:block;font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.88}
-body:has(#bplBotRestore.show) #tubeFloatBtn{bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-body:has([data-page="tube"].page-active) #tubeFloatBtn,
-body:has(#social.page-active) #tubeFloatBtn,
-body:has(#bplFloat.on) #tubeFloatBtn,
-body:has(.bt-shortsview) #tubeFloatBtn,
-body:has(#reelPlayer.open) #tubeFloatBtn,
-body:has(.drawer.open) #tubeFloatBtn{display:none}
-@media(max-width:860px){
-  #tubeFloatBtn{right:12px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:7px 16px 7px 7px}
-  #tubeFloatBtn .tf-play{width:38px;height:38px}
-  body:has(#bplBotRestore.show) #tubeFloatBtn{bottom:calc(146px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-}
-@media(prefers-reduced-motion:reduce){#tubeFloatBtn{transition:none}#tubeFloatBtn:hover{transform:none}}
-
 /* ===== home front news ===== */
 .home-news-head{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}
 .home-news-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
@@ -9851,11 +9816,11 @@ section[data-page="messenger"]{padding:12px 0 88px}
       <div class="log">
         <article class="log-entry">
           <span class="bp-pill live"><i></i>1 January 2027 · BPL Tube floating</span>
-          <h3>BPL Tube gets the Social floating player — and a floating front button</h3>
+          <h3>BPL Tube gets the Social floating player</h3>
           <ul>
             <li><strong>⧉ Same floating system as Social, now in BPL Tube:</strong> a video plays in place on the watch page, then tap <b>⧉ Mini</b> — or simply scroll or browse away — and it floats in the corner mini-player and keeps playing while you use the rest of BitPayLife. Drag it to any corner, hide it to the side edge (the ▶ Video tab brings it back), or expand it back to its place.</li>
             <li><strong>⚡ Shorts float too:</strong> the full-screen Shorts player has the same <b>⧉ Mini</b> button as Social reels, resuming near the same second.</li>
-            <li><strong>▶ Floating front:</strong> a floating <b>BPL Tube</b> button now sits at the front of the website, and BPL Tube also has its own button on the home hero — see it, tap it, enter straight away. The floating button steps aside inside Tube and Social so nothing overlaps.</li>
+            <li><strong>▶ Easy entry:</strong> BPL Tube has its own button on the home hero and in the menu — see it, tap it, enter straight away.</li>
             <li><strong>Honest limit:</strong> these are YouTube videos, so floating works inside BitPayLife; no website can float YouTube over other apps — that is YouTube's own feature, and the mini-player's <b>↗ YT app</b> button opens the video there.</li>
           </ul>
         </article>
@@ -11147,12 +11112,6 @@ section[data-page="messenger"]{padding:12px 0 88px}
   <a href="#/market" data-nav="market"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/></svg><span data-t="nav_market">Market</span></a>
   <a href="#/superai" data-nav="superai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1.4"/><circle cx="15" cy="14" r="1.4"/><path d="M9.5 17.5h5"/></svg><span data-t="nav_superai">Super AI</span></a>
 </nav>
-
-<a id="tubeFloatBtn" href="#/tube" aria-label="Open BPL Tube — watch videos and Shorts" title="BPL Tube — tap to enter">
-  <span class="tf-play" aria-hidden="true">▶</span>
-  <span><b>BPL Tube</b><small>Watch · Enter</small></span>
-</a>
-
 <script>
 /* ===== BitPayLife page router: separate pages via hash (#/home #/market ...) ===== */
 (function(){
@@ -23415,7 +23374,8 @@ window.BPLLoadMaps=function(cb,onErr){
     bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1.4"/><circle cx="15" cy="14" r="1.4"/><path d="M9.5 17.5h5"/>',
     bolt:'<path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/>',
     folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
-    search:'<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16.7 16.7"/>'
+    search:'<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16.7 16.7"/>',
+    play:'<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/>'
   };
   function iconSvg(name){
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[name]||ICONS.folder)+"</svg>";
@@ -23469,6 +23429,7 @@ window.BPLLoadMaps=function(cb,onErr){
       leaf("Biometric Analyzer App","5 neural network face scan","eye",{go:"agegender"}),
       leaf("Add to Home Screen","Android + iPhone home screen","bolt",{go:"install"})
     ]),
+    leaf("BPL Tube","Watch · Shorts · Channels — latest @bitpaylife videos","play",{go:"tube"}),
     folder("News & Media","World → country → state → district, English by default","news",[
       leaf("Global News Desk","Country, state, district editions — English by default","globe",{go:"news"}),
       leaf("World Dashboard","Whole world dash on top — IP country, state, district auto-open","globe",{act:"worldDash"}),
