@@ -4484,6 +4484,127 @@ body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;botto
 .msg-contact .msg-avatar{width:48px;height:48px}
 </style>
 <style>
+/* ===== BitPayLife Markets app (Binance-style terminal, paper only) ===== */
+.bpl-mkt-page{padding:26px 0 64px}
+.bpl-mkt-wrap{width:min(1260px,100% - 24px)}
+.bpl-mkt-app{background:#0b0e11;color:#eaecef;border:1px solid #1e2329;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);font-variant-numeric:tabular-nums}
+.bpl-mkt-app .up{color:#0ecb81!important}.bpl-mkt-app .down{color:#f6465d!important}
+.bpl-mkt-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 18px 10px}
+.bpl-mkt-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.bpl-mkt-logo{width:42px;height:42px;flex:none;border-radius:11px;background:#f0b90b;color:#181a20;display:grid;place-items:center;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:1.35rem}
+.bpl-mkt-brand h2{margin:0;font-size:1.35rem;color:#eaecef;letter-spacing:.01em}
+.bpl-mkt-brand p{margin:1px 0 0;color:#848e9c;font-size:.86rem}
+.bpl-mkt-topright{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bpl-mkt-paper{background:#f0b90b;color:#181a20;font-weight:800;font-size:.74rem;letter-spacing:.12em;border-radius:6px;padding:5px 10px}
+.bpl-mkt-app .live-pill{color:#0ecb81}.bpl-mkt-app .live-pill .dot{background:#0ecb81;box-shadow:0 0 10px #0ecb81}
+.bpl-mkt-app .live-pill.stale{color:#f0b90b}.bpl-mkt-app .live-pill.down{color:#f6465d}
+.bpl-mkt-iconbtn{background:#1e2329;color:#eaecef;border:1px solid #2b3139;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;min-height:38px}
+.bpl-mkt-iconbtn:hover{border-color:#f0b90b;color:#f0b90b}
+.bpl-mkt-sub{margin:0;padding:0 18px 12px;color:#848e9c;font-size:.86rem}
+.bpl-mkt-sub b{color:#eaecef}
+.bpl-mkt-overview{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#1e2329;border-block:1px solid #1e2329}
+.bpl-mkt-ov{background:#12161c;border:0;color:#eaecef;text-align:left;padding:14px 16px;cursor:pointer;min-width:0}
+.bpl-mkt-ov:hover{background:#161a1e}
+.bpl-mkt-ov span{display:block;color:#848e9c;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bpl-mkt-ov b{display:block;font-size:1.18rem;margin:3px 0 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bpl-mkt-ov small{font-weight:700;font-size:.84rem}
+.bpl-mkt-ov canvas{width:100%;height:34px;display:block;margin-top:6px}
+@media(max-width:760px){.bpl-mkt-overview{grid-template-columns:1fr 1fr}}
+.bpl-mkt-ticker{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 18px 2px}
+.bpl-mkt-ticker .mv-label{color:#848e9c;font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.bpl-mkt-app .mover{background:#1e2329;border:1px solid #2b3139;color:#eaecef;border-radius:6px;padding:6px 11px;font-size:.82rem;min-height:34px}
+.bpl-mkt-app .mover:hover{border-color:#f0b90b}
+.bpl-mkt-tabs{display:flex;gap:2px;align-items:flex-end;flex-wrap:wrap;padding:10px 14px 0;border-bottom:1px solid #1e2329}
+.bpl-mkt-tab{background:none;border:0;border-bottom:3px solid transparent;color:#848e9c;font-weight:700;font-size:1rem;padding:10px 14px;cursor:pointer;min-height:44px}
+.bpl-mkt-tab:hover{color:#eaecef}
+.bpl-mkt-tab[aria-selected="true"]{color:#f0b90b;border-bottom-color:#f0b90b}
+.bpl-mkt-clock{margin-left:auto;color:#848e9c;font-size:.82rem;padding:0 6px 12px;text-align:right}
+.bpl-mkt-main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.85fr);gap:0;align-items:start}
+@media(max-width:980px){.bpl-mkt-main{grid-template-columns:minmax(0,1fr)}}
+.bpl-mkt-listcol{padding:14px 10px 16px 18px;min-width:0}
+@media(max-width:980px){.bpl-mkt-listcol{padding:14px 12px 8px}}
+.bpl-mkt-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.bpl-mkt-tools .news-search,.bpl-mkt-search{flex:1;min-width:min(220px,100%);max-width:340px;background:#1e2329;border:1px solid #2b3139;border-radius:8px;color:#eaecef;padding:10px 14px;min-height:42px}
+.bpl-mkt-tools .news-search::placeholder,.bpl-mkt-search::placeholder{color:#5e6673}
+.bpl-mkt-app .pair-btn{background:#1e2329;border:1px solid #2b3139;color:#b7bdc6;border-radius:8px;padding:8px 13px;font-size:.86rem;min-height:38px}
+.bpl-mkt-app .pair-btn[aria-pressed="true"]{background:#f0b90b;border-color:#f0b90b;color:#181a20}
+.bpl-mkt-colhead{display:grid;grid-template-columns:minmax(0,1fr) auto 86px;gap:12px;color:#5e6673;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:8px 10px 4px}
+.bpl-mkt-colhead span:nth-child(2){text-align:right}.bpl-mkt-colhead span:nth-child(3){text-align:right}
+.bpl-mkt-app .market-grid{grid-template-columns:minmax(0,1fr);gap:0;margin-top:0}
+.bpl-mkt-app .coin-row{grid-template-columns:28px 38px minmax(0,1fr) 84px minmax(104px,auto);gap:10px;background:transparent;border:0;border-bottom:1px solid #161a1e;border-radius:0;padding:11px 10px;color:#eaecef}
+.bpl-mkt-app .coin-row:hover{background:#12161c}
+.bpl-mkt-app .coin-row.sel{background:#1a1e24;box-shadow:inset 3px 0 0 #f0b90b}
+.bpl-mkt-app .coin-rank{color:#5e6673;font-size:.86rem}
+.bpl-mkt-app .coin-badge{width:38px;height:38px;font-size:.6rem}
+.bpl-mkt-app .coin-name{color:#eaecef;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bpl-mkt-app .coin-name small{color:#848e9c}
+.bpl-mkt-app .coin-nums b{color:#eaecef;font-size:.98rem}
+.bpl-mkt-app .coin-nums small{color:#5e6673}
+.bpl-mkt-app .coin-nums span{display:inline-block;min-width:74px;text-align:center;border-radius:6px;padding:3px 6px;background:rgba(14,203,129,.13)}
+.bpl-mkt-app .coin-nums span.down{background:rgba(246,70,93,.13)}
+.bpl-mkt-app .flash-up{color:#0ecb81!important}.bpl-mkt-app .flash-down{color:#f6465d!important}
+@media(max-width:560px){.bpl-mkt-app .coin-row{grid-template-columns:22px 34px minmax(0,1fr) minmax(96px,auto);padding:10px 4px}.bpl-mkt-app .coin-badge{width:34px;height:34px}.bpl-mkt-colhead{grid-template-columns:minmax(0,1fr) auto 74px;padding-inline:4px}}
+.bpl-mkt-altrow{display:grid;grid-template-columns:28px 38px minmax(0,1fr) minmax(104px,auto);gap:10px;align-items:center;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #161a1e;padding:11px 10px;color:#eaecef;cursor:pointer}
+.bpl-mkt-altrow:hover{background:#12161c}
+.bpl-mkt-altrow.sel{background:#1a1e24;box-shadow:inset 3px 0 0 #f0b90b}
+.bpl-mkt-altrow .coin-badge{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:.6rem;color:#181a20}
+.bpl-mkt-altrow .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bpl-mkt-altrow .nm small{display:block;color:#848e9c;font-weight:600;font-size:.8rem}
+.bpl-mkt-altrow .nums{text-align:right}
+.bpl-mkt-altrow .nums b{display:block;font-size:.98rem}
+.bpl-mkt-altrow .nums span{display:inline-block;min-width:74px;text-align:center;border-radius:6px;padding:3px 6px;font-size:.84rem;font-weight:700;background:rgba(14,203,129,.13);color:#0ecb81}
+.bpl-mkt-altrow .nums span.down{background:rgba(246,70,93,.13);color:#f6465d}
+.bpl-mkt-altrow .nums small{display:block;color:#5e6673;font-size:.74rem;margin-top:2px}
+@media(max-width:560px){.bpl-mkt-altrow{grid-template-columns:22px 34px minmax(0,1fr) minmax(96px,auto);padding:10px 4px}.bpl-mkt-altrow .coin-badge{width:34px;height:34px}}
+.bpl-mkt-source{color:#848e9c;font-size:.82rem;margin:12px 4px 0;line-height:1.55}
+.bpl-mkt-empty{border:1px dashed #2b3139;border-radius:12px;padding:26px 18px;text-align:center;color:#848e9c;margin:10px 0}
+.bpl-mkt-detail{border-left:1px solid #1e2329;background:#0e1116;padding:18px;position:sticky;top:76px;min-width:0}
+@media(max-width:980px){.bpl-mkt-detail{border-left:0;border-top:1px solid #1e2329;position:static}}
+.bpl-mkt-dhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.bpl-mkt-dtag{color:#f0b90b;font-size:.74rem;font-weight:800;letter-spacing:.14em}
+.bpl-mkt-detail h3{margin:3px 0 0;font-size:1.3rem;color:#eaecef}
+.bpl-mkt-dchg{font-weight:800;border-radius:6px;padding:5px 10px;background:rgba(14,203,129,.13);color:#0ecb81;white-space:nowrap}
+.bpl-mkt-dchg.down{background:rgba(246,70,93,.13);color:#f6465d}
+.bpl-mkt-dprice{font-size:2rem;font-weight:800;margin:8px 0 2px;color:#eaecef;word-break:break-all}
+.bpl-mkt-dsub{color:#848e9c;font-size:.84rem;margin:0 0 12px}
+.bpl-mkt-dstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.bpl-mkt-dstats div{background:#12161c;border:1px solid #1e2329;border-radius:10px;padding:10px 12px;min-width:0}
+.bpl-mkt-dstats span{display:block;color:#848e9c;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.bpl-mkt-dstats b{display:block;margin-top:3px;font-size:.94rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bpl-mkt-ivs{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.bpl-mkt-iv{background:#1e2329;border:1px solid #2b3139;color:#b7bdc6;border-radius:6px;padding:6px 13px;font-weight:700;cursor:pointer;min-height:34px;font-size:.86rem}
+.bpl-mkt-iv[aria-pressed="true"]{background:#f0b90b;color:#181a20;border-color:#f0b90b}
+#bplMktChart{width:100%;height:250px;display:block;background:#0b0e11;border:1px solid #1e2329;border-radius:12px}
+.bpl-mkt-paperbox{margin-top:16px;background:#12161c;border:1px solid #2b3139;border-radius:14px;padding:16px}
+.bpl-mkt-paperhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.bpl-mkt-paperhead b{font-size:1.05rem}
+.bpl-mkt-paperhead span{color:#f0b90b;font-size:.8rem;font-weight:700}
+.bpl-mkt-bal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.bpl-mkt-bal div{background:#0b0e11;border:1px solid #1e2329;border-radius:10px;padding:9px 11px;min-width:0}
+.bpl-mkt-bal span{display:block;color:#848e9c;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.bpl-mkt-bal b{display:block;margin-top:2px;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bpl-mkt-amt{display:block;color:#b7bdc6;font-size:.86rem;font-weight:600}
+.bpl-mkt-amt input{width:100%;margin-top:6px;background:#1e2329;border:1px solid #2b3139;border-radius:8px;color:#eaecef;padding:12px 14px;min-height:48px;font-size:1.05rem;font-weight:700}
+.bpl-mkt-quick{display:flex;gap:6px;margin:8px 0 12px}
+.bpl-mkt-quick button{flex:1;background:#1e2329;border:1px solid #2b3139;color:#b7bdc6;border-radius:6px;padding:7px 4px;font-weight:700;cursor:pointer;min-height:36px}
+.bpl-mkt-quick button:hover{border-color:#f0b90b;color:#f0b90b}
+.bpl-mkt-buyrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bpl-mkt-buyrow button{border:0;border-radius:10px;padding:15px 8px;font-size:1.02rem;font-weight:800;cursor:pointer;min-height:54px;color:#fff}
+.bpl-mkt-buyrow .buy{background:#0ecb81;color:#04150d}
+.bpl-mkt-buyrow .sell{background:#f6465d;color:#fff}
+.bpl-mkt-buyrow button:disabled{opacity:.45;cursor:not-allowed}
+.bpl-mkt-msg{color:#b7bdc6;font-size:.88rem;min-height:1.4em;margin:10px 0 0}
+.bpl-mkt-pos{border-top:1px solid #1e2329;padding:11px 0 3px;margin-top:11px}
+.bpl-mkt-posrow{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed #1e2329;font-size:.9rem}
+.bpl-mkt-posrow small{display:block;color:#848e9c}
+.bpl-mkt-close{background:#1e2329;border:1px solid #2b3139;color:#eaecef;border-radius:6px;padding:7px 13px;font-weight:700;cursor:pointer;min-height:36px}
+.bpl-mkt-close:hover{border-color:#f6465d;color:#f6465d}
+.bpl-mkt-linkbtn{background:none;border:0;color:#f0b90b;font-weight:700;cursor:pointer;padding:10px 0 2px;text-align:left}
+.bpl-mkt-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid #1e2329;color:#848e9c;font-size:.84rem;background:#0e1116}
+.bpl-mkt-foot b{color:#f0b90b}
+@media(max-width:560px){.bpl-mkt-bal b{font-size:.8rem}.bpl-mkt-brand h2{font-size:1.12rem}.bpl-mkt-dprice{font-size:1.6rem}.bpl-mkt-bal{grid-template-columns:1fr 1fr 1fr;gap:6px}.bpl-mkt-tab{padding:10px 9px;font-size:.94rem}.bpl-mkt-clock{display:none}}
+</style>
+<style>
 /* Super-OS scoped styles */
 /* ===== BitPayLife Super-OS (#/superos) — scoped, no Tailwind ===== */
 .so-wrap{max-width:980px;margin:0 auto;padding:18px 14px calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -5801,54 +5922,135 @@ body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;botto
     </div>
   </section>
 
-  <!-- LIVE CRYPTO MARKET + PAPER TRADING -->
-  <section id="market" class="alt" data-page="market">
-    <div class="wrap">
-      <p class="eyebrow">Live Crypto Market</p>
-      <h2>Bitcoin trending — real prices, live</h2>
-      <p class="lead">Real-time prices for Bitcoin and 19 more top cryptocurrencies, streamed live from Binance public market data. This page is prices only — every AI trading system now lives in its own page inside AI Vision, listed below. Practice real, risk nothing.</p>
-
-      <div class="live-bar">
-        <span class="live-pill down" id="livePill"><span class="dot"></span><span id="livePillText">CONNECTING…</span></span>
-        <span class="live-meta" id="liveMeta">Connecting to the live price feed…</span>
-        <button class="btn small" id="liveReconnect" type="button">Reconnect</button>
-      </div>
-
-      <!-- BTC TRENDING HERO -->
-      <div class="btc-hero">
-        <div>
-          <span class="trend-tag">▲ TRENDING #1 · BITCOIN · BTC/USDT</span>
-          <div class="btc-price" id="btcPrice">—</div>
-          <div class="btc-sub"><span class="chg" id="btcChange">—</span><span class="muted">last 24 hours</span></div>
-          <div class="btc-stats">
-            <div class="metric"><b id="btcHigh">—</b><span>24h High</span></div>
-            <div class="metric"><b id="btcLow">—</b><span>24h Low</span></div>
-            <div class="metric"><b id="btcVol">—</b><span>24h Volume</span></div>
+  <!-- BITPAYLIFE MARKETS APP — crypto, stocks, forex, gold · paper only -->
+  <section id="market" class="alt bpl-mkt-page" data-page="market">
+    <div class="wrap bpl-mkt-wrap">
+      <div class="bpl-mkt-app" id="bplMktApp">
+        <div class="bpl-mkt-top">
+          <div class="bpl-mkt-brand">
+            <span class="bpl-mkt-logo" aria-hidden="true">B</span>
+            <div>
+              <h2>BitPayLife Markets</h2>
+              <p>Top coins, stocks, forex &amp; gold — one live app</p>
+            </div>
           </div>
-          <div class="controls">
-            <button class="btn primary small" id="btcTrade" type="button">Trade BTC (Paper)</button>
+          <div class="bpl-mkt-topright">
+            <span class="bpl-mkt-paper">PAPER ONLY</span>
+            <span class="live-pill down" id="livePill"><span class="dot"></span><span id="livePillText">CONNECTING…</span></span>
+            <button class="bpl-mkt-iconbtn" id="liveReconnect" type="button">↻ Reconnect</button>
           </div>
         </div>
-        <div>
-          <canvas id="btcSpark" width="640" height="300" aria-label="Bitcoin live price sparkline"></canvas>
-          <p class="muted" style="margin:6px 0 0;font-size:.85rem;text-align:right">BTC live price line · updates every second</p>
+        <p class="bpl-mkt-sub" id="liveMeta">Connecting to the live price feed…</p>
+
+        <div class="bpl-mkt-overview" aria-label="Market overview">
+          <button class="bpl-mkt-ov" type="button" id="bplMktOvBtc">
+            <span>₿ BTC/USDT</span><b id="btcPrice">—</b><small class="chg" id="btcChange">—</small>
+            <canvas id="btcSpark" width="360" height="68" aria-label="Bitcoin live price sparkline"></canvas>
+          </button>
+          <button class="bpl-mkt-ov" type="button" data-mkt-ov="gold:SP500">
+            <span>S&amp;P 500 · Index</span><b id="bplMktOvSpx">—</b><small id="bplMktOvSpxChg">live perp reference</small>
+          </button>
+          <button class="bpl-mkt-ov" type="button" data-mkt-ov="gold:GOLD">
+            <span>Gold · XAU</span><b id="bplMktOvGold">—</b><small id="bplMktOvGoldChg">live perp reference</small>
+          </button>
+          <button class="bpl-mkt-ov" type="button" data-mkt-ov="forex:EUR">
+            <span>EUR/USD · Forex</span><b id="bplMktOvEur">—</b><small id="bplMktOvEurChg">live major</small>
+          </button>
         </div>
-      </div>
+        <div hidden aria-hidden="true"><span id="btcHigh">—</span><span id="btcLow">—</span><span id="btcVol">—</span></div>
 
-      <div class="movers" id="movers" aria-label="Top movers in the last 24 hours">
-        <span class="mv-label">Top movers 24h</span>
-        <span class="muted" style="font-size:.9rem">Waiting for live data…</span>
-      </div>
+        <div class="bpl-mkt-ticker" id="movers" aria-label="Top crypto movers in the last 24 hours">
+          <span class="mv-label">Top movers 24h</span>
+          <span style="color:#848e9c;font-size:.88rem">Waiting for live data…</span>
+        </div>
 
-      <div class="market-tools">
-        <input class="news-search" id="coinSearch" type="search" placeholder="Search 20 coins — BTC, Solana, XRP…" aria-label="Search coins">
-        <button class="pair-btn" id="sortRank" type="button" aria-pressed="true">Top 20</button>
-        <button class="pair-btn" id="sortGainers" type="button" aria-pressed="false">Biggest Gainers</button>
-        <button class="pair-btn" id="sortLosers" type="button" aria-pressed="false">Biggest Losers</button>
-      </div>
-      <div class="market-grid" id="marketGrid" aria-busy="true">
-        <p class="skel-note" role="status">Connecting to Binance live prices for 20 cryptocurrencies…</p>
-        <div class="skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="bpl-mkt-tabs" role="tablist" aria-label="Market categories">
+          <button class="bpl-mkt-tab" type="button" role="tab" data-mkt-tab="crypto" aria-selected="true">Crypto · Top 20</button>
+          <button class="bpl-mkt-tab" type="button" role="tab" data-mkt-tab="stocks" aria-selected="false">Stocks</button>
+          <button class="bpl-mkt-tab" type="button" role="tab" data-mkt-tab="forex" aria-selected="false">Forex</button>
+          <button class="bpl-mkt-tab" type="button" role="tab" data-mkt-tab="gold" aria-selected="false">Gold &amp; Indices</button>
+          <span class="bpl-mkt-clock" id="bplMktClock"></span>
+        </div>
+
+        <div class="bpl-mkt-main">
+          <div class="bpl-mkt-listcol">
+            <div class="bpl-mkt-tools" id="bplMktCryptoTools">
+              <input class="news-search" id="coinSearch" type="search" placeholder="Search 20 coins — BTC, Solana, XRP…" aria-label="Search coins">
+              <button class="pair-btn" id="sortRank" type="button" aria-pressed="true">Top 20</button>
+              <button class="pair-btn" id="sortGainers" type="button" aria-pressed="false">Gainers</button>
+              <button class="pair-btn" id="sortLosers" type="button" aria-pressed="false">Losers</button>
+            </div>
+            <div class="bpl-mkt-tools" id="bplMktAltTools" hidden>
+              <input class="bpl-mkt-search" id="bplMktSearch" type="search" placeholder="Search stocks, forex, gold…" aria-label="Search this market">
+              <button class="pair-btn" type="button" data-mkt-sort="all" aria-pressed="true">All</button>
+              <button class="pair-btn" type="button" data-mkt-sort="gainers" aria-pressed="false">Gainers</button>
+              <button class="pair-btn" type="button" data-mkt-sort="losers" aria-pressed="false">Losers</button>
+            </div>
+            <div class="bpl-mkt-colhead" aria-hidden="true"><span>#&nbsp;&nbsp;Asset</span><span>Price</span><span>24h %</span></div>
+            <div class="market-grid" id="marketGrid" aria-busy="true">
+              <p class="skel-note" role="status" style="color:#848e9c">Connecting to Binance live prices for 20 cryptocurrencies…</p>
+              <div class="skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div>
+            </div>
+            <div id="bplMktAltGrid" hidden></div>
+            <p class="bpl-mkt-source" id="bplMktSource">Crypto prices stream live from Binance public market data (USDT pairs, shown in USD). Tap any coin to open its chart and paper-trade it in this app.</p>
+          </div>
+
+          <aside class="bpl-mkt-detail" id="bplMktDetail" aria-label="Selected asset chart and paper trading">
+            <div class="bpl-mkt-dhead">
+              <div>
+                <span class="bpl-mkt-dtag" id="bplMktDTag">CRYPTO · BTC/USDT</span>
+                <h3 id="bplMktDName">Bitcoin</h3>
+              </div>
+              <span class="bpl-mkt-dchg" id="bplMktDChg">—</span>
+            </div>
+            <div class="bpl-mkt-dprice" id="bplMktDPrice">—</div>
+            <p class="bpl-mkt-dsub" id="bplMktDSub">Live price loading…</p>
+            <div class="bpl-mkt-dstats">
+              <div><span id="bplMktHighLab">24h High</span><b id="bplMktDHigh">—</b></div>
+              <div><span id="bplMktLowLab">24h Low</span><b id="bplMktDLow">—</b></div>
+              <div><span id="bplMktVolLab">24h Volume</span><b id="bplMktDVol">—</b></div>
+            </div>
+            <div class="bpl-mkt-ivs" role="group" aria-label="Chart interval">
+              <button class="bpl-mkt-iv" type="button" data-mkt-iv="15m" aria-pressed="true">15m</button>
+              <button class="bpl-mkt-iv" type="button" data-mkt-iv="1h" aria-pressed="false">1h</button>
+              <button class="bpl-mkt-iv" type="button" data-mkt-iv="4h" aria-pressed="false">4h</button>
+              <button class="bpl-mkt-iv" type="button" data-mkt-iv="1d" aria-pressed="false">1d</button>
+            </div>
+            <canvas id="bplMktChart" width="720" height="500" aria-label="Selected asset live candlestick chart"></canvas>
+
+            <div class="bpl-mkt-paperbox">
+              <div class="bpl-mkt-paperhead"><b>Paper Trade</b><span>Virtual money · no real orders</span></div>
+              <div class="bpl-mkt-bal">
+                <div><span>Balance</span><b id="bplMktBal">$10,000.00</b></div>
+                <div><span>Equity</span><b id="bplMktEq">$10,000.00</b></div>
+                <div><span>Session PnL</span><b id="bplMktPnl">+$0.00</b></div>
+              </div>
+              <label class="bpl-mkt-amt" for="bplMktAmt">Amount (paper USD)
+                <input id="bplMktAmt" aria-label="Amount in paper USD" type="number" value="100" min="10" step="10" inputmode="decimal">
+              </label>
+              <div class="bpl-mkt-quick" role="group" aria-label="Quick amount">
+                <button type="button" data-mkt-q="0.25">25%</button>
+                <button type="button" data-mkt-q="0.5">50%</button>
+                <button type="button" data-mkt-q="0.75">75%</button>
+                <button type="button" data-mkt-q="1">Max</button>
+              </div>
+              <div class="bpl-mkt-buyrow">
+                <button class="buy" id="bplMktBuy" type="button">Buy / Long</button>
+                <button class="sell" id="bplMktSell" type="button">Sell / Short</button>
+              </div>
+              <p class="bpl-mkt-msg" id="bplMktMsg" role="status">Paper session starts with $10,000 virtual. 0.1% paper fee on entry and exit, like a real exchange.</p>
+              <div class="bpl-mkt-pos" id="bplMktPositions" aria-label="Open paper positions"></div>
+              <button class="bpl-mkt-linkbtn" id="bplMktReset" type="button">↺ Reset $10,000 paper session</button>
+              <br>
+              <button class="bpl-mkt-linkbtn" id="btcTrade" type="button">Crypto Manual Trade desk with TP/SL →</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="bpl-mkt-foot">
+          <span><b>Paper only.</b> BitPayLife never asks for money, passwords, OTP or seed phrases in this app.</span>
+          <span>Information only, not financial advice. Stock, gold and index prices are live perpetual reference prices — not share ownership and not a broker quote.</span>
+        </div>
       </div>
 <div class="ai-group"><h3>AI systems — each in its own page</h3><p>All BitPayLife AI trading systems are collected inside AI Vision. Open one:</p>
 <nav class="sys-list" aria-label="Systems list"><a class="sys-row" href="#/botdesk"><span><b>BitPayLife Bot Desk</b><small>Live chart, order book and trade tape for the selected coin</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/autonomous"><span><b>Autonomous Mode</b><small>Start or stop the 10 agents — Kill Switch and risk limits</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/agents"><span><b>10 AI Agents</b><small>The whole desk team — open any agent's own page</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/portfolio"><span><b>Paper Portfolio</b><small>$1,000 paper equity, session PnL, ROI and equity curve</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/positions"><span><b>Open Positions</b><small>Live paper positions and the trading log</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/history"><span><b>Trade History</b><small>Closed paper trades — JOURNAL records, CSV / JSON export</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/manualtrade"><span><b>Manual Trade</b><small>Buy / Long or Sell / Short yourself at the live price</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/fxcalc"><span><b>Exchange Calculator</b><small>Fiat ⇄ crypto quotes, alerts and history export</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/quantdesk"><span><b>Quant Desk — Paper + Testnet</b><small>$10,000 paper balance at live prices, risk manager, logs — plus a Hyperliquid testnet guide. No mainnet, no real money</small></span><span class="sys-go" aria-hidden="true">›</span></a><a class="sys-row" href="#/vision"><span><b>AI Vision — All AI Systems</b><small>Camera AI, trading AI and Super AI, one simple list</small></span><span class="sys-go" aria-hidden="true">›</span></a></nav>
@@ -11940,8 +12142,9 @@ body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;botto
     if(!bySym[sym])return;
     selected=bySym[sym]; candles=[];
     render(); loadCandles(); loadBook();
-    if(scroll){if(window.BPLRouter&&BPLRouter.is("market"))BPLRouter.go("botdesk");
-      else $("trading").scrollIntoView({behavior:"smooth",block:"start"});}
+    if(scroll){if(window.BPLRouter&&BPLRouter.is("market")){
+        try{window.dispatchEvent(new CustomEvent("bpl:coin",{detail:{sym:sym}}))}catch(e){}
+      }else $("trading").scrollIntoView({behavior:"smooth",block:"start"});}
   }
   $("btcTrade").addEventListener("click",function(){selectCoin("BTC",false);if(window.BPLRouter)BPLRouter.go("manualtrade")});
   $("coinSearch").addEventListener("input",function(){query=this.value.trim().toLowerCase();applyOrder()});
@@ -22833,15 +23036,15 @@ window.BPLLoadMaps=function(cb,onErr){
           return leaf(LANGS[code],"Publish my edition in this language","globe",{setLang:code});
         }))
     ]),
-    folder("Market","Live prices only — AI systems are inside AI Vision","chart",[
-      leaf("Live Market","20 cryptocurrencies, live Binance prices","chart",{go:"market"}),
+    folder("Market","Markets app — top coins, stocks, forex & gold, paper only","chart",[
+      leaf("Live Market","Markets app: top 20 coins, stocks, forex & gold — live, paper only","chart",{go:"market"}),
       leaf("Exchange Calculator","Fiat ⇄ crypto quotes, alerts, history export","coin",{go:"fxcalc"}),
       leaf("Quant Desk — Paper + Testnet","$10,000 paper at live prices + testnet guide, no real money","chart",{go:"quantdesk"}),
       folder("Top Coins","Live price for every coin","coin",
         COINS.map(function(c){return leaf(c+" Live Price","Open "+c+" on the live market","coin",{coin:c})}))
     ]),
     folder("Crypto","Coins, BPL token, crypto news","coin",[
-      leaf("Live Crypto Prices","20 coins streaming live","chart",{go:"market"}),
+      leaf("Live Crypto Prices","Coins, stocks, forex & gold streaming live","chart",{go:"market"}),
       leaf("Exchange Calculator","Swap quotes — fiat ⇄ crypto","coin",{go:"fxcalc"}),
       leaf("Crypto News Desk","Cointelegraph / CoinDesk headlines","news",{newsCat:"Crypto"}),
       leaf("BPL Token","21 billion fixed supply — whitepaper v1.0","coin",{go:"about/token"}),
@@ -34305,6 +34508,480 @@ else if(/#\/superos/.test(location.hash||""))onPage("superos");
 })();
 </script>
 
+<script>
+/* ===== BitPayLife Markets app: stocks / forex / gold + unified paper desk =====
+   Crypto list & BTC overview stay on the existing Binance WebSocket engine.
+   Stocks, gold, indices and live forex majors: Hyperliquid xyz public data.
+   Other forex pairs: ExchangeRate-API daily reference rates + ECB (Frankfurter) change.
+   Paper only: virtual balance in this tab, no real money, no real orders. */
+(function(){
+  "use strict";
+  function $(id){return document.getElementById(id)}
+  var app=$("bplMktApp"); if(!app)return;
+  var HL="https://api.hyperliquid.xyz/info";
+  var BIN="https://data-api.binance.vision/api/v3";
+
+  var STOCKS=[["AAPL","Apple","#e8eef4"],["MSFT","Microsoft","#6aa8ff"],["NVDA","NVIDIA","#76d66a"],["AMZN","Amazon","#ffb84d"],
+  ["GOOGL","Alphabet (Google)","#8fa8ff"],["META","Meta","#5aa2ff"],["TSLA","Tesla","#ff6b6b"],["AVGO","Broadcom","#ff8fb2"],
+  ["AMD","AMD","#e8eef4"],["NFLX","Netflix","#ff4d4d"],["COST","Costco","#6ab8ff"],["LLY","Eli Lilly","#ff9d9d"],
+  ["ORCL","Oracle","#ff7a5c"],["IBM","IBM","#7ceaff"],["QCOM","Qualcomm","#6aa8ff"],["INTC","Intel","#5aa2ff"],
+  ["MU","Micron","#b78cff"],["PLTR","Palantir","#c9d6e2"],["COIN","Coinbase","#5aa2ff"],["MSTR","Strategy (MicroStrategy)","#ffb84d"],
+  ["HOOD","Robinhood","#3ee6a8"],["BABA","Alibaba","#ffb84d"],["TSM","TSMC","#ff8fb2"],["ASML","ASML","#7ceaff"],
+  ["ARM","Arm","#6aa8ff"],["SMCI","Super Micro","#9db8cc"],["CRWD","CrowdStrike","#ff6b6b"],["SNOW","Snowflake","#7ceaff"],
+  ["RBLX","Roblox","#e8eef4"],["GME","GameStop","#ff8fc7"]];
+  var GOLD=[["GOLD","Gold (XAU)","#f2c66d"],["SILVER","Silver (XAG)","#d7dee6"],["CL","WTI Crude Oil","#9db8cc"],
+  ["BRENTOIL","Brent Crude Oil","#b7c4d1"],["COPPER","Copper","#e09a6a"],["NATGAS","Natural Gas","#7ceaff"],
+  ["PLATINUM","Platinum","#e8eef4"],["PALLADIUM","Palladium","#c9d6e2"],["SP500","S&P 500 Index","#6aa8ff"],
+  ["XYZ100","XYZ 100 Index","#b78cff"],["NIFTY","Nifty 50 (India)","#ffb84d"],["JP225","Nikkei 225 (Japan)","#ff8fb2"],
+  ["DXY","US Dollar Index","#3ee6a8"],["VIX","VIX Volatility","#ff6b6b"]];
+  var FXLIVE=[["EUR","EUR/USD","Euro / US Dollar","#6aa8ff"],["GBP","GBP/USD","British Pound / US Dollar","#b78cff"],
+  ["JPY","USD/JPY","US Dollar / Japanese Yen","#ff8fb2"],["KRW","USD/KRW","US Dollar / Korean Won","#7ceaff"]];
+  /* daily pairs: [pair, base, quote, label] — rate = rates[quote]/rates[base] from USD table */
+  var FXDAILY=[["USD/SAR","USD","SAR","US Dollar / Saudi Riyal"],["USD/INR","USD","INR","US Dollar / Indian Rupee"],
+  ["USD/AED","USD","AED","US Dollar / UAE Dirham"],["USD/PKR","USD","PKR","US Dollar / Pakistani Rupee"],
+  ["USD/BDT","USD","BDT","US Dollar / Bangladeshi Taka"],["AUD/USD","AUD","USD","Australian Dollar / US Dollar"],
+  ["NZD/USD","NZD","USD","NZ Dollar / US Dollar"],["USD/CHF","USD","CHF","US Dollar / Swiss Franc"],
+  ["USD/CAD","USD","CAD","US Dollar / Canadian Dollar"],["USD/CNY","USD","CNY","US Dollar / Chinese Yuan"],
+  ["EUR/GBP","EUR","GBP","Euro / British Pound"],["EUR/INR","EUR","INR","Euro / Indian Rupee"],
+  ["GBP/INR","GBP","INR","British Pound / Indian Rupee"],["SAR/INR","SAR","INR","Saudi Riyal / Indian Rupee"],
+  ["AED/INR","AED","INR","UAE Dirham / Indian Rupee"],["USD/SGD","USD","SGD","US Dollar / Singapore Dollar"],
+  ["USD/HKD","USD","HKD","US Dollar / Hong Kong Dollar"],["USD/THB","USD","THB","US Dollar / Thai Baht"],
+  ["USD/IDR","USD","IDR","US Dollar / Indonesian Rupiah"],["USD/PHP","USD","PHP","US Dollar / Philippine Peso"],
+  ["USD/ZAR","USD","ZAR","US Dollar / South African Rand"],["USD/TRY","USD","TRY","US Dollar / Turkish Lira"],
+  ["USD/MXN","USD","MXN","US Dollar / Mexican Peso"],["USD/BRL","USD","BRL","US Dollar / Brazilian Real"]];
+  var CRYPTO_NAMES={BTC:"Bitcoin",ETH:"Ethereum",BNB:"BNB",SOL:"Solana",XRP:"XRP",ADA:"Cardano",DOGE:"Dogecoin",TRX:"TRON",
+    AVAX:"Avalanche",LINK:"Chainlink",DOT:"Polkadot",POL:"Polygon",LTC:"Litecoin",BCH:"Bitcoin Cash",NEAR:"NEAR Protocol",
+    UNI:"Uniswap",ATOM:"Cosmos",XLM:"Stellar",ETC:"Ethereum Classic",FIL:"Filecoin"};
+
+  var tab="crypto", altSort="all", altQuery="", interval="15m";
+  var sel={kind:"crypto",sym:"BTC",name:"Bitcoin",label:"BTC/USDT"};
+  var hl={}, hlAt=0, fxRates=null, fxAt=0, fxUpdated="", fxHist=null, fxHistDates=[];
+  var cryptoPx={}, cryptoAt=0;
+  var candles=[], chartNote="";
+  var bal=10000, realized=0, positions=[], posUid=1;
+
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+  function fmtPx(p){
+    if(!p||!isFinite(p))return "—";
+    var d=p>=10000?1:p>=1000?2:p>=10?2:p>=1?4:p>=0.01?5:6;
+    return p.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+  }
+  function fmtUsd(p){return p&&isFinite(p)?"$"+fmtPx(p):"—"}
+  function fmtMoney(p){return (p<0?"-$":"$")+Math.abs(p).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function fmtChg(c){return c==null||!isFinite(c)?"—":(c>=0?"▲ +":"▼ ")+c.toFixed(2)+"%"}
+  function fmtVol(v){
+    if(!v||!isFinite(v))return "—";
+    if(v>=1e9)return "$"+(v/1e9).toFixed(2)+"B";
+    if(v>=1e6)return "$"+(v/1e6).toFixed(1)+"M";
+    if(v>=1e3)return "$"+(v/1e3).toFixed(1)+"K";
+    return "$"+v.toFixed(0);
+  }
+  function fetchJson(url,opts,ms){
+    var ctrl=("AbortController" in window)?new AbortController():null;
+    var t=ctrl?setTimeout(function(){ctrl.abort()},ms||10000):null;
+    opts=opts||{}; if(ctrl)opts.signal=ctrl.signal;
+    return fetch(url,opts).then(function(r){if(t)clearTimeout(t);if(!r.ok)throw new Error("HTTP "+r.status);return r.json()},
+      function(e){if(t)clearTimeout(t);throw e});
+  }
+  function onMarket(){var s=$("market");return s&&s.classList.contains("page-active")}
+
+  /* ---------- asset lookup ---------- */
+  function fxDailyRate(pair){
+    if(!fxRates)return null;
+    for(var i=0;i<FXDAILY.length;i++){var f=FXDAILY[i];
+      if(f[0]===pair){var b=fxRates[f[1]],q=fxRates[f[2]];return (b&&q)?q/b:null}}
+    return null;
+  }
+  function fxDailyChg(pair){
+    if(!fxHist||fxHistDates.length<2)return null;
+    var f=null;for(var i=0;i<FXDAILY.length;i++)if(FXDAILY[i][0]===pair)f=FXDAILY[i];
+    if(!f)return null;
+    function rateOn(date){var r=fxHist[date];if(!r)return null;
+      var b=f[1]==="USD"?1:r[f[1]],q=f[2]==="USD"?1:r[f[2]];
+      return (b&&q)?q/b:null}
+    var last=rateOn(fxHistDates[fxHistDates.length-1]),prev=rateOn(fxHistDates[fxHistDates.length-2]);
+    return (last&&prev)?(last-prev)/prev*100:null;
+  }
+  function assetData(kind,sym){
+    if(kind==="crypto"){var c=cryptoPx[sym];return c?{price:c.price,chg:c.chg,high:c.high,low:c.low,vol:c.vol,at:cryptoAt,live:true}:null}
+    if(kind==="forex"&&sym.indexOf("/")>=0){
+      var r=fxDailyRate(sym);
+      return r?{price:r,chg:fxDailyChg(sym),high:null,low:null,vol:null,at:fxAt,live:false}:null;
+    }
+    var h=hl[sym];
+    return h?{price:h.price,chg:h.chg,high:null,low:null,vol:h.vol,at:hlAt,live:true,oracle:h.oracle,oi:h.oi}:null;
+  }
+  function selData(){return assetData(sel.kind,sel.sym)}
+
+  /* ---------- live feeds ---------- */
+  function loadHL(){
+    return fetchJson(HL,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({type:"metaAndAssetCtxs",dex:"xyz"})},12000).then(function(d){
+      var uni=d[0].universe,ctx=d[1];
+      for(var i=0;i<uni.length;i++){
+        var name=uni[i].name.replace(/^xyz:/,""),c=ctx[i];if(!c)continue;
+        var mark=parseFloat(c.markPx),prev=parseFloat(c.prevDayPx);
+        hl[name]={price:mark,oracle:parseFloat(c.oraclePx),prev:prev,
+          chg:prev?(mark-prev)/prev*100:null,vol:parseFloat(c.dayNtlVlm),
+          oi:parseFloat(c.openInterest)*mark};
+      }
+      hlAt=Date.now();renderOverview();renderAlt();renderDetail();renderPositions();
+    }).catch(function(){renderAlt();renderDetail()});
+  }
+  function loadCryptoDetail(){
+    var syms={};syms[sel.kind==="crypto"?sel.sym:"BTC"]=1;
+    positions.forEach(function(p){if(p.kind==="crypto")syms[p.sym]=1});
+    var list=Object.keys(syms).map(function(s){return s+"USDT"});
+    return fetchJson(BIN+"/ticker/24hr?symbols="+encodeURIComponent(JSON.stringify(list)),{},10000).then(function(rows){
+      rows.forEach(function(r){
+        cryptoPx[r.symbol.replace(/USDT$/,"")]={price:parseFloat(r.lastPrice),chg:parseFloat(r.priceChangePercent),
+          high:parseFloat(r.highPrice),low:parseFloat(r.lowPrice),vol:parseFloat(r.quoteVolume)};
+      });
+      cryptoAt=Date.now();renderDetail();renderPositions();
+    }).catch(function(){});
+  }
+  function loadFx(){
+    fetchJson("https://open.er-api.com/v6/latest/USD",{},12000).then(function(d){
+      if(d&&d.rates){fxRates=d.rates;fxRates.USD=1;fxAt=Date.now();
+        fxUpdated=d.time_last_update_utc||"";renderAlt();renderDetail();renderPositions()}
+    }).catch(function(){renderAlt()});
+    var end=new Date(),start=new Date(Date.now()-16*86400000);
+    function iso(x){return x.toISOString().slice(0,10)}
+    var syms="EUR,GBP,CHF,CAD,AUD,NZD,CNY,INR,ZAR,TRY,MXN,BRL,SGD,HKD,PHP,THB,IDR,KRW,JPY";
+    fetchJson("https://api.frankfurter.dev/v1/"+iso(start)+".."+iso(end)+"?base=USD&symbols="+syms,{},12000)
+    .then(function(d){
+      if(d&&d.rates){fxHist=d.rates;fxHistDates=Object.keys(d.rates).sort();renderAlt();renderDetail();
+        if(sel.kind==="forex"&&sel.sym.indexOf("/")>=0)loadChart()}
+    }).catch(function(){});
+  }
+
+  /* ---------- overview cards ---------- */
+  function ovSet(id,chId,sym,money){
+    var h=hl[sym],el=$(id),ch=$(chId);if(!el)return;
+    if(h){el.textContent=money?fmtUsd(h.price):fmtPx(h.price);
+      ch.textContent=fmtChg(h.chg)+" · 24h";ch.className=h.chg>=0?"up":"down"}
+  }
+  function renderOverview(){
+    ovSet("bplMktOvSpx","bplMktOvSpxChg","SP500",false);
+    ovSet("bplMktOvGold","bplMktOvGoldChg","GOLD",true);
+    ovSet("bplMktOvEur","bplMktOvEurChg","EUR",false);
+  }
+
+  /* ---------- alt-market lists (stocks / forex / gold) ---------- */
+  function altRows(){
+    var rows=[];
+    if(tab==="stocks")STOCKS.forEach(function(s,i){rows.push({kind:"stock",sym:s[0],name:s[1],label:s[0]+" · US stock perp",color:s[2],rank:i+1})});
+    else if(tab==="gold")GOLD.forEach(function(s,i){rows.push({kind:"gold",sym:s[0],name:s[1],label:s[0]+" · live perp",color:s[2],rank:i+1})});
+    else if(tab==="forex"){
+      FXLIVE.forEach(function(s,i){rows.push({kind:"forex",sym:s[0],name:s[2],label:s[1]+" · live major",pair:s[1],color:s[3],rank:i+1})});
+      FXDAILY.forEach(function(s,i){rows.push({kind:"forex",sym:s[0],name:s[3],label:s[0]+" · daily rate",pair:s[0],color:"#f0b90b",rank:FXLIVE.length+i+1})});
+    }
+    rows.forEach(function(r){r.data=assetData(r.kind,r.sym)});
+    if(altSort==="gainers")rows.sort(function(a,b){return ((b.data&&b.data.chg)||-999)-((a.data&&a.data.chg)||-999)});
+    else if(altSort==="losers")rows.sort(function(a,b){return ((a.data&&a.data.chg)||999)-((b.data&&b.data.chg)||999)});
+    if(altQuery)rows=rows.filter(function(r){return (r.sym+" "+r.name+" "+r.label).toLowerCase().indexOf(altQuery)>=0});
+    return rows;
+  }
+  function renderAlt(){
+    if(tab==="crypto")return;
+    var grid=$("bplMktAltGrid");if(!grid)return;
+    var rows=altRows();
+    var anyData=rows.some(function(r){return r.data&&r.data.price});
+    if(!anyData){
+      grid.innerHTML='<div class="bpl-mkt-empty">Connecting to live prices… if this stays, check your connection and press Reconnect.</div>';
+      return;
+    }
+    if(!rows.length){grid.innerHTML='<div class="bpl-mkt-empty">No match in this market. Try another search.</div>';return}
+    grid.innerHTML=rows.map(function(r){
+      var d=r.data,price=d&&d.price?(r.kind==="forex"?fmtPx(d.price):fmtUsd(d.price)):"—";
+      var chg=d?d.chg:null;
+      var sub=r.kind==="forex"?(d&&d.live?"Live · vol "+fmtVol(d.vol):"Daily reference rate"):"Vol "+fmtVol(d&&d.vol);
+      var badge=r.sym.replace("/","").slice(0,4);
+      return '<button type="button" class="bpl-mkt-altrow'+(sel.kind===r.kind&&sel.sym===r.sym?" sel":"")+'" data-mkt-kind="'+r.kind+'" data-mkt-sym="'+esc(r.sym)+'" aria-label="Open '+esc(r.name)+' chart and paper trading">'
+        +'<span class="coin-rank">'+r.rank+'</span>'
+        +'<span class="coin-badge" style="background:'+r.color+'">'+esc(badge)+'</span>'
+        +'<span class="nm">'+esc(r.name)+'<small>'+esc(r.label)+'</small></span>'
+        +'<span class="nums"><b>'+price+'</b><span class="'+(chg!=null&&chg<0?"down":"")+'">'+fmtChg(chg)+'</span><small>'+esc(sub)+'</small></span>'
+        +'</button>';
+    }).join("");
+    Array.prototype.forEach.call(grid.querySelectorAll(".bpl-mkt-altrow"),function(b){
+      b.addEventListener("click",function(){
+        var kind=b.getAttribute("data-mkt-kind"),sym=b.getAttribute("data-mkt-sym");
+        var row=altRows().filter(function(r){return r.kind===kind&&r.sym===sym})[0];
+        if(row)selectAsset(kind,sym,row.name,row.pair||sym,true);
+      });
+    });
+  }
+
+  /* ---------- detail panel + chart ---------- */
+  function selectAsset(kind,sym,name,label,scroll){
+    sel={kind:kind,sym:sym,name:name,label:label};
+    candles=[];chartNote="";
+    renderAlt();renderDetail();loadChart();
+    if(kind==="crypto")loadCryptoDetail();
+    if(scroll&&window.innerWidth<980){
+      var d=$("bplMktDetail");if(d)d.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+  }
+  function renderDetail(){
+    var d=selData();
+    var kindName={crypto:"CRYPTO",stock:"STOCK",forex:"FOREX",gold:"GOLD & INDICES"}[sel.kind];
+    $("bplMktDTag").textContent=kindName+" · "+sel.label;
+    $("bplMktDName").textContent=sel.name;
+    var chgEl=$("bplMktDChg");
+    chgEl.textContent=d?fmtChg(d.chg):"—";
+    chgEl.className="bpl-mkt-dchg"+(d&&d.chg!=null&&d.chg<0?" down":"");
+    $("bplMktDPrice").textContent=d&&d.price?(sel.kind==="forex"?fmtPx(d.price):fmtUsd(d.price)):"—";
+    var sub;
+    if(!d||!d.price)sub="Live price loading…";
+    else if(sel.kind==="crypto")sub="Live Binance spot · updated "+new Date(d.at).toLocaleTimeString("en-GB");
+    else if(sel.kind==="forex"&&!d.live)sub="Daily reference rate"+(fxUpdated?" · updated "+fxUpdated.replace(" +0000"," UTC"):"")+" · 1 "+sel.sym.split("/")[0]+" = "+fmtPx(d.price)+" "+sel.sym.split("/")[1];
+    else if(sel.kind==="forex")sub="Live forex major (Hyperliquid xyz) · updated "+new Date(d.at).toLocaleTimeString("en-GB");
+    else sub="Live perpetual reference price (Hyperliquid xyz) · updated "+new Date(d.at).toLocaleTimeString("en-GB");
+    $("bplMktDSub").textContent=sub;
+    if(sel.kind==="crypto"){
+      $("bplMktHighLab").textContent="24h High";$("bplMktLowLab").textContent="24h Low";$("bplMktVolLab").textContent="24h Volume";
+      $("bplMktDHigh").textContent=d?fmtUsd(d.high):"—";
+      $("bplMktDLow").textContent=d?fmtUsd(d.low):"—";
+      $("bplMktDVol").textContent=d?fmtVol(d.vol):"—";
+    }else if(sel.kind==="forex"&&d&&!d.live){
+      $("bplMktHighLab").textContent="Inverse Rate";$("bplMktLowLab").textContent="Pair";$("bplMktVolLab").textContent="Rate Type";
+      $("bplMktDHigh").textContent=d.price?fmtPx(1/d.price):"—";
+      $("bplMktDLow").textContent=sel.sym;
+      $("bplMktDVol").textContent="Daily";
+    }else{
+      $("bplMktHighLab").textContent="Oracle Price";$("bplMktLowLab").textContent="Open Interest";$("bplMktVolLab").textContent="24h Volume";
+      $("bplMktDHigh").textContent=d&&d.oracle?(sel.kind==="forex"?fmtPx(d.oracle):fmtUsd(d.oracle)):"—";
+      $("bplMktDLow").textContent=d?fmtVol(d.oi):"—";
+      $("bplMktDVol").textContent=d?fmtVol(d.vol):"—";
+    }
+    var canTrade=!!(d&&d.price);
+    $("bplMktBuy").disabled=!canTrade;$("bplMktSell").disabled=!canTrade;
+    drawChart();
+  }
+  function loadChart(){
+    var kind=sel.kind,sym=sel.sym;
+    if(kind==="crypto"){
+      fetchJson(BIN+"/klines?symbol="+sym+"USDT&interval="+interval+"&limit=72",{},10000).then(function(rows){
+        if(sel.kind!==kind||sel.sym!==sym)return;
+        candles=rows.map(function(r){return{o:+r[1],h:+r[2],l:+r[3],c:+r[4]}});chartNote="";drawChart();
+      }).catch(function(){if(sel.sym===sym){chartNote="Chart data unavailable right now — price above is still live.";drawChart()}});
+    }else if(kind==="forex"&&sym.indexOf("/")>=0){
+      candles=[];
+      if(fxHist&&fxHistDates.length>1){
+        var f=null;FXDAILY.forEach(function(x){if(x[0]===sym)f=x});
+        if(f){
+          fxHistDates.forEach(function(date){
+            var r=fxHist[date],b=f[1]==="USD"?1:r[f[1]],q=f[2]==="USD"?1:r[f[2]];
+            if(b&&q){var v=q/b;candles.push({o:v,h:v,l:v,c:v,line:true})}
+          });
+        }
+      }
+      chartNote=candles.length?"Daily ECB reference history (Frankfurter)":"Daily reference rate — intraday chart is not published for this pair.";
+      drawChart();
+    }else{
+      var span={"15m":86400000,"1h":4*86400000,"4h":16*86400000,"1d":90*86400000}[interval]||86400000;
+      var now=Date.now();
+      fetchJson(HL,{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({type:"candleSnapshot",req:{coin:"xyz:"+sym,interval:interval,startTime:now-span,endTime:now}})},12000)
+      .then(function(rows){
+        if(sel.kind!==kind||sel.sym!==sym)return;
+        candles=(rows||[]).map(function(r){return{o:+r.o,h:+r.h,l:+r.l,c:+r.c}});chartNote="";drawChart();
+      }).catch(function(){if(sel.sym===sym){chartNote="Chart data unavailable right now — price above is still live.";drawChart()}});
+    }
+  }
+  function drawChart(){
+    var c=$("bplMktChart");if(!c)return;
+    var x=c.getContext("2d"),W=c.width,H=c.height;
+    x.clearRect(0,0,W,H);x.fillStyle="#0b0e11";x.fillRect(0,0,W,H);
+    if(!candles.length){
+      x.fillStyle="#848e9c";x.font="600 25px 'Public Sans',sans-serif";x.textAlign="center";
+      var msg=chartNote||"Loading live chart…";
+      var words=msg.split(" "),lines=[],line="";
+      words.forEach(function(w){if((line+" "+w).length>44){lines.push(line);line=w}else line=line?line+" "+w:w});
+      if(line)lines.push(line);
+      lines.forEach(function(l,i){x.fillText(l,W/2,H/2+(i-(lines.length-1)/2)*34)});
+      x.textAlign="left";return;
+    }
+    var hi=-Infinity,lo=Infinity;
+    candles.forEach(function(k){hi=Math.max(hi,k.h);lo=Math.min(lo,k.l)});
+    var d=selData();if(d&&d.price){hi=Math.max(hi,d.price);lo=Math.min(lo,d.price)}
+    var pad=(hi-lo)*0.09||hi*0.001||1;hi+=pad;lo-=pad;
+    function Y(v){return H-28-((v-lo)/(hi-lo))*(H-56)}
+    x.strokeStyle="rgba(132,142,156,.16)";x.lineWidth=1;x.fillStyle="#5e6673";x.font="20px 'Public Sans',sans-serif";
+    for(var i=1;i<5;i++){var gy=H*i/5;x.beginPath();x.moveTo(0,gy);x.lineTo(W,gy);x.stroke();
+      x.fillText(fmtPx(hi-(hi-lo)*i/5),10,gy-7)}
+    var bw=W/candles.length;
+    if(candles[0].line){
+      x.strokeStyle="#f0b90b";x.lineWidth=3;x.beginPath();
+      candles.forEach(function(k,i){var px=i*bw+bw/2,py=Y(k.c);if(i===0)x.moveTo(px,py);else x.lineTo(px,py)});
+      x.stroke();x.lineWidth=1;
+    }else{
+      candles.forEach(function(k,i){
+        var up=k.c>=k.o,col=up?"#0ecb81":"#f6465d",cx=i*bw+bw/2;
+        x.strokeStyle=col;x.beginPath();x.moveTo(cx,Y(k.h));x.lineTo(cx,Y(k.l));x.stroke();
+        x.fillStyle=col;
+        var y1=Y(Math.max(k.o,k.c)),y2=Y(Math.min(k.o,k.c));
+        x.fillRect(i*bw+2,y1,Math.max(bw-4,2),Math.max(y2-y1,2));
+      });
+    }
+    if(d&&d.price){
+      x.strokeStyle="rgba(240,185,11,.9)";x.setLineDash([5,6]);
+      x.beginPath();x.moveTo(0,Y(d.price));x.lineTo(W,Y(d.price));x.stroke();x.setLineDash([]);
+      x.fillStyle="#f0b90b";x.font="700 21px 'Public Sans',sans-serif";
+      x.fillText(fmtPx(d.price),W-150,Math.max(24,Y(d.price)-9));
+    }
+    if(chartNote){x.fillStyle="#848e9c";x.font="19px 'Public Sans',sans-serif";x.fillText(chartNote,12,H-9)}
+  }
+
+  /* ---------- paper desk ---------- */
+  function posPnl(p){var d=assetData(p.kind,p.sym);return d&&d.price?p.size*p.dir*(d.price-p.entry)/p.entry:0}
+  function equity(){return bal+positions.reduce(function(s,p){return s+posPnl(p)},0)}
+  function msg(t){$("bplMktMsg").textContent=t}
+  function openPaper(dir){
+    var d=selData();
+    if(!d||!d.price){msg("Live price not ready yet — wait a few seconds, then trade.");return}
+    if(d.live&&Date.now()-d.at>90000){msg("Price feed looks stale — press Reconnect before paper trading.");return}
+    var size=parseFloat($("bplMktAmt").value)||0;
+    if(size<10){msg("Minimum paper amount is $10.");return}
+    if(size>equity()){msg("Not enough paper equity for "+fmtMoney(size)+". Reduce the amount or reset the session.");return}
+    var fee=size*0.001;bal-=fee;
+    positions.push({id:posUid++,kind:sel.kind,sym:sel.sym,name:sel.name,label:sel.label,dir:dir,size:size,entry:d.price,time:new Date()});
+    msg((dir>0?"Bought / Long ":"Sold / Short ")+sel.label+" · "+fmtMoney(size)+" paper at "+(sel.kind==="forex"?fmtPx(d.price):fmtUsd(d.price))+". Fee "+fmtMoney(fee)+". No real order was placed.");
+    renderPositions();
+  }
+  function closePaper(id){
+    var i=-1;positions.forEach(function(p,j){if(p.id===id)i=j});
+    if(i<0)return;
+    var p=positions[i],d=assetData(p.kind,p.sym);
+    if(!d||!d.price){msg("Live price unavailable — position stays open until the feed returns.");return}
+    var pnl=posPnl(p),fee=p.size*0.001;
+    bal+=pnl-fee;realized+=pnl-fee;positions.splice(i,1);
+    msg("Closed "+p.label+" paper position at "+(p.kind==="forex"?fmtPx(d.price):fmtUsd(d.price))+" · PnL "+(pnl-fee>=0?"+":"")+fmtMoney(pnl-fee)+" after fees.");
+    renderPositions();
+  }
+  function renderPositions(){
+    var eq=equity(),pnl=eq-10000;
+    $("bplMktBal").textContent=fmtMoney(bal);
+    $("bplMktEq").textContent=fmtMoney(eq);
+    var pnlEl=$("bplMktPnl");
+    pnlEl.textContent=(pnl>=0?"+":"")+fmtMoney(pnl);
+    pnlEl.className=pnl>=0?"up":"down";
+    var box=$("bplMktPositions");
+    if(!positions.length){
+      box.innerHTML='<p style="color:#848e9c;font-size:.88rem;margin:2px 0">No open paper positions. Pick any coin, stock, forex pair or gold above, then Buy / Long or Sell / Short.</p>';
+      return;
+    }
+    box.innerHTML="<b style='font-size:.92rem'>Open paper positions ("+positions.length+")</b>"+positions.map(function(p){
+      var d=assetData(p.kind,p.sym),v=posPnl(p);
+      return '<div class="bpl-mkt-posrow"><span><b class="'+(p.dir>0?"up":"down")+'">'+(p.dir>0?"LONG":"SHORT")+" "+esc(p.label)+'</b>'
+        +'<small>'+esc(p.name)+" · "+fmtMoney(p.size)+" at "+(p.kind==="forex"?fmtPx(p.entry):fmtUsd(p.entry))
+        +" · now "+(d&&d.price?(p.kind==="forex"?fmtPx(d.price):fmtUsd(d.price)):"—")+'</small></span>'
+        +'<span style="text-align:right"><b class="'+(v>=0?"up":"down")+'">'+(v>=0?"+":"")+fmtMoney(v)+'</b><br>'
+        +'<button type="button" class="bpl-mkt-close" data-mkt-close="'+p.id+'">Close</button></span></div>';
+    }).join("");
+    Array.prototype.forEach.call(box.querySelectorAll("[data-mkt-close]"),function(b){
+      b.addEventListener("click",function(){closePaper(parseInt(b.getAttribute("data-mkt-close"),10))});
+    });
+  }
+
+  /* ---------- tabs / tools / wiring ---------- */
+  var SOURCE={
+    crypto:"Crypto prices stream live from Binance public market data (USDT pairs, shown in USD). Tap any coin to open its chart and paper-trade it in this app.",
+    stocks:"Top US stocks with live perpetual reference prices from Hyperliquid xyz public data — they track the share price around the clock, including when US markets are closed. Paper only: no shares are bought or owned.",
+    forex:"EUR/USD, GBP/USD, USD/JPY and USD/KRW stream live (Hyperliquid xyz). Other pairs — including USD/SAR and USD/INR — are daily reference rates from ExchangeRate-API, with previous-day change from ECB data via Frankfurter where published.",
+    gold:"Gold, silver, oil, copper and world indices with live perpetual reference prices from Hyperliquid xyz public data. Paper only — no physical metal or index units are bought."
+  };
+  function setTab(t){
+    tab=t;
+    Array.prototype.forEach.call(app.querySelectorAll("[data-mkt-tab]"),function(b){
+      b.setAttribute("aria-selected",b.getAttribute("data-mkt-tab")===t?"true":"false");
+    });
+    $("marketGrid").hidden=t!=="crypto";
+    $("bplMktAltGrid").hidden=t==="crypto";
+    $("bplMktCryptoTools").hidden=t!=="crypto";
+    $("bplMktAltTools").hidden=t==="crypto";
+    $("bplMktSource").textContent=SOURCE[t];
+    if(t!=="crypto"){renderAlt();if(!hlAt)loadHL();if(t==="forex"&&!fxRates)loadFx()}
+  }
+  Array.prototype.forEach.call(app.querySelectorAll("[data-mkt-tab]"),function(b){
+    b.addEventListener("click",function(){setTab(b.getAttribute("data-mkt-tab"))});
+  });
+  Array.prototype.forEach.call(app.querySelectorAll("[data-mkt-sort]"),function(b){
+    b.addEventListener("click",function(){
+      altSort=b.getAttribute("data-mkt-sort");
+      Array.prototype.forEach.call(app.querySelectorAll("[data-mkt-sort]"),function(x){
+        x.setAttribute("aria-pressed",x===b?"true":"false")});
+      renderAlt();
+    });
+  });
+  $("bplMktSearch").addEventListener("input",function(){altQuery=this.value.trim().toLowerCase();renderAlt()});
+  Array.prototype.forEach.call(app.querySelectorAll("[data-mkt-iv]"),function(b){
+    b.addEventListener("click",function(){
+      interval=b.getAttribute("data-mkt-iv");
+      Array.prototype.forEach.call(app.querySelectorAll("[data-mkt-iv]"),function(x){
+        x.setAttribute("aria-pressed",x===b?"true":"false")});
+      candles=[];drawChart();loadChart();
+    });
+  });
+  Array.prototype.forEach.call(app.querySelectorAll("[data-mkt-q]"),function(b){
+    b.addEventListener("click",function(){
+      var v=Math.max(10,Math.floor(equity()*parseFloat(b.getAttribute("data-mkt-q"))));
+      $("bplMktAmt").value=v;
+    });
+  });
+  $("bplMktBuy").addEventListener("click",function(){openPaper(1)});
+  $("bplMktSell").addEventListener("click",function(){openPaper(-1)});
+  $("bplMktReset").addEventListener("click",function(){
+    bal=10000;realized=0;positions=[];
+    msg("Paper session reset to $10,000 virtual. Fresh start, zero risk.");
+    renderPositions();
+  });
+  $("bplMktOvBtc").addEventListener("click",function(){
+    setTab("crypto");selectAsset("crypto","BTC","Bitcoin","BTC/USDT",true);
+  });
+  Array.prototype.forEach.call(app.querySelectorAll("[data-mkt-ov]"),function(b){
+    b.addEventListener("click",function(){
+      var parts=b.getAttribute("data-mkt-ov").split(":"),kind=parts[0],sym=parts[1];
+      setTab(kind);
+      var row=altRows().filter(function(r){return r.sym===sym})[0];
+      selectAsset(kind,sym,row?row.name:sym,row?(row.pair||sym):sym,true);
+    });
+  });
+  window.addEventListener("bpl:coin",function(e){
+    var sym=e.detail&&e.detail.sym;if(!sym)return;
+    selectAsset("crypto",sym,CRYPTO_NAMES[sym]||sym,sym+"/USDT",true);
+  });
+  $("liveReconnect").addEventListener("click",function(){loadHL();loadFx();loadCryptoDetail();loadChart()});
+
+  function clock(){
+    var el=$("bplMktClock");if(!el)return;
+    try{
+      var now=new Date();
+      var et=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).format(now);
+      var parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(now);
+      var wd="",hh=0,mm=0;
+      parts.forEach(function(p){if(p.type==="weekday")wd=p.value;if(p.type==="hour")hh=+p.value;if(p.type==="minute")mm=+p.value});
+      var mins=hh*60+mm,open=["Mon","Tue","Wed","Thu","Fri"].indexOf(wd)>=0&&mins>=570&&mins<960;
+      el.textContent="New York "+et+" ET · US stocks "+(open?"OPEN":"CLOSED")+" · perp prices trade 24/7";
+    }catch(e){el.textContent=""}
+  }
+
+  /* ---------- boot + polling (only while the Market app is open) ---------- */
+  renderPositions();renderDetail();clock();
+  loadHL();loadFx();loadCryptoDetail();loadChart();
+  setInterval(function(){
+    clock();
+    if(document.hidden||!onMarket())return;
+    loadHL();loadCryptoDetail();
+  },6000);
+  setInterval(function(){if(!document.hidden&&onMarket())loadChart()},60000);
+  setInterval(function(){if(!document.hidden&&onMarket()&&tab==="forex")loadFx()},1800000);
+  window.addEventListener("bpl:page",function(e){
+    if(e.detail&&e.detail.page==="market"){loadHL();loadCryptoDetail();loadChart();clock()}
+  });
+})();
+</script>
 </body>
 
 
