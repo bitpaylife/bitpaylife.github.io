@@ -8788,18 +8788,18 @@ section[data-page="messenger"]{padding:12px 0 88px}
   <!-- BPL TUBE -->
   <section data-page="tube">
     <style>
-    .bt-wrap{width:min(1460px,100% - 20px);margin-inline:auto;padding:14px 0 90px}
+    .bt-wrap{width:100%;margin:0;padding:0}
     .bt-app{--bt-bg:#040b16;--bt-panel:rgba(10,25,45,.72);--bt-line:rgba(56,214,255,.18);--bt-line2:rgba(56,214,255,.45);
-      position:relative;border:1px solid var(--bt-line);border-radius:24px;overflow:hidden;color:#eaf6ff;
+      position:relative;border:0;border-radius:0;overflow:hidden;overflow:clip;color:#eaf6ff;width:100%;min-height:100dvh;
       background:radial-gradient(900px 420px at 85% -10%,rgba(124,58,237,.28),transparent 60%),radial-gradient(800px 400px at -10% 0,rgba(56,214,255,.20),transparent 55%),linear-gradient(180deg,#061224,#030a15 40%,#02070f);
-      box-shadow:0 30px 80px rgba(0,10,30,.55),inset 0 1px 0 rgba(255,255,255,.06);font-size:15px}
+      box-shadow:none;font-size:15px}
     .bt-app::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
       background:linear-gradient(rgba(56,214,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(56,214,255,.05) 1px,transparent 1px);background-size:44px 44px;
       -webkit-mask-image:linear-gradient(180deg,#000,transparent 340px);mask-image:linear-gradient(180deg,#000,transparent 340px)}
     .bt-app *{box-sizing:border-box}
     .bt-app button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     .bt-app img{display:block}
-    .bt-top{position:sticky;top:64px;z-index:40;display:flex;align-items:center;gap:12px;padding:12px 16px;
+    .bt-top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;padding:12px 16px;
       background:rgba(4,13,26,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--bt-line)}
     .bt-logo{flex:none;display:flex;align-items:center;gap:10px;font-family:"Chakra Petch",sans-serif;font-weight:700;letter-spacing:.14em;white-space:nowrap}
     .bt-logo .bt-play{width:38px;height:27px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:13px;
@@ -8823,7 +8823,7 @@ section[data-page="messenger"]{padding:12px 0 88px}
     .bt-add{height:42px;padding:0 16px;border-radius:999px;font-weight:700;white-space:nowrap;color:#04101f;
       background:linear-gradient(92deg,#38d6ff,#3ee6a8);box-shadow:0 6px 22px rgba(56,214,255,.35)}
     .bt-body{display:grid;grid-template-columns:212px minmax(0,1fr);position:relative;z-index:1}
-    .bt-side{padding:16px 12px;border-right:1px solid var(--bt-line);position:sticky;top:128px;align-self:start;max-height:calc(100dvh - 140px);overflow:auto;scrollbar-width:thin}
+    .bt-side{padding:16px 12px;border-right:1px solid var(--bt-line);position:sticky;top:69px;align-self:start;max-height:calc(100dvh - 69px);overflow:auto;scrollbar-width:thin}
     .bt-nav{display:grid;gap:4px}
     .bt-nav button{display:flex;align-items:center;gap:13px;padding:11px 13px;border-radius:13px;text-align:left;font-weight:600;color:#c7e6f7}
     .bt-nav button span{font-size:18px;width:24px;text-align:center}
@@ -8920,7 +8920,7 @@ section[data-page="messenger"]{padding:12px 0 88px}
     .bt-sheet input{width:100%;height:52px;border-radius:14px;border:1px solid var(--bt-line2);background:rgba(2,10,22,.9);color:#fff;padding:0 16px;font-size:16px;outline:none}
     .bt-sheet input:focus{border-color:#38d6ff;box-shadow:0 0 0 3px rgba(56,214,255,.18)}
     .bt-examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-    .bt-panel{position:fixed;top:136px;right:14px;width:min(380px,calc(100vw - 40px));max-height:70dvh;overflow:auto;z-index:60;
+    .bt-panel{position:fixed;top:76px;right:14px;width:min(380px,calc(100vw - 40px));max-height:70dvh;overflow:auto;z-index:60;
       background:rgba(6,18,36,.98);border:1px solid var(--bt-line2);border-radius:20px;padding:10px;box-shadow:0 30px 70px rgba(0,0,0,.65)}
     .bt-panel h4{margin:8px 10px 10px;font-family:"Chakra Petch",sans-serif;letter-spacing:.12em}
     .bt-notif{display:flex;gap:11px;width:100%;text-align:left;padding:10px;border-radius:14px;align-items:center}
@@ -8966,15 +8966,72 @@ section[data-page="messenger"]{padding:12px 0 88px}
       .bt-mobnav button.on{background:linear-gradient(92deg,rgba(56,214,255,.4),rgba(124,58,237,.35));color:#fff}
       .bt-grid{grid-template-columns:1fr;gap:24px}
       .bt-shortsrow{grid-auto-columns:146px}
-      .bt-top{top:64px;padding:10px 10px;gap:8px}
-      .bt-playerwrap{position:sticky;top:128px;z-index:20}
+      .bt-top{top:0;padding:10px 10px;gap:8px}
+      .bt-playerwrap{position:sticky;top:65px;z-index:20}
     }
     @media(max-width:560px){.bt-logo b{display:none}.bt-search .bt-go{width:46px}#btGear{display:none}}
     @media(prefers-reduced-motion:reduce){.bt-app *{animation:none!important;transition:none!important}}
+
+    /* ===== BPL Tube full-screen fit: the Tube IS the page =====
+       Like the big video apps on the web: no site header, footer or
+       site bottom bar around it, no card floating inside the page.
+       Tube fills the whole screen edge to edge; its own top bar sticks
+       to the very top and its own bottom bar sits at the very bottom.
+       The back arrow in the Tube top bar returns to BitPayLife home. */
+    html:has([data-page="tube"].page-active){scroll-padding-top:69px;background:#02070f}
+    body:has([data-page="tube"].page-active){background:#02070f;padding-bottom:0}
+    body:has([data-page="tube"].page-active)>header,
+    body:has([data-page="tube"].page-active)>footer,
+    body:has([data-page="tube"].page-active) #bottomNav{display:none!important}
+    section[data-page="tube"]{padding:0}
+    /* no entry transform: it would trap the fixed Tube bottom bar */
+    [data-page="tube"].page-active{animation:none}
+    .bt-body{min-height:calc(100dvh - 69px)}
+    .bt-top{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+    .bt-back{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+      color:#eaf6ff;text-decoration:none;font-size:20px;font-weight:700}
+    .bt-back:hover{background:rgba(56,214,255,.14)}
+    .bt-watch{max-width:1720px;margin-inline:auto;width:100%}
+    .bt-toast{bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    /* BPL-01 docks small at the bottom-left, clear of the player */
+    body:has([data-page="tube"].page-active) #bplBot{left:12px;right:auto;top:auto;
+      bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      transform:none!important;width:46px;transition:none}
+    body:has([data-page="tube"].page-active) #bplBot .bot-row{justify-content:flex-start}
+    body:has([data-page="tube"].page-active) #bplBot .bot-avatar{width:46px;height:46px}
+    body:has([data-page="tube"].page-active) #bplBot .bot-bubble{position:absolute;left:0;bottom:58px;
+      width:min(300px,calc(100vw - 24px));margin:0}
+    body:has([data-page="tube"].page-active) #bplBotRestore{left:12px;right:auto;
+      bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      border-radius:999px;border-right:1px solid var(--line2);padding:5px 12px 5px 5px}
+    @media(max-width:860px){
+      .bt-top{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+      .bt-search input{font-size:16px}
+      .bt-main{padding:12px 12px calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+      /* player and feed thumbnails run edge to edge, like a video app */
+      .bt-playerwrap{margin:-12px -12px 0}
+      .bt-player{border-radius:0;border-left:0;border-right:0;box-shadow:none}
+      .bt-card .bt-thumb{margin-inline:-12px;border-radius:0;border-left:0;border-right:0}
+      .bt-skel{margin-inline:-12px;border-radius:0}
+      .bt-back{width:36px;height:42px}
+      .bt-iconbtn{width:38px;height:42px}
+      .bt-add{height:42px;padding:0 10px}
+      .bt-banner{margin:-12px -12px 0;border-radius:0}
+      /* Tube bottom bar: full width at the screen edge, not a floating pill */
+      .bt-mobnav{left:0;right:0;transform:none;bottom:0;border-radius:0;border:0;
+        border-top:1px solid var(--bt-line2);justify-content:space-around;
+        padding:4px 6px calc(4px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+      .bt-mobnav button{flex:1;max-width:96px;width:auto;height:48px}
+      .bt-toast{bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+      body:has([data-page="tube"].page-active) #bplBot,
+      body:has([data-page="tube"].page-active) #bplBotRestore{
+        bottom:calc(68px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    }
     </style>
     <div class="bt-wrap">
       <div class="bt-app" id="bplTube">
         <div class="bt-top">
+          <a class="bt-back" href="#/home" aria-label="Back to BitPayLife home" title="BitPayLife home">←</a>
           <button type="button" class="bt-logo" data-bt-nav="home" aria-label="BPL Tube home">
             <span class="bt-play">▶</span><span><b>BPL TUBE</b><small>ONE WORLD</small></span>
           </button>
