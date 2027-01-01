@@ -4069,6 +4069,7 @@ body:has(#social.page-active) #bplBotRestore{
 #reelPlayer .rp-top b{font-size:1.12rem;text-shadow:0 1px 8px rgba(0,0,0,.9)}
 #reelPlayer .rp-count{margin-left:auto;font-size:.8rem;font-weight:700;color:rgba(255,255,255,.85);
   text-shadow:0 1px 8px rgba(0,0,0,.9)}
+#reelPlayer .rp-mini{pointer-events:auto;min-height:38px;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.45);color:#fff;font:inherit;font-size:.82rem;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #reelPlayer .rp-close{pointer-events:auto;width:42px;height:42px;border-radius:50%;border:0;
   background:rgba(0,0,0,.4);color:#fff;font-size:22px;line-height:1;cursor:pointer}
 #reelPlayer .rp-info{position:absolute;left:14px;right:82px;z-index:5;color:#fff;pointer-events:none;
@@ -7668,6 +7669,7 @@ body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;botto
           <button class="rp-close" id="rpClose" type="button" aria-label="Close reel">←</button>
           <b>Reel</b>
           <span class="rp-count" id="rpCount"></span>
+          <button class="rp-mini" id="rpMini" type="button" aria-label="Minimize reel to a floating mini player — it keeps playing while you browse, and the player shows how to float it over other apps">⧉ Mini</button>
         </div>
         <div class="rp-captionbox" id="rpCaptionBox" hidden>
           <p id="rpCaptionText"></p>
@@ -15431,7 +15433,7 @@ window.BPLLoadFirebase=function(cb,onErr){
           ytFrame.setAttribute("allow","accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen");
           ytFrame.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
           ytFrame.setAttribute("sandbox","allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
-          if(window.BPLFloat)BPLFloat.open({media:ytFrame,placeholder:wrap,title:"Video",sourceUrl:info.url,sourceLabel:"Original",
+          if(window.BPLFloat)BPLFloat.open({media:ytFrame,placeholder:wrap,title:"Video",sourceUrl:info.url,sourceLabel:"YouTube",
             onClose:function(){ytFrame=null}});
           else{wrap.replaceChild(ytFrame,facade);activeYtRestore=restoreFacade}
         });
@@ -15469,7 +15471,8 @@ window.BPLLoadFirebase=function(cb,onErr){
           frame.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
           frame.setAttribute("sandbox","allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
           if(window.BPLFloat)BPLFloat.open({media:frame,placeholder:wrap,
-            title:"Video",tall:info.platform==="x",sourceUrl:info.url,sourceLabel:"Original"});
+            title:"Video",tall:info.platform==="x",sourceUrl:info.url,
+            sourceLabel:{facebook:"Facebook",instagram:"Instagram",tiktok:"TikTok",x:"X"}[info.platform]||"Original"});
           else wrap.replaceChild(frame,facade2);
         });
         wrap.appendChild(facade2);
@@ -15899,7 +15902,13 @@ window.BPLLoadFirebase=function(cb,onErr){
       frame.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
       frame.setAttribute("sandbox","allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
       frame.setAttribute("scrolling","no");
-      frame.addEventListener("load",done);
+      frame.addEventListener("load",function(){
+        done();
+        if(info.platform==="youtube"&&frame.contentWindow){
+          try{frame.contentWindow.postMessage(JSON.stringify(
+            {event:"listening",id:"bpl-reel",channel:"widget"}),"https://www.youtube.com")}catch(e){}
+        }
+      });
       media.appendChild(frame);slide._mediaEl=frame;
     }else if(info){
       done();
@@ -15962,6 +15971,45 @@ window.BPLLoadFirebase=function(cb,onErr){
       try{feed.focus({preventScroll:true})}catch(e){feed.focus()}
     });
   }
+  /* YouTube embed reports its playhead (enablejsapi) — remember it so a
+     floated reel resumes near the same second instead of restarting. */
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://www.youtube.com")return;
+    var d=e.data;try{if(typeof d==="string")d=JSON.parse(d)}catch(err){return}
+    if(!d||d.event!=="infoDelivery"||!d.info||typeof d.info.currentTime!=="number")return;
+    rpSlides.forEach(function(slide){
+      if(slide._mediaEl&&slide._mediaEl.contentWindow===e.source)
+        slide._ytTime=d.info.currentTime;
+    });
+  });
+  /* ⧉ Mini in the reel player: hand the playing reel to the floating
+     mini-player (native file keeps its exact position; an embed reloads
+     with autoplay, YouTube resuming near the same second), then close
+     the full-screen player so browsing continues underneath. The float
+     bar then offers ⧉ PiP · App for native video, or ↗ YT app etc. */
+  function rpFloatCurrent(){
+    var slide=rpSlides[rpIdx];if(!slide)return;
+    var info=slide._info,media=slide._mediaEl;
+    if(!media||media.tagName==="BUTTON"||!window.BPLFloat){
+      toast("This reel opens at the original — tap Original ↗");return;
+    }
+    if(info&&info.platform==="youtube"&&slide._ytTime>3&&media.tagName==="IFRAME"){
+      try{
+        var u=new URL(media.src);
+        u.searchParams.set("start",String(Math.floor(slide._ytTime)));
+        media.src=u.toString();
+      }catch(e){}
+    }
+    var label=info?({youtube:"YouTube",facebook:"Facebook",instagram:"Instagram",
+      tiktok:"TikTok",x:"X"}[info.platform]||""):"";
+    var wasPlaying=media.tagName!=="VIDEO"||!media.paused;
+    slide._mediaEl=null;slide._mounted=false;
+    BPLFloat.open({media:media,tall:true,originHash:"#/social",
+      title:"Reel · @"+(slide._author.handle||"member"),
+      sourceUrl:info?info.url:"",sourceLabel:label});
+    if(media.tagName==="VIDEO"&&wasPlaying)media.play().catch(function(){});
+    closeReelPlayer();
+  }
   function closeReelPlayer(){
     var box=$("reelPlayer");if(!box||box.hidden)return;
     if(rpObserver){rpObserver.disconnect();rpObserver=null}
@@ -15984,6 +16032,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     var box=$("reelPlayer"),feed=$("rpFeed");
     if(!box||!feed)return;
     $("rpClose").addEventListener("click",closeReelPlayer);
+    var rpMini=$("rpMini");if(rpMini)rpMini.addEventListener("click",rpFloatCurrent);
     feed.addEventListener("scroll",function(){
       if(box.hidden)return;
       clearTimeout(rpScrollTimer);
@@ -27259,7 +27308,7 @@ window.BPLLoadMaps=function(cb,onErr){
     $("tubePlayer").innerHTML='<div class="bp-player" id="tubePh" style="aspect-ratio:16/9;background:#000"></div>'+
       '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px">'+
       '<a class="btn primary" href="https://www.youtube.com/watch?v='+encodeURIComponent(id)+'" target="_blank" rel="noopener">\u2197 Open on YouTube</a>'+
-      '<span style="color:var(--muted);font-size:.85rem;line-height:1.5;flex:1;min-width:220px">Tap \u29c9 Mini on the video and it keeps playing in a floating corner while you browse other BitPayLife pages \u2014 drag its top bar or edges anywhere (it snaps to a corner), Hide tucks it to the side while it keeps playing, \u2922 expands it back, \u2715 closes it. YouTube cannot float over other apps from a website \u2014 tap YT app in the player to open it in YouTube. If YouTube shows \u201CSign in to confirm you\u2019re not a bot\u201D, that is YouTube\u2019s own check on your connection \u2014 open it on YouTube and sign in once in this same browser, then come back and tap Play. BitPayLife cannot bypass that check.</span></div>';
+      '<span style="color:var(--muted);font-size:.85rem;line-height:1.5;flex:1;min-width:220px">Tap \u29c9 Mini on the video and it keeps playing in a floating corner while you browse other BitPayLife pages \u2014 drag its top bar or edges anywhere (it snaps to a corner), Hide tucks it to the side while it keeps playing, \u2922 expands it back, \u2715 closes it. Honest limit: no website can float YouTube over other apps or play it in the background \u2014 tap \u2197 YT app in the player to open it in the YouTube app, where floating depends on YouTube and your plan. BitPayLife\u2019s own videos get a \u29c9 PiP \u00b7 App button that floats over other apps. If YouTube shows \u201CSign in to confirm you\u2019re not a bot\u201D, that is YouTube\u2019s own check on your connection \u2014 open it on YouTube and sign in once in this same browser, then come back and tap Play. BitPayLife cannot bypass that check.</span></div>';
     var tubePh=$("tubePh"),tubeFrame=document.createElement("iframe");
     tubeFrame.src="https://www.youtube.com/embed/"+encodeURIComponent(id)+"?autoplay=1&rel=0&playsinline=1";
     tubeFrame.title="BitPayLife video";tubeFrame.allowFullscreen=true;
@@ -32651,6 +32700,8 @@ window.BPLMega={open:openMega,close:closeMega};
     "#bplFloat .bf-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.8rem;font-weight:700}",
     "#bplFloat .bf-btn{flex:none;min-height:36px;min-width:36px;padding:6px 8px;border-radius:999px;border:1px solid rgba(124,234,255,.5);background:rgba(56,214,255,.14);color:#eaf6ff;font:inherit;font-size:.76rem;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}",
     "#bplFloat .bf-btn:hover{background:rgba(56,214,255,.3)}",
+    "#bplFloat .bf-pip{background:#38d6ff;border-color:#38d6ff;color:#03202e}",
+    "#bplFloat .bf-pip:hover{background:#7ceaff}",
     "#bplFloat .bf-btn:focus-visible{outline:3px solid #38d6ff;outline-offset:2px}",
     "#bplFloat .bf-stage{position:relative;background:#000;aspect-ratio:16/9}",
     "#bplFloat.tall .bf-stage{aspect-ratio:auto;height:min(440px,58vh)}",
@@ -32681,7 +32732,7 @@ window.BPLMega={open:openMega,close:closeMega};
     ".bpl-float-ph.portrait{aspect-ratio:9/12}",
     ".holo-videos-in article{position:relative}",
     ".bf-native-btn{position:absolute;top:10px;right:10px;z-index:3;min-height:38px;padding:8px 13px;border-radius:999px;border:1px solid rgba(124,234,255,.6);background:rgba(3,16,32,.88);color:#eaf6ff;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}",
-    "@media(max-width:560px){#bplFloat .bf-title{font-size:.74rem}#bplFloat .bf-btn{padding:6px 7px;min-width:34px}#bplFloat.mini .bf-title{display:none}#bplFloat.mini .bf-grip{margin-right:auto}#bplFloat.inline .bf-open{display:none!important}}",
+    "@media(max-width:560px){#bplFloat .bf-title{font-size:.74rem}#bplFloat .bf-btn{padding:6px 7px;min-width:34px}#bplFloat.mini .bf-title{display:none}#bplFloat.mini .bf-grip{margin-right:auto}#bplFloat.inline .bf-btn{padding:6px 7px}}",
     "@media(prefers-reduced-motion:reduce){#bplFloat{transition:none}}"
   ].join("\n");
   var style=document.createElement("style");style.textContent=css;document.head.appendChild(style);
@@ -32692,7 +32743,7 @@ window.BPLMega={open:openMega,close:closeMega};
     '<button type="button" class="bf-btn bf-mini" aria-label="Minimize video to a small floating corner player">⧉ Mini</button>'+
     '<button type="button" class="bf-btn bf-expand" aria-label="Expand video back to its place" hidden>⤢</button>'+
     '<button type="button" class="bf-btn bf-hide" aria-label="Hide video to the side edge — it keeps playing" hidden>⇥ Hide</button>'+
-    '<button type="button" class="bf-btn bf-pip" aria-label="Picture in picture — float over other apps" hidden>PiP</button>'+
+    '<button type="button" class="bf-btn bf-pip" aria-label="Picture in picture — float over other apps while you use another app" hidden>⧉ PiP · App</button>'+
     '<a class="bf-btn bf-open" target="_blank" rel="noopener" hidden style="text-decoration:none;display:none;align-items:center"></a>'+
     '<button type="button" class="bf-btn bf-close" aria-label="Close video">✕</button></div>'+
     '<div class="bf-stage">'+
@@ -32753,15 +32804,15 @@ window.BPLMega={open:openMega,close:closeMega};
     var drag="Drag the top bar or any edge to move it — it snaps to a corner. ⇥ Hide tucks it to the side (▶ Video tab brings it back) and it keeps playing. ";
     if(cur.native){
       return drag+(pipBtn.hidden
-        ?"This phone/browser does not offer Picture-in-Picture here, so switching to another app will pause it."
-        :"To use another app while it plays, tap PiP first — then it floats over other apps (if your phone allows PiP).");
+        ?"This phone/browser does not offer Picture-in-Picture here, so switching to another app will pause it. Inside BitPayLife it keeps playing in this floating player."
+        :"Want to use another app? Tap ⧉ PiP · App first — then this video floats over other apps and keeps playing, like YouTube. If your phone asks, allow Picture-in-Picture for this browser in phone Settings.");
     }
     if(cur.sourceLabel==="YouTube"){
-      return drag+"YouTube videos cannot float over other apps from a website, and background play is YouTube's own feature. Tap ↗ YT app to open it in YouTube, where PiP/background depends on YouTube and your plan.";
+      return drag+"Honest limit: this is a YouTube video, and no website can float YouTube over other apps or play it in the background — that is YouTube's own feature. Tap ↗ YT app to open it in the YouTube app; there, floating/background play depends on YouTube and your plan. Inside BitPayLife, this mini player keeps it playing while you browse.";
     }
     return drag+(cur.sourceLabel
-      ?cur.sourceLabel+" videos cannot float over other apps from a website. Tap ↗ "+cur.sourceLabel+" to open it there."
-      :"This video cannot float over other apps from a website.");
+      ?"Honest limit: "+cur.sourceLabel+" videos cannot float over other apps from a website. Tap ↗ "+cur.sourceLabel+" to open it in its own app. Inside BitPayLife, this mini player keeps it playing while you browse."
+      :"This video cannot float over other apps from a website, but inside BitPayLife this mini player keeps it playing while you browse.");
   }
   function setState(s){
     if(!cur)return;
@@ -32845,7 +32896,8 @@ window.BPLMega={open:openMega,close:closeMega};
   }
 
   function deriveSource(media,opts){
-    if(opts.sourceUrl)return{url:opts.sourceUrl,label:opts.sourceLabel||"Open"};
+    if(opts.sourceUrl&&opts.sourceLabel&&opts.sourceLabel!=="Original")
+      return{url:opts.sourceUrl,label:opts.sourceLabel};
     var src=(media&&media.getAttribute&&media.getAttribute("src"))||"";
     var yt=src.match(/youtube\.com\/embed\/([A-Za-z0-9_-]{6,20})/);
     if(yt)return{url:"https://www.youtube.com/watch?v="+yt[1],label:"YouTube"};
@@ -32853,7 +32905,9 @@ window.BPLMega={open:openMega,close:closeMega};
     if(fb){try{return{url:decodeURIComponent(fb[1]),label:"Facebook"}}catch(e){}}
     var x=src.match(/platform\.twitter\.com\/embed\/Tweet\.html\?id=(\d+)/);
     if(x)return{url:"https://x.com/i/status/"+x[1],label:"X"};
-    return{url:"",label:""};
+    if(/instagram\.com\//.test(src))return{url:opts.sourceUrl||"",label:"Instagram"};
+    if(/tiktok\.com\//.test(src))return{url:opts.sourceUrl||"",label:"TikTok"};
+    return{url:opts.sourceUrl||"",label:""};
   }
 
   function open(opts){
@@ -32876,8 +32930,27 @@ window.BPLMega={open:openMega,close:closeMega};
     host.classList.add("on");
     if(cur.native){
       cur.media.setAttribute("playsinline","");
+      cur.media.controls=true;
+      try{cur.media.disablePictureInPicture=false}catch(e){}
       try{cur.media.autoPictureInPicture=true}catch(e){}
       try{cur.media.setAttribute("autopictureinpicture","")}catch(e){}
+      if(!cur.media._bplPipWired){
+        cur.media._bplPipWired=true;
+        cur.media.addEventListener("enterpictureinpicture",function(){
+          if(cur&&cur.native)hintEl.textContent="Floating over other apps now — use any app, the video keeps playing. Tap the floating video to pause, or bring it back here.";
+        });
+        cur.media.addEventListener("leavepictureinpicture",function(){
+          if(cur&&cur.native)hintEl.textContent=hintText();
+        });
+      }
+      /* Lock-screen / other-app media controls, where the browser offers them */
+      try{
+        if("mediaSession" in navigator&&window.MediaMetadata){
+          navigator.mediaSession.metadata=new MediaMetadata({title:cur.title,artist:"BitPayLife"});
+          navigator.mediaSession.setActionHandler("play",function(){if(cur&&cur.native)cur.media.play().catch(function(){})});
+          navigator.mediaSession.setActionHandler("pause",function(){if(cur&&cur.native)cur.media.pause()});
+        }
+      }catch(e){}
     }
     var canPip=cur.native&&((document.pictureInPictureEnabled&&cur.media.requestPictureInPicture)||cur.media.webkitSetPresentationMode);
     pipBtn.hidden=!canPip;
@@ -32926,8 +32999,9 @@ window.BPLMega={open:openMega,close:closeMega};
     if(document.pictureInPictureElement===v){
       if(document.exitPictureInPicture)document.exitPictureInPicture().catch(function(){});
     }else if(v.requestPictureInPicture){
+      if(v.paused)v.play().catch(function(){});
       v.requestPictureInPicture().catch(function(){
-        hintEl.textContent="Picture-in-Picture was blocked by this phone/browser. Play the video first, then tap PiP; also check PiP is allowed for this browser in phone Settings.";
+        hintEl.textContent="Picture-in-Picture was blocked by this phone/browser. Play the video first, then tap ⧉ PiP · App; also allow Picture-in-Picture for this browser in phone Settings (Apps → your browser → Picture-in-picture).";
       });
     }else if(v.webkitSetPresentationMode){
       try{v.webkitSetPresentationMode("picture-in-picture")}catch(e){}
@@ -32985,6 +33059,19 @@ window.BPLMega={open:openMega,close:closeMega};
     if(cur.state==="inline")syncInline(true);
     else if(cur.state==="mini"){host.style.width=miniWidth()+"px";snapCorner()}
     else clampPos();
+  });
+
+  /* Leaving for another app: ask the phone to float a playing native
+     video automatically (YouTube-style). Browsers may refuse without a
+     tap — then the ⧉ PiP · App button is the reliable way, and the hint
+     says so honestly. Embeds (YouTube etc.) cannot do this at all. */
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden||!cur||!cur.native)return;
+    var v=cur.media;
+    if(v.paused||v.ended||document.pictureInPictureElement===v)return;
+    if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;
+    if(document.pictureInPictureEnabled&&v.requestPictureInPicture)
+      v.requestPictureInPicture().catch(function(){});
   });
 
   window.BPLFloat={
