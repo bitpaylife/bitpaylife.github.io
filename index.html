@@ -8834,6 +8834,9 @@ section[data-page="messenger"]{padding:12px 0 88px}
     .bt-app *{box-sizing:border-box}
     .bt-app button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     .bt-app img{display:block}
+    /* Tube headings stay plain white — never the site-wide gradient h2 */
+    .bt-app h2,.bt-app h3{background:none;-webkit-background-clip:border-box;background-clip:border-box;
+      color:#eaf6ff;-webkit-text-fill-color:currentColor;font-family:inherit;letter-spacing:normal}
     .bt-top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;padding:12px 16px;
       background:rgba(4,13,26,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--bt-line)}
     .bt-logo{flex:none;display:flex;align-items:center;gap:10px;font-family:"Chakra Petch",sans-serif;font-weight:700;letter-spacing:.14em;white-space:nowrap}
@@ -8989,10 +8992,23 @@ section[data-page="messenger"]{padding:12px 0 88px}
     .bt-sclose{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:14px;z-index:155;width:46px;height:46px;border-radius:50%;
       background:rgba(10,25,45,.8);color:#fff;font-size:20px;display:grid;place-items:center}
     .bt-mobnav{display:none}
-    .bt-librow{display:flex;align-items:center;gap:12px;margin:26px 0 14px}
-    .bt-librow h2{margin:0;font-size:1.2rem}
-    .bt-chanrow{display:flex;gap:16px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--bt-line);text-align:left;width:100%}
-    .bt-chanrow img{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none}
+    .bt-librow{display:flex;align-items:center;gap:10px;margin:14px 0 2px}
+    .bt-librow h2{margin:0;font-size:.95rem;font-weight:700}
+    /* History / You: small video rows only, no big cards */
+    .bt-small{display:grid;gap:0;max-width:760px}
+    .bt-srow{display:flex;gap:9px;align-items:center;padding:4px;border-radius:12px;min-width:0}
+    .bt-srow:hover{background:rgba(56,214,255,.08)}
+    .bt-simg{position:relative;flex:none;width:104px;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#0a1f38;padding:0}
+    .bt-simg img{width:100%;height:100%;object-fit:cover}
+    .bt-simg .bt-dur{right:4px;bottom:4px;font-size:.66rem;padding:1px 5px;border-radius:5px}
+    .bt-simg .bt-live{left:4px;bottom:4px;font-size:.62rem;padding:2px 6px}
+    .bt-smeta{flex:1;min-width:0;text-align:left;padding:0}
+    .bt-smeta h3{margin:0;font-size:.88rem;line-height:1.32;font-weight:600;font-family:inherit;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .bt-smeta p{margin:3px 0 0;color:#9db8cc;font-size:.78rem;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .bt-sdots{width:28px;height:28px;font-size:15px}
+    @media(max-width:560px){.bt-simg{width:84px}.bt-smeta h3{font-size:.82rem}.bt-smeta p{font-size:.74rem}}
+    .bt-chanrow{display:flex;gap:12px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--bt-line);text-align:left;width:100%}
+    .bt-chanrow img{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none}
     .bt-chanrow h3{margin:0 0 3px}
     .bt-chanrow p{margin:0;color:#9db8cc;font-size:.88rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
     @media(max-width:1080px){.bt-watch{grid-template-columns:1fr}.bt-upnext{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.bt-upnext h3{grid-column:1/-1}}
@@ -28426,11 +28442,11 @@ window.BPLLoadMaps=function(cb,onErr){
     return new Promise(function(resolve,reject){
       var pending=routes.length,done=false;
       function fail(){if(!done&&--pending===0){
-        if(!attempt)setTimeout(function(){btYtPage(path,1).then(resolve,reject)},1500);
+        if(!attempt)setTimeout(function(){btYtPage(path,1).then(resolve,reject)},700);
         else reject(new Error("busy"))}}
       routes.forEach(function(r,i){
         setTimeout(function(){if(done)return;
-          btFetchText(r,20000).then(function(html){
+          btFetchText(r,12000).then(function(html){
             if(done)return;
             if(html&&html.charAt(0)==="{"){try{var w=JSON.parse(html);
               if(w&&w.contents)html=w.contents}catch(e){}}
@@ -28438,7 +28454,7 @@ window.BPLLoadMaps=function(cb,onErr){
             if(!data){fail();return}
             done=true;resolve(data);
           },fail);
-        },i*1500)});
+        },i*900)});
     })}
   function btParseInitial(html){
     if(!html)return null;
@@ -28605,11 +28621,28 @@ window.BPLLoadMaps=function(cb,onErr){
           short:/\/shorts\//.test(it.url||"")||/#shorts/i.test(it.title||"")}})
         .filter(Boolean)},function(){return[]})}
 
+  /* One slow proxy must never hold the whole feed hostage: every source
+     gets a time cap, whatever arrived renders first, the rest joins in. */
+  function btCap(promise,ms){
+    return Promise.race([promise.then(function(v){return v},function(){return null}),
+      new Promise(function(r){setTimeout(function(){r(null)},ms)})])}
+  function btDelay(ms){return new Promise(function(r){setTimeout(r,ms)})}
+  function btStrip(list){return (list||[]).slice(0,36).map(function(v){
+    return {id:v.id,title:v.title,channel:v.channel||"",channelId:v.channelId||"",
+      handle:v.handle||"",avatar:v.avatar||"",views:v.views||"",time:v.time||"",
+      ts:v.ts||0,dur:v.dur||"",live:!!v.live,short:!!v.short}})}
+  function btFeedCacheSave(key){
+    if(btFeed.length)store(key,{ts:Date.now(),list:btStrip(btFeed),
+      shorts:btStrip(btShortsPool).slice(0,14)})}
+  function btFeedCacheLoad(key){
+    var c=store(key);
+    return (c&&c.list&&c.list.length)?c:null}
+
   /* ---------- cards ---------- */
   function btCard(v){
     return '<article class="bt-card" data-bt-video="'+esc(v.id)+'">'+
       '<button type="button" class="bt-thumb" data-bt-play="'+esc(v.id)+'" aria-label="Play '+esc(v.title)+'">'+
-      '<img loading="lazy" src="'+btThumb(v.id)+'" alt="" data-bt-hover="'+esc(v.id)+'">'+
+      '<img loading="lazy" src="'+btThumb(v.id)+'" alt="" data-bt-hover="'+esc(v.id)+'" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+esc(v.id)+'/mqdefault.jpg\'">'+
       (v.live?'<span class="bt-live">🔴 LIVE</span>':'')+
       (v.dur?'<span class="bt-dur">'+esc(v.dur)+'</span>':'')+'</button>'+
       '<div class="bt-meta">'+
@@ -28619,6 +28652,17 @@ window.BPLLoadMaps=function(cb,onErr){
       esc([v.views,v.time||(v.ts?btRelTime(v.ts):"")].filter(Boolean).join(" · "))+'</p></div>'+
       '<button type="button" class="bt-dots" data-bt-menu="'+esc(v.id)+'" aria-label="More">⋮</button>'+
       '</div></article>'}
+  function btSmallCard(v){
+    return '<article class="bt-srow" data-bt-video="'+esc(v.id)+'">'+
+      '<button type="button" class="bt-simg" data-bt-play="'+esc(v.id)+'" aria-label="Play '+esc(v.title)+'">'+
+      '<img loading="lazy" src="'+btThumb(v.id)+'" alt="" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+esc(v.id)+'/mqdefault.jpg\'">'+
+      (v.live?'<span class="bt-live">🔴 LIVE</span>':'')+
+      (v.dur?'<span class="bt-dur">'+esc(v.dur)+'</span>':'')+'</button>'+
+      '<button type="button" class="bt-smeta" data-bt-play="'+esc(v.id)+'"><h3>'+esc(v.title)+'</h3><p>'+
+      esc([v.channel,v.views,v.time||(v.ts?btRelTime(v.ts):"")].filter(Boolean).join(" · "))+
+      '</p></button>'+
+      '<button type="button" class="bt-dots bt-sdots" data-bt-menu="'+esc(v.id)+'" aria-label="More">⋮</button>'+
+      '</article>'}
   function btRelTime(ts){var h=(Date.now()-ts)/36e5;
     if(h<1)return Math.max(1,Math.round(h*60))+"m ago";
     if(h<24)return Math.round(h)+"h ago";
@@ -28661,17 +28705,31 @@ window.BPLLoadMaps=function(cb,onErr){
     var y=btRoot.getBoundingClientRect().top+window.scrollY-66;
     window.scrollTo({top:Math.max(0,y),behavior:"auto"})}
 
-  /* ---------- home feed ---------- */
-  function btHomeSources(){
+  /* ---------- home feed ----------
+     Load fix: the feed used to wait for EVERY source (each added channel
+     plus two searches, all through slow public proxies) before showing a
+     single video — with 2-3 channels added it sat on skeletons. Now the
+     last good feed opens instantly from cache, each channel's videos
+     render the moment they arrive, searches join after, and any source
+     slower than its cap is skipped for this round instead of blocking. */
+  var btHomeGen=0;
+  function btHomeJobs(){
     var jobs=[];
-    btSubs.slice(0,8).forEach(function(c){jobs.push(btChannelRss(c))});
+    btSubs.slice(0,8).forEach(function(c){
+      jobs.push(btCap(btChannelRss(c),10000))});
     var topKw=Object.keys(btAff.kw).sort(function(a,b){return btAff.kw[b]-btAff.kw[a]}).slice(0,2);
     var topics=topKw.length?topKw.concat([BT_TOPICS[btTopicIdx%BT_TOPICS.length]])
       :[BT_TOPICS[btTopicIdx%BT_TOPICS.length],BT_TOPICS[(btTopicIdx+3)%BT_TOPICS.length]];
-    topics.forEach(function(t){jobs.push(btSearch(t).then(function(r){
-      btShortsPool=btShortsPool.concat(r.shorts);return r.videos},function(){return[]}))});
-    return Promise.all(jobs).then(function(parts){
-      return parts.reduce(function(a,b){return a.concat(b)},[])})}
+    /* with channels added, one discovery search is plenty for first paint;
+       scroll (btLoadMore) brings the rest — fewer proxy fights, faster load */
+    if(btSubs.length>=3)topics=topics.slice(0,1);
+    topics.forEach(function(t,i){
+      jobs.push(btCap(btDelay(500+i*700).then(function(){return btSearch(t)})
+        .then(function(r){
+          var seenS={};btShortsPool=btShortsPool.concat(r.shorts).filter(function(x){
+            if(seenS[x.id])return false;seenS[x.id]=1;return true});
+          return r.videos}),14000))});
+    return jobs}
   function btRenderFeed(append){
     var grid=$("btFeedGrid");if(!grid)return;
     var html="",list=append?btFeed.slice(append):btFeed;
@@ -28691,31 +28749,61 @@ window.BPLLoadMaps=function(cb,onErr){
     btObserver=new IntersectionObserver(function(es){
       if(es[0].isIntersecting)btLoadMore()},{rootMargin:"900px"});
     btObserver.observe(s)}
+  function btFeedBusy(){
+    btMain.innerHTML=btChipsHtml()+
+      '<div class="bt-status">📡<br><br>Feed is busy — please try again.<br><br>'+
+      '<button type="button" class="bt-btn primary" data-bt-retry="home">↻ Retry</button></div>'}
   function btLoadHome(){
     btView={name:"home"};btSetNav("home");btChip=btChip||"All";
-    btMain.innerHTML=btChipsHtml()+'<div id="btFeedWrap">'+btSkeleton(9)+'</div>';
-    btFeed=[];btShortsPool=[];btSeenIds={};
     if(btChip==="Shorts"){btOpenShortsFeed();return}
-    var job;
-    if(btChip==="All"||btChip==="For You")job=btHomeSources();
-    else job=btSearch(BT_CHIPQ[btChip]||btChip).then(function(r){
-      btShortsPool=r.shorts;return r.videos});
+    var gen=++btHomeGen;
+    var cacheKey="bt_feed_"+((btChip==="All"||btChip==="For You")?"All":btChip);
+    var cached=btFeedCacheLoad(cacheKey);
+    btFeed=[];btShortsPool=[];btSeenIds={};
+    var rendered=false,fromCache=false;
+    if(cached){
+      btFeed=cached.list.filter(function(v){return v&&v.id&&!btHidden[v.id]});
+      btShortsPool=cached.shorts||[];
+      btFeed.forEach(function(v){btSeenIds[v.id]=1});
+      btMain.innerHTML=btChipsHtml()+'<div id="btFeedWrap"></div>';
+      btRenderFeed(0);rendered=true;fromCache=true;
+    }else{
+      btMain.innerHTML=btChipsHtml()+'<div id="btFeedWrap">'+btSkeleton(6)+
+        '<div class="bt-status" style="padding:14px">📺 Loading your channels…</div></div>'}
     btLoading=true;
-    job.then(function(list){
+    var jobs=(btChip==="All"||btChip==="For You")?btHomeJobs()
+      :[btCap(btSearch(BT_CHIPQ[btChip]||btChip).then(function(r){
+          btShortsPool=r.shorts;return r.videos}),14000)];
+    var pending=jobs.length;
+    function settle(){
+      if(gen!==btHomeGen)return;
+      if(--pending>0)return;
       btLoading=false;
       if(btView.name!=="home")return;
-      btFeed=btRank(list);
-      btFeed.forEach(function(v){btSeenIds[v.id]=1});
-      var seenS={};btShortsPool=btShortsPool.filter(function(s){
-        if(seenS[s.id])return false;seenS[s.id]=1;return true});
-      if(!btFeed.length){btMain.innerHTML=btChipsHtml()+
-        '<div class="bt-status">📡<br><br>Feed is busy — please try again.<br><br>'+
-        '<button type="button" class="bt-btn primary" data-bt-retry="home">↻ Retry</button></div>';return}
-      btRenderFeed(0);
-    },function(){btLoading=false;
-      if(btView.name!=="home")return;
-      btMain.innerHTML=btChipsHtml()+'<div class="bt-status">📡<br><br>Feed is busy — please try again.<br><br>'+
-        '<button type="button" class="bt-btn primary" data-bt-retry="home">↻ Retry</button></div>'})}
+      if(rendered&&!fromCache)btFeedCacheSave(cacheKey);
+      else if(!rendered)btFeedBusy()}
+    jobs.forEach(function(job){
+      job.then(function(list){
+        if(gen!==btHomeGen||btView.name!=="home"){settle();return}
+        if(list&&list.length){
+          if(!rendered||fromCache){
+            /* first fresh batch replaces cache/skeleton right away */
+            btFeed=btRank(list);btSeenIds={};
+            btFeed.forEach(function(v){btSeenIds[v.id]=1});
+            if(!$("btFeedWrap"))btMain.innerHTML=btChipsHtml()+'<div id="btFeedWrap"></div>';
+            btRenderFeed(0);rendered=true;fromCache=false;
+          }else{
+            var fresh=btRank(list.filter(function(v){return !btSeenIds[v.id]}));
+            fresh.forEach(function(v){btSeenIds[v.id]=1});
+            if(fresh.length){
+              btFeed=btFeed.concat(fresh);
+              var g=$("btFeedGrid2")||$("btFeedGrid");
+              if(g)g.insertAdjacentHTML("beforeend",fresh.map(btCard).join(""))}}
+          btFeedCacheSave(cacheKey)}
+        settle()})});
+    /* watchdog: skeletons never spin forever */
+    setTimeout(function(){
+      if(gen===btHomeGen&&btView.name==="home"&&!rendered)btFeedBusy()},16000)}
   function btLoadMore(){
     if(btLoading||btView.name!=="home")return;
     btLoading=true;btTopicIdx++;
@@ -28730,9 +28818,9 @@ window.BPLLoadMaps=function(cb,onErr){
       job=btSearch((BT_CHIPQ[btChip]||btChip)+" "+BT_TOPICS[btTopicIdx%BT_TOPICS.length])
         .then(function(r){return r.videos},function(){return[]});
     }
-    job.then(function(list){
+    btCap(job,12000).then(function(list){
       btLoading=false;
-      if(btView.name!=="home")return;
+      if(btView.name!=="home"||!list)return;
       var fresh=btRank(list.filter(function(v){return !btSeenIds[v.id]}));
       fresh.forEach(function(v){btSeenIds[v.id]=1});
       if(!fresh.length)return;
@@ -28744,21 +28832,36 @@ window.BPLLoadMaps=function(cb,onErr){
   /* ---------- subscriptions / library ---------- */
   function btLoadSubs(){
     btView={name:"subs"};btSetNav("subs");
-    btMain.innerHTML='<div class="bt-pillbtnrow">'+btSubs.map(function(c){
+    var head='<div class="bt-pillbtnrow">'+btSubs.map(function(c){
       return '<button type="button" class="bt-pillbtn" data-bt-chan="'+esc(c.id)+'" data-bt-handle="'+esc(c.handle||"")+'">'+esc(c.name)+'</button>'}).join("")+
-      '</div><div id="btFeedWrap">'+btSkeleton(9)+'</div>';
-    Promise.all(btSubs.slice(0,12).map(btChannelRss)).then(function(parts){
-      if(btView.name!=="subs")return;
-      var list=parts.reduce(function(a,b){return a.concat(b)},[])
-        .sort(function(a,b){return (b.ts||0)-(a.ts||0)});
+      '</div><div id="btFeedWrap">';
+    var cached=btFeedCacheLoad("bt_feed_subs"),pool=[],rendered=false;
+    if(cached){
+      btFeed=cached.list;btShortsPool=btFeed.filter(function(v){return v.short});
+      btMain.innerHTML=head+'<div class="bt-grid">'+btFeed.map(btCard).join("")+'</div></div>';
+      rendered=true;
+    }else btMain.innerHTML=head+btSkeleton(6)+
+      '<div class="bt-status" style="padding:14px">📺 Loading your channels…</div></div>';
+    var jobs=btSubs.slice(0,12).map(function(c){return btCap(btChannelRss(c),10000)});
+    var pending=jobs.length;
+    function draw(){
+      var list=pool.slice().sort(function(a,b){return (b.ts||0)-(a.ts||0)});
       btFeed=list;btShortsPool=list.filter(function(v){return v.short});
-      var wrap=$("btFeedWrap");
-      wrap.innerHTML=list.length?'<div class="bt-grid">'+list.map(btCard).join("")+'</div>'
-        :'<div class="bt-status">📺<br><br>No new videos yet.</div>'})}
+      var wrap=$("btFeedWrap");if(!wrap)return;
+      wrap.innerHTML='<div class="bt-grid">'+list.map(btCard).join("")+'</div>';
+      rendered=true;btFeedCacheSave("bt_feed_subs")}
+    jobs.forEach(function(job){
+      job.then(function(list){
+        if(btView.name!=="subs")return;
+        if(list&&list.length){pool=pool.concat(list);draw()}
+        if(--pending===0&&!rendered){
+          var wrap=$("btFeedWrap");
+          if(wrap)wrap.innerHTML='<div class="bt-status">📺<br><br>Channels are busy — please try again.<br><br>'+
+            '<button type="button" class="bt-btn primary" data-bt-retry-subs="1">↻ Retry</button></div>'}})})}
   function btLibSection(title,icon,list,empty){
     return '<div class="bt-librow"><h2>'+icon+" "+title+'</h2></div>'+
-      (list.length?'<div class="bt-grid">'+list.map(btCard).join("")+'</div>'
-        :'<div class="bt-status" style="padding:16px">'+empty+'</div>')}
+      (list.length?'<div class="bt-small">'+list.map(btSmallCard).join("")+'</div>'
+        :'<div class="bt-status" style="padding:8px 4px;text-align:left">'+empty+'</div>')}
   function btLoadLibrary(which){
     btView={name:which||"library"};btSetNav(which||"library");
     var liked=Object.keys(btLiked).map(function(k){return btLiked[k]}).reverse();
@@ -28794,8 +28897,9 @@ window.BPLLoadMaps=function(cb,onErr){
     btView={name:"channel"};btSetNav("");
     btMain.innerHTML='<div class="bt-status"><div class="bt-spin"></div>Channel…</div>';
     btScrollTop();
-    var cacheKey="bt_chan_"+path,cached=store(cacheKey);
+    var cacheKey="bt_chan_"+path,cached=store(cacheKey),shown=false;
     function show(ch,tab){
+      shown=true;
       btChan=ch;btRenderChannel(tab||"home");
       ch.videos.forEach(function(v){if(!v.channel){v.channel=ch.meta.name;v.channelId=ch.meta.id;
         v.handle=ch.meta.handle;v.avatar=ch.meta.avatar}});
@@ -28803,6 +28907,28 @@ window.BPLLoadMaps=function(cb,onErr){
         v.handle=ch.meta.handle;v.avatar=ch.meta.avatar}});
       btFeed=ch.videos;btShortsPool=ch.shorts}
     if(cached&&Date.now()-cached.ts<18e5){show(cached.data)}
+    /* Fast path: the channel's latest videos (RSS) usually land long
+       before the full channel page through the proxies — show them
+       first, then upgrade to the full page when it arrives. */
+    var sub=id?btSubs.filter(function(c){return c.id===id})[0]:null;
+    if(id&&!shown){
+      btCap(btChannelRss({id:id,name:sub?sub.name:(handle||"Channel"),
+        handle:handle||(sub?sub.handle:""),avatar:sub?sub.avatar:""}),10000)
+      .then(function(vids){
+        if(btView.name!=="channel"||shown||!vids||!vids.length)return;
+        show({meta:{id:id,name:sub?sub.name:(vids[0].channel||handle||"Channel"),
+            handle:handle||(sub?sub.handle:""),avatar:sub?sub.avatar:"",
+            banner:"",desc:"",subs:sub?sub.subs||"":""},
+          videos:vids.filter(function(v){return !v.short}),
+          shorts:vids.filter(function(v){return v.short}),
+          posts:[],loaded:{home:true},path:path})})}
+    /* slow notice instead of an endless spinner (late data still renders) */
+    setTimeout(function(){
+      if(btView.name==="channel"&&!shown)
+        btMain.innerHTML='<div class="bt-status"><div class="bt-spin"></div>'+
+          'Channel is taking long…<br><br>'+
+          '<button type="button" class="bt-btn primary" data-bt-retry-chan="'+esc(path)+'">↻ Retry</button> '+
+          '<a class="bt-btn" href="https://www.youtube.com'+esc(path)+'" target="_blank" rel="noopener">↗ YouTube</a></div>'},13000);
     btYtPage(path).then(function(data){
       if(btView.name!=="channel")return;
       var meta=btChannelMeta(data),col=btCollect(data);
@@ -28813,21 +28939,7 @@ window.BPLLoadMaps=function(cb,onErr){
       store(cacheKey,{ts:Date.now(),data:ch});
       show(ch,btChan&&btChan.path===path?btChan.tab:"home");
     },function(){
-      if(btView.name!=="channel"||cached)return;
-      if(id){var sub=btSubs.filter(function(c){return c.id===id})[0];
-        btChannelRss({id:id,name:sub?sub.name:(handle||"Channel"),
-          handle:handle||(sub?sub.handle:""),avatar:sub?sub.avatar:""})
-        .then(function(vids){
-          if(btView.name!=="channel")return;
-          if(!vids.length){btChanError(path);return}
-          show({meta:{id:id,name:sub?sub.name:(vids[0].channel||handle||"Channel"),
-              handle:handle||(sub?sub.handle:""),avatar:sub?sub.avatar:"",
-              banner:"",desc:"",subs:sub?sub.subs||"":""},
-            videos:vids.filter(function(v){return !v.short}),
-            shorts:vids.filter(function(v){return v.short}),
-            posts:[],loaded:{home:true},path:path});
-        },function(){btChanError(path)});
-        return}
+      if(btView.name!=="channel"||shown)return;
       btChanError(path)})}
   function btChanError(path){
     btMain.innerHTML='<div class="bt-status">📡<br><br>Channel could not be loaded. Check your connection and try again.<br><br>'+
@@ -28928,6 +29040,7 @@ window.BPLLoadMaps=function(cb,onErr){
     else{btSubs.push({id:meta.id,handle:meta.handle,name:meta.name,avatar:meta.avatar,subs:meta.subs||""});
       btLearn({channelId:meta.id,title:meta.name},3);btToast("🔔 "+meta.name)}
     btSave();btRenderSide();
+    store("bt_feed_All",null);store("bt_feed_subs",null);
     btMain.querySelectorAll("[data-bt-sub]").forEach(function(b){
       if(b.getAttribute("data-bt-sub")===meta.id){
         var on=btIsSub(meta.id);
@@ -28987,7 +29100,8 @@ window.BPLLoadMaps=function(cb,onErr){
     if(v.channelId)jobs.push(btChannelRss({id:v.channelId,name:v.channel,handle:v.handle,avatar:v.avatar}));
     jobs.push(btSearch(btKw(v.title).slice(0,4).join(" ")||v.channel||"technology")
       .then(function(r){return r.videos},function(){return[]}));
-    Promise.all(jobs).then(function(parts){
+    Promise.all(jobs.map(function(j){return btCap(j,10000)})).then(function(parts){
+      parts=parts.map(function(x){return x||[]});
       if(btView.name!=="watch"||!btWatch||btWatch.id!==v.id)return;
       var list=parts.reduce(function(a,b){return a.concat(b)},[])
         .filter(function(x){return x.id!==v.id});
@@ -29144,12 +29258,14 @@ window.BPLLoadMaps=function(cb,onErr){
     btMain.innerHTML='<div class="bt-status"><div class="bt-spin"></div>⚡ Shorts…</div>';
     var jobs=btSubs.slice(0,4).map(btChannelRss);
     jobs.push(btSearch("viral shorts").then(function(r){return r.shorts},function(){return[]}));
-    Promise.all(jobs).then(function(parts){
-      var list=parts.reduce(function(a,b){return a.concat(b)},[])
+    Promise.all(jobs.map(function(j){return btCap(j,10000)})).then(function(parts){
+      var list=parts.map(function(x){return x||[]}).reduce(function(a,b){return a.concat(b)},[])
         .filter(function(v){return v.short||!v.dur});
       var seen={};list=list.filter(function(v){if(seen[v.id])return false;seen[v.id]=1;return true});
       if(btView.name!=="shorts")return;
       btShortsPool=list;
+      if(!list.length){btMain.innerHTML='<div class="bt-status">⚡<br><br>Shorts are busy — please try again.<br><br>'+
+        '<button type="button" class="bt-btn primary" data-bt-nav="shorts">↻ Retry</button></div>';return}
       btMain.innerHTML='<div class="bt-shelf" style="margin-top:0"><h2><span class="bt-zap">⚡</span>Shorts</h2>'+
         '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:20px 12px">'+
         list.map(function(s,i){return btShortCard(s,i)}).join("")+'</div></div>';
@@ -29171,6 +29287,12 @@ window.BPLLoadMaps=function(cb,onErr){
         return '<button type="button" class="bt-pillbtn'+(i===0?" on":"")+'" data-bt-sfilter="'+f+'">'+f+'</button>'}).join("")+
       '</div><div id="btSearchBody">'+btSkeleton(9)+'</div>';
     btScrollTop();
+    setTimeout(function(){
+      if(btView.name!=="search"||btQuery!==q)return;
+      var b=$("btSearchBody");
+      if(b&&b.querySelector(".bt-skel"))b.innerHTML=
+        '<div class="bt-status">📡<br><br>Search is busy — please try again.<br><br>'+
+        '<button type="button" class="bt-btn primary" data-bt-retry-search="1">↻ Retry</button></div>'},14000);
     btSearch(q).then(function(r){
       if(btView.name!=="search"||btQuery!==q)return;
       btFeed=r.videos;btShortsPool=r.shorts;
@@ -29283,9 +29405,10 @@ window.BPLLoadMaps=function(cb,onErr){
         '<div class="bt-switchrow">🎯 Algorithm<button type="button" class="bt-btn" data-bt-resetaff="1">Reset</button></div>';
       return}
     p.innerHTML='<h4>🔔 NOTIFICATIONS</h4><div class="bt-status"><div class="bt-spin"></div></div>';
-    Promise.all(btSubs.slice(0,10).map(btChannelRss)).then(function(parts){
+    Promise.all(btSubs.slice(0,10).map(function(c){return btCap(btChannelRss(c),9000)}))
+    .then(function(parts){
       if(p.hidden||p._kind!=="bell")return;
-      var list=parts.reduce(function(a,b){return a.concat(b)},[])
+      var list=parts.map(function(x){return x||[]}).reduce(function(a,b){return a.concat(b)},[])
         .sort(function(a,b){return (b.ts||0)-(a.ts||0)}).slice(0,20);
       btFeed=list.concat(btFeed);
       p.innerHTML='<h4>🔔 NOTIFICATIONS</h4>'+(list.length?list.map(function(v){
@@ -29297,8 +29420,9 @@ window.BPLLoadMaps=function(cb,onErr){
       btSeen=Date.now();store("bt_seen_v1",btSeen);
       var dot=$("btBellDot");if(dot)dot.hidden=true})}
   function btCheckBell(){
-    Promise.all(btSubs.slice(0,6).map(btChannelRss)).then(function(parts){
-      var list=parts.reduce(function(a,b){return a.concat(b)},[]);
+    Promise.all(btSubs.slice(0,6).map(function(c){return btCap(btChannelRss(c),9000)}))
+    .then(function(parts){
+      var list=parts.map(function(x){return x||[]}).reduce(function(a,b){return a.concat(b)},[]);
       var fresh=list.filter(function(v){return v.ts&&v.ts>btSeen}).length;
       var dot=$("btBellDot");
       if(dot&&fresh){dot.hidden=false;dot.textContent=fresh>9?"9+":fresh}},function(){})}
@@ -29406,7 +29530,11 @@ window.BPLLoadMaps=function(cb,onErr){
     if(e.target.closest("[data-bt-retry]")){btLoadHome();return}
     if(e.target.closest("[data-bt-retry-search]")){btDoSearch(btQuery);return}
     var rc=e.target.closest("[data-bt-retry-chan]");
-    if(rc){btOpenChannelPath(rc.getAttribute("data-bt-retry-chan"));return}
+    if(rc){var rp=rc.getAttribute("data-bt-retry-chan");
+      if(/^\/@/.test(rp))btOpenChannel("",rp.slice(1));
+      else if(/^\/channel\//.test(rp))btOpenChannel(rp.slice(9),"");
+      else btOpenChannelPath(rp);return}
+    if(e.target.closest("[data-bt-retry-subs]")){btLoadSubs();return}
     var set=e.target.closest("[data-bt-set]");
     if(set){var k=set.getAttribute("data-bt-set");btSet[k]=!btSet[k];
       set.classList.toggle("on",btSet[k]);btSave();return}
@@ -29480,7 +29608,7 @@ window.BPLLoadMaps=function(cb,onErr){
   function btBoot(){
     if(!/#\/tube/.test(location.hash))return;
     btRenderSide();
-    if(!btBooted){btBooted=true;btLoadHome();btCheckBell();setTimeout(btScrollTop,60)}}
+    if(!btBooted){btBooted=true;btLoadHome();setTimeout(btCheckBell,6000);setTimeout(btScrollTop,60)}}
   window.addEventListener("hashchange",btBoot);btBoot();
   }
 
