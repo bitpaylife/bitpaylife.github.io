@@ -4352,6 +4352,136 @@ body:has(#social.page-active) #bplBot .bot-avatar{width:46px;height:46px}
 body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;bottom:58px;width:min(300px,calc(100vw - 24px));margin:0}
 @media(prefers-reduced-motion:reduce){#social .s2-tool-btn{transition:none}}
 </style>
+
+<style>
+/* ===== Half-page menu, clean Messenger chats, Live broadcast =====
+   Menu drawer covers half the page so half the post stays visible,
+   like the big social apps. Social content stays inside Social. */
+.drawer{width:min(380px,50vw)}
+.drawer-overlay{background:rgba(2,8,18,.16);backdrop-filter:none;-webkit-backdrop-filter:none}
+@media(max-width:640px){
+  .drawer{width:50vw}
+  .drawer-head{padding:12px 12px 10px;gap:8px}
+  .drawer-head b{font-size:1rem}
+  .drawer-head small{display:none}
+  .drawer-close{width:34px;height:34px;flex:none}
+  .drawer-body{padding:10px 10px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .drawer-search{font-size:.9rem;padding:9px 10px}
+  .drawer-item{gap:9px;padding:11px 4px;min-height:46px}
+  .drawer-item b{font-size:.92rem}
+  .drawer-item .sub{display:none}
+  .drawer-label{margin:14px 2px 6px;letter-spacing:.14em}
+}
+#social .s2-more-sheet{display:block}
+#social .s2-more-sheet[hidden]{display:none}
+#social .s2-more-backdrop{background:rgba(2,8,18,.16)}
+#social .s2-more-panel{position:absolute;top:0;right:0;bottom:0;width:min(380px,50vw);
+  max-height:none;margin:0;border:0;border-left:1px solid var(--soc-line);
+  border-radius:18px 0 0 18px;padding:14px 12px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  box-shadow:-16px 0 44px rgba(2,8,18,.28);animation:s2DrawerIn .26s cubic-bezier(.2,.8,.25,1)}
+@keyframes s2DrawerIn{from{transform:translateX(105%)}to{transform:none}}
+#social .s2-more-grab{display:none}
+#social .s2-more-head{gap:9px;margin-bottom:8px}
+#social .s2-more-head .ow-globe-mini{width:34px;height:34px;flex:none}
+#social .s2-more-head h3{font-size:1.05rem}
+#social .s2-more-head p{font-size:.8rem}
+#social .s2-more-grid{grid-template-columns:1fr;gap:0}
+#social .s2-tool-btn{min-height:52px;padding:9px 6px;gap:10px;border:0;
+  border-bottom:1px solid var(--soc-line);border-radius:0;background:transparent;text-decoration:none}
+#social .s2-tool-btn:hover{background:var(--soc-hover)}
+#social .s2-tool-btn .ic{width:34px;height:34px;border-radius:50%;font-size:1rem}
+#social .s2-tool-btn .ic.live-ic{background:#e41e3f;color:#fff}
+#social .s2-tool-btn b{font-size:.93rem}
+#social .s2-more-foot{flex-direction:column;gap:8px;margin-top:12px}
+#social .s2-more-foot button,#social .s2-more-foot a{flex:none;width:100%;min-height:44px}
+#social .s2-more-note{font-size:.76rem;text-align:left}
+@media(max-width:640px){
+  #social .s2-more-panel{width:50vw;padding:12px 10px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #social .s2-more-head p{display:none}
+  #social .s2-tool-btn small{display:none}
+  #social .s2-tool-btn b{font-size:.9rem}
+  #social .s2-more-foot button,#social .s2-more-foot a{font-size:.86rem;padding:9px 8px}
+}
+@media(prefers-reduced-motion:reduce){#social .s2-more-panel{animation:none}}
+/* feed scroll: not crowded — one filter row, one story row, posts sooner */
+#social .s2-feed-filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:8px 12px 0}
+#social .s2-feed-filters .s2-chip{flex:none;min-width:0;min-height:34px;padding:6px 2px;font-size:.8rem}
+#social .s2-feed-filters .s2-chip.live-chip{color:#e41e3f;font-weight:800}
+#social .s2-stories{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;padding:10px 12px 2px}
+#social .s2-story .ring{width:min(46px,100%);height:auto;aspect-ratio:1}
+#social .s2-story small{font-size:.64rem;margin-top:4px;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15}
+#social .s2-compose-trigger{margin-top:6px;padding:8px 12px}
+@media(max-width:420px){#social .s2-story .ring{width:min(40px,100%)}
+  #social .s2-feed-filters .s2-chip{font-size:.76rem}}
+/* Messenger chats: clean list, then one conversation */
+#social .s2-chats{background:var(--soc-card);margin-top:4px;padding:10px 12px 14px}
+#social .s2-chats-head{display:flex;align-items:center;gap:10px}
+#social .s2-chats-head h3{margin:0;font-size:1.55rem;font-weight:800;letter-spacing:-.02em;flex:1}
+#social .s2-chats-new{width:40px;height:40px;flex:none;border:0;border-radius:50%;
+  background:var(--soc-pill);color:var(--soc-text);cursor:pointer;display:grid;place-items:center}
+#social .s2-chats-new svg{width:19px;height:19px}
+#social .s2-chat-search{width:100%;box-sizing:border-box;margin-top:10px;min-height:42px;
+  border:0;border-radius:999px;background:var(--soc-pill);color:var(--soc-text);
+  padding:10px 16px;font:inherit;font-size:.95rem}
+#social .s2-chat-search::placeholder{color:var(--soc-muted)}
+#social .s2-chat-status{display:flex;gap:16px;padding:14px 2px 4px;justify-content:flex-start}
+#social .s2-status-item{flex:1 1 0;min-width:0;max-width:72px;background:none;border:0;padding:0;cursor:pointer;
+  color:var(--soc-text);font:inherit;text-align:center}
+#social .s2-status-item .s2-ava{width:56px;height:56px;margin:0 auto;font-size:1rem}
+#social .s2-status-item small{display:block;margin-top:5px;font-size:.72rem;color:var(--soc-muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#social .s2-chat-filters{display:flex;gap:6px;padding:10px 0 4px;flex-wrap:wrap}
+#social .s2-chat-filters .s2-chip{min-height:34px;padding:6px 14px}
+#social .s2-chats .hint{margin:6px 2px 4px;font-size:.82rem}
+#social .soc-thread{padding:9px 6px;border-radius:12px;gap:11px}
+#social .soc-thread .s2-ava{width:52px!important;height:52px!important;flex:none}
+#social .soc-thread b{font-size:.97rem}
+#social .soc-thread small{font-size:.86rem;margin-top:1px}
+#social .soc-thread.unread small{color:var(--soc-text);font-weight:700}
+#social .s2-thread-unread{flex:none;background:#e41e3f;color:#fff;font-size:.66rem;
+  font-weight:800;border-radius:999px;padding:3px 8px}
+#social .s2-chat-noresults{color:var(--soc-muted);text-align:center;padding:22px 10px;font-size:.92rem}
+#social #s2Panel-messages .s2-chatview{display:none}
+#social #s2Panel-messages.chat-open .s2-chats{display:none}
+#social #s2Panel-messages.chat-open .s2-chatview{display:block;background:var(--soc-card);
+  margin-top:4px;padding:8px 12px 14px}
+#social .s2-chatview-head{display:flex;align-items:center;gap:10px;padding:4px 0 10px;
+  border-bottom:1px solid var(--soc-line)}
+#social .s2-chatview-head .s2-ava{width:40px;height:40px;flex:none}
+#social .s2-chatview-head .who{flex:1;min-width:0}
+#social .s2-chatview-head .who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#social .s2-chatview-head .who small{color:var(--soc-muted);font-size:.78rem}
+#social .s2-chat-back{width:38px;height:38px;flex:none;border:0;border-radius:50%;
+  background:var(--soc-pill);color:var(--soc-text);font-size:1.05rem;cursor:pointer}
+#social .s2-chat-call{flex:none;border:0;border-radius:999px;padding:9px 14px;cursor:pointer;
+  background:var(--soc-accent-soft);color:var(--soc-accent);font:inherit;font-weight:800;
+  font-size:.85rem;text-decoration:none}
+#social #s2Panel-messages .soc-chat{height:min(52dvh,460px);margin-top:10px;border:0;background:transparent;padding:6px 2px}
+#social #s2Panel-messages .soc-comment-form{margin-top:10px}
+#social #s2Panel-messages .soc-comment-form input{border-radius:999px;padding:11px 16px}
+#social #s2Panel-messages .soc-comment-form .s2-btn{border-radius:999px;padding:0 18px}
+/* Live broadcast inside Social */
+#social .s2-live-wrap{padding:4px 0 8px}
+#social .s2-live-head{background:var(--soc-card);padding:12px 14px 10px;margin-top:4px}
+#social .s2-live-head h3{margin:0;font-size:1.35rem;font-weight:800;display:flex;align-items:center;gap:9px}
+#social .s2-live-dot{width:11px;height:11px;border-radius:50%;background:#e41e3f;flex:none;
+  box-shadow:0 0 0 4px rgba(228,30,63,.18)}
+#social .s2-live-head p{margin:5px 0 0;color:var(--soc-muted);font-size:.88rem;line-height:1.5}
+#social .s2-live-sub{margin:16px 14px 2px;font-size:1rem;color:var(--soc-text)}
+#social .s2-golive{margin:12px 12px 0;padding:14px}
+#social .s2-golive h3{margin:0 0 4px}
+#social .s2-golive .s2-label{margin-top:12px}
+#social .s2-live-steps{margin:10px 0 0;padding-left:20px;color:var(--soc-muted);
+  font-size:.88rem;line-height:1.65}
+#social .s2-live-pill{display:inline-block;background:#e41e3f;color:#fff;font-size:.64rem;
+  font-weight:800;letter-spacing:.06em;border-radius:4px;padding:2px 6px;vertical-align:2px;margin-left:6px}
+#social .s2-end-live{width:calc(100% - 24px);margin:8px 12px 0;min-height:44px;border:0;
+  border-radius:10px;background:#e41e3f;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+#social #s2GoLiveBtn{background:#e41e3f;color:#fff}
+.msg-search{margin-top:10px;border-radius:999px}
+.msg-contact{border-radius:12px}
+.msg-contact .msg-avatar{width:48px;height:48px}
+</style>
 </head>
 <body>
 
@@ -7030,7 +7160,7 @@ body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;botto
           <div class="s2-head-actions">
             <button class="s2-iconbtn" type="button" data-dash="explore" aria-label="Search people and posts" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
             <button class="s2-iconbtn" type="button" data-dash="messages" aria-label="Messenger — private messages" title="Messenger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="m7.5 13.5 2.5-2.7 2 2 3-3.3"/></svg><span class="s2-icon-badge" id="s2MsgIconBadge" hidden>0</span></button>
-            <button class="s2-iconbtn" id="s2MoreBtn" type="button" aria-haspopup="dialog" aria-controls="s2MoreSheet" aria-expanded="false" aria-label="More — ONE WORLD Social tools" title="More"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button>
+            <button class="s2-iconbtn" id="s2MoreBtn" type="button" aria-haspopup="dialog" aria-controls="s2MoreSheet" aria-expanded="false" aria-label="Menu — ONE WORLD Social" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
             <button class="s2-pill" id="s2ProfilePill" type="button" aria-label="My profile"><span class="s2-ava" id="s2PillAva">BP</span><span id="s2PillHandle">@guest</span></button>
           </div>
         </div>
@@ -7046,14 +7176,16 @@ body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;botto
           <div class="s2-more-grab" aria-hidden="true"></div>
           <div class="s2-more-head">
             <span class="ow-globe-mini" aria-hidden="true"></span>
-            <div><h3 id="s2MoreTitle">ONE WORLD Social tools</h3><p>Every country, every people — one clean community.</p></div>
+            <div><h3 id="s2MoreTitle">Menu</h3><p>ONE WORLD Social — every country, every people.</p></div>
             <button class="s2-more-close" id="s2MoreClose" type="button" aria-label="Close tools">✕</button>
           </div>
           <div class="s2-more-grid">
             <button class="s2-tool-btn" type="button" data-dash="feed"><span class="ic" aria-hidden="true">⌂</span><span><b>Feed</b><small>Posts from everyone</small></span></button>
             <button class="s2-tool-btn" type="button" data-dash="video"><span class="ic" aria-hidden="true">▶</span><span><b>Reel</b><small>Reel posts from the feed</small></span></button>
+            <button class="s2-tool-btn" type="button" data-dash="live"><span class="ic live-ic" aria-hidden="true">●</span><span><b>Live Broadcast</b><small>Watch live · go live</small></span></button>
             <button class="s2-tool-btn" type="button" data-dash="people"><span class="ic" aria-hidden="true">◎</span><span><b>People</b><small>Follow members</small></span></button>
-            <button class="s2-tool-btn" type="button" data-dash="messages"><span class="ic" aria-hidden="true">◌</span><span><b>Messages</b><small>Private chat</small></span><span class="bdg" id="s2MsgBadge" hidden>0</span></button>
+            <button class="s2-tool-btn" type="button" data-dash="messages"><span class="ic" aria-hidden="true">◌</span><span><b>Chats</b><small>Messenger · private chat</small></span><span class="bdg" id="s2MsgBadge" hidden>0</span></button>
+            <a class="s2-tool-btn" href="#/messenger"><span class="ic" aria-hidden="true">✆</span><span><b>Voice &amp; Video Call</b><small>Messenger call with a friend ID</small></span></a>
             <button class="s2-tool-btn" type="button" data-dash="alerts"><span class="ic" aria-hidden="true">◔</span><span><b>Notifications</b><small>Likes, replies, follows</small></span><span class="bdg" id="s2AlertBadge" hidden>0</span></button>
             <button class="s2-tool-btn" type="button" data-dash="ai"><span class="ic" aria-hidden="true">✦</span><span><b>BPL-01 AI</b><small>Caption, hashtag, help</small></span></button>
             <button class="s2-tool-btn" type="button" data-dash="autopost"><span class="ic" aria-hidden="true">↗</span><span><b>Cross-Post</b><small>X · Telegram · Instagram · Facebook</small></span></button>
@@ -7113,7 +7245,6 @@ body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;botto
 
       <!-- FEED -->
       <div class="s2-panel on" id="s2Panel-feed">
-        <div class="s2-community-strip"><span class="ow-globe-mini" aria-hidden="true"></span><span><b class="notranslate" translate="no">ONE WORLD</b> · Every country, every people</span><a href="#/one-world">Vision →</a></div>
         <div class="s2-filters s2-feed-main" role="tablist" aria-label="Feed">
           <button class="s2-chip on" type="button" data-filter="foryou">For You</button>
           <button class="s2-chip" type="button" data-filter="following">Following</button>
@@ -7123,8 +7254,7 @@ body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;botto
           <button class="s2-chip" type="button" data-filter="photo">Photos</button>
           <button class="s2-chip" type="button" data-filter="video">Videos</button>
           <button class="s2-chip" type="button" data-filter="reel">Reel</button>
-          <button class="s2-chip" type="button" data-filter="Crypto Signal">Crypto Signals</button>
-          <button class="s2-chip" type="button" data-filter="Vision 2030">Vision 2030</button>
+          <button class="s2-chip live-chip" type="button" data-filter="Live">● Live</button>
           <button class="s2-chip" type="button" data-filter="saved">Saved</button>
         </div>
         <div class="s2-stories" id="s2Stories" aria-label="Stories"></div>
@@ -7187,6 +7317,36 @@ body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;botto
         </div>
         <p class="hint" style="margin:2px 4px 12px">Reels are normal posts — paste a reel link in <b>＋ Post</b> and it appears in the feed with every other post. This tab just filters them. Tap a reel and it opens full screen — swipe up or down for the next one. ⛔ No adult / 18+ content.</p>
         <div id="s2VideoFeed"></div>
+      </div>
+
+      <!-- LIVE BROADCAST (inside Social only) -->
+      <div class="s2-panel" id="s2Panel-live">
+        <div class="s2-live-wrap">
+          <div class="s2-live-head">
+            <h3><a class="s2-chat-back" href="#/social" aria-label="Back to Social feed" style="display:grid;place-items:center;text-decoration:none">←</a><span class="s2-live-dot" aria-hidden="true"></span>Live Broadcast</h3>
+            <p>Watch members live here, inside Social. Live posts also appear in the feed with every other post.</p>
+          </div>
+          <div id="s2LiveNow" aria-label="Live now"></div>
+          <div class="s2-glass s2-card s2-golive">
+            <h3>Go live</h3>
+            <p class="hint">Start your live on YouTube or Facebook, copy the live link, paste it here — it plays for everyone inside BitPayLife Social.</p>
+            <ol class="s2-live-steps">
+              <li>Open YouTube or Facebook and start <b>Go Live</b> there.</li>
+              <li>Copy the live link (Share → Copy link).</li>
+              <li>Paste it below and tap <b>Go Live on Social</b>.</li>
+            </ol>
+            <label class="s2-label" for="s2LiveTitle">Live title</label>
+            <input class="s2-input" id="s2LiveTitle" maxlength="120" placeholder="e.g. Vision 2030 — live talk with builders">
+            <label class="s2-label" for="s2LiveUrl">Live link</label>
+            <input class="s2-input" id="s2LiveUrl" type="url" inputmode="url" autocomplete="off" placeholder="Paste your YouTube / Facebook live link">
+            <button class="s2-btn s2-confirm" id="s2LiveConfirm" type="button" aria-pressed="false" style="margin-top:12px">☐ I confirm: this live has NO adult / 18+ content</button>
+            <p class="soc-msg" id="s2LiveMsg" role="status"></p>
+            <button class="s2-btn grad wide" id="s2GoLiveBtn" type="button" style="margin-top:8px;min-height:52px;font-size:1rem">● Go Live on Social</button>
+            <p class="hint" style="margin-top:10px">Honest and simple: your camera broadcast runs on YouTube / Facebook, and BitPayLife shows it here through the official player — no fake live. When you finish, tap <b>End live</b> on your live post above.</p>
+          </div>
+          <h4 class="s2-live-sub">Past live posts</h4>
+          <div id="s2LivePast" aria-label="Past live posts"></div>
+        </div>
       </div>
 
       <!-- NOTIFICATIONS -->
@@ -7355,15 +7515,35 @@ body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;botto
         </div>
       </div>
 
-      <!-- MESSAGES (own page) -->
+      <!-- MESSAGES / CHATS (own page, inside Social) -->
       <div class="s2-panel" id="s2Panel-messages">
-        <div class="s2-glass s2-card" style="margin-top:0">
-          <h3>Messages</h3>
+        <div class="s2-chats">
+          <div class="s2-chats-head">
+            <a class="s2-chat-back" href="#/social" aria-label="Back to Social feed" style="display:grid;place-items:center;text-decoration:none">←</a>
+            <h3>Chats</h3>
+            <button class="s2-chats-new" id="s2NewChatBtn" type="button" aria-label="New chat — choose a member" title="New chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+          </div>
+          <input class="s2-chat-search" id="s2ChatSearch" type="search" placeholder="Search" aria-label="Search chats" autocomplete="off">
+          <div class="s2-chat-status" id="s2ChatStatus" aria-label="Members"></div>
+          <div class="s2-chat-filters" role="group" aria-label="Chat filters">
+            <button class="s2-chip on" type="button" data-chatfilter="inbox">Inbox</button>
+            <button class="s2-chip" type="button" data-chatfilter="unread">Unread</button>
+            <button class="s2-chip" type="button" data-chatfilter="people">People</button>
+          </div>
           <p class="hint" id="s2MessagesHint">Private messages between signed-in members, delivered in real time.</p>
           <div id="socThreads"></div>
+          <p class="s2-chat-noresults" id="s2ChatNoResults" hidden>No chats match your search.</p>
+        </div>
+        <div class="s2-chatview">
+          <div class="s2-chatview-head">
+            <button class="s2-chat-back" id="s2ChatBack" type="button" aria-label="Back to chats">←</button>
+            <span class="s2-ava" id="s2ChatHeadAva" aria-hidden="true">BP</span>
+            <div class="who"><b id="s2ChatHeadName">Chat</b><small>Private message · only you two</small></div>
+            <a class="s2-chat-call" href="#/messenger" title="Voice and video calls open in Messenger — connect with your friend's BPL ID">Call</a>
+          </div>
           <div class="soc-chat" id="socChat" aria-label="Chat messages"></div>
           <form class="soc-comment-form" id="socChatForm">
-            <input id="socChatInput" type="text" maxlength="500" placeholder="Write a message…" aria-label="Write a message">
+            <input id="socChatInput" type="text" maxlength="500" placeholder="Message…" aria-label="Write a message">
             <button class="s2-btn cyan" type="submit">Send</button>
           </form>
           <p class="soc-msg" id="socChatMsg" role="status"></p>
@@ -7445,7 +7625,7 @@ body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;botto
         <div style="display:flex;gap:8px"><input class="s2-input" id="s2AiTopic" placeholder="e.g. BTC pump, hologram assistant…" style="flex:1;min-width:0"><button class="s2-btn violet" id="s2AiWrite" type="button" style="flex:none">✦ Draft</button></div>
         <div class="s2-grid2" style="margin-top:6px">
           <div><label class="s2-label" for="s2Category">Category</label>
-            <select class="s2-select" id="s2Category"><option>General</option><option>Photo</option><option>Reel</option><option>Video</option><option>Life</option><option>Crypto Signal</option><option>Vision 2030</option><option>News</option></select></div>
+            <select class="s2-select" id="s2Category"><option>General</option><option>Photo</option><option>Reel</option><option>Video</option><option>Live</option><option>Life</option><option>Crypto Signal</option><option>Vision 2030</option><option>News</option></select></div>
           <div><label class="s2-label" for="s2AttachTicker">Attach live price</label>
             <select class="s2-select" id="s2AttachTicker"><option value="">No price card</option><option value="BTCUSDT">Live $BTC price</option><option value="ETHUSDT">Live $ETH price</option><option value="SOLUSDT">Live $SOL price</option><option value="BNBUSDT">Live $BNB price</option></select></div>
         </div>
@@ -7459,7 +7639,7 @@ body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;botto
           <input id="socPostPhoto" type="file" accept="image/*" hidden>
           <button class="s2-btn" id="socClearPhoto" type="button" hidden>Remove Photo</button>
         </div>
-        <label class="s2-label" for="socVideoUrl">🎬 Reel / video link</label>
+        <label class="s2-label" for="socVideoUrl">🎬 Reel / video / live link</label>
         <input class="s2-input" id="socVideoUrl" type="url" inputmode="url" autocomplete="off" placeholder="Paste any reel or video link — or your own .mp4 link">
         <p class="reel-detect" id="socVideoDetect" role="status">Paste a reel or video link. A reel posts into the normal feed with your other posts, and the Video tab filters reels.</p>
         <p class="hint" style="color:#93aec4;font-size:.8rem;margin:6px 0 0">No uploading — the reel plays inside your post, with a small link to the original. BitPayLife never downloads or re-hosts it.</p>
@@ -7869,9 +8049,8 @@ body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;botto
   <section data-page="messenger">
     <div class="wrap">
       <nav class="ai-crumb" aria-label="Breadcrumb"><a href="#/social">← Social</a><span>/</span><span>Messenger folder</span><span>/</span><span aria-current="page">Live Messenger</span></nav>
-      <p class="eyebrow">BitPayLife Social · Live Messenger</p>
-      <h2>Live Messenger — Chat, Voice &amp; Video Call</h2>
-      <p class="lead">Give your BPL ID to a friend, enter your friend's ID here — then direct browser-to-browser (peer-to-peer) chat, photos, voice calls and video calls. No app install; both of you just need to be online on this page.</p>
+      <h2>Chats</h2>
+      <p class="lead">Messenger calls: give your BPL ID to a friend, enter your friend's ID — then chat, voice call and video call, browser to browser. Both of you just need to be online on this page.</p>
 
       <div class="msg-shell" id="msgShell">
         <div class="msg-grid">
@@ -7895,7 +8074,8 @@ body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;botto
               <button type="button" class="bpa-btn main" id="msgConnect" disabled>Connect</button>
             </div>
 
-            <h4 style="margin-top:20px">Contacts</h4>
+            <h4 style="margin-top:20px">Chats</h4>
+            <input class="msg-input msg-search" id="msgSearch" type="search" placeholder="Search" aria-label="Search chats" autocomplete="off">
             <div class="msg-contacts" id="msgContacts"></div>
           </aside>
 
@@ -9997,6 +10177,7 @@ body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;botto
     token:"BPL Token — 21 Billion Fixed Supply, Not Live, No Sale · BitPayLife",
     social:"ONE WORLD Social · BitPayLife — International Community Feed",
     "social-videos":"Reel — Reel Posts from the Social Feed · BitPayLife Social",
+    "social-live":"Live Broadcast · BitPayLife Social",
     "social-people":"People & Follow · BitPayLife Social",
     "social-messages":"Messages · BitPayLife Social",
     "social-alerts":"Notifications · BitPayLife Social",
@@ -10064,6 +10245,7 @@ body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;botto
     news:"Live world, crypto, space and tech news plus country, state and district newspapers in English by default — real publisher headlines, refreshed automatically.",
     social:"ONE WORLD Social by BitPayLife — a clean international community feed with real members. Sign in with Google or email, post, follow people and message them. Adult content is not allowed; report and block on every post.",
     "social-videos":"BitPayLife Reel — reel posts from the Social feed, filtered in the Video tab. Paste a YouTube Shorts, Instagram, Facebook, TikTok, X or Threads link in a post; it plays through the official embed with original credit. No upload, no adult content.",
+    "social-live":"BitPayLife Live Broadcast inside Social — watch members live through the official YouTube / Facebook player, or go live by pasting your live link. No fake live, no adult content.",
     "social-safety":"BitPayLife Social Safety — adult / 18+ content is not allowed. How to report a post and block a member.",
     "social-verify":"BitPayLife Verified Badges — blue checkmark for a person (first 100,000 free), gold for a company, grey for government, purple for a creator. AI identity pre-check on your device, then review. No badge is auto-granted.",
     "social-admin":"BitPayLife Owner Admin Center — review verified-badge applications, companies, employees and reports in one place. Owner only.",
@@ -10152,7 +10334,7 @@ body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;botto
       }
       if(parts[0]==="agents"&&parts[1])return{page:"agent-"+parts[1],section:""};
       if(parts[0]==="social"&&parts[1]){ /* #/social/<page> — every Social click its own page */
-        var SOC={feed:"social",videos:"social-videos",video:"social-videos",reels:"social-videos",reel:"social-videos","reel-chamber":"social-videos",chamber:"social-videos",people:"social-people",messages:"social-messages",alerts:"social-alerts",notifications:"social-alerts",ai:"social-ai",explore:"social-explore",profile:"social-profile","edit-profile":"social-edit-profile",editprofile:"social-edit-profile",crosspost:"social-crosspost",autopost:"social-crosspost",compose:"social-compose",create:"social-compose",safety:"social-safety",block:"social-safety",report:"social-safety",verify:"social-verify",verified:"social-verify",badge:"social-verify",checkmark:"social-verify",admin:"social-admin",owner:"social-admin","admin-center":"social-admin"};
+        var SOC={feed:"social",videos:"social-videos",video:"social-videos",live:"social-live",broadcast:"social-live",reels:"social-videos",reel:"social-videos","reel-chamber":"social-videos",chamber:"social-videos",people:"social-people",messages:"social-messages",alerts:"social-alerts",notifications:"social-alerts",ai:"social-ai",explore:"social-explore",profile:"social-profile","edit-profile":"social-edit-profile",editprofile:"social-edit-profile",crosspost:"social-crosspost",autopost:"social-crosspost",compose:"social-compose",create:"social-compose",safety:"social-safety",block:"social-safety",report:"social-safety",verify:"social-verify",verified:"social-verify",badge:"social-verify",checkmark:"social-verify",admin:"social-admin",owner:"social-admin","admin-center":"social-admin"};
         if(SOC[parts[1]])return{page:SOC[parts[1]],section:""};
         if(parts[1]==="post"&&parts[2])return{page:"social-post",section:decodeURIComponent(parts[2])};
         if(parts[1]==="member"&&parts[2])return{page:"social-member",section:decodeURIComponent(parts[2])};
@@ -12456,7 +12638,7 @@ window.BPLLoadFirebase=function(cb,onErr){
   var KEY="bpl_social_v1";
   var PALETTE=["#00f0ff","#34d399","#f2c66d","#fb7185","#a78bfa","#38bdf8","#ffb26d"];
   var PAIRS=["BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT","XRPUSDT","DOGEUSDT"];
-  var markets={},activeFilter="foryou",feedLimit=20,tagFilter="",activeCommentId=null,pendingPhoto="",attachedTicker=null,activeThread="official";
+  var markets={},activeFilter="foryou",feedLimit=20,tagFilter="",activeCommentId=null,pendingPhoto="",attachedTicker=null,activeThread="official",chatFilter="inbox",chatQuery="",chatViewOpen=false;
   /* cloud state: mode = "connecting" | "cloud" | "local" (labelled fallback).
      "cloud" starts as soon as Firebase Auth is ready — a denied/slow
      Firestore feed read (feedErr) never disables Google/email sign-in.
@@ -12671,16 +12853,16 @@ window.BPLLoadFirebase=function(cb,onErr){
   }
   function fallbackHash(text){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0;i<text.length;i++){var c=text.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}return (h2>>>0).toString(16)+(h1>>>0).toString(16)}
   /* Every Social click opens its own page (hash route). */
-  var PANEL_PAGE={feed:"social",video:"social-videos",people:"social-people",messages:"social-messages",
+  var PANEL_PAGE={feed:"social",video:"social-videos",live:"social-live",people:"social-people",messages:"social-messages",
     alerts:"social-alerts",ai:"social-ai",explore:"social-explore",profile:"social-profile",
     autopost:"social-crosspost",compose:"social-compose",safety:"social-safety",editprofile:"social-edit-profile",
     post:"social-post",member:"social-member",verify:"social-verify",admin:"social-admin"};
-  var PAGE_PANEL={"social":"feed","social-videos":"video","social-people":"people","social-messages":"messages",
+  var PAGE_PANEL={"social":"feed","social-videos":"video","social-live":"live","social-people":"people","social-messages":"messages",
     "social-alerts":"alerts","social-ai":"ai","social-explore":"explore","social-profile":"profile",
     "social-crosspost":"autopost","social-compose":"compose","social-safety":"safety","social-edit-profile":"editprofile",
     "social-post":"post","social-member":"member","social-verify":"verify","social-admin":"admin"};
-  var PANEL_TITLE={feed:"Community Feed",video:"🎬 Reel",people:"People & Follow",
-    messages:"Messages",alerts:"Notifications",ai:"BPL-01 Social Assistant",explore:"Explore",
+  var PANEL_TITLE={feed:"Community Feed",video:"🎬 Reel",live:"Live Broadcast",people:"People & Follow",
+    messages:"Chats",alerts:"Notifications",ai:"BPL-01 Social Assistant",explore:"Explore",
     profile:"My Profile",editprofile:"Edit Profile",autopost:"Cross-Post Studio",compose:"Create Post",safety:"Safety, Report & Block",
     post:"Post",member:"Member",verify:"Verified Badge ✔",admin:"🛡️ Owner Admin Center"};
   function switchTab(name){
@@ -12700,7 +12882,7 @@ window.BPLLoadFirebase=function(cb,onErr){
       b.classList.toggle("on",tab===name);
     });
     var bar=$("s2PageBar");
-    if(bar){bar.hidden=(name==="feed");$("s2PageTitle").textContent=PANEL_TITLE[name]||"Social"}
+    if(bar){bar.hidden=(name==="feed"||name==="messages"||name==="live");$("s2PageTitle").textContent=PANEL_TITLE[name]||"Social"}
     var moreSheet=$("s2MoreSheet");
     if(moreSheet&&!moreSheet.hidden){moreSheet.hidden=true;var moreBtn=$("s2MoreBtn");if(moreBtn)moreBtn.setAttribute("aria-expanded","false")}
     var auth=$("socAuthCard");
@@ -12709,7 +12891,8 @@ window.BPLLoadFirebase=function(cb,onErr){
     if(name==="profile")renderProfile();
     if(name==="editprofile")fillEditProfile();
     if(name==="people")renderPeople();
-    if(name==="messages"){renderThreads();renderChat();markThreadRead(activeThread)}
+    if(name==="messages"){renderThreads();renderChat();renderChatStatus();updateChatView();markThreadRead(activeThread)}
+    if(name==="live")renderLive();
     if(name==="video")renderVideoFeed();
     if(name==="alerts")renderAlerts();
     if(name==="ai")renderAiChat();
@@ -13247,7 +13430,8 @@ window.BPLLoadFirebase=function(cb,onErr){
     meta.appendChild(el("span","hdl","@"+(author.handle||"member")));
     var catLabel=post.category||"";
     if(/^(youtube|facebook video|x video)$/i.test(catLabel))catLabel=isReelPost(post)?"Reel":"Video";
-    meta.appendChild(document.createTextNode(" · "+ago(post.ts)+" · 🌐"+(catLabel&&catLabel!=="General"?" · "+catLabel:"")));
+    meta.appendChild(document.createTextNode(" · "+ago(post.ts)+" · 🌐"+(catLabel&&catLabel!=="General"&&catLabel!=="Live"?" · "+catLabel:"")));
+    if(isLivePost(post))meta.appendChild(el("span","s2-live-pill",Date.now()-post.ts<6*3600000?"● LIVE":"LIVE POST"));
     grow.appendChild(meta);
     head.appendChild(grow);
     var moreWrap=el("div","s2-more-wrap");
@@ -13473,6 +13657,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     else if(activeFilter==="photo")list=list.filter(function(p){return !!p.photo});
     else if(activeFilter==="video")list=list.filter(function(p){return !!parseVideoLink(p.videoUrl||p.text)});
     else if(activeFilter==="reel")list=list.filter(function(p){return isReelPost(p)});
+    else if(activeFilter==="Live")list=list.filter(function(p){return isLivePost(p)});
     else if(activeFilter!=="foryou"&&activeFilter!=="new")list=list.filter(function(p){return p.category===activeFilter});
     if(tagFilter){var q=tagFilter.toLowerCase();list=list.filter(function(p){return (p.text||"").toLowerCase().indexOf(q)>=0})}
     if(!list.length){
@@ -13499,6 +13684,9 @@ window.BPLLoadFirebase=function(cb,onErr){
       else if(activeFilter==="following")feed.appendChild(emptyState("No posts from people you follow yet","Follow members from People and their posts will fill this feed.","👥 See People",function(){switchTab("people")}));
       else if(activeFilter==="photo")feed.appendChild(emptyState("No photo posts yet","Share the first photo with the community!","📷 Post a Photo",function(){openComposer({category:"Photo"})}));
       else if(activeFilter==="video")feed.appendChild(emptyState("No video posts yet","Paste a video link in a post — it plays here.","▶ Post a Video Link",function(){openComposer({category:"Video"})}));
+      else if(activeFilter==="Live")feed.appendChild(emptyState("No one is live right now",
+        "Live broadcasts play inside Social. Tap Live Broadcast to watch or go live.",
+        "● Live Broadcast",function(){switchTab("live")}));
       else if(activeFilter==="reel")feed.appendChild(emptyState("No reels yet 🎬","Paste any reel link in a post — no upload needed, it lands right here in the feed.","🎬 Post a Reel",function(){openComposer({category:"Reel",videoFocus:true})}));
       else if(tagFilter)feed.appendChild(emptyState("Nothing for "+tagFilter+" yet","Be the first builder to post about it.","✦ Publish a Post",function(){openComposer()}));
       else if(mode==="cloud"&&!me())feed.appendChild(emptyState("No posts yet — start the conversation","Sign in with Google or email and publish the first post for the whole community.","Sign In to Post",goSignIn));
@@ -13680,10 +13868,12 @@ window.BPLLoadFirebase=function(cb,onErr){
     if(videoUrl&&!vidInfo){msg.textContent="That link is not supported. Paste a reel/video link, or your own direct .mp4/.webm file link.";return}
     if(!text&&!pendingPhoto&&!videoUrl){msg.textContent="Write something (up to 500 words), add a photo, or paste a reel / video link.";return}
     if(!adultConfirmed){msg.textContent="⛔ Please tap “I confirm: this post has NO adult / 18+ content” before publishing. Adult content is not allowed here.";return}
+    if($("s2Category").value==="Live"&&!vidInfo){msg.textContent="🔴 For a Live post, paste your YouTube or Facebook live link below — or open Live Broadcast in the menu.";return}
     if(!vidInfo&&$("s2Category").value==="Reel")$("s2Category").value="General";
     if(vidInfo){
       var catSel=$("s2Category");
-      if(catSel.value==="General")catSel.value=isReelInfo(vidInfo)?"Reel":"Video";
+      if(/\/live\//i.test(videoUrl))catSel.value="Live";
+      else if(catSel.value==="General")catSel.value=isReelInfo(vidInfo)?"Reel":"Video";
     }
     if(mode==="cloud"&&!fbDb){msg.textContent="Cloud database library did not load — tap ↻ Retry cloud connection or Reload page above, then publish again. Exact error: "+feedErr;return}
     if(mode==="cloud"){
@@ -14790,8 +14980,9 @@ window.BPLLoadFirebase=function(cb,onErr){
       .sort(function(a,b){return b.ts-a.ts});
   }
   function threadButton(u,lastText){
-    var btn=el("button","soc-thread"+(u.id===activeThread?" active":""));btn.type="button";
-    var av=avatarEl(u);av.style.width="44px";av.style.height="44px";btn.appendChild(av);
+    var btn=el("button","soc-thread"+(u.id===activeThread?" active":"")+(isThreadUnread(u.id)?" unread":""));btn.type="button";
+    btn.setAttribute("data-search",((u.name||"")+" @"+(u.handle||"")+" "+(lastText||"")).toLowerCase());
+    var av=avatarEl(u);btn.appendChild(av);
     var grow=el("span","grow");
     grow.appendChild(nameLine(u.name,u));
     grow.appendChild(el("small",null,lastText||("Say hello to "+u.name)));
@@ -14800,6 +14991,164 @@ window.BPLLoadFirebase=function(cb,onErr){
     btn.addEventListener("click",function(){openThread(u.id)});
     return btn;
   }
+
+  /* ===== Messenger chats: search, filters, status row, conversation view ===== */
+  function applyChatFilter(){
+    var box=$("socThreads");if(!box)return;
+    var rows=box.querySelectorAll(".soc-thread"),shown=0;
+    Array.prototype.forEach.call(rows,function(r){
+      var ok=(!chatQuery||(r.getAttribute("data-search")||"").indexOf(chatQuery)>=0)&&
+        (chatFilter!=="unread"||r.classList.contains("unread"));
+      r.style.display=ok?"":"none";if(ok)shown++;
+    });
+    var nr=$("s2ChatNoResults");
+    if(nr)nr.hidden=!(rows.length&&!shown);
+  }
+  function renderChatStatus(){
+    var box=$("s2ChatStatus");if(!box)return;box.textContent="";
+    var cur=me();
+    var mine=el("button","s2-status-item");mine.type="button";
+    mine.setAttribute("aria-label",cur?"Your profile":"Sign in");
+    mine.appendChild(avatarEl(cur||{id:"guest",name:"You"}));
+    mine.appendChild(el("small",null,"Your status"));
+    mine.addEventListener("click",function(){if(cur)switchTab("profile");else goSignIn()});
+    box.appendChild(mine);
+    var list=(mode==="cloud"?cloudPeople:store.users).filter(function(u){
+      return u&&(!cur||u.id!==cur.id)&&!isBlocked(u.id);
+    }).slice(0,4);
+    list.forEach(function(u){
+      var b=el("button","s2-status-item");b.type="button";
+      b.setAttribute("aria-label","Chat with "+u.name);
+      b.appendChild(avatarEl(u));
+      b.appendChild(el("small",null,(u.name||"Member").split(/\s+/)[0]));
+      b.addEventListener("click",function(){openThread(u.id)});
+      box.appendChild(b);
+    });
+  }
+  function updateChatView(){
+    var panel=$("s2Panel-messages");if(!panel)return;
+    panel.classList.toggle("chat-open",!!chatViewOpen);
+    if(chatViewOpen){
+      var other=userById(activeThread);
+      var nm=$("s2ChatHeadName");if(nm)nm.textContent=other.name||"Chat";
+      var av=$("s2ChatHeadAva");
+      if(av){var fresh=avatarEl(other);av.className="s2-ava";
+        av.style.background=fresh.style.background||"";
+        var img=fresh.querySelector("img");
+        av.textContent="";if(img)av.appendChild(img);else av.textContent=fresh.textContent||"BP"}
+    }
+  }
+  (function(){
+    var search=$("s2ChatSearch");
+    if(search)search.addEventListener("input",function(){
+      chatQuery=search.value.trim().toLowerCase();applyChatFilter();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-chatfilter]"),function(b){
+      b.addEventListener("click",function(){
+        var f=b.getAttribute("data-chatfilter");
+        if(f==="people"){switchTab("people");return}
+        chatFilter=f;
+        Array.prototype.forEach.call(document.querySelectorAll("[data-chatfilter]"),function(x){
+          x.classList.toggle("on",x===b)});
+        applyChatFilter();
+      });
+    });
+    var nc=$("s2NewChatBtn");
+    if(nc)nc.addEventListener("click",function(){switchTab("people")});
+    var back=$("s2ChatBack");
+    if(back)back.addEventListener("click",function(){
+      chatViewOpen=false;updateChatView();renderThreads();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-dash="messages"]'),function(b){
+      b.addEventListener("click",function(){chatViewOpen=false;updateChatView()});
+    });
+  })();
+  /* ===== Live Broadcast: real live links, official player, inside Social ===== */
+  function isLivePost(post){
+    if(!post)return false;
+    if(post.category==="Live")return true;
+    return /youtube(?:-nocookie)?\.com\/live\//i.test(post.videoUrl||"")||
+      /facebook\.com\/[^?\s]+\/videos\/live/i.test(post.videoUrl||"");
+  }
+  function liveCard(post,isNow){
+    var wrap=el("div");
+    wrap.appendChild(postCard(post));
+    var cur=me();
+    if(isNow&&cur&&post.userId===cur.id){
+      var end=el("button","s2-end-live","End live");end.type="button";
+      var armed=false;
+      end.addEventListener("click",function(){
+        if(!armed){armed=true;end.textContent="Tap again to end your live";return}
+        deleteOwnPost(post);setTimeout(renderLive,600);
+      });
+      wrap.appendChild(end);
+    }
+    return wrap;
+  }
+  function renderLive(){
+    var nowBox=$("s2LiveNow"),pastBox=$("s2LivePast");
+    if(!nowBox||!pastBox)return;
+    nowBox.textContent="";pastBox.textContent="";
+    var list=postsList().filter(function(p){return isLivePost(p)&&!isHiddenPost(p)})
+      .sort(function(a,b){return b.ts-a.ts});
+    var now=list.filter(function(p){return Date.now()-p.ts<6*3600000});
+    var past=list.filter(function(p){return Date.now()-p.ts>=6*3600000});
+    if(now.length)now.slice(0,10).forEach(function(p){nowBox.appendChild(liveCard(p,true))});
+    else nowBox.appendChild(emptyState("No one is live right now",
+      mode==="connecting"?"One moment while the shared feed loads.":
+      "When a member goes live, the broadcast plays right here. Be the first — paste your live link below.",
+      "● Go Live",function(){var i=$("s2LiveUrl");if(i){i.scrollIntoView({behavior:"smooth",block:"center"});i.focus()}}));
+    if(past.length)past.slice(0,10).forEach(function(p){pastBox.appendChild(liveCard(p,false))});
+    else pastBox.appendChild(emptyState("No past live posts yet","Finished live broadcasts stay here as posts, so members can watch again."));
+  }
+  var liveConfirmed=false;
+  (function(){
+    var confirmBtn=$("s2LiveConfirm"),goBtn=$("s2GoLiveBtn");
+    if(confirmBtn)confirmBtn.addEventListener("click",function(){
+      liveConfirmed=!liveConfirmed;
+      confirmBtn.setAttribute("aria-pressed",liveConfirmed?"true":"false");
+      confirmBtn.textContent=liveConfirmed?"☑ Confirmed: NO adult / 18+ content in this live":
+        "☐ I confirm: this live has NO adult / 18+ content";
+    });
+    if(!goBtn)return;
+    goBtn.addEventListener("click",function(){
+      var msg=$("s2LiveMsg");msg.className="soc-msg";msg.textContent="";
+      if(needLogin())return;
+      var title=$("s2LiveTitle").value.trim(),url=$("s2LiveUrl").value.trim();
+      if(!url){msg.textContent="Paste your YouTube or Facebook live link first.";$("s2LiveUrl").focus();return}
+      if(adultHit(title)||adultHit(url)){msg.textContent=adultBlockMsg();return}
+      if(!parseVideoLink(url)){msg.textContent="That link is not supported yet. Copy the live link with Share → Copy link in YouTube or Facebook, then paste it here.";return}
+      if(!liveConfirmed){msg.textContent="⛔ Please tap “I confirm: this live has NO adult / 18+ content” before going live.";return}
+      var text="🔴 LIVE now"+(title?": "+title:"")+"\nWatch here inside BitPayLife Social. #Live #BitPayLife #ONEWORLD";
+      if(mode==="cloud"){
+        if(!fbDb){msg.textContent="Cloud is still connecting — wait a few seconds, then tap Go Live again.";return}
+        var u=me();goBtn.disabled=true;goBtn.textContent="Going live…";
+        fbDb.collection("posts").add({
+          authorId:u.id,authorName:u.name,authorHandle:u.handle,authorPhoto:u.photo||"",
+          authorWallet:u.wallet||"",text:text,category:"Live",
+          ticker:null,imageDataUrl:"",videoDataUrl:"",videoUrl:url,
+          likedBy:[],comments:[],reposts:0,tips:0,views:0,
+          createdAt:firebase.firestore.FieldValue.serverTimestamp(),ts:Date.now()
+        }).then(function(){
+          $("s2LiveTitle").value="";$("s2LiveUrl").value="";
+          liveConfirmed=false;if(confirmBtn){confirmBtn.setAttribute("aria-pressed","false");
+            confirmBtn.textContent="☐ I confirm: this live has NO adult / 18+ content"}
+          msg.className="soc-msg ok";msg.textContent="🔴 You are live on BitPayLife Social — everyone can watch above.";
+          setTimeout(renderLive,800);
+        }).catch(function(err){
+          msg.textContent="Could not go live — "+((err&&err.code)?err.code+" — ":"")+((err&&err.message)||err);
+        }).then(function(){goBtn.disabled=false;goBtn.textContent="● Go Live on Social"});
+        return;
+      }
+      var post={id:uid(),userId:me().id,text:text,photo:"",video:"",videoUrl:url,category:"Live",
+        ticker:null,likes:[],comments:[],reposts:0,tips:0,views:0,ts:Date.now()};
+      store.posts.unshift(post);
+      if(!save()){store.posts.shift();msg.textContent="Browser storage is full — could not save the live post.";return}
+      $("s2LiveTitle").value="";$("s2LiveUrl").value="";
+      msg.className="soc-msg ok";msg.textContent="🔴 Live post published (local mode) — watch it above.";
+      renderLive();renderFeed();
+    });
+  })();
   function renderThreads(){
     var box=$("socThreads");if(!box)return;box.textContent="";
     var hint=$("s2MessagesHint");
@@ -14808,7 +15157,7 @@ window.BPLLoadFirebase=function(cb,onErr){
       var cur=me();
       if(!cur){
         box.appendChild(emptyState("Sign in to message members","Private member-to-member chat opens after a free sign-in.","Sign In",goSignIn));
-        return;
+        applyChatFilter();return;
       }
       var convos=cloudConversations(),seen={};
       convos.forEach(function(c){
@@ -14820,12 +15169,12 @@ window.BPLLoadFirebase=function(cb,onErr){
         box.appendChild(threadButton(userById(activeThread),"Start a new conversation"));
       }
       if(!convos.length&&!(activeThread&&activeThread!=="official")){
-        box.appendChild(emptyState("No conversations yet","Tap Message next to any member above to start a private chat."));
+        box.appendChild(emptyState("No conversations yet","Tap a member above, or the new-chat pencil, to start a private chat."));
       }
-      return;
+      applyChatFilter();return;
     }
     if(hint)hint.textContent=mode==="connecting"?"Connecting to real member messaging…":"Local mode — this chat saves only in this browser until the cloud reconnects.";
-    if(mode==="connecting"){box.appendChild(emptyState("Connecting…","Loading your conversations."));return}
+    if(mode==="connecting"){box.appendChild(emptyState("Connecting…","Loading your conversations."));applyChatFilter();return}
     store.users.forEach(function(u){
       if(me()&&u.id===me().id)return;
       if(isBlocked(u.id))return;
@@ -14833,6 +15182,7 @@ window.BPLLoadFirebase=function(cb,onErr){
       var last=msgs[msgs.length-1];
       box.appendChild(threadButton(u,last?last.text:null));
     });
+    applyChatFilter();
   }
   function chatEmpty(text){
     var e=el("div","soc-empty",text);e.style.margin="auto";return e;
@@ -14883,7 +15233,7 @@ window.BPLLoadFirebase=function(cb,onErr){
   function openThread(id){
     if(isBlocked(id)){toast("🚫 This member is blocked. Unblock on the Safety page to message them.");switchTab("safety");return}
     if(mode==="cloud"&&!me()){needLogin();return}
-    activeThread=id;switchTab("messages");renderThreads();renderChat();markThreadRead(id);
+    activeThread=id;chatViewOpen=true;switchTab("messages");renderThreads();renderChat();updateChatView();markThreadRead(id);
     var input=$("socChatInput");if(input)setTimeout(function(){input.focus()},80);
   }
   $("socChatForm").addEventListener("submit",function(e){
@@ -15209,7 +15559,8 @@ window.BPLLoadFirebase=function(cb,onErr){
       return;
     }
     var reel=isReelInfo(info);
-    if(reel&&$("s2Category").value==="General")$("s2Category").value="Reel";
+    if(/\/live\//i.test(raw))$("s2Category").value="Live";
+    else if(reel&&$("s2Category").value==="General")$("s2Category").value="Reel";
     var dup=null,key=reelKey(info);
     postsList().forEach(function(p){
       if(dup||isHiddenPost(p))return;
@@ -17455,7 +17806,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     });
   }
 
-  function renderAll(){renderProfile();renderPeople();renderFeed();renderThreads();renderChat();renderBroadcasts();renderMarkets();renderStories();renderVideoFeed();renderAlertsBadge();renderBlocked();
+  function renderAll(){renderProfile();renderPeople();renderFeed();renderThreads();renderChat();renderChatStatus();renderLive();renderBroadcasts();renderMarkets();renderStories();renderVideoFeed();renderAlertsBadge();renderBlocked();
     if(currentPanel==="post")renderPostPage();
     if(currentPanel==="explore")renderExplore();
     if(currentPanel==="member")renderMemberPage(activeMemberId);}
@@ -22072,8 +22423,9 @@ window.BPLLoadMaps=function(cb,onErr){
     folder("Social","Real members, posts, follows, messages","users",[
       leaf("Community Feed","Real shared posts from members","users",{go:"social"}),
       leaf("People & Follow","Member directory with follow","users",{go:"social-people"}),
-      leaf("Private Messages","Message any member","users",{go:"social-messages"}),
+      leaf("Chats","Messenger — private chat with any member","users",{go:"social-messages"}),
       leaf("Reel","Reel posts from the Social feed — paste a link in a post, no upload","bolt",{go:"social-videos"}),
+      leaf("Live Broadcast","Watch live inside Social — paste your YouTube / Facebook live link to go live","bolt",{go:"social-live"}),
       leaf("Safety, Report & Block","No adult content — report and block","users",{go:"social-safety"}),
       leaf("Verified Badge ✔","Blue person · gold company · grey government · purple creator — first 100,000 people free","users",{go:"social-verify"}),
       leaf("Owner Admin Center 🛡️","Applications · companies · employees · reports · rules — owner only","users",{go:"social-admin",ownerOnly:true}),
@@ -25878,7 +26230,12 @@ window.BPLLoadMaps=function(cb,onErr){
     Array.prototype.forEach.call(wrap.querySelectorAll("[data-contact]"),function(btn){
       btn.addEventListener("click",function(){openChat(btn.getAttribute("data-contact"))});
     });
+    var ms=$("msgSearch"),q=ms?ms.value.trim().toLowerCase():"";
+    if(q)Array.prototype.forEach.call(wrap.querySelectorAll("[data-contact]"),function(btn){
+      btn.style.display=btn.textContent.toLowerCase().indexOf(q)>=0?"":"none";
+    });
   }
+  (function(){var ms=$("msgSearch");if(ms)ms.addEventListener("input",renderContacts)})();
   function renderMessages(){
     var box=$("msgMessages"),c=state.contacts[state.activeId];
     if(!c){box.innerHTML="";return}
