@@ -28361,35 +28361,65 @@ window.BPLLoadMaps=function(cb,onErr){
     return fetch(url,ctrl?{signal:ctrl.signal}:{}).then(function(r){
       if(t)clearTimeout(t);if(!r.ok)throw new Error("HTTP "+r.status);return r.text()},
       function(e){if(t)clearTimeout(t);throw e})}
-  function btYtPage(path){
+  function btYtPage(path,attempt){
     var url="https://www.youtube.com"+path,enc=encodeURIComponent(url);
     var routes=["https://corsproxy.link/?url="+enc,
       "https://api.allorigins.win/raw?url="+enc,
-      "https://api.codetabs.com/v1/proxy?quest="+enc];
+      "https://api.codetabs.com/v1/proxy?quest="+enc,
+      "https://api.allorigins.win/get?url="+enc];
+    if(attempt)routes=routes.slice(0,2);
     return new Promise(function(resolve,reject){
       var pending=routes.length,done=false;
+      function fail(){if(!done&&--pending===0){
+        if(!attempt)setTimeout(function(){btYtPage(path,1).then(resolve,reject)},1500);
+        else reject(new Error("busy"))}}
       routes.forEach(function(r,i){
         setTimeout(function(){if(done)return;
-          btFetchText(r,22000).then(function(html){
+          btFetchText(r,20000).then(function(html){
             if(done)return;
+            if(html&&html.charAt(0)==="{"){try{var w=JSON.parse(html);
+              if(w&&w.contents)html=w.contents}catch(e){}}
             var data=btParseInitial(html);
-            if(!data){if(--pending===0)reject(new Error("busy"));return}
+            if(!data){fail();return}
             done=true;resolve(data);
-          },function(){if(!done&&--pending===0)reject(new Error("busy"))});
-        },i*2600)});
+          },fail);
+        },i*1500)});
     })}
   function btParseInitial(html){
-    var i=html.indexOf("ytInitialData = ");
-    if(i<0)i=html.indexOf('ytInitialData"] = ');
-    if(i<0)return null;
-    i=html.indexOf("{",i);if(i<0)return null;
-    var depth=0,inStr=false,esc=false;
-    for(var j=i;j<html.length;j++){var c=html[j];
-      if(inStr){if(esc)esc=false;else if(c==="\\")esc=true;else if(c==='"')inStr=false}
-      else if(c==='"')inStr=true;
-      else if(c==="{")depth++;
-      else if(c==="}"){depth--;if(depth===0){
-        try{return JSON.parse(html.slice(i,j+1))}catch(e){return null}}}}
+    if(!html)return null;
+    var i=html.indexOf("ytInitialData");
+    while(i>=0){
+      var eq=html.indexOf("=",i);
+      if(eq>=0&&eq-i<=30){
+        var j=eq+1;
+        while(j<html.length&&/\s/.test(html[j]))j++;
+        if(html[j]==="{"){
+          var depth=0,inStr=false,esc=false;
+          for(var k=j;k<html.length;k++){var c=html[k];
+            if(inStr){if(esc)esc=false;else if(c==="\\")esc=true;else if(c==='"')inStr=false}
+            else if(c==='"')inStr=true;
+            else if(c==="{")depth++;
+            else if(c==="}"){depth--;if(depth===0){
+              try{return JSON.parse(html.slice(j,k+1))}catch(e){break}}}}
+        }else if(html[j]==="'"||html[j]==='"'){
+          /* Mobile YouTube serves ytInitialData as a hex-escaped JSON
+             string: var ytInitialData = '\x7b\x22responseContext...' */
+          var q=html[j],out="";
+          for(var m=j+1;m<html.length;m++){var ch=html[m];
+            if(ch==="\\"){var nx=html[m+1];
+              if(nx==="x"){out+=String.fromCharCode(parseInt(html.substr(m+2,2),16));m+=3}
+              else if(nx==="u"){out+=String.fromCharCode(parseInt(html.substr(m+2,4),16));m+=5}
+              else if(nx==="n"){out+="\n";m++}
+              else if(nx==="t"){out+="\t";m++}
+              else if(nx==="r"){out+="\r";m++}
+              else{out+=nx;m++}}
+            else if(ch===q)break;
+            else out+=ch}
+          try{return JSON.parse(out)}catch(e){}
+        }
+      }
+      i=html.indexOf("ytInitialData",i+1);
+    }
     return null}
   function btWalk(o,key,out){out=out||[];
     if(!o||typeof o!=="object")return out;
@@ -28432,10 +28462,26 @@ window.BPLLoadMaps=function(cb,onErr){
     var live=false;
     (v.badges||[]).forEach(function(b){var r=b.metadataBadgeRenderer;
       if(r&&/LIVE/i.test(r.label||""))live=true});
-    return {id:v.videoId,title:btRuns(v.title),
+    return {id:v.videoId,title:btRuns(v.title||v.headline),
       channel:v.longBylineText?btRuns(v.longBylineText):"",channelId:chId,handle:handle,
       avatar:avatar,views:btRuns(v.viewCountText),time:btRuns(v.publishedTimeText),
       dur:btRuns(v.lengthText),live:live}}
+  function btFromCompact(v){
+    if(!v||!v.videoId)return null;
+    var live=false;
+    (v.thumbnailOverlays||[]).forEach(function(o){
+      var r=o.thumbnailOverlayTimeStatusRenderer;
+      if(r&&(r.style==="LIVE"||/LIVE/i.test(btRuns(r.text)||"")))live=true});
+    var chName="",chId="",handle="",avatar="";
+    var by=v.shortBylineText||v.longBylineText;
+    if(by){chName=btRuns(by);
+      try{var ep=by.runs[0].navigationEndpoint.browseEndpoint;
+        chId=ep.browseId||"";handle=(ep.canonicalBaseUrl||"").replace(/^\//,"")}catch(e){}}
+    try{var th=v.channelThumbnail.thumbnails;avatar=btAbs(th[th.length-1].url)}catch(e){}
+    return {id:v.videoId,title:btRuns(v.title||v.headline),channel:chName,
+      channelId:chId,handle:handle,avatar:avatar,
+      views:btRuns(v.viewCountText||v.shortViewCountText),
+      time:btRuns(v.publishedTimeText),dur:btRuns(v.lengthText),live:live}}
   function btFromShort(s){
     var m=String(s.entityId||"").match(/shorts-shelf-item-([\w-]{6,20})/);
     var id=m?m[1]:"";
@@ -28452,6 +28498,8 @@ window.BPLLoadMaps=function(cb,onErr){
     btWalk(data,"lockupViewModel").forEach(function(l){var v=btFromLockup(l);if(v)videos.push(v)});
     btWalk(data,"videoRenderer").forEach(function(v){var x=btFromVideoRenderer(v);if(x)videos.push(x)});
     btWalk(data,"gridVideoRenderer").forEach(function(v){var x=btFromVideoRenderer(v);if(x)videos.push(x)});
+    btWalk(data,"compactVideoRenderer").forEach(function(v){var x=btFromCompact(v);if(x)videos.push(x)});
+    btWalk(data,"videoWithContextRenderer").forEach(function(v){var x=btFromVideoRenderer(v);if(x)videos.push(x)});
     btWalk(data,"shortsLockupViewModel").forEach(function(s){var x=btFromShort(s);if(x)shorts.push(x)});
     btWalk(data,"channelRenderer").forEach(function(c){
       var handle="";try{handle=c.navigationEndpoint.browseEndpoint.canonicalBaseUrl.replace(/^\//,"")}catch(e){}
@@ -28606,12 +28654,12 @@ window.BPLLoadMaps=function(cb,onErr){
       var seenS={};btShortsPool=btShortsPool.filter(function(s){
         if(seenS[s.id])return false;seenS[s.id]=1;return true});
       if(!btFeed.length){btMain.innerHTML=btChipsHtml()+
-        '<div class="bt-status">📡<br><br>Feed busy hai — dobara try karo.<br><br>'+
+        '<div class="bt-status">📡<br><br>Feed is busy — please try again.<br><br>'+
         '<button type="button" class="bt-btn primary" data-bt-retry="home">↻ Retry</button></div>';return}
       btRenderFeed(0);
     },function(){btLoading=false;
       if(btView.name!=="home")return;
-      btMain.innerHTML=btChipsHtml()+'<div class="bt-status">📡<br><br>Feed busy hai — dobara try karo.<br><br>'+
+      btMain.innerHTML=btChipsHtml()+'<div class="bt-status">📡<br><br>Feed is busy — please try again.<br><br>'+
         '<button type="button" class="bt-btn primary" data-bt-retry="home">↻ Retry</button></div>'})}
   function btLoadMore(){
     if(btLoading||btView.name!=="home")return;
@@ -28651,7 +28699,7 @@ window.BPLLoadMaps=function(cb,onErr){
       btFeed=list;btShortsPool=list.filter(function(v){return v.short});
       var wrap=$("btFeedWrap");
       wrap.innerHTML=list.length?'<div class="bt-grid">'+list.map(btCard).join("")+'</div>'
-        :'<div class="bt-status">📺<br><br>Abhi koi naya video nahi.</div>'})}
+        :'<div class="bt-status">📺<br><br>No new videos yet.</div>'})}
   function btLibSection(title,icon,list,empty){
     return '<div class="bt-librow"><h2>'+icon+" "+title+'</h2></div>'+
       (list.length?'<div class="bt-grid">'+list.map(btCard).join("")+'</div>'
@@ -28711,9 +28759,25 @@ window.BPLLoadMaps=function(cb,onErr){
       show(ch,btChan&&btChan.path===path?btChan.tab:"home");
     },function(){
       if(btView.name!=="channel"||cached)return;
-      btMain.innerHTML='<div class="bt-status">📡<br><br>Channel load nahi hua.<br><br>'+
-        '<button type="button" class="bt-btn primary" data-bt-retry-chan="'+esc(path)+'">↻ Retry</button> '+
-        '<a class="bt-btn" href="https://www.youtube.com'+esc(path)+'" target="_blank" rel="noopener">↗ YouTube</a></div>'})}
+      if(id){var sub=btSubs.filter(function(c){return c.id===id})[0];
+        btChannelRss({id:id,name:sub?sub.name:(handle||"Channel"),
+          handle:handle||(sub?sub.handle:""),avatar:sub?sub.avatar:""})
+        .then(function(vids){
+          if(btView.name!=="channel")return;
+          if(!vids.length){btChanError(path);return}
+          show({meta:{id:id,name:sub?sub.name:(vids[0].channel||handle||"Channel"),
+              handle:handle||(sub?sub.handle:""),avatar:sub?sub.avatar:"",
+              banner:"",desc:"",subs:sub?sub.subs||"":""},
+            videos:vids.filter(function(v){return !v.short}),
+            shorts:vids.filter(function(v){return v.short}),
+            posts:[],loaded:{home:true},path:path});
+        },function(){btChanError(path)});
+        return}
+      btChanError(path)})}
+  function btChanError(path){
+    btMain.innerHTML='<div class="bt-status">📡<br><br>Channel could not be loaded. Check your connection and try again.<br><br>'+
+      '<button type="button" class="bt-btn primary" data-bt-retry-chan="'+esc(path)+'">↻ Retry</button> '+
+      '<a class="bt-btn" href="https://www.youtube.com'+esc(path)+'" target="_blank" rel="noopener">↗ YouTube</a></div>'}
   function btSubBtn(meta){
     var on=btIsSub(meta.id);
     return '<button type="button" class="bt-btn '+(on?"subbed":"primary")+'" data-bt-sub="'+esc(meta.id)+'">'+
@@ -28905,7 +28969,7 @@ window.BPLLoadMaps=function(cb,onErr){
 
   /* ---------- shorts viewer ---------- */
   function btOpenShorts(list,start){
-    if(!list||!list.length){btToast("⚡ Shorts load ho rahe hain…");
+    if(!list||!list.length){btToast("⚡ Loading Shorts…");
       btSearch("shorts "+BT_TOPICS[btTopicIdx%BT_TOPICS.length]).then(function(r){
         btShortsPool=r.shorts;if(r.shorts.length)btOpenShorts(r.shorts,0)},function(){});return}
     btShortsPool=list;
@@ -29004,7 +29068,7 @@ window.BPLLoadMaps=function(cb,onErr){
     var url="https://www.youtube.com/watch?v="+v.id;
     if(navigator.share){navigator.share({title:v.title,url:url}).catch(function(){})}
     else if(navigator.clipboard){navigator.clipboard.writeText(url)
-      .then(function(){btToast("🔗 Link copy ho gaya")},function(){btToast(url)})}
+      .then(function(){btToast("🔗 Link copied")},function(){btToast(url)})}
     else btToast(url)}
 
   /* ---------- search ---------- */
@@ -29024,7 +29088,7 @@ window.BPLLoadMaps=function(cb,onErr){
     },function(){
       if(btView.name!=="search")return;
       var b=$("btSearchBody");
-      if(b)b.innerHTML='<div class="bt-status">📡<br><br>Search busy hai.<br><br>'+
+      if(b)b.innerHTML='<div class="bt-status">📡<br><br>Search is busy — please try again.<br><br>'+
         '<button type="button" class="bt-btn primary" data-bt-retry-search="1">↻ Retry</button></div>'})}
   function btRenderSearch(r,filter){
     var body=$("btSearchBody");if(!body)return;
@@ -29058,7 +29122,7 @@ window.BPLLoadMaps=function(cb,onErr){
     var old=document.querySelector(".bt-modal");if(old)old.remove();
     var m=document.createElement("div");m.className="bt-modal";
     m.innerHTML='<div class="bt-sheet"><h3>＋ YouTube Channel</h3>'+
-      '<p>@handle, channel link ya video link — pura channel yaha aa jayega.</p>'+
+      '<p>@handle, channel link or video link — the full channel will open here.</p>'+
       '<input id="btImportInput" type="text" autocomplete="off" placeholder="@bitpaylife / youtube.com/@… / video link">'+
       '<div class="bt-examples">'+["@bitpaylife","@MrBeast","@mkbhd","@tseries"].map(function(h){
         return '<button type="button" class="bt-pillbtn" data-bt-example="'+h+'">'+h+'</button>'}).join("")+'</div>'+
@@ -29079,12 +29143,12 @@ window.BPLLoadMaps=function(cb,onErr){
     function go(){
       var raw=input.value.trim();if(!raw)return;
       var msg=m.querySelector("#btImportMsg");
-      msg.textContent="⏳ Channel dhoondh raha hoon…";
+      msg.textContent="⏳ Finding channel…";
       btResolveChannel(raw).then(function(target){
         close();
         if(target.channelId||target.handle)btOpenChannel(target.channelId,target.handle);
         else if(target.query)btDoSearch(target.query);
-      },function(){msg.textContent="❌ Channel nahi mila — @handle check karo."})}}
+      },function(){msg.textContent="❌ Channel not found — check the @handle."})}}
   function btResolveChannel(raw){
     raw=raw.trim();
     var m;
@@ -29114,7 +29178,7 @@ window.BPLLoadMaps=function(cb,onErr){
       btChan={meta:meta,videos:col.videos,shorts:col.shorts,posts:col.posts,
         loaded:{home:true},path:meta.handle?"/"+meta.handle:path};
       btFeed=col.videos;btShortsPool=col.shorts;
-      btRenderChannel("home")},function(){btToast("❌ Channel nahi mila")})}
+      btRenderChannel("home")},function(){btChanError(path)})}
 
   /* ---------- panels: notifications + settings ---------- */
   function btTogglePanel(kind){
@@ -29173,7 +29237,7 @@ window.BPLLoadMaps=function(cb,onErr){
       if(act==="chan")btOpenChannel(v.channelId,v.handle);
       if(act==="hide"){btHidden[v.id]=1;
         var card=btMain.querySelector('[data-bt-video="'+v.id+'"]');
-        if(card)card.remove();btToast("🚫 Hide kar diya")}
+        if(card)card.remove();btToast("🚫 Hidden")}
       btSave();btCloseMenu()})}
   function btCloseMenu(){var m=$("btMenu");if(m)m.remove()}
 
@@ -29218,7 +29282,7 @@ window.BPLLoadMaps=function(cb,onErr){
       var url="https://www.youtube.com/"+(btChan.meta.handle||("channel/"+btChan.meta.id));
       if(navigator.share)navigator.share({title:btChan.meta.name,url:url}).catch(function(){});
       else if(navigator.clipboard)navigator.clipboard.writeText(url)
-        .then(function(){btToast("🔗 Link copy ho gaya")});
+        .then(function(){btToast("🔗 Link copied")});
       return}
     var short=e.target.closest("[data-bt-short]");
     if(short){btOpenShorts(btShortsPool,+short.getAttribute("data-bt-short"));return}
