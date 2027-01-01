@@ -9078,9 +9078,17 @@ body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;botto
   </style>
   <section id="visitorsPage" data-page="visitors" style="padding:64px 0 84px" aria-label="BitPayLife Visitors">
     <div class="wrap">
-      <p class="eyebrow">Visitors · Live Counts</p>
+      <p class="eyebrow">Visitors · Owner Only 🔒</p>
       <h2>Who is visiting BitPayLife?</h2>
-      <p class="lead">Total visits, visits today, who is here now (approx), which country, state and city visitors come from, which pages they open, and at what time — counted in the open, like everything on BitPayLife.</p>
+      <p class="lead">Total visits, visits today, who is here now (approx), which country, state and city visitors come from, which pages they open, and at what time. These counts are private — only the BitPayLife owner can see them.</p>
+      <div class="vis-card" id="visOwnerLock" style="margin-top:18px">
+        <h3>🔒 Owner only</h3>
+        <p class="sub" id="visLockMsg">Checking owner sign-in… Visitor counts are private and are not shown to the public.</p>
+        <div class="vis-actions" style="margin-top:0">
+          <a class="btn primary" id="visLockBtn" href="#/social/profile">Sign in as owner →</a>
+        </div>
+      </div>
+      <div id="visOwnerContent" hidden>
       <p><span class="vis-mode" id="visMode"><i></i><span id="visModeText">Checking shared counting…</span></span></p>
 
       <div class="vis-kpis">
@@ -9149,7 +9157,9 @@ body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;botto
         <p>Shared counting uses the existing free Firebase (Firestore) project — anonymous aggregate totals only, no personal data. It starts working for every visitor as soon as these rules are added inside the existing Firestore rules (Firebase Console → Firestore Database → Rules → Publish). Until then, this page honestly shows this-device counts only.</p>
         <pre class="vis-rules" id="visRules">    // BitPayLife Visitors — anonymous aggregate counts only
     match /visitorStats/{doc} {
-      allow read: if true;
+      // Owner-only dashboard: only the signed-in owner can read counts.
+      allow read: if request.auth != null
+        && request.auth.token.email == 'mahfooz@bitpaylife.com';
       // Bot cap: a new counter starts at most 1 visit, and every update
       // may add at most 1 visit / 1 page view / 30 minutes of time —
       // no single write can inflate the totals again.
@@ -9181,7 +9191,8 @@ body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;botto
       allow delete: if false;
     }
     match /visitorPresence/{sid} {
-      allow read: if true;
+      allow read: if request.auth != null
+        && request.auth.token.email == 'mahfooz@bitpaylife.com';
       allow create, update: if request.resource.data.keys()
         .hasOnly(['lastSeen']);
       allow delete: if true;
@@ -9189,6 +9200,7 @@ body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;botto
         <div class="vis-actions"><button class="btn" type="button" id="visCopyRules">Copy these rules</button></div>
         <p class="muted" id="visCopyMsg" style="margin:10px 0 0"></p>
       </details>
+      </div>
     </div>
   </section>
 
@@ -9710,7 +9722,7 @@ body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;botto
       <h3>Language translation</h3>
       <p>English is the default and nothing is translated until you pick a language. When you pick one, the visible page text (headings, buttons and paragraphs) is translated into that language: common words come from dictionaries built into this website, and the remaining sentences are sent to a free machine-translation service (Google Translate / MyMemory) from your browser, then saved on your device so repeat visits work instantly. Your Social posts, comments, private messages, profile name and bio are never sent to the translation service. Picking English again restores the original page exactly.</p>
       <h3>Visitors counting</h3>
-      <p>The <a href="#/visitors">Visitors page</a> counts visits in aggregate only: total visits, visits today, approximate country, state and city (from the same IP-location lookup that opens your news edition), pages viewed, busy hours, device type and browser language. For the “live now” number only, a temporary anonymous session record (random session id, current page, country, device type and last-active time) exists while you browse; it is deleted when you leave and ignored after a few minutes if stale. We do <strong>not</strong> store your IP address, name, email or exact location, and there is no advertising profile. Until shared counting is switched on in our database rules, the page honestly shows this-device counts only, saved in your own browser; Visitor counting restarted on 29 December 2026 after automated/bot traffic inflated the earlier totals; those inflated numbers were discarded. Bots and link previews are filtered out, each real visit adds at most one to the total, and the database rules cap every counter write. Clearing your browser data removes only this-device backup copy; the shared aggregate counts remain.</p>
+      <p>BitPayLife counts visits in aggregate only, and the counts are visible only to the site owner signed in with the owner account — they are not shown to the public: total visits, visits today, approximate country, state and city (from the same IP-location lookup that opens your news edition), pages viewed, busy hours, device type and browser language. For the “live now” number only, a temporary anonymous session record (random session id, current page, country, device type and last-active time) exists while you browse; it is deleted when you leave and ignored after a few minutes if stale. We do <strong>not</strong> store your IP address, name, email or exact location, and there is no advertising profile. Until shared counting is switched on in our database rules, the owner dashboard honestly shows this-device counts only, saved in your own browser; Visitor counting restarted on 29 December 2026 after automated/bot traffic inflated the earlier totals; those inflated numbers were discarded. Bots and link previews are filtered out, each real visit adds at most one to the total, and the database rules cap every counter write. Clearing your browser data removes only this-device backup copy; the shared aggregate counts remain.</p>
       <h3>What we never collect</h3>
       <ul>
         <li>We never ask for or store your password, OTP, seed phrase, private key, bank details or card numbers. Anyone asking for these in our name is a scammer — report them.</li>
@@ -10550,7 +10562,7 @@ body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;botto
     join:"Join ONE WORLD · Vision 2030 · BitPayLife",
     start:"Start Here — 60-Second Guide · BitPayLife",
     progress:"Progress & Changelog · BitPayLife",
-    visitors:"Visitors — Count, Country, State, Pages & Activity · BitPayLife",
+    visitors:"Visitors — Owner Only · BitPayLife",
     mall:"Shopping Mall · BitPayLife",
     superai:"BPL-01 Super AI Builder Core · BitPayLife",
     assistant:"BPL-01 AI Assistant — Hindi & English Chat · BitPayLife",
@@ -10638,7 +10650,7 @@ body:has(#social.page-active) #bplBot .bot-bubble{position:absolute;left:0;botto
     join:"Join ONE WORLD and Vision 2030 — follow @bitpaylife on X, YouTube and Threads and join the free international Social community.",
     start:"New to BitPayLife? A 60-second guide: try the live tools, join Social, learn in the Academy, read the whitepaper and check the FAQ.",
     progress:"BitPayLife progress and changelog — real dated updates on what shipped at bitpaylife.com, built in the open.",
-    visitors:"BitPayLife Visitors — total visits, visits today, live now (approx), country, state and city counts, pages viewed, activity timing, device and language. Counts only, no names, no IP addresses stored.",
+    visitors:"BitPayLife Visitors — private owner-only visitor counts. Counts only, no names, no IP addresses stored.",
     mall:"BitPayLife Shopping Mall — a directory of doors to external stores. You buy on the store's own site, not here.",
     academy:"AI Learning and Skill Academy — free lessons and learning pages from BitPayLife.",
     tube:"BPL Tube — the latest @bitpaylife videos from YouTube, in one place.",
@@ -17577,7 +17589,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     "      allow delete: if isOwner();",
     "    }",
     "    match /visitorStats/{doc} {",
-"      allow read: if true;",
+"      allow read: if isOwner(); // owner-only visitor counts",
 "      // Bot cap: start at most 1, add at most +1 visit / +1 page view",
 "      // / +1800 seconds per write — totals cannot be inflated.",
 "      allow create: if request.resource.data.keys()",
@@ -17601,7 +17613,7 @@ window.BPLLoadFirebase=function(cb,onErr){
 "      allow delete: if false;",
 "    }",
 "    match /visitorPresence/{sid} {",
-"      allow read: if true;",
+"      allow read: if isOwner(); // owner-only visitor counts",
 "      allow create, update: if request.resource.data.keys().hasOnly(['lastSeen']);",
 "      allow delete: if true;",
 "    }",
@@ -22736,7 +22748,7 @@ window.BPLLoadMaps=function(cb,onErr){
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[name]||ICONS.folder)+"</svg>";
   }
   function leaf(label,sub,icon,act){return {label:label,sub:sub,icon:icon,act:act}}
-  function folder(label,sub,icon,children){return {label:label,sub:sub,icon:icon,children:children}}
+  function folder(label,sub,icon,children,opts){return {label:label,sub:sub,icon:icon,children:children,ownerOnly:!!(opts&&opts.ownerOnly)}}
   var COINS=["BTC","ETH","SOL","BNB","XRP","DOGE","ADA","AVAX","LINK","DOT","MATIC","LTC","NEAR","UNI","ATOM","XLM","ETC","FIL","ARB","OP"];
   var AGENTS=[["CHIEF","Desk commander — approves every autonomous trade"],["SCOUT","Scans all 20 live coins for momentum"],
     ["RUG","Safety check — thin volume and wild swings"],["WHALE","Watches big-money volume footprints"],
@@ -22971,13 +22983,13 @@ window.BPLLoadMaps=function(cb,onErr){
       leaf("Robot Zone","Test AI Vision tools, no pre-booking","bot",{go:"robotzone"}),
       leaf("Governance Voting","Choose the next big project — vote","users",{go:"governance"})
     ]),
-    folder("Visitors","Visitor count, country, state, city, pages and activity timing","users",[
-      leaf("Visitors Dashboard","Total visits, today, live now (approx)","chart",{go:"visitors"}),
-      leaf("Countries, States & Cities","Where visitors come from — counts only","globe",{go:"visitors/visPlaces"}),
-      leaf("Pages Viewed","Which pages visitors open most","doc",{go:"visitors/visPages"}),
-      leaf("Activity & Timing","Busy hours, time on site, recent activity","bolt",{go:"visitors/visActivity"}),
-      leaf("Device & Language","Mobile or desktop, browser language counts","eye",{go:"visitors/visDevice"})
-    ]),
+    folder("Visitors 🔒","Owner only — visitor count, country, state, city, pages and activity timing","users",[
+      leaf("Visitors Dashboard","Owner only — total visits, today, live now (approx)","chart",{go:"visitors",ownerOnly:true}),
+      leaf("Countries, States & Cities","Where visitors come from — counts only","globe",{go:"visitors/visPlaces",ownerOnly:true}),
+      leaf("Pages Viewed","Which pages visitors open most","doc",{go:"visitors/visPages",ownerOnly:true}),
+      leaf("Activity & Timing","Busy hours, time on site, recent activity","bolt",{go:"visitors/visActivity",ownerOnly:true}),
+      leaf("Device & Language","Mobile or desktop, browser language counts","eye",{go:"visitors/visDevice",ownerOnly:true})
+    ],{ownerOnly:true}),
     folder("Home","Start here, progress, today's headlines","home",[
       leaf("Home Page","Live headlines and the five main doors","home",{go:"home"}),
       leaf("Start Here","60-second guide for new visitors","rocket",{go:"start"}),
@@ -23074,7 +23086,7 @@ window.BPLLoadMaps=function(cb,onErr){
       var hits=[];
       (function walk(nodes,path){
         nodes.forEach(function(node){
-          if(node.act&&node.act.ownerOnly&&!window.BPLIsOwner)return;
+          if((node.ownerOnly||(node.act&&node.act.ownerOnly))&&!window.BPLIsOwner)return;
           if(node.children)walk(node.children,path.concat(node.label));
           else if((node.label+" "+node.sub+" "+path.join(" ")).toLowerCase().indexOf(q)>=0)
             hits.push({node:node,path:path.join(" › ")});
@@ -23100,7 +23112,7 @@ window.BPLLoadMaps=function(cb,onErr){
       tree.appendChild(back);
     }
     var nodes=menuStack.length?menuStack[menuStack.length-1].children:MENU;
-    nodes.forEach(function(node){if(node.act&&node.act.ownerOnly&&!window.BPLIsOwner)return;tree.appendChild(menuItem(node,""))});
+    nodes.forEach(function(node){if((node.ownerOnly||(node.act&&node.act.ownerOnly))&&!window.BPLIsOwner)return;tree.appendChild(menuItem(node,""))});
   }
   var lastFocus=null;
   function openMenu(){
@@ -30195,6 +30207,10 @@ window.BPLLoadMaps=function(cb,onErr){
       return {text:L(lang,"Right now on your device: ","आपके डिवाइस पर अभी: ","Tumhare device par abhi: ")+now+"."};
     }
     if(/visitor|kitne log|how many people|कितने लोग/.test(q)){
+      if(!window.BPLIsOwner)return {text:L(lang,
+        "Visitor counts are private — only the BitPayLife owner can see them, so they are not shown to the public. Counting itself is aggregate only: no names and no IP addresses are stored.",
+        "विज़िटर गिनती निजी है — सिर्फ़ BitPayLife के मालिक ही उसे देख सकते हैं, इसलिए वह जनता को नहीं दिखाई जाती। गिनती सिर्फ़ कुल संख्या में होती है: कोई नाम या IP पता नहीं रखा जाता।",
+        "Visitor counts private hain — sirf BitPayLife ke owner hi dekh sakte hain, isliye public ko nahi dikhaye jate. Counting sirf total numbers me hoti hai: koi naam ya IP address store nahi hota.")};
       return {text:L(lang,
         "Yes — open the Visitors page: total visits, visits today, live now (approx), country, state and city counts, pages viewed and activity timing. Counts only — no names and no IP addresses are stored.",
         "हाँ — Visitors पेज खोलिए: कुल विज़िट, आज की विज़िट, अभी लाइव (लगभग), देश, राज्य और शहर की गिनती, देखे गए पेज और गतिविधि का समय। सिर्फ़ गिनती — कोई नाम या IP पता नहीं रखा जाता।",
@@ -32282,6 +32298,7 @@ window.BPLMega={open:openMega,close:closeMega};
   function siteMatches(q){
     var words=q.toLowerCase().split(/\s+/).filter(Boolean);
     return SITE.filter(function(s){
+      if(s[2]==="visitors"&&!window.BPLIsOwner)return false; /* owner-only */
       var hay=(s[0]+" "+s[1]+" "+s[3]).toLowerCase();
       return words.some(function(w){return w.length>2&&hay.indexOf(w)>=0});
     }).slice(0,5);
@@ -32602,6 +32619,26 @@ window.BPLMega={open:openMega,close:closeMega};
   var PAGE_LABELS={home:"Home",news:"News",social:"Social",market:"Market",vision:"AI Vision",superai:"Super AI",assistant:"BPL-01 Assistant",hologram:"Hologram World",map:"Live Map",mall:"Shopping Mall",messenger:"Messenger",videostudio:"Video Studio",academy:"Academy",tube:"BPL Tube",search:"BPL Search",languages:"Multiple Languages",companion:"Language Companion","voice-bpl01":"Voice BPL-01","camera-translator":"Camera Translator","audio-news":"Daily Audio News","hologram-rooms":"Hologram Rooms","worker-saathi":"Global Worker Saathi",botdesk:"Bot Desk",autonomous:"Autonomous Mode",agents:"10 AI Agents",portfolio:"Paper Portfolio",positions:"Open Positions",history:"Trade History",manualtrade:"Manual Trade",fxcalc:"Exchange Calculator",quantdesk:"Quant Desk",facescan:"Face Scan",emotion:"Emotion Detection",happiness:"Happiness Detection",blink:"Blink Tracker",headpose:"Head Pose",agegender:"Age & Mood Analyzer",hands:"Hand Tracker",pose:"Pose Tracker",color:"Color Detector",qr:"QR Scanner",ocr:"Text Reader (OCR)",token:"BPL Token",whitepapers:"Whitepapers",roadmap:"Roadmap",structure:"Structure",blueprint:"Blueprint",about:"About",faq:"FAQ",join:"Join Vision 2030",start:"Start Here",progress:"Progress",visitors:"Visitors","social-videos":"Reel","social-people":"Social People","social-messages":"Social Messages","social-profile":"Social Profile","social-edit-profile":"Edit Profile","social-safety":"Social Safety","social-post":"Social Post","social-member":"Social Member","social-compose":"Create Post",install:"Install App",apphub:"App Hub",appstore:"App Store",marketplace:"Marketplace",treasury:"Treasury",wallet:"Wallet",exchange:"Exchange",agriculture:"Robotic Agriculture",smarthubs:"Smart Hubs",robotzone:"Robot Zone",governance:"Governance",contact:"Contact",support:"Support",privacy:"Privacy Policy",terms:"Terms",cookie:"Cookie Policy",disclaimer:"Disclaimer"};
   function pageLabel(id){return PAGE_LABELS[id]||id}
 
+  /* Owner-only dashboard: counting continues for every visitor, but the
+     numbers are shown only to the signed-in owner. The shared totals are
+     not even read from Firestore for anyone else. */
+  var OWNER_EMAIL="mahfooz@bitpaylife.com";
+  var isOwner=!!window.BPLIsOwner;
+  if(window.BPLIsOwner!==true)window.BPLIsOwner=false;
+  function applyOwnerGate(user){
+    isOwner=!!(user&&user.email&&user.email.toLowerCase()===OWNER_EMAIL);
+    window.BPLIsOwner=isOwner;
+    var lock=$("visOwnerLock"),content=$("visOwnerContent"),msg=$("visLockMsg");
+    if(content)content.hidden=!isOwner;
+    if(lock)lock.hidden=isOwner;
+    if(!isOwner&&msg){
+      msg.textContent=user?
+        "You are signed in as "+(user.email||"a member")+". Visitor counts are private — only the BitPayLife owner ("+OWNER_EMAIL+") can see them.":
+        "Visitor counts are private — only the BitPayLife owner can see them. Sign in with the owner account ("+OWNER_EMAIL+") to open this dashboard.";
+    }
+    if(isOwner){readShared();render()}
+  }
+
   /* ---- this visitor (anonymous) ---- */
   var sessionId="",isNewSession=false;
   try{
@@ -32799,6 +32836,7 @@ window.BPLMega={open:openMega,close:closeMega};
       .catch(function(err){if(err&&err.code==="permission-denied"){fbState="device";sharedFailAt=Date.now();render()}});
   }
   function readShared(){
+    if(!isOwner)return Promise.resolve(); /* owner-only: public never reads the totals */
     if(!db)return Promise.resolve();
     var col=db.collection("visitorStats");
     var dayIds=[];for(var i=6;i>=0;i--){var d=new Date(Date.now()-i*86400000);dayIds.push("day-v2-"+dayKey(d))}
@@ -32838,7 +32876,9 @@ window.BPLMega={open:openMega,close:closeMega};
     try{
       if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
       db=firebase.firestore();
-    }catch(e){fbState="device";render();return}
+      if(firebase.auth){try{firebase.auth().onAuthStateChanged(applyOwnerGate)}catch(e){}}
+      else applyOwnerGate(null);
+    }catch(e){fbState="device";applyOwnerGate(null);render();return}
     var q=pending;pending=[];
     q.forEach(function(item){sharedBump(item[0],item[1],item[2])});
     presence();
@@ -32847,7 +32887,7 @@ window.BPLMega={open:openMega,close:closeMega};
     readShared();
   }
   function loadShared(){
-    if(window.BPLLoadFirebase)BPLLoadFirebase(initFirebase,function(){fbState="device";render()});
+    if(window.BPLLoadFirebase)BPLLoadFirebase(initFirebase,function(){fbState="device";applyOwnerGate(null);render()});
     else{fbState="device";render()}
   }
 
@@ -32959,6 +32999,7 @@ window.BPLMega={open:openMega,close:closeMega};
     if(lock.todayDate===dayKey())lock.today=mergeAgg(lock.today,today);
     else{lock.today=mergeAgg(null,today);lock.todayDate=dayKey()}
     try{localStorage.setItem(LOCK_KEY,JSON.stringify(lock))}catch(e){}
+    if(!isOwner)return; /* owner-only: no counts rendered for the public */
     $("visTotal").textContent=fmtNum(all.visits);
     $("visTotalSub").textContent=useShared?"all visitors since the honest restart on 29 Dec 2026":"counted on this device since 29 Dec 2026";
     $("visToday").textContent=fmtNum(today.visits);
@@ -33055,7 +33096,9 @@ window.BPLMega={open:openMega,close:closeMega};
   if(geo||!isNewSession)countVisit();
   else setTimeout(countVisit,3500); /* give the place lookup a moment so country counts with the visit */
   setTimeout(fetchGeo,1200);
-  if("requestIdleCallback" in window)requestIdleCallback(loadShared,{timeout:4000});
+  if(isOwner)applyOwnerGate({email:OWNER_EMAIL});
+  if(window.BPLRouter&&BPLRouter.is("visitors"))loadShared();
+  else if("requestIdleCallback" in window)requestIdleCallback(loadShared,{timeout:4000});
   else setTimeout(loadShared,2500);
   render();
 })();
