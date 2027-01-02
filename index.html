@@ -4809,6 +4809,84 @@ section[data-page="messenger"]{padding:12px 0 88px}
   .msg-appbar nav a{padding:6px 9px;font-size:.72rem}
 }
 </style>
+<style>
+/* ===== BPL Tube logo + Tube <-> ONE WORLD Social bridge =====
+   One designed logo (assets/bpl-tube-logo.svg: B + play in a video
+   screen with a ONE WORLD orbit) used in the Tube header, the Social
+   header / feed / menu / bottom bar and the home hero. Social users
+   reach Tube in one tap; Tube users reach Social in one tap, and a
+   video can be posted from Tube into the Social composer. */
+.bpl-tube-mark{display:block;flex:none;object-fit:contain}
+.hero-ctas .bpl-tube-mark{width:32px;height:24px}
+#social .s2-tube-entry{display:inline-flex;align-items:center;gap:7px;height:38px;flex:none;
+  padding:4px 12px 4px 7px;border-radius:999px;color:#fff;text-decoration:none;
+  background:linear-gradient(92deg,#e11d48,#7c3aed 58%,#0284c7);font-weight:900;font-size:.82rem;
+  box-shadow:0 6px 18px rgba(124,58,237,.35)}
+#social .s2-tube-entry img{width:34px;height:25px}
+#social .s2-tube-entry:hover{filter:brightness(1.12)}
+#social .s2-tube-bridge{display:flex;align-items:center;gap:12px;margin:8px 12px 0;padding:10px 12px;
+  background:linear-gradient(120deg,#071a30,#2a1450 58%,#4a0f2b);
+  border:1px solid rgba(56,214,255,.35);border-radius:16px;color:#eaf6ff;text-decoration:none;
+  box-shadow:0 10px 26px rgba(2,12,28,.28)}
+#social .s2-tube-bridge img{width:54px;height:40px}
+#social .s2-tube-bridge .tx{flex:1;min-width:0}
+#social .s2-tube-bridge b{display:block;font-size:1rem;letter-spacing:.02em}
+#social .s2-tube-bridge b span{background:linear-gradient(92deg,#ff5c7a,#a78bfa,#38d6ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+#social .s2-tube-bridge small{display:block;margin-top:2px;color:#b9d4e8;font-size:.8rem;line-height:1.35}
+#social .s2-tube-bridge .go{flex:none;background:#eaf6ff;color:#04101f;font-weight:900;
+  font-size:.82rem;padding:9px 13px;border-radius:999px}
+#social .s2-nav{grid-template-columns:repeat(7,1fr)}
+#social .s2-nav .s2-tube-nav{color:var(--soc-text);font-weight:800}
+#social .s2-nav .s2-tube-nav img{width:27px;height:20px}
+#social .s2-tool-btn .ic img{width:32px;height:24px}
+@media(max-width:1100px){#social .s2-title small{display:none}}
+@media(max-width:640px){
+  #social .s2-tube-entry{display:none}
+  #social .s2-tube-bridge{margin-inline:0;border-radius:0;border-left:0;border-right:0}
+  #social .s2-tube-bridge img{width:48px;height:35px}
+}
+@media(max-width:380px){
+  #social .s2-tube-bridge small{display:none}
+  #social .s2-tube-bridge .go{padding:8px 10px}
+}
+.bt-logo .bpl-tube-mark{width:48px;height:35px;
+  filter:drop-shadow(0 0 12px rgba(255,45,85,.35)) drop-shadow(0 0 14px rgba(56,214,255,.25))}
+.bt-logo .bt-tube-word{background:linear-gradient(92deg,#ff5c7a,#a78bfa,#38d6ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.bt-social-entry{flex:none;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 15px;
+  border-radius:999px;background:linear-gradient(92deg,#0284c7,#7c3aed);color:#fff!important;
+  text-decoration:none;font-weight:900;box-shadow:0 6px 20px rgba(124,58,237,.35)}
+.bt-social-entry svg{width:20px;height:20px}
+.bt-social-entry:hover{filter:brightness(1.12)}
+.bt-social-bridge{display:flex;gap:9px;align-items:center;margin:16px 2px 4px;padding:11px;
+  border:1px solid rgba(56,214,255,.35);border-radius:16px;color:#eaf6ff;text-decoration:none;
+  background:linear-gradient(135deg,rgba(2,132,199,.22),rgba(124,58,237,.20))}
+.bt-social-bridge .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,#0284c7,#7c3aed);flex:none;color:#fff}
+.bt-social-bridge svg{width:21px;height:21px}
+.bt-social-bridge .tx{flex:1 1 0;min-width:0}
+.bt-social-bridge b{display:block;font-size:.92rem}
+.bt-social-bridge small{display:block;color:#a9c6dc;font-size:.78rem;line-height:1.4;margin-top:2px}
+.bt-social-bridge .go{margin-left:auto;font-weight:900;color:#7ceaff;flex:none}
+.bt-act.bt-social-post{background:linear-gradient(92deg,rgba(2,132,199,.55),rgba(124,58,237,.55));
+  box-shadow:inset 0 0 0 1px rgba(124,234,255,.45)}
+.bt-sacts{gap:10px}
+.bt-sacts button.bt-ssocial{width:68px;border-radius:999px;font-size:.74rem;font-weight:900;
+  background:linear-gradient(92deg,rgba(2,132,199,.85),rgba(124,58,237,.85))}
+@media(max-width:700px){.bt-social-entry{display:none}}
+@media(max-width:860px){
+  .bt-mobnav button,.bt-mobnav a{flex-direction:column;gap:1px;font-size:17px;line-height:1}
+  .bt-mobnav a{flex:1;max-width:96px;height:48px;border-radius:999px;display:flex;
+    align-items:center;justify-content:center;color:#c7e6f7;text-decoration:none}
+  .bt-mobnav button small,.bt-mobnav a small{font-size:.58rem;font-weight:800;letter-spacing:.01em}
+  .bt-mobnav button svg,.bt-mobnav a svg{width:20px;height:20px}
+}
+@media(max-width:560px){
+  .bt-logo .bt-word{display:none}
+  .bt-logo .bpl-tube-mark{width:44px;height:32px}
+}
+</style>
 </head>
 <body>
 
@@ -4877,7 +4955,7 @@ section[data-page="messenger"]{padding:12px 0 88px}
           <a class="btn primary notranslate" translate="no" href="#/one-world">◉ ONE WORLD</a>
           <a class="btn" href="#/news">📰 News</a>
           <a class="btn" href="#/social">👥 Social</a>
-          <a class="btn" href="#/tube">▶ BPL Tube</a>
+          <a class="btn" href="#/tube"><img class="bpl-tube-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgODgiIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0aXRsZSBkZXNjIj4KICA8dGl0bGUgaWQ9InRpdGxlIj5CUEwgVHViZTwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPkEgYm9sZCBCIHdpdGggYSBwbGF5IGJ1dHRvbiBpbnNpZGUgYSByb3VuZGVkIHZpZGVvIHNjcmVlbiwgd2l0aCBhIE9ORSBXT1JMRCBvcmJpdCBhcmMuPC9kZXNjPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJmcmFtZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjJkNTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzhiNWNmNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMGNmZmYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBsYXkiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmYyZDU1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmN2ExOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9Ii4zIiBjeT0iLjIiIHI9Ii45NSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE2NGU3YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzA3MWEzMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMzBiMTYiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgoKICA8IS0tIHZpZGVvIHNjcmVlbiAtLT4KICA8cmVjdCB4PSI2IiB5PSI5IiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjcwIiByeD0iMjAiIGZpbGw9InVybCgjZ2xvdykiIHN0cm9rZT0idXJsKCNmcmFtZSkiIHN0cm9rZS13aWR0aD0iNSIvPgoKICA8IS0tIE9ORSBXT1JMRCBvcmJpdCBhcmMsIGtlcHQgY2xlYXIgb2YgdGhlIGxldHRlciAtLT4KICA8cGF0aCBkPSJNMTcgNjggQzQyIDg0IDg0IDgwIDEwMyAzNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhkNmZmIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIzMCAxMCAxNCA5IiBvcGFjaXR5PSIuOCIvPgogIDxjaXJjbGUgY3g9IjEwNCIgY3k9IjI5IiByPSI0IiBmaWxsPSIjN2NlYWZmIi8+CiAgPGNpcmNsZSBjeD0iMTA0IiBjeT0iMjkiIHI9IjcuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2NlYWZmIiBzdHJva2Utb3BhY2l0eT0iLjQ1IiBzdHJva2Utd2lkdGg9IjEuNiIvPgoKICA8IS0tIEIgbW9ub2dyYW0gLS0+CiAgPHBhdGggZD0iTTMzIDIzaDIwYzkuNCAwIDE1LjIgNS4xIDE1LjIgMTIuMiAwIDQuNS0yLjUgOC02LjUgOS45IDUuNyAxLjQgOS42IDUuNiA5LjYgMTEuMSAwIDcuOC02LjMgMTIuNS0xNS45IDEyLjVIMzN6IiBmaWxsPSIjZmZmZmZmIi8+CiAgPHBhdGggZD0iTTQzLjUgMzEuOGg4LjRjMy44IDAgNi4yIDEuOSA2LjIgNC42cy0yLjQgNC42LTYuMiA0LjZoLTguNHoiIGZpbGw9IiMwNzFhMzAiLz4KICA8cGF0aCBkPSJNNDMuNSA0OC42aDkuN2M0LjMgMCA2LjkgMi4xIDYuOSA1LjJzLTIuNiA1LjItNi45IDUuMmgtOS43eiIgZmlsbD0iIzA3MWEzMCIvPgoKICA8IS0tIHBsYXkgYnV0dG9uIC0tPgogIDxwYXRoIGQ9Ik02NCAzMi41IDg4IDQ0IDY0IDU1LjV6IiBmaWxsPSJ1cmwoI3BsYXkpIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=" alt="" aria-hidden="true">BPL Tube</a>
           <a class="btn" href="#/market">📈 Market</a>
           <a class="btn" href="#/vision">👁 AI Vision</a>
           <a class="btn" href="#/hologram">🌐 Hologram World</a>
@@ -7569,6 +7647,7 @@ section[data-page="messenger"]{padding:12px 0 88px}
             <div class="s2-title"><span class="s2-brandword notranslate" translate="no">ONE WORLD</span><span class="s2-socialword">Social</span><small>BitPayLife</small><span class="s2-live"><i></i>LIVE</span></div>
           </div>
           <div class="s2-head-actions">
+            <a class="s2-tube-entry" href="#/tube" aria-label="Open BPL Tube — videos, Shorts and channels" title="BPL Tube"><img class="bpl-tube-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgODgiIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0aXRsZSBkZXNjIj4KICA8dGl0bGUgaWQ9InRpdGxlIj5CUEwgVHViZTwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPkEgYm9sZCBCIHdpdGggYSBwbGF5IGJ1dHRvbiBpbnNpZGUgYSByb3VuZGVkIHZpZGVvIHNjcmVlbiwgd2l0aCBhIE9ORSBXT1JMRCBvcmJpdCBhcmMuPC9kZXNjPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJmcmFtZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjJkNTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzhiNWNmNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMGNmZmYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBsYXkiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmYyZDU1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmN2ExOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9Ii4zIiBjeT0iLjIiIHI9Ii45NSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE2NGU3YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzA3MWEzMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMzBiMTYiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgoKICA8IS0tIHZpZGVvIHNjcmVlbiAtLT4KICA8cmVjdCB4PSI2IiB5PSI5IiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjcwIiByeD0iMjAiIGZpbGw9InVybCgjZ2xvdykiIHN0cm9rZT0idXJsKCNmcmFtZSkiIHN0cm9rZS13aWR0aD0iNSIvPgoKICA8IS0tIE9ORSBXT1JMRCBvcmJpdCBhcmMsIGtlcHQgY2xlYXIgb2YgdGhlIGxldHRlciAtLT4KICA8cGF0aCBkPSJNMTcgNjggQzQyIDg0IDg0IDgwIDEwMyAzNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhkNmZmIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIzMCAxMCAxNCA5IiBvcGFjaXR5PSIuOCIvPgogIDxjaXJjbGUgY3g9IjEwNCIgY3k9IjI5IiByPSI0IiBmaWxsPSIjN2NlYWZmIi8+CiAgPGNpcmNsZSBjeD0iMTA0IiBjeT0iMjkiIHI9IjcuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2NlYWZmIiBzdHJva2Utb3BhY2l0eT0iLjQ1IiBzdHJva2Utd2lkdGg9IjEuNiIvPgoKICA8IS0tIEIgbW9ub2dyYW0gLS0+CiAgPHBhdGggZD0iTTMzIDIzaDIwYzkuNCAwIDE1LjIgNS4xIDE1LjIgMTIuMiAwIDQuNS0yLjUgOC02LjUgOS45IDUuNyAxLjQgOS42IDUuNiA5LjYgMTEuMSAwIDcuOC02LjMgMTIuNS0xNS45IDEyLjVIMzN6IiBmaWxsPSIjZmZmZmZmIi8+CiAgPHBhdGggZD0iTTQzLjUgMzEuOGg4LjRjMy44IDAgNi4yIDEuOSA2LjIgNC42cy0yLjQgNC42LTYuMiA0LjZoLTguNHoiIGZpbGw9IiMwNzFhMzAiLz4KICA8cGF0aCBkPSJNNDMuNSA0OC42aDkuN2M0LjMgMCA2LjkgMi4xIDYuOSA1LjJzLTIuNiA1LjItNi45IDUuMmgtOS43eiIgZmlsbD0iIzA3MWEzMCIvPgoKICA8IS0tIHBsYXkgYnV0dG9uIC0tPgogIDxwYXRoIGQ9Ik02NCAzMi41IDg4IDQ0IDY0IDU1LjV6IiBmaWxsPSJ1cmwoI3BsYXkpIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=" alt="" aria-hidden="true">Tube</a>
             <button class="s2-iconbtn" type="button" data-dash="explore" aria-label="Search people and posts" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
             <button class="s2-iconbtn" type="button" data-dash="messages" aria-label="Messenger — private messages" title="Messenger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="m7.5 13.5 2.5-2.7 2 2 3-3.3"/></svg><span class="s2-icon-badge" id="s2MsgIconBadge" hidden>0</span></button>
             <button class="s2-iconbtn" id="s2MoreBtn" type="button" aria-haspopup="dialog" aria-controls="s2MoreSheet" aria-expanded="false" aria-label="Menu — ONE WORLD Social" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -7593,6 +7672,7 @@ section[data-page="messenger"]{padding:12px 0 88px}
           <div class="s2-more-grid">
             <button class="s2-tool-btn" type="button" data-dash="feed"><span class="ic" aria-hidden="true">⌂</span><span><b>Feed</b><small>Posts from everyone</small></span></button>
             <button class="s2-tool-btn" type="button" data-dash="video"><span class="ic" aria-hidden="true">▶</span><span><b>All Videos</b><small>Every video from the feed</small></span></button>
+            <a class="s2-tool-btn" href="#/tube"><span class="ic" aria-hidden="true"><img class="bpl-tube-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgODgiIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0aXRsZSBkZXNjIj4KICA8dGl0bGUgaWQ9InRpdGxlIj5CUEwgVHViZTwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPkEgYm9sZCBCIHdpdGggYSBwbGF5IGJ1dHRvbiBpbnNpZGUgYSByb3VuZGVkIHZpZGVvIHNjcmVlbiwgd2l0aCBhIE9ORSBXT1JMRCBvcmJpdCBhcmMuPC9kZXNjPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJmcmFtZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjJkNTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzhiNWNmNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMGNmZmYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBsYXkiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmYyZDU1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmN2ExOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9Ii4zIiBjeT0iLjIiIHI9Ii45NSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE2NGU3YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzA3MWEzMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMzBiMTYiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgoKICA8IS0tIHZpZGVvIHNjcmVlbiAtLT4KICA8cmVjdCB4PSI2IiB5PSI5IiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjcwIiByeD0iMjAiIGZpbGw9InVybCgjZ2xvdykiIHN0cm9rZT0idXJsKCNmcmFtZSkiIHN0cm9rZS13aWR0aD0iNSIvPgoKICA8IS0tIE9ORSBXT1JMRCBvcmJpdCBhcmMsIGtlcHQgY2xlYXIgb2YgdGhlIGxldHRlciAtLT4KICA8cGF0aCBkPSJNMTcgNjggQzQyIDg0IDg0IDgwIDEwMyAzNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhkNmZmIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIzMCAxMCAxNCA5IiBvcGFjaXR5PSIuOCIvPgogIDxjaXJjbGUgY3g9IjEwNCIgY3k9IjI5IiByPSI0IiBmaWxsPSIjN2NlYWZmIi8+CiAgPGNpcmNsZSBjeD0iMTA0IiBjeT0iMjkiIHI9IjcuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2NlYWZmIiBzdHJva2Utb3BhY2l0eT0iLjQ1IiBzdHJva2Utd2lkdGg9IjEuNiIvPgoKICA8IS0tIEIgbW9ub2dyYW0gLS0+CiAgPHBhdGggZD0iTTMzIDIzaDIwYzkuNCAwIDE1LjIgNS4xIDE1LjIgMTIuMiAwIDQuNS0yLjUgOC02LjUgOS45IDUuNyAxLjQgOS42IDUuNiA5LjYgMTEuMSAwIDcuOC02LjMgMTIuNS0xNS45IDEyLjVIMzN6IiBmaWxsPSIjZmZmZmZmIi8+CiAgPHBhdGggZD0iTTQzLjUgMzEuOGg4LjRjMy44IDAgNi4yIDEuOSA2LjIgNC42cy0yLjQgNC42LTYuMiA0LjZoLTguNHoiIGZpbGw9IiMwNzFhMzAiLz4KICA8cGF0aCBkPSJNNDMuNSA0OC42aDkuN2M0LjMgMCA2LjkgMi4xIDYuOSA1LjJzLTIuNiA1LjItNi45IDUuMmgtOS43eiIgZmlsbD0iIzA3MWEzMCIvPgoKICA8IS0tIHBsYXkgYnV0dG9uIC0tPgogIDxwYXRoIGQ9Ik02NCAzMi41IDg4IDQ0IDY0IDU1LjV6IiBmaWxsPSJ1cmwoI3BsYXkpIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=" alt="" aria-hidden="true"></span><span><b>BPL Tube</b><small>Videos, Shorts &amp; channels — same account</small></span></a>
             <button class="s2-tool-btn" type="button" data-dash="live"><span class="ic live-ic" aria-hidden="true">●</span><span><b>Live Broadcast</b><small>Watch live · go live</small></span></button>
             <button class="s2-tool-btn" type="button" data-dash="people"><span class="ic" aria-hidden="true">◎</span><span><b>People</b><small>Follow members</small></span></button>
             <button class="s2-tool-btn" type="button" data-dash="messages"><span class="ic" aria-hidden="true">◌</span><span><b>Chats</b><small>Messenger · private chat</small></span><span class="bdg" id="s2MsgBadge" hidden>0</span></button>
@@ -7656,6 +7736,11 @@ section[data-page="messenger"]{padding:12px 0 88px}
 
       <!-- FEED -->
       <div class="s2-panel on" id="s2Panel-feed">
+        <a class="s2-tube-bridge" href="#/tube" aria-label="Open BPL Tube — videos, Shorts and channels">
+          <img class="bpl-tube-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgODgiIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0aXRsZSBkZXNjIj4KICA8dGl0bGUgaWQ9InRpdGxlIj5CUEwgVHViZTwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPkEgYm9sZCBCIHdpdGggYSBwbGF5IGJ1dHRvbiBpbnNpZGUgYSByb3VuZGVkIHZpZGVvIHNjcmVlbiwgd2l0aCBhIE9ORSBXT1JMRCBvcmJpdCBhcmMuPC9kZXNjPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJmcmFtZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjJkNTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzhiNWNmNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMGNmZmYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBsYXkiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmYyZDU1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmN2ExOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9Ii4zIiBjeT0iLjIiIHI9Ii45NSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE2NGU3YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzA3MWEzMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMzBiMTYiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgoKICA8IS0tIHZpZGVvIHNjcmVlbiAtLT4KICA8cmVjdCB4PSI2IiB5PSI5IiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjcwIiByeD0iMjAiIGZpbGw9InVybCgjZ2xvdykiIHN0cm9rZT0idXJsKCNmcmFtZSkiIHN0cm9rZS13aWR0aD0iNSIvPgoKICA8IS0tIE9ORSBXT1JMRCBvcmJpdCBhcmMsIGtlcHQgY2xlYXIgb2YgdGhlIGxldHRlciAtLT4KICA8cGF0aCBkPSJNMTcgNjggQzQyIDg0IDg0IDgwIDEwMyAzNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhkNmZmIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIzMCAxMCAxNCA5IiBvcGFjaXR5PSIuOCIvPgogIDxjaXJjbGUgY3g9IjEwNCIgY3k9IjI5IiByPSI0IiBmaWxsPSIjN2NlYWZmIi8+CiAgPGNpcmNsZSBjeD0iMTA0IiBjeT0iMjkiIHI9IjcuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2NlYWZmIiBzdHJva2Utb3BhY2l0eT0iLjQ1IiBzdHJva2Utd2lkdGg9IjEuNiIvPgoKICA8IS0tIEIgbW9ub2dyYW0gLS0+CiAgPHBhdGggZD0iTTMzIDIzaDIwYzkuNCAwIDE1LjIgNS4xIDE1LjIgMTIuMiAwIDQuNS0yLjUgOC02LjUgOS45IDUuNyAxLjQgOS42IDUuNiA5LjYgMTEuMSAwIDcuOC02LjMgMTIuNS0xNS45IDEyLjVIMzN6IiBmaWxsPSIjZmZmZmZmIi8+CiAgPHBhdGggZD0iTTQzLjUgMzEuOGg4LjRjMy44IDAgNi4yIDEuOSA2LjIgNC42cy0yLjQgNC42LTYuMiA0LjZoLTguNHoiIGZpbGw9IiMwNzFhMzAiLz4KICA8cGF0aCBkPSJNNDMuNSA0OC42aDkuN2M0LjMgMCA2LjkgMi4xIDYuOSA1LjJzLTIuNiA1LjItNi45IDUuMmgtOS43eiIgZmlsbD0iIzA3MWEzMCIvPgoKICA8IS0tIHBsYXkgYnV0dG9uIC0tPgogIDxwYXRoIGQ9Ik02NCAzMi41IDg4IDQ0IDY0IDU1LjV6IiBmaWxsPSJ1cmwoI3BsYXkpIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=" alt="" aria-hidden="true">
+          <span class="tx"><b>BPL <span>TUBE</span></b><small>Videos, Shorts &amp; channels — same BitPayLife account, one tap away.</small></span>
+          <span class="go">Watch →</span>
+        </a>
         <div class="s2-filters s2-feed-main" role="tablist" aria-label="Feed">
           <button class="s2-chip on" type="button" data-filter="foryou">For You</button>
           <button class="s2-chip" type="button" data-filter="following">Following</button>
@@ -7728,6 +7813,11 @@ section[data-page="messenger"]{padding:12px 0 88px}
           <button class="s2-chip" type="button" id="s2VideoPostBtn">＋ Post Reel</button>
         </div>
         <p class="hint">Every video in one place — reels, YouTube, Facebook and live posts. Tap any video to watch full screen, swipe for the next. ⛔ No adult / 18+ content.</p>
+        <a class="s2-tube-bridge" style="margin-bottom:8px" href="#/tube" aria-label="Open BPL Tube — videos, Shorts and channels">
+          <img class="bpl-tube-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgODgiIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0aXRsZSBkZXNjIj4KICA8dGl0bGUgaWQ9InRpdGxlIj5CUEwgVHViZTwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPkEgYm9sZCBCIHdpdGggYSBwbGF5IGJ1dHRvbiBpbnNpZGUgYSByb3VuZGVkIHZpZGVvIHNjcmVlbiwgd2l0aCBhIE9ORSBXT1JMRCBvcmJpdCBhcmMuPC9kZXNjPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJmcmFtZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjJkNTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzhiNWNmNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMGNmZmYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBsYXkiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmYyZDU1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmN2ExOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9Ii4zIiBjeT0iLjIiIHI9Ii45NSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE2NGU3YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzA3MWEzMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMzBiMTYiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgoKICA8IS0tIHZpZGVvIHNjcmVlbiAtLT4KICA8cmVjdCB4PSI2IiB5PSI5IiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjcwIiByeD0iMjAiIGZpbGw9InVybCgjZ2xvdykiIHN0cm9rZT0idXJsKCNmcmFtZSkiIHN0cm9rZS13aWR0aD0iNSIvPgoKICA8IS0tIE9ORSBXT1JMRCBvcmJpdCBhcmMsIGtlcHQgY2xlYXIgb2YgdGhlIGxldHRlciAtLT4KICA8cGF0aCBkPSJNMTcgNjggQzQyIDg0IDg0IDgwIDEwMyAzNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhkNmZmIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIzMCAxMCAxNCA5IiBvcGFjaXR5PSIuOCIvPgogIDxjaXJjbGUgY3g9IjEwNCIgY3k9IjI5IiByPSI0IiBmaWxsPSIjN2NlYWZmIi8+CiAgPGNpcmNsZSBjeD0iMTA0IiBjeT0iMjkiIHI9IjcuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2NlYWZmIiBzdHJva2Utb3BhY2l0eT0iLjQ1IiBzdHJva2Utd2lkdGg9IjEuNiIvPgoKICA8IS0tIEIgbW9ub2dyYW0gLS0+CiAgPHBhdGggZD0iTTMzIDIzaDIwYzkuNCAwIDE1LjIgNS4xIDE1LjIgMTIuMiAwIDQuNS0yLjUgOC02LjUgOS45IDUuNyAxLjQgOS42IDUuNiA5LjYgMTEuMSAwIDcuOC02LjMgMTIuNS0xNS45IDEyLjVIMzN6IiBmaWxsPSIjZmZmZmZmIi8+CiAgPHBhdGggZD0iTTQzLjUgMzEuOGg4LjRjMy44IDAgNi4yIDEuOSA2LjIgNC42cy0yLjQgNC42LTYuMiA0LjZoLTguNHoiIGZpbGw9IiMwNzFhMzAiLz4KICA8cGF0aCBkPSJNNDMuNSA0OC42aDkuN2M0LjMgMCA2LjkgMi4xIDYuOSA1LjJzLTIuNiA1LjItNi45IDUuMmgtOS43eiIgZmlsbD0iIzA3MWEzMCIvPgoKICA8IS0tIHBsYXkgYnV0dG9uIC0tPgogIDxwYXRoIGQ9Ik02NCAzMi41IDg4IDQ0IDY0IDU1LjV6IiBmaWxsPSJ1cmwoI3BsYXkpIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=" alt="" aria-hidden="true">
+          <span class="tx"><b>BPL <span>TUBE</span></b><small>Videos, Shorts &amp; channels — same BitPayLife account, one tap away.</small></span>
+          <span class="go">Watch →</span>
+        </a>
         <div id="s2VideoFeed"></div>
       </div>
 
@@ -8065,6 +8155,7 @@ section[data-page="messenger"]{padding:12px 0 88px}
       <nav class="s2-nav" aria-label="Social tabs">
         <button type="button" data-s2tab="feed" class="on" aria-label="Home feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Home</button>
         <button type="button" data-s2tab="video" aria-label="Videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>Video</button>
+        <a class="s2-tube-nav" href="#/tube" aria-label="BPL Tube — videos and Shorts"><img class="bpl-tube-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgODgiIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0aXRsZSBkZXNjIj4KICA8dGl0bGUgaWQ9InRpdGxlIj5CUEwgVHViZTwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPkEgYm9sZCBCIHdpdGggYSBwbGF5IGJ1dHRvbiBpbnNpZGUgYSByb3VuZGVkIHZpZGVvIHNjcmVlbiwgd2l0aCBhIE9ORSBXT1JMRCBvcmJpdCBhcmMuPC9kZXNjPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJmcmFtZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjJkNTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzhiNWNmNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMGNmZmYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBsYXkiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmYyZDU1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmN2ExOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9Ii4zIiBjeT0iLjIiIHI9Ii45NSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE2NGU3YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzA3MWEzMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMzBiMTYiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgoKICA8IS0tIHZpZGVvIHNjcmVlbiAtLT4KICA8cmVjdCB4PSI2IiB5PSI5IiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjcwIiByeD0iMjAiIGZpbGw9InVybCgjZ2xvdykiIHN0cm9rZT0idXJsKCNmcmFtZSkiIHN0cm9rZS13aWR0aD0iNSIvPgoKICA8IS0tIE9ORSBXT1JMRCBvcmJpdCBhcmMsIGtlcHQgY2xlYXIgb2YgdGhlIGxldHRlciAtLT4KICA8cGF0aCBkPSJNMTcgNjggQzQyIDg0IDg0IDgwIDEwMyAzNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhkNmZmIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIzMCAxMCAxNCA5IiBvcGFjaXR5PSIuOCIvPgogIDxjaXJjbGUgY3g9IjEwNCIgY3k9IjI5IiByPSI0IiBmaWxsPSIjN2NlYWZmIi8+CiAgPGNpcmNsZSBjeD0iMTA0IiBjeT0iMjkiIHI9IjcuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2NlYWZmIiBzdHJva2Utb3BhY2l0eT0iLjQ1IiBzdHJva2Utd2lkdGg9IjEuNiIvPgoKICA8IS0tIEIgbW9ub2dyYW0gLS0+CiAgPHBhdGggZD0iTTMzIDIzaDIwYzkuNCAwIDE1LjIgNS4xIDE1LjIgMTIuMiAwIDQuNS0yLjUgOC02LjUgOS45IDUuNyAxLjQgOS42IDUuNiA5LjYgMTEuMSAwIDcuOC02LjMgMTIuNS0xNS45IDEyLjVIMzN6IiBmaWxsPSIjZmZmZmZmIi8+CiAgPHBhdGggZD0iTTQzLjUgMzEuOGg4LjRjMy44IDAgNi4yIDEuOSA2LjIgNC42cy0yLjQgNC42LTYuMiA0LjZoLTguNHoiIGZpbGw9IiMwNzFhMzAiLz4KICA8cGF0aCBkPSJNNDMuNSA0OC42aDkuN2M0LjMgMCA2LjkgMi4xIDYuOSA1LjJzLTIuNiA1LjItNi45IDUuMmgtOS43eiIgZmlsbD0iIzA3MWEzMCIvPgoKICA8IS0tIHBsYXkgYnV0dG9uIC0tPgogIDxwYXRoIGQ9Ik02NCAzMi41IDg4IDQ0IDY0IDU1LjV6IiBmaWxsPSJ1cmwoI3BsYXkpIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=" alt="" aria-hidden="true">Tube</a>
         <button type="button" data-s2tab="people" aria-label="Friends and people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.6 1.7 5.3 4.8"/></svg>Friends</button>
         <button type="button" data-s2tab="explore" aria-label="Explore — search, trending and people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Explore</button>
         <button type="button" data-s2tab="alerts" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>Alerts<span class="s2-nav-badge" id="s2NavAlertBadge" hidden>0</span></button>
@@ -9135,13 +9226,14 @@ section[data-page="messenger"]{padding:12px 0 88px}
         <div class="bt-top">
           <a class="bt-back" href="#/home" aria-label="Back to BitPayLife home" title="BitPayLife home">←</a>
           <button type="button" class="bt-logo" data-bt-nav="home" aria-label="BPL Tube home">
-            <span class="bt-play">▶</span><span><b>BPL TUBE</b><small>ONE WORLD</small></span>
+            <img class="bpl-tube-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgODgiIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0aXRsZSBkZXNjIj4KICA8dGl0bGUgaWQ9InRpdGxlIj5CUEwgVHViZTwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPkEgYm9sZCBCIHdpdGggYSBwbGF5IGJ1dHRvbiBpbnNpZGUgYSByb3VuZGVkIHZpZGVvIHNjcmVlbiwgd2l0aCBhIE9ORSBXT1JMRCBvcmJpdCBhcmMuPC9kZXNjPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJmcmFtZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjJkNTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzhiNWNmNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMGNmZmYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBsYXkiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmYyZDU1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmN2ExOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9Ii4zIiBjeT0iLjIiIHI9Ii45NSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE2NGU3YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzA3MWEzMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMzBiMTYiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgoKICA8IS0tIHZpZGVvIHNjcmVlbiAtLT4KICA8cmVjdCB4PSI2IiB5PSI5IiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjcwIiByeD0iMjAiIGZpbGw9InVybCgjZ2xvdykiIHN0cm9rZT0idXJsKCNmcmFtZSkiIHN0cm9rZS13aWR0aD0iNSIvPgoKICA8IS0tIE9ORSBXT1JMRCBvcmJpdCBhcmMsIGtlcHQgY2xlYXIgb2YgdGhlIGxldHRlciAtLT4KICA8cGF0aCBkPSJNMTcgNjggQzQyIDg0IDg0IDgwIDEwMyAzNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhkNmZmIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIzMCAxMCAxNCA5IiBvcGFjaXR5PSIuOCIvPgogIDxjaXJjbGUgY3g9IjEwNCIgY3k9IjI5IiByPSI0IiBmaWxsPSIjN2NlYWZmIi8+CiAgPGNpcmNsZSBjeD0iMTA0IiBjeT0iMjkiIHI9IjcuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2NlYWZmIiBzdHJva2Utb3BhY2l0eT0iLjQ1IiBzdHJva2Utd2lkdGg9IjEuNiIvPgoKICA8IS0tIEIgbW9ub2dyYW0gLS0+CiAgPHBhdGggZD0iTTMzIDIzaDIwYzkuNCAwIDE1LjIgNS4xIDE1LjIgMTIuMiAwIDQuNS0yLjUgOC02LjUgOS45IDUuNyAxLjQgOS42IDUuNiA5LjYgMTEuMSAwIDcuOC02LjMgMTIuNS0xNS45IDEyLjVIMzN6IiBmaWxsPSIjZmZmZmZmIi8+CiAgPHBhdGggZD0iTTQzLjUgMzEuOGg4LjRjMy44IDAgNi4yIDEuOSA2LjIgNC42cy0yLjQgNC42LTYuMiA0LjZoLTguNHoiIGZpbGw9IiMwNzFhMzAiLz4KICA8cGF0aCBkPSJNNDMuNSA0OC42aDkuN2M0LjMgMCA2LjkgMi4xIDYuOSA1LjJzLTIuNiA1LjItNi45IDUuMmgtOS43eiIgZmlsbD0iIzA3MWEzMCIvPgoKICA8IS0tIHBsYXkgYnV0dG9uIC0tPgogIDxwYXRoIGQ9Ik02NCAzMi41IDg4IDQ0IDY0IDU1LjV6IiBmaWxsPSJ1cmwoI3BsYXkpIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=" alt="" aria-hidden="true"><span class="bt-word"><b>BPL <span class="bt-tube-word">TUBE</span></b><small>ONE WORLD</small></span>
           </button>
           <form class="bt-search" id="btSearchForm" role="search">
             <input id="btSearch" type="search" autocomplete="off" placeholder="Search videos, channels…" aria-label="Search BPL Tube">
             <button class="bt-go" type="submit" aria-label="Search">🔍</button>
             <div class="bt-sug" id="btSug" hidden></div>
           </form>
+          <a class="bt-social-entry" href="#/social" aria-label="Open ONE WORLD Social — posts, people and messages" title="ONE WORLD Social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.6 1.7 5.3 4.8"/></svg>Social</a>
           <button type="button" class="bt-add" id="btImportBtn">＋ <span class="bt-addtxt">Channel</span></button>
           <button type="button" class="bt-iconbtn" id="btBell" aria-label="Notifications">🔔<span class="bt-dot" id="btBellDot" hidden></span></button>
           <button type="button" class="bt-iconbtn" id="btGear" aria-label="Settings">⚙️</button>
@@ -9159,16 +9251,22 @@ section[data-page="messenger"]{padding:12px 0 88px}
               <button type="button" data-bt-nav="liked"><span>👍</span>Liked</button>
               <button type="button" data-bt-nav="later"><span>🕐</span>Watch Later</button>
             </nav>
+            <a class="bt-social-bridge" href="#/social" aria-label="Open ONE WORLD Social">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.6 1.7 5.3 4.8"/></svg></span>
+              <span class="tx"><b>ONE WORLD Social</b><small>Post, follow &amp; message — same account.</small></span>
+              <span class="go">→</span>
+            </a>
             <h4>CHANNELS</h4>
             <div id="btSideSubs"></div>
           </aside>
           <main class="bt-main" id="btMain" aria-live="polite"></main>
         </div>
         <nav class="bt-mobnav" id="btMobNav" aria-label="BPL Tube">
-          <button type="button" data-bt-nav="home" aria-label="Home">🏠</button>
-          <button type="button" data-bt-nav="shorts" aria-label="Shorts">⚡</button>
-          <button type="button" data-bt-nav="subs" aria-label="Subscriptions">📺</button>
-          <button type="button" data-bt-nav="library" aria-label="You">🗂️</button>
+          <button type="button" data-bt-nav="home" aria-label="Home"><span aria-hidden="true">🏠</span><small>Home</small></button>
+          <button type="button" data-bt-nav="shorts" aria-label="Shorts"><span aria-hidden="true">⚡</span><small>Shorts</small></button>
+          <a href="#/social" aria-label="ONE WORLD Social — posts, people and messages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.6 1.7 5.3 4.8"/></svg><small>Social</small></a>
+          <button type="button" data-bt-nav="subs" aria-label="Subscriptions"><span aria-hidden="true">📺</span><small>Subs</small></button>
+          <button type="button" data-bt-nav="library" aria-label="You"><span aria-hidden="true">🗂️</span><small>You</small></button>
         </nav>
       </div>
     </div>
@@ -9896,6 +9994,16 @@ section[data-page="messenger"]{padding:12px 0 88px}
       <h2>Built in the open, day by day</h2>
       <p class="lead">Real updates with real dates — what actually shipped on bitpaylife.com. Last updated 2 January 2027.</p>
       <div class="log">
+        <article class="log-entry">
+          <span class="bp-pill live"><i></i>2 January 2027 · BPL Tube logo + Social</span>
+          <h3>BPL Tube gets its own logo — and a two-way bridge with ONE WORLD Social</h3>
+          <ul>
+            <li><strong>▶ New BPL Tube logo:</strong> a bold B with a play button inside a video screen, circled by a ONE WORLD orbit — now in the Tube header, on the home page, and inside Social.</li>
+            <li><strong>👥 Social → Tube:</strong> BPL Tube sits in the Social header, feed, menu and bottom bar. A YouTube video post also has <b>Watch on BPL Tube</b> in its ⋯ menu — the same video opens in Tube.</li>
+            <li><strong>▶ Tube → Social:</strong> Social sits in the Tube header, sidebar and bottom bar. On any video or Short, <b>Post to Social</b> opens the Social composer with the video ready — you press Publish.</li>
+            <li><strong>☁️ One account:</strong> the same BitPayLife login works on both sides, so members move between Tube and Social without signing in again.</li>
+          </ul>
+        </article>
         <article class="log-entry">
           <span class="bp-pill live"><i></i>2 January 2027 · BPL Tube login</span>
           <h3>BPL Tube joins the BitPayLife login system — comments and real likes</h3>
@@ -14719,6 +14827,14 @@ window.BPLLoadFirebase=function(cb,onErr){
     menuItem(saved?"★":"☆",saved?"Remove from Saved":"Save post",null,function(){saveBtn.click()});
     menuItem("⚡","Tip 1 BPL point",(post.tips||0)+" so far — community points, not tokens",function(){tipBtn.click()});
     menuItem("⇪","Cross-post…","X · Telegram · Facebook · Instagram · WhatsApp",function(){loadCrossPost(post)});
+    if(vidInfo&&vidInfo.platform==="youtube")
+      menuItem("▶","Watch on BPL Tube","Same video in the Tube app — one account",function(){
+        var title=String(post.text||"").trim().split("\n")[0].slice(0,140)||"Video from ONE WORLD Social";
+        try{window.dispatchEvent(new CustomEvent("bpl:social-to-tube",
+          {detail:{id:vidInfo.id,title:title,channel:author.name||"ONE WORLD Social",
+                   short:!!vidInfo.vertical}}))}catch(e){}
+        location.hash="#/tube";
+      });
     if(post.photo||vidInfo){
       menuSep();
       if(post.photo)menuItem("⬇","Download photo",null,null,{href:post.photo,download:"bitpaylife-photo.jpg"});
@@ -14898,6 +15014,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     opts=opts||{};
     $("s2Category").value=opts.category||"General";
     if(opts.text!=null)$("socPostText").value=opts.text;
+    if(opts.videoUrl!=null)$("socVideoUrl").value=opts.videoUrl;
     $("s2AttachTicker").value=opts.tickerSym||"";
     setAttachedTicker(opts.tickerSym||"");
     $("socPostMsg").textContent="";
@@ -14918,6 +15035,12 @@ window.BPLLoadFirebase=function(cb,onErr){
   window.addEventListener("bpl:news-to-social",function(e){
     openComposer({category:(e.detail&&e.detail.category)||"News",text:(e.detail&&e.detail.text)||""});
     toast("News Room story ready — press Publish to post it.");
+  });
+  /* BPL Tube -> Social: a video tapped in Tube lands here ready to post. */
+  window.addEventListener("bpl:tube-to-social",function(e){
+    openComposer({category:(e.detail&&e.detail.category)||"Video",
+      text:(e.detail&&e.detail.text)||"",videoUrl:(e.detail&&e.detail.videoUrl)||""});
+    toast("BPL Tube video ready — press Publish to post it on Social.");
   });
   var fabBtn=$("s2Fab");if(fabBtn)fabBtn.addEventListener("click",function(){openComposer()});
   $("s2ComposeTrigger").addEventListener("click",function(){openComposer()});
@@ -30082,6 +30205,7 @@ window.BPLLoadMaps=function(cb,onErr){
       '<button type="button" class="bt-act" data-bt-dislike="1" aria-label="Show less like this">👎</button>'+
       '<button type="button" class="bt-act" data-bt-float="1" aria-label="Float this video in a mini player — it keeps playing while you browse">⧉ Mini</button>'+
       '<button type="button" class="bt-act" data-bt-share="1">↗ Share</button>'+
+      '<button type="button" class="bt-act bt-social-post" data-bt-social-post="1" aria-label="Post this video to ONE WORLD Social">👥 Post to Social</button>'+
       '<button type="button" class="bt-act'+(saved?" on":"")+'" data-bt-save="1" aria-label="Save">🔖</button>'+
       '<button type="button" class="bt-act'+(later?" on":"")+'" data-bt-later="1" aria-label="Watch Later">🕐</button>'+
       '</div></div>'+
@@ -30189,6 +30313,7 @@ window.BPLLoadMaps=function(cb,onErr){
           '<button type="button" data-bt-ssave="'+i+'" aria-label="Save">🔖</button>'+
           '<button type="button" class="bt-sfloat" data-bt-sfloat="'+i+'" aria-label="Float this Short in a mini player — it keeps playing while you browse">⧉ Mini</button>'+
           '<button type="button" data-bt-sshare="'+i+'" aria-label="Share">↗</button>'+
+          '<button type="button" class="bt-ssocial" data-bt-ssocial="'+i+'" aria-label="Post this Short to ONE WORLD Social">👥 Social</button>'+
           (s.channelId||s.handle?'<button type="button" data-bt-schan="'+i+'" aria-label="Channel">📺</button>':'')+
           '</div></div></div>'}).join("");
     document.body.appendChild(view);
@@ -30225,6 +30350,7 @@ window.BPLLoadMaps=function(cb,onErr){
       var like=e.target.closest("[data-bt-slike]"),save=e.target.closest("[data-bt-ssave]"),
           share=e.target.closest("[data-bt-sshare]"),chan=e.target.closest("[data-bt-schan]"),
           comment=e.target.closest("[data-bt-scomment]"),
+          ssocial=e.target.closest("[data-bt-ssocial]"),
           sfloat=e.target.closest("[data-bt-sfloat]");
       if(sfloat){
         var si=+sfloat.getAttribute("data-bt-sfloat"),s4=list[si];
@@ -30240,6 +30366,8 @@ window.BPLLoadMaps=function(cb,onErr){
           close();
         }else btToast("⚡ Short abhi load ho raha hai — ek pal ruko");
         return}
+      if(ssocial){var sv=list[+ssocial.getAttribute("data-bt-ssocial")];close();
+        btPostToSocial(sv);return}
       if(comment){btOpenCommentsSheet(list[+comment.getAttribute("data-bt-scomment")]);return}
       if(like){var s=list[+like.getAttribute("data-bt-slike")];
         btToggleVideoLike(s);return}
@@ -30274,7 +30402,8 @@ window.BPLLoadMaps=function(cb,onErr){
           '<button type="button" data-bt-scomment="'+i+'" aria-label="Comments">💬<span class="bt-scount" data-bt-comment-count="'+esc(s.id)+'"></span></button>'+
           '<button type="button" data-bt-ssave="'+i+'" aria-label="Save">🔖</button>'+
           '<button type="button" class="bt-sfloat" data-bt-sfloat="'+i+'" aria-label="Float this Short in a mini player — it keeps playing while you browse">⧉ Mini</button>'+
-          '<button type="button" data-bt-sshare="'+i+'" aria-label="Share">↗</button></div></div></div>'}).join(""));
+          '<button type="button" data-bt-sshare="'+i+'" aria-label="Share">↗</button>'+
+          '<button type="button" class="bt-ssocial" data-bt-ssocial="'+i+'" aria-label="Post this Short to ONE WORLD Social">👥 Social</button></div></div></div>'}).join(""));
       btLoadShortLikes(fresh);btLoadShortCommentCounts(fresh);btUpdateLikeButtons();
       view.querySelectorAll(".bt-slide").forEach(function(sl){
         if(!sl._obs){sl._obs=1;btShortsObs.observe(sl)}})},function(){view._loading=false})}
@@ -30301,6 +30430,24 @@ window.BPLLoadMaps=function(cb,onErr){
     else if(navigator.clipboard){navigator.clipboard.writeText(url)
       .then(function(){btToast("🔗 Link copied")},function(){btToast(url)})}
     else btToast(url)}
+  /* Tube -> Social: hand the video to the Social composer, ready to
+     publish. Nothing posts automatically — the member presses Publish. */
+  function btPostToSocial(v){
+    if(!v||!v.id)return;
+    var url=v.short?"https://www.youtube.com/shorts/"+v.id
+                   :"https://www.youtube.com/watch?v="+v.id;
+    var text="▶ "+(v.title||"Video")+"\n"+
+      (v.channel?"by "+v.channel+" · ":"")+
+      "Watching on BPL Tube — come join me on ONE WORLD Social.\n"+
+      "#BitPayLife #BPLTube #ONEWORLD";
+    try{window.dispatchEvent(new CustomEvent("bpl:tube-to-social",
+      {detail:{text:text,videoUrl:url,category:v.short?"Reel":"Video"}}))}catch(e){}
+    /* tuck the floating player to the side so the composer is clear;
+       the video keeps playing while the member writes the post */
+    try{if(window.BPLFloat&&BPLFloat.isOpen()){BPLFloat.minimize();BPLFloat.hide()}}catch(e){}
+    if(window.BPLRouter)BPLRouter.go("social","compose");
+    else location.hash="#/social/compose";
+  }
 
   /* ---------- search ---------- */
   function btDoSearch(q){
@@ -30432,6 +30579,7 @@ window.BPLLoadMaps=function(cb,onErr){
           '☁️ One BitPayLife account for Social + BPL Tube. Subscriptions, history, liked, saved and Watch Later sync across devices.':
           '☁️ Syncing your Tube account…')+'</p>'+
         '<div class="bt-account-actions">'+
+        '<a href="#/social">👥 ONE WORLD Social feed</a>'+
         '<a href="#/social/profile">👤 My Social profile</a>'+
         '<button type="button" data-bt-nav="library">🗂️ You — history, liked, saved</button>'+
         '<button type="button" data-bt-nav="subs">📺 Subscriptions</button>'+
@@ -30477,6 +30625,7 @@ window.BPLLoadMaps=function(cb,onErr){
       '<button type="button" data-bt-m="later">🕐 Watch Later</button>'+
       '<button type="button" data-bt-m="save">🔖 Save</button>'+
       '<button type="button" data-bt-m="share">↗ Share</button>'+
+      '<button type="button" data-bt-m="social">👥 Post to Social</button>'+
       (v.channelId||v.handle?'<button type="button" data-bt-m="chan">📺 Channel</button>':'')+
       '<button type="button" data-bt-m="hide">🚫 Not interested</button>';
     document.body.appendChild(m);
@@ -30496,6 +30645,7 @@ window.BPLLoadMaps=function(cb,onErr){
         return;
       }
       if(act==="share")btShare(v);
+      if(act==="social")btPostToSocial(v);
       if(act==="chan")btOpenChannel(v.channelId,v.handle);
       if(act==="hide"){btHidden[v.id]=1;
         var card=btMain.querySelector('[data-bt-video="'+v.id+'"]');
@@ -30583,6 +30733,7 @@ window.BPLLoadMaps=function(cb,onErr){
         btSave()};
       if(btRequireLogin("use Watch Later",doLaterWatch))doLaterWatch();
       return}
+    if(e.target.closest("[data-bt-social-post]")&&btWatch){btPostToSocial(btWatch);return}
     if(e.target.closest("[data-bt-share]")&&btWatch){btShare(btWatch);return}
     if(e.target.closest("[data-bt-retry]")){btLoadHome();return}
     if(e.target.closest("[data-bt-retry-search]")){btDoSearch(btQuery);return}
@@ -30661,6 +30812,17 @@ window.BPLLoadMaps=function(cb,onErr){
     if(e.key==="/"&&!/input|textarea/i.test(document.activeElement.tagName)){
       e.preventDefault();$("btSearch").focus()}
     if(e.key==="Escape"){btCloseMenu();var p=$("btPanel");if(p)p.hidden=true}});
+  /* Social -> Tube: a video post tapped in Social opens here. */
+  var btPendingSocialVideo=null;
+  window.addEventListener("bpl:social-to-tube",function(e){
+    var d=(e&&e.detail)||{};
+    if(!/^[A-Za-z0-9_-]{11}$/.test(d.id||""))return;
+    btPendingSocialVideo={id:d.id,title:String(d.title||"Video").slice(0,180),
+      channel:String(d.channel||"").slice(0,80),channelId:"",handle:"",avatar:"",
+      short:!!d.short};
+    if(/#\/tube/.test(location.hash)){
+      var v=btPendingSocialVideo;btPendingSocialVideo=null;btOpenWatch(v)}
+  });
   /* boot when tube page opens */
   var btBooted=false;
   function btBoot(){
@@ -30672,7 +30834,8 @@ window.BPLLoadMaps=function(cb,onErr){
     }
     btRenderSide();
     btInitAuth();
-    if(!btBooted){btBooted=true;btLoadHome();setTimeout(btCheckBell,6000);setTimeout(btScrollTop,60)}}
+    if(!btBooted){btBooted=true;btLoadHome();setTimeout(btCheckBell,6000);setTimeout(btScrollTop,60)}
+    if(btPendingSocialVideo){var pv=btPendingSocialVideo;btPendingSocialVideo=null;btOpenWatch(pv)}}
   window.addEventListener("hashchange",btBoot);btBoot();
   }
 
