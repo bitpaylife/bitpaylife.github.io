@@ -9294,7 +9294,13 @@ html,body{overflow-x:clip}
       .bt-top{top:0;padding:10px 10px;gap:8px}
       .bt-playerwrap{position:sticky;top:65px;z-index:20}
     }
-    @media(max-width:700px){.bt-account .bt-myname{display:none}.bt-account{padding-right:6px}.bt-account.guest{padding:5px 13px}}
+    @media(max-width:700px){.bt-account .bt-myname{display:none}.bt-account{padding-right:6px}.bt-account.guest{padding:5px 13px}
+      /* phone: search gets its own full-width row under logo/account,
+         so the words being typed stay visible next to mic + language */
+      .bt-top{flex-wrap:wrap;row-gap:8px}
+      .bt-search{order:10;flex:1 1 100%;max-width:none}
+      .bt-playerwrap{top:calc(114px + env(safe-area-inset-top,0px))}
+      .bt-vlangs{top:calc(124px + env(safe-area-inset-top,0px))}}
     @media(max-width:560px){.bt-logo b{display:none}.bt-search .bt-go{width:42px}.bt-mic{width:36px}.bt-vlang{padding:0 6px;font-size:.72rem}.bt-search input{padding:0 10px}#btGear{display:none}#btBell{display:none}}
     @media(max-width:400px){.bt-add{display:none}.bt-account.guest{padding:5px 11px}}
     @media(prefers-reduced-motion:reduce){.bt-app *{animation:none!important;transition:none!important}}
@@ -10131,6 +10137,14 @@ html,body{overflow-x:clip}
       <h2>Built in the open, day by day</h2>
       <p class="lead">Real updates with real dates — what actually shipped on bitpaylife.com. Last updated 2 January 2027.</p>
       <div class="log">
+        <article class="log-entry">
+          <span class="bp-pill live"><i></i>2 January 2027 · BPL Tube search routes hardened</span>
+          <h3>Search no longer depends on one busy route</h3>
+          <ul>
+            <li><strong>🔍 Independent search routes:</strong> Tube search now races public Invidious and Piped search APIs first, with the YouTube-page route as backup, a backoff retry for each, YouTube's corrected suggestion words, direct channel-handle resolution with the channel's own videos, and your last good results for the same words — so a rate-limited route no longer means a “Search is busy” page.</li>
+            <li><strong>📺 Channels open the same way:</strong> a channel page can now be built from those APIs plus the channel feed when the page route is slow, so @bitpaylife and other channels still open with their videos and Shorts.</li>
+          </ul>
+        </article>
         <article class="log-entry">
           <span class="bp-pill live"><i></i>2 January 2027 · BPL Tube search + voice · News language fix</span>
           <h3>BPL Tube search fixed, voice search in sab bhasha, News stays in your language</h3>
@@ -11720,7 +11734,7 @@ html,body{overflow-x:clip}
     <span>ONE WORLD · Earth Governance Vision — Your Life. Your Pay. · Pay, Grow, Live.</span>
     <span data-t="foot_free">Free community project · No investment · No token sale · Not affiliated with BitPay</span>
     <span>© 2026 BitPayLife · bitpaylife.com</span>
-    <span>Updated 2 January 2027 · Site version 59 · <a href="#/progress">What changed</a></span>
+    <span>Updated 2 January 2027 · Site version 60 · <a href="#/progress">What changed</a></span>
   </div>
 </footer>
 
@@ -30330,42 +30344,356 @@ window.BPLLoadMaps=function(cb,onErr){
     return btFetchText(url,3500).then(parse).catch(function(){
       return btFetchText("https://corsproxy.link/?url="+encodeURIComponent(url),5000).then(parse);
     }).catch(function(){return[]})}
-  function btSearch(q){
-    q=String(q||"").trim();
-    if(!q)return Promise.resolve({videos:[],shorts:[],channels:[],posts:[]});
-    return btCap(btSearchOnce(q),11000)
-    .then(function(r){
-      if(btSearchTotal(r)>0)return r;
-      /* First route set came back empty/busy: ask YouTube suggestions for
-         the corrected words (e.g. "RazaGraphyUnsc" -> "razagraphy
-         unscripted") and search those instead of showing a blank page. */
+  /* ===== Search routes — genuinely independent, not one proxy repeated =====
+     Live failure that forced this: the YouTube-page proxies were
+     rate-limited for the owner, so every retry of the same routes came
+     back "Search is busy". Search now races independent public APIs
+     first (small JSON, CORS-open, verified live 2 Jan 2027):
+       1. Invidious instance  yt.chocolatemoo53.com  /api/v1/search
+       2. Piped instance      api.piped.private.coffee /search
+     staggered 350ms apart, each retried once after a backoff if it
+     fails, with the old YouTube-page proxy scrape starting at 2.6s
+     (immediately if both APIs fail). First good answer wins, with a
+     short grace window to merge the second API (better Shorts /
+     channel data). Then: suggestion-corrected query, direct channel
+     handle resolution + channel RSS/videos, and the last-good cached
+     results for that exact query — in that order — before any
+     "busy" message is shown. */
+  var BT_INV="https://yt.chocolatemoo53.com",
+      BT_PIPED="https://api.piped.private.coffee";
+  function btFmtCount(n){n=+n||0;if(n<0)return "";
+    if(n>=1e9)return (n/1e9).toFixed(1).replace(/\.0$/,"")+"B";
+    if(n>=1e6)return (n/1e6).toFixed(1).replace(/\.0$/,"")+"M";
+    if(n>=1e3)return (n/1e3).toFixed(1).replace(/\.0$/,"")+"K";
+    return String(Math.round(n))}
+  function btFmtDur(sec){sec=Math.round(+sec||0);if(sec<=0)return "";
+    var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60;
+    return (h?h+":"+(m<10?"0":""):"")+m+":"+(x<10?"0":"")+x}
+  function btPickThumb(list,minW){
+    if(!Array.isArray(list)||!list.length)return "";
+    for(var i=0;i<list.length;i++)
+      if(list[i]&&list[i].url&&(list[i].width||0)>=(minW||76))return btAbs(list[i].url);
+    return btAbs(list[list.length-1].url||"")}
+  function btEmptySearch(){return {videos:[],shorts:[],channels:[],posts:[]}}
+  function btDedupeSearch(r){
+    if(!r)return btEmptySearch();
+    ["videos","shorts"].forEach(function(k){
+      var seen={};r[k]=(r[k]||[]).filter(function(v){
+        if(!v||!v.id||seen[v.id])return false;seen[v.id]=1;return true})});
+    /* one video, one place: a Short found by both routes must not
+       also sit in the video grid */
+    var shortIds={};r.shorts.forEach(function(v){shortIds[v.id]=1});
+    if(r.videos.length>3)
+      r.videos=r.videos.filter(function(v){return !shortIds[v.id]});
+    var seenC={};r.channels=(r.channels||[]).filter(function(c){
+      var key=c&&(c.id||c.handle||c.name);
+      if(!key||seenC[key])return false;seenC[key]=1;return true});
+    r.posts=r.posts||[];return r}
+  function btMergeSearch(a,b){
+    if(!a)return b;if(!b)return a;
+    var out={videos:a.videos.concat(b.videos||[]),
+      shorts:a.shorts.concat(b.shorts||[]),
+      channels:a.channels.concat(b.channels||[]),
+      posts:(a.posts||[]).concat(b.posts||[])};
+    /* fill gaps (handle/avatar/subs) from the other route's copy */
+    var byId={};out.channels.forEach(function(c){if(c.id&&!byId[c.id])byId[c.id]=c});
+    out.channels.forEach(function(c){var o=byId[c.id];
+      if(o&&o!==c){["handle","avatar","subs","desc","name"].forEach(function(k){
+        if(!o[k]&&c[k])o[k]=c[k]})}});
+    return btDedupeSearch(out)}
+  function btInvVideo(it,forceShort){
+    if(!it||!it.videoId)return null;
+    var sec=+it.lengthSeconds||0;
+    return {id:it.videoId,title:it.title||"Video",
+      channel:it.author||"",channelId:it.authorId||"",handle:"",
+      avatar:btPickThumb(it.authorThumbnails,76),
+      views:it.viewCountText||(it.viewCount>=0?btFmtCount(it.viewCount)+" views":""),
+      time:it.publishedText||"",ts:it.published?it.published*1000:0,
+      dur:btFmtDur(sec),live:!!it.liveNow,
+      short:!!forceShort||(sec>0&&sec<=60)}}
+  function btSearchInvidious(q){
+    return btFetchText(BT_INV+"/api/v1/search?q="+encodeURIComponent(q)+"&type=all",6500)
+    .then(function(t){
+      var d=JSON.parse(t);
+      if(!Array.isArray(d))throw new Error("bad invidious answer");
+      var r=btEmptySearch();
+      d.forEach(function(it){
+        if(it.type==="channel"&&it.authorId)
+          r.channels.push({id:it.authorId,name:it.author||"Channel",
+            handle:it.authorHandle||"",avatar:btPickThumb(it.authorThumbnails,100),
+            subs:it.subCount?btFmtCount(it.subCount)+" subscribers":"",
+            desc:it.description||""});
+        else if(it.type==="video"){
+          var v=btInvVideo(it);if(!v)return;
+          (v.short?r.shorts:r.videos).push(v)}});
+      return btDedupeSearch(r)})}
+  function btPipedVideo(it){
+    var m=String((it&&it.url)||"").match(/[?&]v=([\w-]{6,20})/);
+    if(!m)return null;
+    var chId="",cm=String(it.uploaderUrl||"").match(/\/channel\/(UC[\w-]+)/);
+    if(cm)chId=cm[1];
+    return {id:m[1],title:it.title||"Video",
+      channel:it.uploaderName||"",channelId:chId,handle:"",
+      avatar:btAbs(it.uploaderAvatar||""),
+      views:it.views>0?btFmtCount(it.views)+" views":"",
+      time:it.uploadedDate||"",ts:it.uploaded>0?it.uploaded:0,
+      dur:btFmtDur(it.duration),live:it.duration<0,short:!!it.isShort}}
+  function btSearchPiped(q){
+    return btFetchText(BT_PIPED+"/search?q="+encodeURIComponent(q)+"&filter=all",6500)
+    .then(function(t){
+      var d=JSON.parse(t),items=(d&&d.items)||null;
+      if(!Array.isArray(items))throw new Error("bad piped answer");
+      var r=btEmptySearch();
+      items.forEach(function(it){
+        if(it.type==="channel"){
+          var cm=String(it.url||"").match(/\/channel\/(UC[\w-]+)/);
+          if(cm)r.channels.push({id:cm[1],name:it.name||"Channel",handle:"",
+            avatar:btAbs(it.thumbnail||""),
+            subs:it.subscribers>0?btFmtCount(it.subscribers)+" subscribers":"",
+            desc:it.description||""});
+        }else if(it.type==="stream"){
+          var v=btPipedVideo(it);if(!v)return;
+          (v.short?r.shorts:r.videos).push(v)}});
+      return btDedupeSearch(r)})}
+  function btRouteOff(opts,name){
+    return !!(opts&&opts.disable&&opts.disable.indexOf(name)>=0)}
+  /* Staggered race with backoff retry. Resolves the first non-empty
+     merged result, or null when every route is exhausted / capped. */
+  function btSearchRoutes(q,opts,capMs){
+    return new Promise(function(resolve){
+      var done=false,best=null,pending=0,startsLeft=0,
+          failed={},retried={},timers=[],graceT=null,apiPending=0;
+      function finish(r){
+        if(done)return;done=true;
+        timers.forEach(clearTimeout);if(graceT)clearTimeout(graceT);
+        resolve(r&&btSearchTotal(r)>0?btDedupeSearch(r):null)}
+      timers.push(setTimeout(function(){finish(best)},capMs||12000));
+      function check(){
+        if(done)return;
+        if(best&&pending===0){finish(best);return}
+        if(!best&&pending===0&&startsLeft===0)finish(null)}
+      function start(name,fn,isApi){
+        if(done)return;
+        if(btRouteOff(opts,name)){failed[name]=1;check();return}
+        pending++;if(isApi)apiPending++;
+        var pr;
+        try{pr=fn()}catch(e){pr=Promise.reject(e)}
+        Promise.resolve(pr).then(function(r){
+          pending--;if(isApi)apiPending--;
+          if(done)return;
+          if(r&&btSearchTotal(r)>0){
+            best=btMergeSearch(best,r);
+            if(!isApi){finish(best);return}   /* scrape win: take it */
+            if(apiPending===0){finish(best);return}
+            if(!graceT)graceT=setTimeout(function(){finish(best)},best.shorts.length<3?1200:600);
+          }else onFail(name,fn,isApi);
+          check();
+        },function(){
+          pending--;if(isApi)apiPending--;
+          if(done)return;
+          onFail(name,fn,isApi);check()});
+      }
+      function onFail(name,fn,isApi){
+        failed[name]=1;
+        if(isApi&&!retried[name]&&!best){
+          retried[name]=1;startsLeft++;
+          /* backoff retry, jittered so routes do not collide */
+          timers.push(setTimeout(function(){
+            startsLeft--;start(name,fn,true)},
+            1700+Math.random()*700));
+        }
+        /* both APIs down: do not sit waiting for the scrape stagger */
+        if(failed.invidious&&failed.piped&&!failed.scrape&&!scrapeStarted)
+          startScrape();
+      }
+      var scrapeStarted=false;
+      function startScrape(){
+        if(scrapeStarted||done)return;scrapeStarted=true;
+        start("scrape",function(){return btSearchOnce(q)},false)}
+      startsLeft=2;
+      timers.push(setTimeout(function(){startsLeft--;
+        start("invidious",function(){return btSearchInvidious(q)},true)},0));
+      timers.push(setTimeout(function(){startsLeft--;
+        start("piped",function(){return btSearchPiped(q)},true)},350));
+      timers.push(setTimeout(function(){
+        if(!best)startScrape()},2600));
+      if(btRouteOff(opts,"invidious")&&btRouteOff(opts,"piped"))
+        timers.push(setTimeout(startScrape,0));
+    })}
+  /* ----- last-good cache per query: a repeat search is never blank ----- */
+  function btSearchCacheKey(q){
+    return "bt_search_v2_"+q.toLowerCase().replace(/\s+/g," ").slice(0,90)}
+  function btSearchCacheLoad(q){
+    var c=store(btSearchCacheKey(q));
+    return (c&&c.r&&btSearchTotal(c.r)>0)?c:null}
+  function btSearchCacheSave(q,r){
+    if(!r||!btSearchTotal(r))return;
+    store(btSearchCacheKey(q),{ts:Date.now(),r:{
+      videos:btStrip(r.videos),shorts:btStrip(r.shorts),
+      channels:(r.channels||[]).slice(0,12).map(function(c){
+        return {id:c.id||"",name:c.name||"Channel",handle:c.handle||"",
+          avatar:c.avatar||"",subs:c.subs||"",desc:String(c.desc||"").slice(0,220)}}),
+      posts:[],altQuery:r.altQuery||"",
+      suggestions:(r.suggestions||[]).slice(0,8)}})}
+  /* Channel found but few/no videos (e.g. "@bitpaylife"): pull that
+     channel's own latest videos + Shorts + RSS into the results. */
+  function btEnrichChannel(r,q,opts){
+    if(!r||!r.channels.length||(r.videos.length+r.shorts.length)>=4)
+      return Promise.resolve(r);
+    var ch=r.channels[0];
+    if(!ch.id)return Promise.resolve(r);
+    if(!ch.handle&&/^@/.test(q))ch.handle=q;
+    return btApiChannelData(ch.id,ch.handle||"",opts).then(function(data){
+      if(!data)return r;
+      if(data.meta){
+        ["name","handle","avatar","subs","desc"].forEach(function(k){
+          if(!ch[k]&&data.meta[k])ch[k]=data.meta[k]})}
+      var merged=btMergeSearch(r,{videos:data.videos,shorts:data.shorts,
+        channels:[],posts:[]});
+      merged.altQuery=r.altQuery;merged.suggestions=r.suggestions;
+      return merged},function(){return r})}
+  /* Full channel from the independent APIs + RSS (no page scrape):
+     Invidious channel + its Shorts tab, Piped channel, channel RSS. */
+  function btApiChannelData(id,handle,opts){
+    if(!id)return Promise.resolve(null);
+    /* One backoff retry per API call, staggered — parallel bursts to
+       the same instance can get a connection dropped. */
+    function apiJson(url,delay){
+      function once(){return btFetchText(url,7000)
+        .then(function(t){return JSON.parse(t)})}
+      return btCap(btDelay(delay||0).then(once).catch(function(){
+        return btDelay(900+Math.random()*600).then(once)}),11000)}
+    var jobs=[];
+    jobs.push(btRouteOff(opts,"invidious")?Promise.resolve(null):
+      apiJson(BT_INV+"/api/v1/channels/"+encodeURIComponent(id),0));
+    jobs.push(btRouteOff(opts,"invidious")?Promise.resolve(null):
+      apiJson(BT_INV+"/api/v1/channels/"+encodeURIComponent(id)+"/shorts",500));
+    jobs.push(btRouteOff(opts,"piped")?Promise.resolve(null):
+      apiJson(BT_PIPED+"/channel/"+encodeURIComponent(id),150));
+    jobs.push(btCap(btChannelRss({id:id,name:"",handle:handle||"",avatar:""}),8000));
+    return Promise.all(jobs).then(function(parts){
+      var inv=parts[0],invShorts=parts[1],pip=parts[2],rss=parts[3]||[];
+      var meta={id:id,name:"",handle:handle||"",avatar:"",banner:"",desc:"",subs:""};
+      var videos=[],shorts=[];
+      if(inv&&inv.author){
+        meta.name=String(inv.author).trim();
+        meta.avatar=btPickThumb(inv.authorThumbnails,176);
+        meta.banner=btPickThumb(inv.authorBanners,1060);
+        meta.desc=inv.description||"";
+        if(inv.subCount)meta.subs=btFmtCount(inv.subCount)+" subscribers";
+        (inv.latestVideos||[]).forEach(function(it){
+          var v=btInvVideo(it);if(v)(v.short?shorts:videos).push(v)})}
+      if(invShorts&&Array.isArray(invShorts.videos))
+        invShorts.videos.forEach(function(it){
+          var v=btInvVideo(it,true);if(v)shorts.push(v)});
+      if(pip&&pip.name){
+        if(!meta.name)meta.name=String(pip.name).trim();
+        if(!meta.avatar)meta.avatar=btAbs(pip.avatarUrl||"");
+        if(!meta.banner)meta.banner=btAbs(pip.bannerUrl||"");
+        if(!meta.desc)meta.desc=pip.description||"";
+        if(!meta.subs&&pip.subscriberCount>0)
+          meta.subs=btFmtCount(pip.subscriberCount)+" subscribers";
+        (pip.relatedStreams||[]).forEach(function(it){
+          var v=btPipedVideo(it);if(v)(v.short?shorts:videos).push(v)})}
+      (rss||[]).forEach(function(v){
+        if(!meta.name&&v.channel)meta.name=v.channel;
+        (v.short?shorts:videos).push(v)});
+      var r=btDedupeSearch({videos:videos,shorts:shorts,channels:[],posts:[]});
+      r.videos.forEach(function(v){
+        if(!v.channel)v.channel=meta.name;
+        if(!v.channelId)v.channelId=id;
+        if(!v.handle)v.handle=meta.handle;
+        if(!v.avatar)v.avatar=meta.avatar});
+      r.shorts.forEach(function(v){
+        if(!v.channel)v.channel=meta.name;
+        if(!v.channelId)v.channelId=id;
+        if(!v.handle)v.handle=meta.handle;
+        if(!v.avatar)v.avatar=meta.avatar});
+      if(id===BT_SEED.id){
+        if(!meta.name)meta.name=BT_SEED.name;
+        if(!meta.handle)meta.handle=BT_SEED.handle;
+        if(!meta.avatar)meta.avatar=BT_SEED.avatar}
+      if(!meta.name&&!r.videos.length&&!r.shorts.length)return null;
+      if(!meta.name)meta.name=handle||"Channel";
+      return {meta:meta,videos:r.videos,shorts:r.shorts,posts:[]}})}
+  function btResolveHandleId(handle,opts){
+    var clean=String(handle||"").replace(/^@/,"").toLowerCase();
+    if(!clean)return Promise.resolve("");
+    if(clean==="bitpaylife")return Promise.resolve(BT_SEED.id);
+    var sub=btSubs.filter(function(c){
+      return String(c.handle||"").replace(/^@/,"").toLowerCase()===clean})[0];
+    if(sub&&sub.id)return Promise.resolve(sub.id);
+    var o={disable:((opts&&opts.disable)||[]).concat(["scrape"])};
+    return btSearchRoutes("@"+clean,o,8000).then(function(r){
+      if(!r||!r.channels.length)return "";
+      var exact=r.channels.filter(function(c){
+        return String(c.handle||"").replace(/^@/,"").toLowerCase()===clean||
+          String(c.name||"").replace(/\s+/g,"").toLowerCase()===clean})[0];
+      return (exact||r.channels[0]).id||""},function(){return ""})}
+  function btChannelFallback(q,list,opts){
+    var clean=q.replace(/^@/,"");
+    if(!/^[\w.\-]{3,}$/.test(clean))return Promise.resolve(null);
+    function fromData(data){
+      if(!data)return null;
+      return {videos:data.videos,shorts:data.shorts,
+        channels:[data.meta],posts:[],suggestions:list}}
+    if(clean.toLowerCase()==="bitpaylife")
+      return btApiChannelData(BT_SEED.id,"@bitpaylife",opts).then(fromData);
+    var sub=btSubs.filter(function(c){
+      return String(c.handle||"").replace(/^@/,"").toLowerCase()===
+        clean.toLowerCase()})[0];
+    if(sub&&sub.id)
+      return btApiChannelData(sub.id,sub.handle||("@"+clean),opts).then(fromData);
+    if(btRouteOff(opts,"scrape"))return Promise.resolve(null);
+    return btCap(btYtPage("/@"+clean),8000).then(function(data){
+      if(!data)return null;
+      var meta=btChannelMeta(data),col=btCollect(data);
+      if(!meta.name&&!col.videos.length)return null;
+      if(meta.id||meta.handle)col.channels=[{id:meta.id,name:meta.name,
+        handle:meta.handle,avatar:meta.avatar,subs:meta.subs,desc:meta.desc}];
+      col.suggestions=list;return col;
+    },function(){return null})}
+  var btSearchFlight={};
+  function btSearch(q,opts){
+    q=String(q||"").trim();opts=opts||{};
+    if(!q)return Promise.resolve(btEmptySearch());
+    var cache=btSearchCacheLoad(q);
+    if(cache&&!opts.force&&Date.now()-cache.ts<600000){
+      cache.r.fromCache=true;return Promise.resolve(cache.r)}
+    var key=q.toLowerCase();
+    if(btSearchFlight[key]&&!opts.disable)return btSearchFlight[key];
+    function succeed(r){
+      return btEnrichChannel(r,q,opts).then(function(r2){
+        btSearchCacheSave(q,r2);return r2})}
+    function failWith(list){
+      if(cache){cache.r.fromCache=true;cache.r.stale=true;return cache.r}
+      return {videos:[],shorts:[],channels:[],posts:[],
+        suggestions:list||[],failed:true}}
+    var pr=btSearchRoutes(q,opts,12000).then(function(r){
+      if(r)return succeed(r);
+      /* Every route empty/busy: YouTube suggestions for the corrected
+         words (e.g. "RazaGraphyUnsc" -> "razagraphy unscripted"),
+         searched through the same independent routes. */
       return btSuggest(q).then(function(list){
         var alts=list.filter(function(x){
           return x.toLowerCase()!==q.toLowerCase()}).slice(0,5);
         alts.sort(function(a,b){return a.length-b.length});
         var alt=alts[0]||"";
-        function channelFallback(){
-          var clean=q.replace(/^@/,"");
-          if(!/^[\w.\-]{3,}$/.test(clean))return null;
-          return btCap(btYtPage("/@"+clean),8000).then(function(data){
-            if(!data)return null;
-            var meta=btChannelMeta(data),col=btCollect(data);
-            if(!meta.name&&!col.videos.length)return null;
-            if(meta.id||meta.handle)col.channels=[{id:meta.id,name:meta.name,
-              handle:meta.handle,avatar:meta.avatar,subs:meta.subs,desc:meta.desc}];
-            col.suggestions=list;return col;
-          },function(){return null})}
-        function empty(){
-          return {videos:[],shorts:[],channels:[],posts:[],
-            suggestions:list,failed:true}}
-        if(!alt)return channelFallback().then(function(c){return c||empty()});
-        return btCap(btSearchOnce(alt),11000).then(function(r2){
-          if(btSearchTotal(r2)>0){r2.suggestions=list;r2.altQuery=alt;return r2}
-          return channelFallback().then(function(c){return c||empty()});
-        },function(){
-          return channelFallback().then(function(c){return c||empty()})});
-      });
-    })}
+        function channelStep(){
+          return btChannelFallback(q,list,opts).then(function(c){
+            if(c&&btSearchTotal(c)>0){btSearchCacheSave(q,c);return c}
+            return failWith(list)},function(){return failWith(list)})}
+        if(!alt)return channelStep();
+        return btSearchRoutes(alt,opts,9000).then(function(r2){
+          if(!r2)return channelStep();
+          r2.suggestions=list;r2.altQuery=alt;return succeed(r2)});
+      },function(){return failWith([])});
+    },function(){return failWith([])});
+    if(!opts.disable){
+      btSearchFlight[key]=pr;
+      var clear=function(){if(btSearchFlight[key]===pr)delete btSearchFlight[key]};
+      pr.then(clear,clear)}
+    return pr}
   function btRssItems(ch,items){
     return items.map(function(it){
         var m=String(it.url||"").match(/(?:shorts\/|watch\?v=|youtu\.be\/)([\w-]{6,20})/);
@@ -30752,6 +31080,26 @@ window.BPLLoadMaps=function(cb,onErr){
           videos:vids.filter(function(v){return !v.short}),
           shorts:vids.filter(function(v){return v.short}),
           posts:[],loaded:{home:true},path:path})})}
+    /* Independent-API channel route: if the page scrape has not
+       landed in 1.8s (rate-limited proxies), resolve the handle and
+       build the channel from Invidious/Piped + RSS instead. The
+       scrape still upgrades the page if it arrives later. */
+    var apiTried=false;
+    function tryApiChannel(){
+      if(apiTried||shown||btView.name!=="channel")return;
+      apiTried=true;
+      var resolveId=id?Promise.resolve(id):
+        btResolveHandleId(handle||path.replace(/^\//,""),{});
+      resolveId.then(function(cid){
+        if(!cid||shown||btView.name!=="channel")return null;
+        return btApiChannelData(cid,handle||"",{});
+      }).then(function(ch){
+        if(!ch||shown||btView.name!=="channel")return;
+        ch.loaded={home:true};ch.path=path;
+        store(cacheKey,{ts:Date.now(),data:ch});
+        show(ch);
+      },function(){})}
+    setTimeout(tryApiChannel,1800);
     /* slow notice instead of an endless spinner (late data still renders) */
     setTimeout(function(){
       if(btView.name==="channel"&&!shown)
@@ -30770,6 +31118,10 @@ window.BPLLoadMaps=function(cb,onErr){
       show(ch,btChan&&btChan.path===path?btChan.tab:"home");
     },function(){
       if(btView.name!=="channel"||shown)return;
+      if(!apiTried){tryApiChannel();
+        setTimeout(function(){
+          if(btView.name==="channel"&&!shown)btChanError(path)},9000);
+        return}
       btChanError(path)})}
   function btChanError(path){
     btMain.innerHTML='<div class="bt-status">📡<br><br>Channel could not be loaded. Check your connection and try again.<br><br>'+
@@ -31337,7 +31689,7 @@ window.BPLLoadMaps=function(cb,onErr){
       '<br><button type="button" class="bt-btn primary" data-bt-retry-search="1">↻ Retry</button> '+
       '<a class="bt-btn" href="https://www.youtube.com/results?search_query='+
       encodeURIComponent(btQuery)+'" target="_blank" rel="noopener">↗ YouTube</a></div>'}
-  function btDoSearch(q){
+  function btDoSearch(q,force){
     q=String(q||"").trim();if(!q)return;
     var seq=++btSearchSeq;
     btQuery=q;btView={name:"search"};btSetNav("");
@@ -31349,17 +31701,26 @@ window.BPLLoadMaps=function(cb,onErr){
       '</div><div id="btSearchBody"><div class="bt-status" style="padding:16px 10px">'+
       '<div class="bt-spin"></div>Searching for “'+esc(q)+'”…</div>'+btSkeleton(9)+'</div>';
     btScrollTop();
+    /* Last-good results for this exact query paint instantly; the
+       fresh search replaces them, and if every route is busy the
+       saved results stay instead of a "busy" page. */
+    var cached=btSearchCacheLoad(q),shownCache=false;
+    if(cached){
+      shownCache=true;cached.r.fromCache=true;
+      btFeed=cached.r.videos;btShortsPool=cached.r.shorts;
+      btRenderSearch(cached.r,"All")}
     setTimeout(function(){
-      if(seq!==btSearchSeq||btView.name!=="search")return;
+      if(seq!==btSearchSeq||btView.name!=="search"||shownCache)return;
       var b=$("btSearchBody");
       if(b&&b.querySelector(".bt-skel"))
         b.innerHTML=btSearchEmptyHtml({failed:true,suggestions:[]},"All")},30000);
-    btSearch(q).then(function(r){
+    btSearch(q,{force:!!force||shownCache}).then(function(r){
       if(seq!==btSearchSeq||btView.name!=="search")return;
+      if(r.failed&&shownCache)return;
       btFeed=r.videos;btShortsPool=r.shorts;
       btRenderSearch(r,"All");
     },function(){
-      if(seq!==btSearchSeq||btView.name!=="search")return;
+      if(seq!==btSearchSeq||btView.name!=="search"||shownCache)return;
       var b=$("btSearchBody");
       if(b)b.innerHTML=btSearchEmptyHtml({failed:true,suggestions:[]},"All")})}
   function btRenderSearch(r,filter){
@@ -31370,7 +31731,8 @@ window.BPLLoadMaps=function(cb,onErr){
     if(!btSearchTotal(r)){body.innerHTML=btSearchEmptyHtml(r,"All");return}
     var html='<p style="color:#9db8cc;margin:2px 2px 14px">'+
       (r.altQuery?'Showing results for “'+esc(r.altQuery)+'”'
-                 :'Results for “'+esc(btQuery)+'”')+'</p>';
+                 :'Results for “'+esc(btQuery)+'”')+
+      (r.stale?' · saved results':r.fromCache?' · saved results — refreshing…':'')+'</p>';
     var chans=filter==="All"?r.channels.slice(0,3):r.channels;
     if((filter==="All"||filter==="Channels")&&chans.length){
       html+=chans.map(function(c){
@@ -31396,6 +31758,14 @@ window.BPLLoadMaps=function(cb,onErr){
        ((filter==="Videos"||filter==="Live")&&!vids.length))
       html+=btSearchEmptyHtml(r,filter);
     body.innerHTML=html}
+
+  /* Verification hook: the shipped search, callable directly.
+     opts.disable can switch routes off (e.g. ["scrape","invidious"])
+     to prove a fallback route returns results on its own. */
+  window.BPLTubeSearch={search:btSearch,doSearch:btDoSearch,
+    openChannel:btOpenChannel,
+    routes:{invidious:btSearchInvidious,piped:btSearchPiped,
+      scrape:btSearchOnce,channelData:btApiChannelData}};
 
   /* ---------- import channel ---------- */
   function btImportModal(){
@@ -31633,7 +32003,7 @@ window.BPLLoadMaps=function(cb,onErr){
     if(e.target.closest("[data-bt-social-post]")&&btWatch){btPostToSocial(btWatch);return}
     if(e.target.closest("[data-bt-share]")&&btWatch){btShare(btWatch);return}
     if(e.target.closest("[data-bt-retry]")){btLoadHome();return}
-    if(e.target.closest("[data-bt-retry-search]")){btDoSearch(btQuery);return}
+    if(e.target.closest("[data-bt-retry-search]")){btDoSearch(btQuery,true);return}
     var sq=e.target.closest("[data-bt-search-q]");
     if(sq){var sqv=sq.getAttribute("data-bt-search-q");
       $("btSearch").value=sqv;btDoSearch(sqv);return}
