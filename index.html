@@ -28478,8 +28478,9 @@ window.BPLLoadMaps=function(cb,onErr){
   /* ===== BPL Tube — full video app =====
      Real YouTube data only: channel/search/watch pages read through public
      CORS routes, channel RSS for fresh uploads, official YouTube embeds for
-     playback. Feed ranking is BPL Tube's own: subscriptions + watch/like
-     affinity + recency + views, de-duplicated and channel-diversified. */
+     playback. Feed ranking is BPL Tube's own algorithm: subscriptions + watch/like
+     affinity + recency + views, then a diversity re-rank (no channel or
+     topic floods the feed, BIT PAY LIFE stays visible). */
   var btRoot=$("bplTube"),btMain=$("btMain");
   if(btRoot&&btMain){
   var BT_SEED={id:"UCTPGUBJqpePqI73xnyB3YaQ",handle:"@bitpaylife",name:"BIT PAY LIFE",
@@ -29256,28 +29257,89 @@ window.BPLLoadMaps=function(cb,onErr){
     if(v.channelId)btAff.ch[v.channelId]=(btAff.ch[v.channelId]||0)+w;
     btKw(v.title).forEach(function(k){btAff.kw[k]=(btAff.kw[k]||0)+w});
     btSave()}
-  function btScore(v){
-    var s=0,age=btAgeHours(v.time);
-    s+=Math.max(0,60-age/4);                                  /* recency */
-    s+=Math.min(45,Math.log10(btViewsNum(v.views)+10)*7);     /* popularity */
-    if(v.ts)s+=Math.max(0,50-(Date.now()-v.ts)/36e5/3);
-    if(btIsSub(v.channelId))s+=38;                            /* subscriptions */
-    s+=Math.min(40,(btAff.ch[v.channelId]||0)*4);             /* channel affinity */
-    btKw(v.title).forEach(function(k){s+=Math.min(6,(btAff.kw[k]||0)*1.2)});
-    if(btHist.some(function(h){return h.id===v.id}))s-=55;     /* already watched */
-    if(btLiked[v.id])s+=14;
-    if(v.live)s+=26;
-    s+=Math.random()*16;                                      /* exploration */
+  /* ===== BPL Tube algorithm =====
+     1) Score: freshness, popularity, subscriptions, watch/like affinity
+        (log-capped, so one habit can never dominate), live, BIT PAY LIFE.
+     2) Diversity re-rank (greedy): every pick pays an escalating penalty
+        for its channel and its topic already shown, and a heavy penalty
+        for repeating the previous channel — so frequent uploaders and a
+        single topic (e.g. war news) interleave with music, education,
+        tech and every subscribed channel instead of flooding the feed. */
+  var BT_TOPIC_KW=[
+    ["war","war attack attacks missile missiles airstrike airstrikes strike strikes army military forces bomb bombing invasion ceasefire iran israel ukraine russia gaza hamas hezbollah taliban soldier soldiers troops weapon weapons nuclear \u0939\u092e\u0932\u093e \u092f\u0941\u0926\u094d\u0927 \u0938\u0947\u0928\u093e \u092e\u093f\u0938\u093e\u0907\u0932 \u062c\u0646\u06af \u062d\u0645\u0644\u06c1 \u0641\u0648\u062c"],
+    ["music","song songs music gana gaana album singer remix bhajan aarti qawwali naat \u0917\u093e\u0928\u093e \u0938\u0902\u0917\u0940\u0924 \u092d\u091c\u0928"],
+    ["tech","ai robot robots robotics technology tech gadget smartphone iphone android computer software hologram innovation"],
+    ["education","lecture lectures class exam exams study course upsc ias ssc maths science history geography polity economics tutorial learn education institute academy"],
+    ["sports","cricket match football ipl tournament goal stadium player players \u0916\u0947\u0932 \u0915\u094d\u0930\u093f\u0915\u0947\u091f"],
+    ["finance","crypto bitcoin ethereum stock stocks trading invest investment paisa money finance bank loan shares"],
+    ["gaming","game gaming gameplay pubg minecraft gta"],
+    ["comedy","comedy funny prank vlog challenge roast meme memes"],
+    ["space","space nasa rocket mars moon satellite astronaut universe galaxy"],
+    ["health","health doctor hospital medicine yoga fitness diet disease"],
+    ["food","recipe cooking food kitchen chef khana"],
+    ["travel","travel tour trip journey flight hotel"]];
+  function btTopicOf(v){
+    var t=" "+String((v&&v.title)||"").toLowerCase()
+      .replace(/[^a-z0-9\u0900-\u097f\u0600-\u06ff ]/g," ")+" ";
+    for(var i=0;i<BT_TOPIC_KW.length;i++){
+      var words=BT_TOPIC_KW[i][1].split(" ");
+      for(var j=0;j<words.length;j++)
+        if(words[j]&&t.indexOf(" "+words[j]+" ")>=0)return BT_TOPIC_KW[i][0]}
+    return "other"}
+  function btIsBpl(v){
+    return !!v&&(v.channelId===BT_SEED.id||v.handle==="@bitpaylife"||
+      /bit\s*pay\s*life/i.test(String(v.channel||"")))}
+  function btScore(v,home){
+    var s=0;
+    var age=v.ts?Math.max(0,(Date.now()-v.ts)/36e5):btAgeHours(v.time);
+    s+=42*Math.exp(-age/72);                                  /* freshness: today > this week */
+    s+=Math.min(30,Math.log10(btViewsNum(v.views)+10)*5);     /* popularity, capped */
+    if(btIsSub(v.channelId))s+=26;                            /* subscribed channels first */
+    s+=Math.min(18,Math.log(1+(btAff.ch[v.channelId]||0))*6); /* channel affinity, log-capped */
+    var kw=0;btKw(v.title).forEach(function(k){
+      kw+=Math.min(4,Math.log(1+(btAff.kw[k]||0))*1.6)});
+    s+=Math.min(14,kw);                                       /* topic affinity, capped total */
+    if(btHist.some(function(h){return h.id===v.id}))s-=60;     /* already watched */
+    if(btLiked[v.id])s+=12;
+    if(btSaved[v.id]||btLater[v.id])s+=8;
+    if(v.live)s+=20;
+    if(home&&btIsBpl(v))s+=34;                                /* BIT PAY LIFE stays visible */
+    if(v.short)s-=6;                                          /* Shorts have their own shelf */
+    s+=Math.random()*8;                                       /* light exploration */
     return s}
-  function btRank(list){
-    var seen={},out=[];
-    list.forEach(function(v){if(v&&v.id&&!seen[v.id]&&!btHidden[v.id]&&!btHidden["ch:"+v.channelId]){
-      seen[v.id]=1;v._s=btScore(v);out.push(v)}});
-    out.sort(function(a,b){return b._s-a._s});
-    var res=[],perCh={};
-    out.forEach(function(v){var c=v.channelId||v.channel||"?";perCh[c]=(perCh[c]||0)+1;
-      if(perCh[c]<=3)res.push(v)});                            /* diversity cap */
-    out.forEach(function(v){if(res.indexOf(v)<0)res.push(v)});
+  function btRank(list,ctx,home){
+    var seen={},pool=[];
+    (list||[]).forEach(function(v){
+      if(v&&v.id&&!seen[v.id]&&!btHidden[v.id]&&!btHidden["ch:"+v.channelId]){
+        seen[v.id]=1;v._s=btScore(v,home);v._t=btTopicOf(v);pool.push(v)}});
+    var chCount={},tpCount={},recent=[],bplShown=false;
+    (ctx||[]).slice(-24).forEach(function(v){
+      var c=v.channelId||v.channel||"?";
+      chCount[c]=Math.min(2,(chCount[c]||0)+1);
+      var t=v._t||btTopicOf(v);tpCount[t]=Math.min(3,(tpCount[t]||0)+1);
+      if(btIsBpl(v))bplShown=true});
+    (ctx||[]).slice(-6).forEach(function(v){recent.push(v.channelId||v.channel||"?")});
+    var res=[];
+    while(pool.length){
+      var best=-1,bestAdj=-Infinity;
+      for(var i=0;i<pool.length;i++){
+        var v=pool[i],c=v.channelId||v.channel||"?",adj=v._s;
+        var cc=chCount[c]||0;
+        adj-=cc*16+cc*cc*10;                    /* channel saturation: 1st repeat -26, 2nd -72, 3rd -138 */
+        if(recent.length&&recent[recent.length-1]===c)adj-=80;   /* never 2 in a row if avoidable */
+        else if(recent.slice(-3).indexOf(c)>=0)adj-=20;          /* space repeats out */
+        if(v._t!=="other"){
+          var tc=tpCount[v._t]||0;
+          adj-=tc*7+Math.max(0,tc-2)*11;        /* topic balance: war/music/tech take turns */
+          if(res.length&&res[res.length-1]._t===v._t)adj-=14}
+        if(home&&!bplShown&&res.length>=5&&btIsBpl(v))adj+=70;   /* BIT PAY LIFE by ~6th card */
+        if(adj>bestAdj){bestAdj=adj;best=i}}
+      var pick=pool.splice(best,1)[0],pc=pick.channelId||pick.channel||"?";
+      chCount[pc]=(chCount[pc]||0)+1;
+      tpCount[pick._t]=(tpCount[pick._t]||0)+1;
+      recent.push(pc);if(recent.length>6)recent.shift();
+      if(btIsBpl(pick))bplShown=true;
+      res.push(pick)}
     return res}
 
   /* ---------- data routes ---------- */
@@ -29610,14 +29672,21 @@ window.BPLLoadMaps=function(cb,onErr){
   var btHomeGen=0;
   function btHomeJobs(){
     var jobs=[];
-    btSubs.slice(0,8).forEach(function(c){
-      jobs.push(btCap(btChannelRss(c),8000))});
-    var topKw=Object.keys(btAff.kw).sort(function(a,b){return btAff.kw[b]-btAff.kw[a]}).slice(0,2);
-    var topics=topKw.length?topKw.concat([BT_TOPICS[btTopicIdx%BT_TOPICS.length]])
-      :[BT_TOPICS[btTopicIdx%BT_TOPICS.length],BT_TOPICS[(btTopicIdx+3)%BT_TOPICS.length]];
-    /* with channels added, one discovery search is plenty for first paint;
-       scroll (btLoadMore) brings the rest — fewer proxy fights, faster load */
-    if(btSubs.length>=3)topics=topics.slice(0,1);
+    /* Every subscribed channel feeds the pool (rotated daily when there are
+       many), latest 10 each — the algorithm, not upload frequency, decides
+       the order, so a channel posting 20x/day cannot bury the others. */
+    var subs=btSubs.slice();
+    if(subs.length>12){
+      var off=new Date().getDate()%subs.length;
+      subs=subs.slice(off).concat(subs.slice(0,off))}
+    subs.slice(0,12).forEach(function(c){
+      jobs.push(btCap(btChannelRss(c).then(function(l){
+        return (l||[]).slice(0,10)}),8000))});
+    /* Discovery: at most ONE affinity keyword (one habit must not steer the
+       whole feed) + rotating fresh topics for balance. */
+    var topKw=Object.keys(btAff.kw).sort(function(a,b){return btAff.kw[b]-btAff.kw[a]}).slice(0,1);
+    var topics=topKw.concat([BT_TOPICS[btTopicIdx%BT_TOPICS.length]]);
+    if(!topKw.length)topics.push(BT_TOPICS[(btTopicIdx+3)%BT_TOPICS.length]);
     topics.forEach(function(t,i){
       jobs.push(btCap(btDelay(900+i*900).then(function(){return btSearch(t)})
         .then(function(r){
@@ -29655,18 +29724,24 @@ window.BPLLoadMaps=function(cb,onErr){
     btView={name:"home"};btSetNav("home");btChip=btChip||"All";
     if(btChip==="Shorts"){btOpenShortsFeed();return}
     var gen=++btHomeGen;
-    var cacheKey="bt_feed_"+((btChip==="All"||btChip==="For You")?"All":btChip);
+    var isHome=(btChip==="All"||btChip==="For You");
+    var cacheKey="bt_feed_"+(isHome?"All":btChip);
     var cached=btFeedCacheLoad(cacheKey);
     btFeed=[];btShortsPool=[];btSeenIds={};
-    var rendered=false,fromCache=false;
+    /* One pool for every source. Each arriving batch (a subscribed channel,
+       a discovery search) joins the pool and the WHOLE feed is re-ranked —
+       never appended as a per-channel block, which is what flooded the
+       home feed with one channel/topic at a time. */
+    var pool=[],poolIds={},rendered=false,fromCache=false;
+    if(isHome)btSeedList().forEach(function(v){poolIds[v.id]=1;pool.push(v)});
     if(cached){
-      btFeed=cached.list.filter(function(v){return v&&v.id&&!btHidden[v.id]});
+      btFeed=btRank(cached.list,null,isHome);   /* old cache, new order */
       btShortsPool=cached.shorts||[];
       btFeed.forEach(function(v){btSeenIds[v.id]=1});
       btMain.innerHTML=btChipsHtml()+'<div id="btFeedWrap"></div>';
       btRenderFeed(0);rendered=true;fromCache=true;
-    }else if(btChip==="All"||btChip==="For You"){
-      btFeed=btSeedList();btShortsPool=btFeed.slice();
+    }else if(isHome){
+      btFeed=btRank(pool,null,true);btShortsPool=btFeed.slice();
       btFeed.forEach(function(v){btSeenIds[v.id]=1});
       btMain.innerHTML=btChipsHtml()+'<div id="btFeedWrap"></div>';
       btRenderFeed(0);rendered=true;fromCache=true;
@@ -29674,7 +29749,7 @@ window.BPLLoadMaps=function(cb,onErr){
       btMain.innerHTML=btChipsHtml()+'<div id="btFeedWrap">'+btSkeleton(6)+
         '<div class="bt-status" style="padding:14px">📺 Loading…</div></div>'}
     btLoading=true;
-    var jobs=(btChip==="All"||btChip==="For You")?btHomeJobs()
+    var jobs=isHome?btHomeJobs()
       :[btCap(btSearch(BT_CHIPQ[btChip]||btChip).then(function(r){
           btShortsPool=r.shorts;return r.videos}),11000)];
     var pending=jobs.length;
@@ -29689,20 +29764,18 @@ window.BPLLoadMaps=function(cb,onErr){
       job.then(function(list){
         if(gen!==btHomeGen||btView.name!=="home"){settle();return}
         if(list&&list.length){
-          if(!rendered||fromCache){
-            /* first fresh batch replaces cache/skeleton right away */
-            btFeed=btRank(list);btSeenIds={};
+          var added=false;
+          list.forEach(function(v){
+            if(v&&v.id&&!poolIds[v.id]){poolIds[v.id]=1;pool.push(v);added=true}});
+          if(added||!rendered){
+            var y=window.pageYOffset||0,my=btMain.scrollTop||0;
+            btFeed=btRank(pool,null,isHome);btSeenIds={};
             btFeed.forEach(function(v){btSeenIds[v.id]=1});
             if(!$("btFeedWrap"))btMain.innerHTML=btChipsHtml()+'<div id="btFeedWrap"></div>';
             btRenderFeed(0);rendered=true;fromCache=false;
-          }else{
-            var fresh=btRank(list.filter(function(v){return !btSeenIds[v.id]}));
-            fresh.forEach(function(v){btSeenIds[v.id]=1});
-            if(fresh.length){
-              btFeed=btFeed.concat(fresh);
-              var g=$("btFeedGrid2")||$("btFeedGrid");
-              if(g)g.insertAdjacentHTML("beforeend",fresh.map(btCard).join(""))}}
-          btFeedCacheSave(cacheKey)}
+            if(y>0)window.scrollTo(0,y);
+            if(my>0)btMain.scrollTop=my;
+            btFeedCacheSave(cacheKey)}}
         settle()})});
     /* watchdog: skeletons never spin forever */
     setTimeout(function(){
@@ -29713,8 +29786,11 @@ window.BPLLoadMaps=function(cb,onErr){
     var job;
     if(btChip==="All"||btChip==="For You"){
       var topKw=Object.keys(btAff.kw).sort(function(a,b){return btAff.kw[b]-btAff.kw[a]});
-      var topic=topKw[btTopicIdx%Math.max(1,topKw.length)]||
-        BT_TOPICS[btTopicIdx%BT_TOPICS.length];
+      /* Alternate personal keywords with fresh topics so scrolling keeps
+         discovering instead of circling one habit. */
+      var topic=(btTopicIdx%2===0||!topKw.length)
+        ?BT_TOPICS[btTopicIdx%BT_TOPICS.length]
+        :topKw[btTopicIdx%topKw.length];
       job=btSearch(topic).then(function(r){
         btShortsPool=btShortsPool.concat(r.shorts);return r.videos},function(){return[]});
     }else{
@@ -29724,7 +29800,8 @@ window.BPLLoadMaps=function(cb,onErr){
     btCap(job,12000).then(function(list){
       btLoading=false;
       if(btView.name!=="home"||!list)return;
-      var fresh=btRank(list.filter(function(v){return !btSeenIds[v.id]}));
+      var fresh=btRank(list.filter(function(v){return !btSeenIds[v.id]}),
+        btFeed,btChip==="All"||btChip==="For You");
       fresh.forEach(function(v){btSeenIds[v.id]=1});
       if(!fresh.length)return;
       var from=btFeed.length;btFeed=btFeed.concat(fresh);
@@ -30043,7 +30120,7 @@ window.BPLLoadMaps=function(cb,onErr){
       if(btView.name!=="watch"||!btWatch||btWatch.id!==v.id)return;
       var list=parts.reduce(function(a,b){return a.concat(b)},[])
         .filter(function(x){return x.id!==v.id});
-      btUpNext=btRank(list).slice(0,24);
+      btUpNext=btRank(list,[v],false).slice(0,24);
       var el=$("btUpNext");if(!el)return;
       el.innerHTML='<h3>▶ Up next</h3>'+btUpNext.map(function(x){
         return '<button type="button" class="bt-mini" data-bt-play="'+esc(x.id)+'">'+
@@ -30204,12 +30281,12 @@ window.BPLLoadMaps=function(cb,onErr){
   function btOpenShortsFeed(){
     btView={name:"shorts"};btSetNav("shorts");
     btMain.innerHTML='<div class="bt-status"><div class="bt-spin"></div>⚡ Shorts…</div>';
-    var jobs=btSubs.slice(0,4).map(btChannelRss);
+    var jobs=btSubs.slice(0,8).map(btChannelRss);
     jobs.push(btSearch("viral shorts").then(function(r){return r.shorts},function(){return[]}));
     Promise.all(jobs.map(function(j){return btCap(j,10000)})).then(function(parts){
       var list=parts.map(function(x){return x||[]}).reduce(function(a,b){return a.concat(b)},[])
         .filter(function(v){return v.short||!v.dur});
-      var seen={};list=list.filter(function(v){if(seen[v.id])return false;seen[v.id]=1;return true});
+      list=btRank(list,null,false);
       if(btView.name!=="shorts")return;
       btShortsPool=list;
       if(!list.length){btMain.innerHTML='<div class="bt-status">⚡<br><br>Shorts are busy — please try again.<br><br>'+
