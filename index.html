@@ -9007,6 +9007,24 @@ html,body{overflow-x:clip}
     .bt-search input:focus{border-color:#38d6ff;box-shadow:0 0 0 3px rgba(56,214,255,.18)}
     .bt-search .bt-go{width:62px;border-radius:0 999px 999px 0;border:1px solid var(--bt-line2);border-left:0;
       background:linear-gradient(180deg,rgba(56,214,255,.25),rgba(56,214,255,.08));font-size:17px}
+    .bt-mic,.bt-vlang{flex:none;height:44px;border:1px solid var(--bt-line2);border-left:0;
+      background:rgba(2,10,22,.85);color:#eaf6ff;font-size:16px}
+    .bt-mic{width:42px}
+    .bt-vlang{padding:0 9px;font-size:.78rem;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+    .bt-mic.listening{background:rgba(255,60,80,.28);border-color:#ff5c72;animation:btMicPulse 1s ease-in-out infinite}
+    @keyframes btMicPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,92,114,.45)}50%{box-shadow:0 0 0 7px rgba(255,92,114,0)}}
+    @media(prefers-reduced-motion:reduce){.bt-mic.listening{animation:none}}
+    .bt-vlangs{position:absolute;top:50px;right:0;width:min(340px,88vw);max-height:62vh;overflow:auto;
+      background:rgba(6,18,36,.98);border:1px solid var(--bt-line2);border-radius:16px;padding:10px;
+      box-shadow:0 24px 60px rgba(0,0,0,.6);z-index:6}
+    .bt-vlangs h4{margin:2px 4px 8px;font-size:.85rem;color:#bfe9ff}
+    .bt-vlangs .bt-vgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+    .bt-vlangs button{display:flex;gap:7px;align-items:center;padding:9px 10px;border-radius:10px;
+      text-align:left;font-size:.86rem;color:#eaf6ff}
+    .bt-vlangs button:hover{background:rgba(56,214,255,.14)}
+    .bt-vlangs button.on{background:rgba(56,214,255,.24);outline:1px solid #38d6ff}
+    .bt-vlangs button b{font-size:.72rem;color:#7dd3fc;min-width:26px}
+    @media(max-width:700px){.bt-vlangs{position:fixed;top:66px;right:10px;left:auto;width:min(340px,92vw)}}
     .bt-sug{position:absolute;top:50px;left:0;right:0;background:rgba(6,18,36,.97);border:1px solid var(--bt-line2);border-radius:16px;
       overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6);z-index:5}
     .bt-sug button{display:flex;width:100%;gap:10px;align-items:center;padding:11px 16px;text-align:left}
@@ -9277,7 +9295,7 @@ html,body{overflow-x:clip}
       .bt-playerwrap{position:sticky;top:65px;z-index:20}
     }
     @media(max-width:700px){.bt-account .bt-myname{display:none}.bt-account{padding-right:6px}.bt-account.guest{padding:5px 13px}}
-    @media(max-width:560px){.bt-logo b{display:none}.bt-search .bt-go{width:46px}#btGear{display:none}#btBell{display:none}}
+    @media(max-width:560px){.bt-logo b{display:none}.bt-search .bt-go{width:42px}.bt-mic{width:36px}.bt-vlang{padding:0 6px;font-size:.72rem}.bt-search input{padding:0 10px}#btGear{display:none}#btBell{display:none}}
     @media(max-width:400px){.bt-add{display:none}.bt-account.guest{padding:5px 11px}}
     @media(prefers-reduced-motion:reduce){.bt-app *{animation:none!important;transition:none!important}}
 
@@ -9346,8 +9364,11 @@ html,body{overflow-x:clip}
           </button>
           <form class="bt-search" id="btSearchForm" role="search">
             <input id="btSearch" type="search" autocomplete="off" placeholder="Search videos, channels…" aria-label="Search BPL Tube">
+            <button class="bt-mic" id="btMicBtn" type="button" aria-label="Voice search" title="Voice search — tap and speak">🎤</button>
+            <button class="bt-vlang" id="btVoiceLangBtn" type="button" aria-label="Voice search language" aria-haspopup="true" aria-expanded="false" title="Voice search language — sab bhasha">🌐 <span id="btVoiceLangCode">EN</span></button>
             <button class="bt-go" type="submit" aria-label="Search">🔍</button>
             <div class="bt-sug" id="btSug" hidden></div>
+            <div class="bt-vlangs" id="btVoiceLangs" hidden role="menu" aria-label="Voice search language"></div>
           </form>
           <a class="bt-social-entry" href="#/social" aria-label="Open ONE WORLD Social — posts, people and messages" title="ONE WORLD Social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.6 1.7 5.3 4.8"/></svg>Social</a>
           <button type="button" class="bt-add" id="btImportBtn">＋ <span class="bt-addtxt">Channel</span></button>
@@ -10110,6 +10131,15 @@ html,body{overflow-x:clip}
       <h2>Built in the open, day by day</h2>
       <p class="lead">Real updates with real dates — what actually shipped on bitpaylife.com. Last updated 2 January 2027.</p>
       <div class="log">
+        <article class="log-entry">
+          <span class="bp-pill live"><i></i>2 January 2027 · BPL Tube search + voice · News language fix</span>
+          <h3>BPL Tube search fixed, voice search in sab bhasha, News stays in your language</h3>
+          <ul>
+            <li><strong>🔍 Search works again:</strong> searching a channel name, handle or song words now returns videos, Shorts and channels you can tap to play or open. An empty/busy answer from one route no longer wins — other routes and YouTube's own suggestions are tried, and if there is truly nothing, you see a clear “No results” with suggestions instead of a blank page.</li>
+            <li><strong>🎤 Voice search — sab bhasha:</strong> tap the mic in the Tube search bar and speak; your words go into the search box and the search runs by itself. The 🌐 button picks the voice language from all 52 languages the site supports (हिन्दी, اردو, العربية, বাংলা and more), starting from your site language. If the browser has no voice search or the mic is off, it says so honestly and typing still works.</li>
+            <li><strong>📰 News language stays put:</strong> with Hindi (or any language) picked, the News desks and breaking alerts no longer flip between Hindi and English every second — translated text stays translated across refreshes, and new stories are translated once when they land.</li>
+          </ul>
+        </article>
         <article class="log-entry">
           <span class="bp-pill live"><i></i>2 January 2027 · Official signals</span>
           <h3>Clearer official identity for Google and AI tools — About page + Schema.org</h3>
@@ -11690,7 +11720,7 @@ html,body{overflow-x:clip}
     <span>ONE WORLD · Earth Governance Vision — Your Life. Your Pay. · Pay, Grow, Live.</span>
     <span data-t="foot_free">Free community project · No investment · No token sale · Not affiliated with BitPay</span>
     <span>© 2026 BitPayLife · bitpaylife.com</span>
-    <span>Updated 2 January 2027 · Site version 58 · <a href="#/progress">What changed</a></span>
+    <span>Updated 2 January 2027 · Site version 59 · <a href="#/progress">What changed</a></span>
   </div>
 </footer>
 
@@ -13262,6 +13292,7 @@ html,body{overflow-x:clip}
   if(!grid)return;
   var articles=[],activeCat="All",query="",loading=false,countdown=60,lastUpdated=null,newCount=0;
   var flashIdx=0,flashTimer=null,flashPaused=false,flashKey="";
+  var nrSig="",statusSig="",renderSig="",vsKey="",nrAnchorKey="",nrUpdKey="",nrHealthKey="";
   var vsIdx=0,vsPlaying=false,vsTimer=null,vsStarted=0,vsDur=14000,vsRaf=null;
   var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var health={"BBC World":"…","GDELT World":"…","Cointelegraph / CoinDesk":"…","Spaceflight News":"…","Hacker News":"…"};
@@ -13302,7 +13333,10 @@ html,body{overflow-x:clip}
       return;
     }
     if(flashIdx>=top.length)flashIdx=0;
-    var a=top[flashIdx],key=a.url+"|"+flashIdx;
+    var a=top[flashIdx],key=a.url+"|"+flashIdx+"|"+top.length+"|"+(flashPaused?1:0)+"|"+(a.isNew?1:0);
+    /* Same story already on screen: rebuilding it every render put the
+       English headline back, then translation flipped it to Hindi again. */
+    if(key===flashKey&&heroes[0].querySelector(".fh-body"))return;
     heroes.forEach(function(h){
       h.textContent="";h.classList.toggle("playing",!flashPaused&&!reduced);
       if(a.image){
@@ -13483,6 +13517,12 @@ html,body{overflow-x:clip}
     var list=vsStories(),stage=document.getElementById("newsVideoStage");if(!stage||!list.length)return;
     if(vsIdx>=list.length)vsIdx=0;
     var a=list[vsIdx];
+    var vkey=a.url+"|"+vsIdx+"|"+list.length;
+    if(vkey===vsKey&&document.getElementById("vsTitle").textContent){
+      var stg=document.getElementById("newsVideoStage");
+      if(stg)stg.classList.toggle("playing",vsPlaying&&!reduced);
+      return}
+    vsKey=vkey;
     var old=stage.querySelector(".vs-img,.vs-noimg");if(old)old.remove();
     if(a.image){
       var img=document.createElement("img");img.className="vs-img";img.src=a.image;img.alt="";img.referrerPolicy="no-referrer";
@@ -13805,22 +13845,30 @@ html,body{overflow-x:clip}
     render();
     if(scroll){var g=document.getElementById("newsGrid");if(g)g.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"})}
   }
-  function renderNewsroom(){
-    var upd=document.getElementById("nrUpdated");
-    if(upd){
-      upd.textContent="";
-      var dot=el("b",null,"● ");upd.appendChild(dot);
-      upd.appendChild(document.createTextNode(articles.length?
-        articles.length+" stories on the wire · updated "+(lastUpdated?lastUpdated.toLocaleTimeString("en-GB"):"—")+" · refresh in "+countdown+"s":
-        "Reconnecting to the wire…"));
-    }
-    var strip=document.getElementById("homeNewsRoomStrip");
-    if(strip&&articles.length){
-      var counts={};articles.forEach(function(a){counts[a.category]=(counts[a.category]||0)+1});
-      strip.textContent="BPL-01 on air · "+articles.length+" live stories — World "+(counts.World||0)+" · Crypto "+(counts.Crypto||0)+" · Space "+(counts.Space||0)+" · Tech "+(counts.Tech||0)+" · refresh every 60s.";
-    }
-    /* anchor desk: current selected story */
-    var a=selectedStory(),cur=document.getElementById("nrCurrent"),st=document.getElementById("nrAnchorStatus");
+  function renderNrUpdated(){
+    var key=articles.length+"#"+(lastUpdated?lastUpdated.getTime():0);
+    var cd=document.getElementById("nrCountdown");
+    if(key===nrUpdKey){if(cd)cd.textContent=String(countdown);return}
+    nrUpdKey=key;
+    var upd=document.getElementById("nrUpdated");if(!upd)return;
+    upd.textContent="";
+    upd.appendChild(el("b",null,"● "));
+    if(articles.length){
+      upd.appendChild(document.createTextNode(
+        articles.length+" stories on the wire · updated "+
+        (lastUpdated?lastUpdated.toLocaleTimeString("en-GB"):"—")+" · refresh in "));
+      var cdSpan=el("span","notranslate",String(countdown));
+      cdSpan.id="nrCountdown";cdSpan.setAttribute("translate","no");
+      upd.appendChild(cdSpan);
+      upd.appendChild(document.createTextNode("s"));
+    }else upd.appendChild(document.createTextNode("Reconnecting to the wire…"));
+  }
+  function renderAnchorDesk(){
+    var a=selectedStory();
+    var key=(a?a.url:"")+"#"+flashIdx+"#"+(vsPlaying?1:0)+"#"+anchorLang();
+    if(key===nrAnchorKey)return;
+    nrAnchorKey=key;
+    var cur=document.getElementById("nrCurrent"),st=document.getElementById("nrAnchorStatus");
     if(cur&&a){
       cur.textContent="";
       var meta=el("div","news-meta");
@@ -13835,11 +13883,50 @@ html,body{overflow-x:clip}
     }
     if(st){
       st.textContent="";
-      var b=el("b",null,vsPlaying?"● ON AIR — READING":"● ON AIR — STANDBY");
-      st.appendChild(b);
+      st.appendChild(el("b",null,vsPlaying?"● ON AIR — READING":"● ON AIR — STANDBY"));
       st.appendChild(document.createTextNode(a?
         " · Now at the desk: "+a.category+" from "+a.source+" ("+ago(a.ts)+"). Press Voice Briefing and BPL-01 reads the rundown aloud in "+anchorLangName(anchorLang())+(anchorMode()==="auto"?" (Auto IP)":"")+".":
         " · Waiting for the live wire…"));
+    }
+    document.querySelectorAll("#nrRundown li button").forEach(function(btn,i){
+      btn.classList.toggle("on",i===flashIdx)});
+  }
+  function renderNrHealth(){
+    var key=Object.keys(health).map(function(k){return health[k]}).join("|");
+    if(key===nrHealthKey)return;
+    nrHealthKey=key;
+    var nh=document.getElementById("nrHealth");if(!nh)return;
+    nh.textContent="";
+    Object.keys(health).forEach(function(k){
+      var s2=document.createElement("span"),b2=document.createElement("b");
+      var ok=health[k].indexOf("online")===0;
+      if(!ok&&health[k]!=="…")s2.className="bad";
+      b2.textContent=ok?"● ":(health[k]==="…"?"○ ":"● ");
+      s2.appendChild(b2);s2.appendChild(document.createTextNode(k+" · "+health[k]));
+      nh.appendChild(s2);
+    });
+  }
+  function renderNewsroom(){
+    /* This runs every second for the countdown. Rebuilding the desks,
+       alerts and rundown each tick put fresh English text on screen, the
+       translator flipped it to the picked language, and the next tick
+       flipped it back — the Hindi/English flicker. Now the desks, alerts
+       and rundown only re-render when the stories themselves change; the
+       tick updates just the countdown number, and the anchor desk /
+       updated line / source health update only their own small piece. */
+    renderNrUpdated();renderAnchorDesk();renderNrHealth();
+    var sig=articles.map(function(a){return a.url+(a.isNew?"!":"")}).join("|")+
+      "#"+activeCat;
+    if(sig===nrSig){
+      var nrStop0=document.getElementById("nrStop");
+      if(nrStop0)nrStop0.disabled=!vsPlaying;
+      return;
+    }
+    nrSig=sig;
+    var strip=document.getElementById("homeNewsRoomStrip");
+    if(strip&&articles.length){
+      var counts={};articles.forEach(function(a){counts[a.category]=(counts[a.category]||0)+1});
+      strip.textContent="BPL-01 on air · "+articles.length+" live stories — World "+(counts.World||0)+" · Crypto "+(counts.Crypto||0)+" · Space "+(counts.Space||0)+" · Tech "+(counts.Tech||0)+" · refresh every 60s.";
     }
     var nrStop=document.getElementById("nrStop");if(nrStop)nrStop.disabled=!vsPlaying&&!stopBtn.disabled?false:(!vsPlaying);
     /* rundown queue */
@@ -13913,22 +14000,11 @@ html,body{overflow-x:clip}
         li.appendChild(sp);al.appendChild(li);
       });
     }
-    /* source health inside the room */
-    var nh=document.getElementById("nrHealth");
-    if(nh){
-      nh.textContent="";
-      Object.keys(health).forEach(function(k){
-        var s2=document.createElement("span"),b2=document.createElement("b");
-        var ok=health[k].indexOf("online")===0;
-        if(!ok&&health[k]!=="…")s2.className="bad";
-        b2.textContent=ok?"● ":health[k]==="…"?"○ ":"● ";
-        s2.appendChild(b2);s2.appendChild(document.createTextNode(k+" · "+health[k]));
-        nh.appendChild(s2);
-      });
-    }
+    renderNrHealth();
   }
   function tickClock(){
     document.querySelectorAll("#nrClock .nr-city").forEach(function(city){
+      city.classList.add("notranslate");city.setAttribute("translate","no");
       var tz=city.getAttribute("data-tz"),now=new Date();
       try{
         city.querySelector(".time").textContent=new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(now);
@@ -13948,15 +14024,34 @@ html,body{overflow-x:clip}
     });
   }
   function renderStatus(){
+    /* Same anti-flicker guard as the newsroom: only the countdown number
+       changes every second, never the whole sentence. */
+    var sig=(loading?"L":"")+"#"+articles.length+"#"+
+      (lastUpdated?lastUpdated.getTime():0)+"#"+newCount;
+    if(sig===statusSig){
+      var cd=document.getElementById("newsCountdown");
+      if(cd)cd.textContent=String(countdown);
+      ["newsRefreshMeter","homeRefreshMeter"].forEach(function(id){
+        var m=document.getElementById(id);
+        if(m)m.style.width=Math.max(0,Math.min(100,countdown/60*100))+"%"});
+      return;
+    }
+    statusSig=sig;
     if(loading){statusEl.textContent="Refreshing live headlines…";return}
     if(!articles.length){statusEl.textContent="Live sources could not be reached right now — press Refresh Now to try again.";return}
     statusEl.textContent="";
     var b=document.createElement("b");b.textContent=articles.length+" stories live";
     statusEl.appendChild(b);
-    statusEl.appendChild(document.createTextNode(" · updated "+(lastUpdated?lastUpdated.toLocaleTimeString("en-GB"):"—")+" · next auto-refresh in "+countdown+"s"+(newCount?" · ⚡ "+newCount+" new stor"+(newCount===1?"y":"ies")+" flashed":"")));
+    statusEl.appendChild(document.createTextNode(" · updated "+(lastUpdated?lastUpdated.toLocaleTimeString("en-GB"):"—")+" · next auto-refresh in "));
+    var cdSpan=document.createElement("span");cdSpan.className="notranslate";
+    cdSpan.id="newsCountdown";cdSpan.setAttribute("translate","no");
+    cdSpan.textContent=String(countdown);statusEl.appendChild(cdSpan);
+    statusEl.appendChild(document.createTextNode("s"+(newCount?" · ⚡ "+newCount+" new stor"+(newCount===1?"y":"ies")+" flashed":"")));
     ["newsRefreshMeter","homeRefreshMeter"].forEach(function(id){var m=document.getElementById(id);if(m)m.style.width=Math.max(0,Math.min(100,countdown/60*100))+"%"});
     var st2=document.getElementById("homeNewsStatus");
-    if(st2&&articles.length)st2.textContent=articles.length+" stories live with photos · updated "+(lastUpdated?lastUpdated.toLocaleTimeString("en-GB"):"—")+" · next auto-refresh in "+countdown+"s"+(newCount?" · ⚡ "+newCount+" new":"");
+    if(st2&&articles.length&&st2.getAttribute("data-sig")!==sig){
+      st2.setAttribute("data-sig",sig);
+      st2.textContent=articles.length+" stories live with photos · updated "+(lastUpdated?lastUpdated.toLocaleTimeString("en-GB"):"—")+" · auto-refresh every 60s"+(newCount?" · ⚡ "+newCount+" new":"");}
   }
   function renderTicker(){
     ticker.textContent="";
@@ -14036,6 +14131,14 @@ html,body{overflow-x:clip}
     })();
   }
   function render(){
+    var sig=activeCat+"#"+query+"#"+
+      articles.map(function(a){return a.url+(a.isNew?"!":"")}).join("|");
+    if(sig===renderSig){
+      /* Nothing changed: keep the already-translated text on screen.
+         Flash rotation, health and countdown update their own pieces. */
+      renderHealth();renderStatus();renderFlash();renderNewsroom();return;
+    }
+    renderSig=sig;
     renderTicker();renderHealth();renderStatus();renderHome();renderFlash();if(!vsPlaying)vsShow();scheduleFlash();renderNewsroom();
     var list=filtered().slice(0,24);
     grid.textContent="";
@@ -28679,13 +28782,13 @@ window.BPLLoadMaps=function(cb,onErr){
   });
   var cs=$("pwaCopySw");
   if(cs)cs.addEventListener("click",function(){
-    fetch("assets/1bed43b8cc91b639.js").then(function(r){
+    fetch("assets/bef7d812b4a70a3a.js").then(function(r){
       if(!r.ok)throw new Error("not found");
       return r.text();
     }).then(function(text){
       copyText(text,"<b>sw.js code copied.</b> Create sw.js in the GitHub repo root and paste it in.");
     }).catch(function(){
-      setStatus("sw.js code was not reachable here — copy the assets/1bed43b8cc91b639.js file straight into the repo root.");
+      setStatus("sw.js code was not reachable here — copy the assets/bef7d812b4a70a3a.js file straight into the repo root.");
     });
   });
   function downloadFile(name,text,type){
@@ -28702,13 +28805,13 @@ window.BPLLoadMaps=function(cb,onErr){
   });
   var ds=$("pwaDlSw");
   if(ds)ds.addEventListener("click",function(){
-    fetch("assets/1bed43b8cc91b639.js").then(function(r){
+    fetch("assets/bef7d812b4a70a3a.js").then(function(r){
       if(!r.ok)throw new Error("not found");return r.text();
     }).then(function(text){
       downloadFile("sw.js",text,"text/javascript");
       setStatus("<b>sw.js downloaded.</b> Upload it to the GitHub repo root, next to index.html — then install + offline work fully.");
     }).catch(function(){
-      setStatus("sw.js was not reachable here — copy assets/1bed43b8cc91b639.js into the repo root instead.");
+      setStatus("sw.js was not reachable here — copy assets/bef7d812b4a70a3a.js into the repo root instead.");
     });
   });
   /* Service worker: registers /sw.js when it exists at the site root
@@ -28721,7 +28824,7 @@ window.BPLLoadMaps=function(cb,onErr){
       /* Root sw.js not uploaded yet: register the assets copy so the file
          is proven reachable, but be honest that it cannot control this
          page until it sits at the root. */
-      navigator.serviceWorker.register("assets/1bed43b8cc91b639.js").then(function(){
+      navigator.serviceWorker.register("assets/bef7d812b4a70a3a.js").then(function(){
         swStatus("<strong>Offline status:</strong> sw.js is not at the site root yet, so the offline shell is off. Download sw.js above and upload it next to index.html — install and offline then work fully. The 3-step install above still works now.");
       }).catch(function(){
         swStatus("<strong>Offline status:</strong> no service worker could register here. Upload sw.js to the site root (download button above) for install + offline; the 3-step install above still works now.");
@@ -29986,14 +30089,14 @@ window.BPLLoadMaps=function(cb,onErr){
       if(t)clearTimeout(t);if(!r.ok)throw new Error("HTTP "+r.status);return r.text()},
       function(e){if(t)clearTimeout(t);throw e})}
   var btYtFlight={};
-  function btYtPage(path,attempt){
+  function btYtPage(path,attempt,validate){
     /* same page asked twice at once (home + bell + up-next) = one download */
     if(!attempt&&btYtFlight[path])return btYtFlight[path];
-    var pr=btYtPageRace(path,attempt);
+    var pr=btYtPageRace(path,attempt,validate);
     if(!attempt){btYtFlight[path]=pr;
       pr.then(function(){delete btYtFlight[path]},function(){delete btYtFlight[path]})}
     return pr}
-  function btYtPageRace(path,attempt){
+  function btYtPageRace(path,attempt,validate){
     var url="https://www.youtube.com"+path,enc=encodeURIComponent(url);
     var routes=["https://corsproxy.link/?url="+enc,
       "https://api.allorigins.win/raw?url="+enc,
@@ -30003,7 +30106,7 @@ window.BPLLoadMaps=function(cb,onErr){
     return new Promise(function(resolve,reject){
       var pending=routes.length,done=false,ctrls=[];
       function fail(){if(!done&&--pending===0){
-        if(!attempt)setTimeout(function(){btYtPageRace(path,1).then(resolve,reject)},700);
+        if(!attempt)setTimeout(function(){btYtPageRace(path,1,validate).then(resolve,reject)},700);
         else reject(new Error("busy"))}}
       routes.forEach(function(r,i){
         /* A YouTube page is ~1.35 MB. Routes start 1.4s apart and the
@@ -30013,17 +30116,21 @@ window.BPLLoadMaps=function(cb,onErr){
         setTimeout(function(){if(done)return;
           var ctrl=("AbortController" in window)?new AbortController():null;
           if(ctrl)ctrls.push(ctrl);
-          btFetchText(r,10000,ctrl?ctrl.signal:null).then(function(html){
+          btFetchText(r,8000,ctrl?ctrl.signal:null).then(function(html){
             if(done)return;
             if(html&&html.charAt(0)==="{"){try{var w=JSON.parse(html);
               if(w&&w.contents)html=w.contents}catch(e){}}
             var data=btParseInitial(html);
-            if(!data){fail();return}
+            /* A proxy can answer with a consent/bot/empty page that still
+               parses — that used to win the race and search showed a blank
+               "🔍 —". When the caller validates, an empty page loses and
+               the other routes keep trying. */
+            if(!data||(validate&&!validate(data))){fail();return}
             done=true;
             ctrls.forEach(function(c){try{c.abort()}catch(e){}});
             resolve(data);
           },fail);
-        },i*1400)});
+        },i*1000)});
     })}
   function btParseInitial(html){
     if(!html)return null;
@@ -30093,21 +30200,38 @@ window.BPLLoadMaps=function(cb,onErr){
       channelId:chId,handle:handle.replace(/^\//,""),avatar:avatar,
       views:views,time:time,dur:dur,live:live}}
   function btFromVideoRenderer(v){
-    if(!v||!v.videoId)return null;
+    /* Desktop search uses videoRenderer + longBylineText; the mobile page
+       the proxies return uses videoWithContextRenderer + shortBylineText +
+       shortViewCountText + channelThumbnail. Read both, or search results
+       lose their channel, views and avatar. */
+    if(!v)return null;
+    var id=v.videoId||"";
+    if(!id){try{id=v.navigationEndpoint.watchEndpoint.videoId}catch(e){}}
+    if(!id)return null;
+    var by=v.longBylineText||v.shortBylineText||v.ownerText;
     var chId="",handle="",avatar="";
-    try{var run=v.longBylineText.runs[0];var ep=run.navigationEndpoint.browseEndpoint;
+    try{var ep=by.runs[0].navigationEndpoint.browseEndpoint;
       chId=ep.browseId||"";handle=(ep.canonicalBaseUrl||"").replace(/^\//,"")}catch(e){}
     try{var th=v.channelThumbnailSupportedRenderers.channelThumbnailWithLinkRenderer
       .thumbnail.thumbnails;avatar=btAbs(th[th.length-1].url)}catch(e){}
-    var live=false;
+    if(!avatar){try{var th2=v.channelThumbnail.channelThumbnailWithLinkRenderer
+      .thumbnail.thumbnails;avatar=btAbs(th2[th2.length-1].url)}catch(e){}}
+    var live=false,short=false;
     (v.badges||[]).forEach(function(b){var r=b.metadataBadgeRenderer;
       if(r&&/LIVE/i.test(r.label||""))live=true});
-    return {id:v.videoId,title:btRuns(v.title||v.headline),
-      channel:v.longBylineText?btRuns(v.longBylineText):"",channelId:chId,handle:handle,
-      avatar:avatar,views:btRuns(v.viewCountText),time:btRuns(v.publishedTimeText),
-      dur:btRuns(v.lengthText),live:live}}
+    (v.thumbnailOverlays||[]).forEach(function(o){
+      var r=o.thumbnailOverlayTimeStatusRenderer;
+      if(r&&(r.style==="LIVE"||/LIVE/i.test(btRuns(r.text)||"")))live=true;
+      if(r&&r.style==="SHORTS")short=true});
+    return {id:id,title:btRuns(v.title||v.headline),
+      channel:by?btRuns(by):"",channelId:chId,handle:handle,
+      avatar:avatar,views:btRuns(v.viewCountText||v.shortViewCountText),
+      time:btRuns(v.publishedTimeText),dur:btRuns(v.lengthText),live:live,short:short}}
   function btFromCompact(v){
-    if(!v||!v.videoId)return null;
+    if(!v)return null;
+    var id=v.videoId||"";
+    if(!id){try{id=v.navigationEndpoint.watchEndpoint.videoId}catch(e){}}
+    if(!id)return null;
     var live=false;
     (v.thumbnailOverlays||[]).forEach(function(o){
       var r=o.thumbnailOverlayTimeStatusRenderer;
@@ -30118,7 +30242,9 @@ window.BPLLoadMaps=function(cb,onErr){
       try{var ep=by.runs[0].navigationEndpoint.browseEndpoint;
         chId=ep.browseId||"";handle=(ep.canonicalBaseUrl||"").replace(/^\//,"")}catch(e){}}
     try{var th=v.channelThumbnail.thumbnails;avatar=btAbs(th[th.length-1].url)}catch(e){}
-    return {id:v.videoId,title:btRuns(v.title||v.headline),channel:chName,
+    if(!avatar){try{var th2=v.channelThumbnail.channelThumbnailWithLinkRenderer
+      .thumbnail.thumbnails;avatar=btAbs(th2[th2.length-1].url)}catch(e){}}
+    return {id:id,title:btRuns(v.title||v.headline),channel:chName,
       channelId:chId,handle:handle,avatar:avatar,
       views:btRuns(v.viewCountText||v.shortViewCountText),
       time:btRuns(v.publishedTimeText),dur:btRuns(v.lengthText),live:live}}
@@ -30143,9 +30269,18 @@ window.BPLLoadMaps=function(cb,onErr){
     btWalk(data,"shortsLockupViewModel").forEach(function(s){var x=btFromShort(s);if(x)shorts.push(x)});
     btWalk(data,"channelRenderer").forEach(function(c){
       var handle="";try{handle=c.navigationEndpoint.browseEndpoint.canonicalBaseUrl.replace(/^\//,"")}catch(e){}
+      if(!handle&&/^@/.test(btRuns(c.subscriberCountText)))handle=btRuns(c.subscriberCountText);
       var av="";try{var th=c.thumbnail.thumbnails;av=btAbs(th[th.length-1].url)}catch(e){}
       channels.push({id:c.channelId,name:btRuns(c.title),handle:handle,avatar:av,
         subs:btRuns(c.videoCountText),desc:btRuns(c.descriptionSnippet)})});
+    /* Mobile search pages list channels as compactChannelRenderer — without
+       this, channel results never appeared at all. */
+    btWalk(data,"compactChannelRenderer").forEach(function(c){
+      var handle="";try{handle=c.navigationEndpoint.browseEndpoint.canonicalBaseUrl.replace(/^\//,"")}catch(e){}
+      if(!handle&&/^@/.test(btRuns(c.subscriberCountText)))handle=btRuns(c.subscriberCountText);
+      var av="";try{var th=c.thumbnail.thumbnails;av=btAbs(th[th.length-1].url)}catch(e){}
+      channels.push({id:c.channelId,name:btRuns(c.displayName||c.title),handle:handle,
+        avatar:av,subs:btRuns(c.videoCountText),desc:""})});
     ["backstagePostRenderer","postRenderer"].forEach(function(key){
       btWalk(data,key).forEach(function(p){
         var img="";try{var th=p.backstageAttachment.backstageImageRenderer.image.thumbnails;
@@ -30158,6 +30293,8 @@ window.BPLLoadMaps=function(cb,onErr){
           author:btRuns(p.authorText),avatar:av,time:btRuns(p.publishedTimeText),votes:votes})})});
     var seen={};videos=videos.filter(function(v){if(seen[v.id])return false;seen[v.id]=1;return true});
     seen={};shorts=shorts.filter(function(v){if(seen[v.id])return false;seen[v.id]=1;return true});
+    seen={};channels=channels.filter(function(c){
+      var k=c.id||c.handle||c.name;if(!k||seen[k])return false;seen[k]=1;return true});
     return {videos:videos,shorts:shorts,channels:channels,posts:posts}}
   function btChannelMeta(data){
     var meta=btWalk(data,"channelMetadataRenderer")[0]||{};
@@ -30177,8 +30314,58 @@ window.BPLLoadMaps=function(cb,onErr){
     if(!name){try{name=head.title.dynamicTextViewModel.text.content}catch(e){}}
     return {id:meta.externalId||"",name:String(name).trim(),handle:handle,avatar:avatar,
       banner:banner,desc:desc,subs:subsLine}}
+  function btSearchTotal(r){
+    return r?(r.videos.length+r.shorts.length+r.channels.length):0}
+  function btSearchOnce(q){
+    var found=null;
+    return btYtPage("/results?search_query="+encodeURIComponent(q),0,function(data){
+      found=btCollect(data);return btSearchTotal(found)>0;
+    }).then(function(){
+      return found||{videos:[],shorts:[],channels:[],posts:[]}})}
+  function btSuggest(q){
+    var url="https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q="+
+      encodeURIComponent(q);
+    function parse(t){var d=JSON.parse(t);
+      return (d&&Array.isArray(d[1]))?d[1].filter(function(x){return typeof x==="string"}):[]}
+    return btFetchText(url,3500).then(parse).catch(function(){
+      return btFetchText("https://corsproxy.link/?url="+encodeURIComponent(url),5000).then(parse);
+    }).catch(function(){return[]})}
   function btSearch(q){
-    return btYtPage("/results?search_query="+encodeURIComponent(q)).then(btCollect)}
+    q=String(q||"").trim();
+    if(!q)return Promise.resolve({videos:[],shorts:[],channels:[],posts:[]});
+    return btCap(btSearchOnce(q),11000)
+    .then(function(r){
+      if(btSearchTotal(r)>0)return r;
+      /* First route set came back empty/busy: ask YouTube suggestions for
+         the corrected words (e.g. "RazaGraphyUnsc" -> "razagraphy
+         unscripted") and search those instead of showing a blank page. */
+      return btSuggest(q).then(function(list){
+        var alts=list.filter(function(x){
+          return x.toLowerCase()!==q.toLowerCase()}).slice(0,5);
+        alts.sort(function(a,b){return a.length-b.length});
+        var alt=alts[0]||"";
+        function channelFallback(){
+          var clean=q.replace(/^@/,"");
+          if(!/^[\w.\-]{3,}$/.test(clean))return null;
+          return btCap(btYtPage("/@"+clean),8000).then(function(data){
+            if(!data)return null;
+            var meta=btChannelMeta(data),col=btCollect(data);
+            if(!meta.name&&!col.videos.length)return null;
+            if(meta.id||meta.handle)col.channels=[{id:meta.id,name:meta.name,
+              handle:meta.handle,avatar:meta.avatar,subs:meta.subs,desc:meta.desc}];
+            col.suggestions=list;return col;
+          },function(){return null})}
+        function empty(){
+          return {videos:[],shorts:[],channels:[],posts:[],
+            suggestions:list,failed:true}}
+        if(!alt)return channelFallback().then(function(c){return c||empty()});
+        return btCap(btSearchOnce(alt),11000).then(function(r2){
+          if(btSearchTotal(r2)>0){r2.suggestions=list;r2.altQuery=alt;return r2}
+          return channelFallback().then(function(c){return c||empty()});
+        },function(){
+          return channelFallback().then(function(c){return c||empty()})});
+      });
+    })}
   function btRssItems(ch,items){
     return items.map(function(it){
         var m=String(it.url||"").match(/(?:shorts\/|watch\?v=|youtu\.be\/)([\w-]{6,20})/);
@@ -31134,56 +31321,81 @@ window.BPLLoadMaps=function(cb,onErr){
   }
 
   /* ---------- search ---------- */
+  var btSearchSeq=0;
+  function btSearchEmptyHtml(r,filter){
+    var sug=(r&&r.suggestions)||[];
+    var chips=sug.slice(0,6).map(function(x){
+      return '<button type="button" class="bt-pillbtn" data-bt-search-q="'+esc(x)+'">🔍 '+esc(x)+'</button>'}).join("");
+    if(filter&&filter!=="All")
+      return '<div class="bt-status">🔍<br><br>No '+esc(filter.toLowerCase())+
+        ' found for “'+esc(btQuery)+'”.<br><br>'+
+        '<button type="button" class="bt-btn primary" data-bt-sfilter="All">Show all results</button></div>';
+    return '<div class="bt-status">🔍<br><br>'+
+      (r&&r.failed?'Search is busy right now — your words are safe, please try again in a moment.'
+                  :'No results for “'+esc(btQuery)+'”. Try different words, or tap a suggestion below.')+
+      (chips?'<div class="bt-pillbtnrow" style="justify-content:center;margin-top:16px">'+chips+'</div>':"")+
+      '<br><button type="button" class="bt-btn primary" data-bt-retry-search="1">↻ Retry</button> '+
+      '<a class="bt-btn" href="https://www.youtube.com/results?search_query='+
+      encodeURIComponent(btQuery)+'" target="_blank" rel="noopener">↗ YouTube</a></div>'}
   function btDoSearch(q){
     q=String(q||"").trim();if(!q)return;
+    var seq=++btSearchSeq;
     btQuery=q;btView={name:"search"};btSetNav("");
     btLearn({title:q},1);
     btMain.innerHTML='<div class="bt-pillbtnrow" id="btSearchChips">'+
       ["All","Videos","Shorts","Channels","Live"].map(function(f,i){
-        return '<button type="button" class="bt-pillbtn'+(i===0?" on":"")+'" data-bt-sfilter="'+f+'">'+f+'</button>'}).join("")+
-      '</div><div id="btSearchBody">'+btSkeleton(9)+'</div>';
+        return '<button type="button" class="bt-pillbtn'+(i===0?" on":"")+
+          '" data-bt-sfilter="'+f+'">'+f+'</button>'}).join("")+
+      '</div><div id="btSearchBody"><div class="bt-status" style="padding:16px 10px">'+
+      '<div class="bt-spin"></div>Searching for “'+esc(q)+'”…</div>'+btSkeleton(9)+'</div>';
     btScrollTop();
     setTimeout(function(){
-      if(btView.name!=="search"||btQuery!==q)return;
+      if(seq!==btSearchSeq||btView.name!=="search")return;
       var b=$("btSearchBody");
-      if(b&&b.querySelector(".bt-skel"))b.innerHTML=
-        '<div class="bt-status">📡<br><br>Search is busy — please try again.<br><br>'+
-        '<button type="button" class="bt-btn primary" data-bt-retry-search="1">↻ Retry</button></div>'},14000);
+      if(b&&b.querySelector(".bt-skel"))
+        b.innerHTML=btSearchEmptyHtml({failed:true,suggestions:[]},"All")},30000);
     btSearch(q).then(function(r){
-      if(btView.name!=="search"||btQuery!==q)return;
+      if(seq!==btSearchSeq||btView.name!=="search")return;
       btFeed=r.videos;btShortsPool=r.shorts;
       btRenderSearch(r,"All");
     },function(){
-      if(btView.name!=="search")return;
+      if(seq!==btSearchSeq||btView.name!=="search")return;
       var b=$("btSearchBody");
-      if(b)b.innerHTML='<div class="bt-status">📡<br><br>Search is busy — please try again.<br><br>'+
-        '<button type="button" class="bt-btn primary" data-bt-retry-search="1">↻ Retry</button></div>'})}
+      if(b)b.innerHTML=btSearchEmptyHtml({failed:true,suggestions:[]},"All")})}
   function btRenderSearch(r,filter){
     var body=$("btSearchBody");if(!body)return;
     btMain.querySelectorAll("[data-bt-sfilter]").forEach(function(b){
       b.classList.toggle("on",b.getAttribute("data-bt-sfilter")===filter)});
     body._r=r;
-    var html="";
-    if((filter==="All"||filter==="Channels")&&r.channels.length){
-      html+=r.channels.map(function(c){
-        return '<div class="bt-chanrow"><img src="'+esc(c.avatar||"")+'" alt="">'+
+    if(!btSearchTotal(r)){body.innerHTML=btSearchEmptyHtml(r,"All");return}
+    var html='<p style="color:#9db8cc;margin:2px 2px 14px">'+
+      (r.altQuery?'Showing results for “'+esc(r.altQuery)+'”'
+                 :'Results for “'+esc(btQuery)+'”')+'</p>';
+    var chans=filter==="All"?r.channels.slice(0,3):r.channels;
+    if((filter==="All"||filter==="Channels")&&chans.length){
+      html+=chans.map(function(c){
+        return '<div class="bt-chanrow">'+(c.avatar?'<img src="'+esc(c.avatar)+'" alt="">':"")+
           '<div style="flex:1;min-width:0;cursor:pointer" data-bt-chan="'+esc(c.id)+'" data-bt-handle="'+esc(c.handle||"")+'">'+
           '<h3>'+esc(c.name)+'</h3><p>'+esc(c.handle||"")+(c.subs?" · "+esc(c.subs):"")+'</p><p>'+esc(c.desc||"")+'</p></div>'+
-          '<button type="button" class="bt-btn '+(btIsSub(c.id)?"subbed":"primary")+'" data-bt-subchan="'+esc(c.id)+'">'+
-          (btIsSub(c.id)?"🔔 Subscribed":"Subscribe")+'</button></div>'}).join("")}
+          (c.id?'<button type="button" class="bt-btn '+(btIsSub(c.id)?"subbed":"primary")+'" data-bt-subchan="'+esc(c.id)+'">'+
+          (btIsSub(c.id)?"🔔 Subscribed":"Subscribe")+'</button>':"")+'</div>'}).join("")}
     if(filter==="All"&&r.shorts.length){
       html+='<div class="bt-shelf"><h2><span class="bt-zap">⚡</span>Shorts</h2>'+
         '<div class="bt-shortsrow">'+r.shorts.slice(0,14).map(function(s,i){
           return btShortCard(s,i)}).join("")+'</div></div>'}
-    if(filter==="Shorts"){
+    if(filter==="Shorts"&&r.shorts.length){
       html+='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:20px 12px">'+
         r.shorts.map(function(s,i){return btShortCard(s,i)}).join("")+'</div>'}
     var vids=r.videos;
     if(filter==="Live")vids=vids.filter(function(v){return v.live});
     if(filter==="All"||filter==="Videos"||filter==="Live"){
-      html+=vids.length?'<div class="bt-grid" style="margin-top:18px">'+vids.map(btCard).join("")+'</div>'
-        :'<div class="bt-status">🔍 —</div>'}
-    body.innerHTML=html||'<div class="bt-status">🔍 —</div>'}
+      if(vids.length)html+='<div class="bt-grid" style="margin-top:18px">'+vids.map(btCard).join("")+'</div>'}
+    /* A filter with nothing in it says so — never a blank page. */
+    if((filter==="Channels"&&!r.channels.length)||
+       (filter==="Shorts"&&!r.shorts.length)||
+       ((filter==="Videos"||filter==="Live")&&!vids.length))
+      html+=btSearchEmptyHtml(r,filter);
+    body.innerHTML=html}
 
   /* ---------- import channel ---------- */
   function btImportModal(){
@@ -31422,6 +31634,9 @@ window.BPLLoadMaps=function(cb,onErr){
     if(e.target.closest("[data-bt-share]")&&btWatch){btShare(btWatch);return}
     if(e.target.closest("[data-bt-retry]")){btLoadHome();return}
     if(e.target.closest("[data-bt-retry-search]")){btDoSearch(btQuery);return}
+    var sq=e.target.closest("[data-bt-search-q]");
+    if(sq){var sqv=sq.getAttribute("data-bt-search-q");
+      $("btSearch").value=sqv;btDoSearch(sqv);return}
     var rc=e.target.closest("[data-bt-retry-chan]");
     if(rc){var rp=rc.getAttribute("data-bt-retry-chan");
       if(/^\/@/.test(rp))btOpenChannel("",rp.slice(1));
@@ -31463,28 +31678,151 @@ window.BPLLoadMaps=function(cb,onErr){
     probe.onload=function(){if(img._hov)img.src=anim};
     probe.src=anim;
     img.addEventListener("mouseleave",function(){img._hov=0;img.src=orig},{once:true})});
-  /* search + suggestions */
-  var btSugTimer=null,btSugIdx=-1;
-  $("btSearchForm").addEventListener("submit",function(e){
-    e.preventDefault();$("btSug").hidden=true;
-    var q=$("btSearch").value.trim();
+  /* search + suggestions + voice search (sab bhasha) */
+  function btSubmitQuery(q){
+    q=String(q||"").trim();if(!q)return;
+    $("btSug").hidden=true;
+    var vl=$("btVoiceLangs");if(vl)vl.hidden=true;
     if(/youtube\.com|youtu\.be|^@/.test(q)){
       btResolveChannel(q).then(function(t){
         if(t.channelId||t.handle)btOpenChannel(t.channelId,t.handle);
         else btDoSearch(q)},function(){btDoSearch(q)});
-    }else btDoSearch(q)});
+    }else btDoSearch(q)}
+  /* Every language the site supports (52), with the speech-recognition
+     locale for each. Names come from the site language list when it is
+     loaded, so the picker always matches the site. */
+  var BT_VOICE_LANGS={en:["English","en-US"],hi:["हिन्दी Hindi","hi-IN"],ar:["العربية Arabic","ar-SA"],ur:["اردو Urdu","ur-PK"],bn:["বাংলা Bengali","bn-IN"],ta:["தமிழ் Tamil","ta-IN"],te:["తెలుగు Telugu","te-IN"],mr:["मराठी Marathi","mr-IN"],gu:["ગુજરાતી Gujarati","gu-IN"],pa:["ਪੰਜਾਬੀ Punjabi","pa-IN"],ml:["മലയാളം Malayalam","ml-IN"],kn:["ಕನ್ನಡ Kannada","kn-IN"],ne:["नेपाली Nepali","ne-NP"],si:["සිංහල Sinhala","si-LK"],es:["Español","es-ES"],fr:["Français","fr-FR"],de:["Deutsch","de-DE"],pt:["Português","pt-BR"],it:["Italiano","it-IT"],nl:["Nederlands","nl-NL"],ru:["Русский","ru-RU"],uk:["Українська","uk-UA"],pl:["Polski","pl-PL"],sv:["Svenska","sv-SE"],no:["Norsk","nb-NO"],da:["Dansk","da-DK"],fi:["Suomi","fi-FI"],el:["Ελληνικά","el-GR"],cs:["Čeština","cs-CZ"],hu:["Magyar","hu-HU"],ro:["Română","ro-RO"],zh:["中文 Chinese","zh-CN"],ja:["日本語 Japanese","ja-JP"],ko:["한국어 Korean","ko-KR"],tr:["Türkçe","tr-TR"],id:["Bahasa Indonesia","id-ID"],ms:["Bahasa Melayu","ms-MY"],vi:["Tiếng Việt","vi-VN"],th:["ไทย Thai","th-TH"],fa:["فارسی Persian","fa-IR"],ps:["پښتو Pashto","ps-AF"],he:["עברית Hebrew","he-IL"],sw:["Kiswahili","sw-KE"],am:["አማርኛ Amharic","am-ET"],my:["မြန်မာ Burmese","my-MM"],km:["ខ្មែរ Khmer","km-KH"],lo:["ລາວ Lao","lo-LA"],ka:["ქართული Georgian","ka-GE"],az:["Azərbaycan","az-AZ"],kk:["Қазақша Kazakh","kk-KZ"],uz:["Oʻzbek Uzbek","uz-UZ"],mn:["Монгол Mongolian","mn-MN"]};
+  var btVoiceLang=null,btVoiceManual=false,btRec=null,btListening=false;
+  function btSiteLangCode(){
+    try{if(window.BPLLang&&window.BPLLang.get){
+      var c=window.BPLLang.get();if(BT_VOICE_LANGS[c])return c}}catch(e){}
+    try{var v=localStorage.getItem("bpl_site_lang");
+      if(v&&BT_VOICE_LANGS[v])return v;
+      if(v==="auto"){var n=String(navigator.language||"en").slice(0,2).toLowerCase();
+        if(BT_VOICE_LANGS[n])return n}}catch(e){}
+    return "en"}
+  function btVoiceName(code){
+    try{if(window.BPLLang&&window.BPLLang.langs&&window.BPLLang.langs[code])
+      return window.BPLLang.langs[code]}catch(e){}
+    return (BT_VOICE_LANGS[code]||BT_VOICE_LANGS.en)[0]}
+  function btSetVoiceLang(code,manual){
+    if(!BT_VOICE_LANGS[code])code="en";
+    btVoiceLang=code;
+    if(manual){btVoiceManual=true;store("bt_voice_lang",code)}
+    var el=$("btVoiceLangCode");if(el)el.textContent=code.toUpperCase();
+    var btn=$("btVoiceLangBtn");
+    if(btn)btn.title="Voice search language: "+btVoiceName(code)+" — tap to change (sab bhasha)";
+    var panel=$("btVoiceLangs");
+    if(panel&&!panel.hidden)btRenderVoiceLangs();
+  }
+  function btRenderVoiceLangs(){
+    var panel=$("btVoiceLangs");if(!panel)return;
+    panel.innerHTML='<h4>🎤 Voice search language · sab bhasha</h4><div class="bt-vgrid">'+
+      Object.keys(BT_VOICE_LANGS).map(function(code){
+        return '<button type="button" role="menuitem" data-bt-vlang="'+code+'"'+
+          (code===btVoiceLang?' class="on" aria-current="true"':"")+
+          '><b>'+code.toUpperCase()+'</b><span>'+esc(btVoiceName(code))+'</span></button>'}).join("")+
+      '</div>';
+  }
+  (function btInitVoiceLang(){
+    var saved=store("bt_voice_lang");
+    if(saved&&BT_VOICE_LANGS[saved]){btVoiceManual=true;btSetVoiceLang(saved,false)}
+    else btSetVoiceLang(btSiteLangCode(),false);
+    /* Follow the site language until the reader picks a voice language. */
+    window.addEventListener("bpl:lang",function(e){
+      if(btVoiceManual)return;
+      var c=e&&e.detail&&e.detail.lang;
+      btSetVoiceLang(BT_VOICE_LANGS[c]?c:btSiteLangCode(),false)});
+  })();
+  $("btVoiceLangBtn").addEventListener("click",function(e){
+    e.stopPropagation();
+    var panel=$("btVoiceLangs"),open=panel.hidden;
+    $("btSug").hidden=true;
+    if(open)btRenderVoiceLangs();
+    panel.hidden=!open;
+    this.setAttribute("aria-expanded",open?"true":"false")});
+  $("btVoiceLangs").addEventListener("click",function(e){
+    var b=e.target.closest("[data-bt-vlang]");if(!b)return;
+    btSetVoiceLang(b.getAttribute("data-bt-vlang"),true);
+    $("btVoiceLangs").hidden=true;
+    $("btVoiceLangBtn").setAttribute("aria-expanded","false");
+    btToast("🎤 Voice search: "+btVoiceName(btVoiceLang)+" — tap the mic and speak")});
+  document.addEventListener("click",function(e){
+    var panel=$("btVoiceLangs");
+    if(panel&&!panel.hidden&&!e.target.closest(".bt-search")){
+      panel.hidden=true;
+      $("btVoiceLangBtn").setAttribute("aria-expanded","false")}});
+  function btVoiceStopUi(){
+    btListening=false;
+    var mic=$("btMicBtn");if(mic)mic.classList.remove("listening");
+    var inp=$("btSearch");
+    if(inp&&inp.placeholder.indexOf("Listening")===0)
+      inp.placeholder="Search videos, channels…";
+  }
+  $("btMicBtn").addEventListener("click",function(){
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){
+      btToast("🎤 Voice search is not supported in this browser — please type your search.");
+      $("btSearch").focus();return}
+    if(btListening&&btRec){try{btRec.stop()}catch(e){}return}
+    var code=btVoiceLang||btSiteLangCode();
+    var rec;
+    try{rec=new SR()}catch(e){
+      btToast("🎤 Voice search could not start — please type your search.");return}
+    btRec=rec;
+    rec.lang=(BT_VOICE_LANGS[code]||BT_VOICE_LANGS.en)[1];
+    rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+    var finalText="",submitted=false;
+    rec.onstart=function(){
+      btListening=true;
+      $("btMicBtn").classList.add("listening");
+      $("btSearch").placeholder="🎤 Listening in "+btVoiceName(code)+"… speak now";
+      btToast("🎤 Listening in "+btVoiceName(code)+" — speak now")};
+    rec.onresult=function(e){
+      var interim="";
+      for(var i=e.resultIndex;i<e.results.length;i++){
+        var t=e.results[i][0]?e.results[i][0].transcript:"";
+        if(e.results[i].isFinal)finalText+=t;else interim+=t}
+      var shown=(finalText+interim).trim();
+      if(shown)$("btSearch").value=shown;
+      if(finalText.trim()&&!submitted){
+        submitted=true;
+        var q=finalText.trim();
+        btVoiceStopUi();
+        try{rec.stop()}catch(err){}
+        btSubmitQuery(q)}};
+    rec.onerror=function(e){
+      btVoiceStopUi();
+      var err=(e&&e.error)||"error";
+      if(err==="not-allowed"||err==="service-not-allowed")
+        btToast("🎤 Microphone permission is off — allow the mic for this site, or type your search.");
+      else if(err==="no-speech")
+        btToast("🎤 I did not hear anything — tap the mic and speak again.");
+      else if(err==="audio-capture")
+        btToast("🎤 No microphone was found on this device — please type your search.");
+      else if(err==="language-not-supported")
+        btToast("🎤 "+btVoiceName(code)+" voice is not supported by this browser — pick another language with 🌐, or type.");
+      else if(err!=="aborted")
+        btToast("🎤 Voice search stopped ("+err+") — check your internet, or type your search.")};
+    rec.onend=function(){btVoiceStopUi()};
+    try{rec.start()}catch(e){
+      btVoiceStopUi();
+      btToast("🎤 Voice search could not start — please type your search.")}});
+  var btSugTimer=null,btSugIdx=-1;
+  $("btSearchForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    btSubmitQuery($("btSearch").value)});
   $("btSearch").addEventListener("input",function(){
     var q=this.value.trim(),sug=$("btSug");btSugIdx=-1;
     clearTimeout(btSugTimer);
     if(q.length<2){sug.hidden=true;return}
     btSugTimer=setTimeout(function(){
-      fetch("https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q="+
-        encodeURIComponent(q)).then(function(r){return r.json()}).then(function(d){
-        var list=(d&&d[1])||[];
+      btSuggest(q).then(function(list){
+        if($("btSearch").value.trim()!==q)return;
         if(!list.length){sug.hidden=true;return}
         sug.innerHTML=list.slice(0,8).map(function(s){
           return '<button type="button" data-bt-sug="'+esc(s)+'">🔍 '+esc(s)+'</button>'}).join("");
-        sug.hidden=false},function(){sug.hidden=true})},220)});
+        sug.hidden=false})},220)});
   $("btSug").addEventListener("click",function(e){
     var b=e.target.closest("[data-bt-sug]");if(!b)return;
     $("btSearch").value=b.getAttribute("data-bt-sug");
