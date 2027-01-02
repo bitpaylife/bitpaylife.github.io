@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 88" role="img" aria-labelledby="title desc">
+  <title id="title">BPL Tube</title>
+  <desc id="desc">A bold B with a play button inside a rounded video screen, with a ONE WORLD orbit arc.</desc>
+  <defs>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff2d55"/>
+      <stop offset=".5" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#00cfff"/>
+    </linearGradient>
+    <linearGradient id="play" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff2d55"/>
+      <stop offset="1" stop-color="#ff7a18"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".3" cy=".2" r=".95">
+      <stop offset="0" stop-color="#164e7a"/>
+      <stop offset=".55" stop-color="#071a30"/>
+      <stop offset="1" stop-color="#030b16"/>
+    </radialGradient>
+  </defs>
+
+  <!-- video screen -->
+  <rect x="6" y="9" width="108" height="70" rx="20" fill="url(#glow)" stroke="url(#frame)" stroke-width="5"/>
+
+  <!-- ONE WORLD orbit arc, kept clear of the letter -->
+  <path d="M17 68 C42 84 84 80 103 34" fill="none" stroke="#38d6ff" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="30 10 14 9" opacity=".8"/>
+  <circle cx="104" cy="29" r="4" fill="#7ceaff"/>
+  <circle cx="104" cy="29" r="7.4" fill="none" stroke="#7ceaff" stroke-opacity=".45" stroke-width="1.6"/>
+
+  <!-- B monogram -->
+  <path d="M33 23h20c9.4 0 15.2 5.1 15.2 12.2 0 4.5-2.5 8-6.5 9.9 5.7 1.4 9.6 5.6 9.6 11.1 0 7.8-6.3 12.5-15.9 12.5H33z" fill="#ffffff"/>
+  <path d="M43.5 31.8h8.4c3.8 0 6.2 1.9 6.2 4.6s-2.4 4.6-6.2 4.6h-8.4z" fill="#071a30"/>
+  <path d="M43.5 48.6h9.7c4.3 0 6.9 2.1 6.9 5.2s-2.6 5.2-6.9 5.2h-9.7z" fill="#071a30"/>
+
+  <!-- play button -->
+  <path d="M64 32.5 88 44 64 55.5z" fill="url(#play)" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round"/>
+</svg>

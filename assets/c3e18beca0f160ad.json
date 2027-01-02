@@ -1,0 +1,118 @@
+{
+  "background_color": "#050a14",
+  "categories": [
+    "news",
+    "social",
+    "finance",
+    "productivity"
+  ],
+  "description": "Your Life. Your Pay. News, Social, Market, AI Vision, Super AI, Messenger and Video Studio \u2014 one app.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "id": "../",
+  "lang": "en",
+  "name": "BitPayLife \u2014 Autonomous Super Artificial Intelligence",
+  "orientation": "portrait-primary",
+  "scope": "../",
+  "short_name": "BitPayLife",
+  "shortcuts": [
+    {
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "icon-192.png",
+          "type": "image/png"
+        }
+      ],
+      "name": "News",
+      "short_name": "News",
+      "url": "../#/news"
+    },
+    {
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "icon-192.png",
+          "type": "image/png"
+        }
+      ],
+      "name": "Social",
+      "short_name": "Social",
+      "url": "../#/social"
+    },
+    {
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "icon-192.png",
+          "type": "image/png"
+        }
+      ],
+      "name": "Market",
+      "short_name": "Market",
+      "url": "../#/market"
+    },
+    {
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "icon-192.png",
+          "type": "image/png"
+        }
+      ],
+      "name": "Super AI",
+      "short_name": "Super AI",
+      "url": "../#/superai"
+    },
+    {
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "icon-192.png",
+          "type": "image/png"
+        }
+      ],
+      "name": "Messenger",
+      "short_name": "Messenger",
+      "url": "../#/messenger"
+    },
+    {
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "icon-192.png",
+          "type": "image/png"
+        }
+      ],
+      "name": "Video Studio",
+      "short_name": "Video Studio",
+      "url": "../#/videostudio"
+    }
+  ],
+  "start_url": "../#/home",
+  "theme_color": "#050a14",
+  "prefer_related_applications": false,
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ]
+}
