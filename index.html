@@ -4921,6 +4921,38 @@ section[data-page="messenger"]{padding:12px 0 88px}
 .bt-social-bridge .go{margin-left:auto;font-weight:900;color:#7ceaff;flex:none}
 .bt-act.bt-social-post{background:linear-gradient(92deg,rgba(2,132,199,.55),rgba(124,58,237,.55));
   box-shadow:inset 0 0 0 1px rgba(124,234,255,.45)}
+.bt-act.bt-share-act{background:linear-gradient(92deg,rgba(5,150,105,.65),rgba(2,132,199,.65));color:#fff;
+  box-shadow:inset 0 0 0 1px rgba(62,230,168,.55)}
+.bt-act.bt-share-act:hover{filter:brightness(1.15)}
+.bt-sacts button.bt-sshare{width:68px;border-radius:999px;font-size:.8rem;font-weight:900;
+  background:linear-gradient(92deg,rgba(5,150,105,.92),rgba(2,132,199,.92))}
+.bt-modal.bt-share-modal{z-index:175;align-items:end;padding:0}
+.bt-share-sheet{width:min(560px,100%);max-height:calc(100dvh - 24px);overflow:auto;color:#eaf6ff;
+  background:linear-gradient(180deg,#0a1f3a,#050f1f);border:1px solid var(--bt-line2);border-bottom:0;
+  border-radius:24px 24px 0 0;padding:20px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  box-shadow:0 40px 100px rgba(0,0,0,.7)}
+@media(min-width:700px){.bt-modal.bt-share-modal{align-items:center;padding:16px}
+  .bt-share-sheet{border-bottom:1px solid var(--bt-line2);border-radius:24px}}
+.bt-share-head{display:flex;gap:12px;align-items:flex-start}
+.bt-share-head img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;flex:none;background:#000}
+.bt-share-head img.short{width:54px;aspect-ratio:9/16}
+.bt-share-head h3{margin:0 0 4px;font-size:1rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bt-share-head p{margin:0;color:#9db8cc;font-size:.86rem}
+.bt-share-close{margin-left:auto;width:38px;height:38px;border-radius:50%;background:rgba(56,214,255,.12);font-size:18px;flex:none;color:#fff}
+.bt-share-linkrow{display:flex;gap:8px;margin:16px 0 6px}
+.bt-share-linkrow input{flex:1;min-width:0;height:48px;border-radius:14px;border:1px solid var(--bt-line2);
+  background:rgba(2,10,22,.9);color:#7ceaff;padding:0 14px;font-size:.9rem;outline:none}
+.bt-share-copy{flex:none;padding:0 18px;border-radius:14px;font-weight:900;color:#04101f;
+  background:linear-gradient(92deg,#3ee6a8,#38d6ff)}
+.bt-share-msg{min-height:22px;margin:4px 0 8px;color:#6ee7b7;font-weight:700;font-size:.9rem}
+.bt-share-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}
+.bt-share-opt{display:grid;place-items:center;gap:6px;padding:14px 8px;border-radius:16px;
+  background:rgba(56,214,255,.1);font-weight:800;color:#eaf6ff;text-align:center;font-size:.9rem}
+.bt-share-opt:hover{background:rgba(56,214,255,.2)}
+.bt-share-opt .ic{font-size:1.35rem;line-height:1}
+.bt-share-opt.primary{background:linear-gradient(92deg,#059669,#0284c7);color:#fff}
+.bt-share-opt.wa{background:rgba(37,211,102,.18)}
+.bt-share-opt.fb{background:rgba(24,119,242,.22)}
 .bt-sacts{gap:10px}
 .bt-sacts button.bt-ssocial{width:68px;border-radius:999px;font-size:.74rem;font-weight:900;
   background:linear-gradient(92deg,rgba(2,132,199,.85),rgba(124,58,237,.85))}
@@ -9169,7 +9201,7 @@ html,body{overflow-x:clip}
     .bt-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
     .bt-sw.on{background:linear-gradient(92deg,#0ea5e9,#3ee6a8)}
     .bt-sw.on::after{left:25px}
-    .bt-toast{position:fixed;left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);z-index:160;
+    .bt-toast{position:fixed;left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);z-index:190;
       background:rgba(7,22,42,.97);border:1px solid var(--bt-line2);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;box-shadow:0 20px 50px rgba(0,0,0,.6);max-width:92vw;text-align:center}
     .bt-shortsview{position:fixed;inset:0;z-index:150;background:#01050c;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}
     .bt-slide{height:100dvh;scroll-snap-align:start;display:grid;place-items:center;position:relative}
@@ -10137,6 +10169,24 @@ html,body{overflow-x:clip}
       <h2>Built in the open, day by day</h2>
       <p class="lead">Real updates with real dates — what actually shipped on bitpaylife.com. Last updated 2 January 2027.</p>
       <div class="log">
+        <article class="log-entry">
+          <span class="bp-pill live"><i></i>2 January 2027 · BPL Tube share button</span>
+          <h3>Share any BPL Tube video or Short — the link opens the same video</h3>
+          <ul>
+            <li><strong>↗ Share button:</strong> a clear green Share button sits under every video next to Like and Comment, on the side of every Short, and in every video card's ⋮ menu.</li>
+            <li><strong>📲 Your phone's share menu:</strong> tap Share, then Share… to send the video through WhatsApp, Telegram or any app on your phone — or pick WhatsApp, X, Facebook, Copy link, or Post to Social right in the sheet.</li>
+            <li><strong>🔗 BitPayLife link, same video:</strong> shared links look like bitpaylife.com/#/tube/watch/… (Shorts: /short/…) and open that exact video inside BPL Tube for whoever receives it. The address bar follows the video you are watching too, so copying it shares the right video.</li>
+          </ul>
+        </article>
+        <article class="log-entry">
+          <span class="bp-pill live"><i></i>2 January 2027 · Scroll-hide bottom bar</span>
+          <h3>Bottom icons hide while you scroll, like the big social apps</h3>
+          <ul>
+            <li><strong>📱 More screen for content:</strong> on phones, scrolling down in ONE WORLD Social, BPL Tube and the main site smoothly slides the bottom icon bar away, so posts and videos get the full screen.</li>
+            <li><strong>↩️ Always comes back:</strong> scroll up a little, stop scrolling, or reach the top or bottom of the page and the bar returns by itself — taps work as soon as it is back.</li>
+            <li><strong>🛡️ Never traps you:</strong> the bar stays put while you type, chat, swipe Shorts or Reels, or use video controls; the blue compose button and BPL-01 simply dock lower in the freed corner.</li>
+          </ul>
+        </article>
         <article class="log-entry">
           <span class="bp-pill live"><i></i>2 January 2027 · BPL Tube search routes hardened</span>
           <h3>Search no longer depends on one busy route</h3>
@@ -11734,7 +11784,7 @@ html,body{overflow-x:clip}
     <span>ONE WORLD · Earth Governance Vision — Your Life. Your Pay. · Pay, Grow, Live.</span>
     <span data-t="foot_free">Free community project · No investment · No token sale · Not affiliated with BitPay</span>
     <span>© 2026 BitPayLife · bitpaylife.com</span>
-    <span>Updated 2 January 2027 · Site version 60 · <a href="#/progress">What changed</a></span>
+    <span>Updated 2 January 2027 · Site version 62 · <a href="#/progress">What changed</a></span>
   </div>
 </footer>
 
@@ -30871,6 +30921,7 @@ window.BPLLoadMaps=function(cb,onErr){
       '<button type="button" class="bt-btn primary" data-bt-retry="home">↻ Retry</button></div>'}
   function btLoadHome(){
     btView={name:"home"};btSetNav("home");btChip=btChip||"All";
+    btSetHash("#/tube");
     if(btChip==="Shorts"){btOpenShortsFeed();return}
     var gen=++btHomeGen;
     var isHome=(btChip==="All"||btChip==="For You");
@@ -31341,6 +31392,7 @@ window.BPLLoadMaps=function(cb,onErr){
     if(!v||!v.id)return;
     opts=opts||{};
     btView={name:"watch"};btWatch=v;btSetNav("");
+    btSetHash("#/tube/watch/"+encodeURIComponent(v.id));
     btPlaySeq=[v.id].concat(btPlaySeq.filter(function(id){return id!==v.id})).slice(0,30);
     btUpNext=[];btUpNextFor=v.id;btPendingNext=false;
     v.watchedAt=Date.now();
@@ -31360,17 +31412,17 @@ window.BPLLoadMaps=function(cb,onErr){
       '<h2>'+esc(v.title)+'</h2>'+
       '<div class="bt-wrow">'+
       (v.avatar?'<img class="bt-av" src="'+esc(v.avatar)+'" alt="" data-bt-chan="'+esc(v.channelId||"")+'" data-bt-handle="'+esc(v.handle||"")+'">':'')+
-      '<div style="min-width:0"><b data-bt-chan="'+esc(v.channelId||"")+'" data-bt-handle="'+esc(v.handle||"")+'" style="cursor:pointer">'+esc(v.channel||"")+'</b>'+
+      '<div style="min-width:0"><b id="btWChan" data-bt-chan="'+esc(v.channelId||"")+'" data-bt-handle="'+esc(v.handle||"")+'" style="cursor:pointer">'+esc(v.channel||"")+'</b>'+
       '<div style="color:#9db8cc;font-size:.85rem" id="btWMeta">'+esc([v.views,v.time].filter(Boolean).join(" · "))+'</div></div>'+
       (v.channelId?'<button type="button" class="bt-btn '+(btIsSub(v.channelId)?"subbed":"primary")+'" data-bt-sub="'+esc(v.channelId)+'">'+
         (btIsSub(v.channelId)?"🔔 Subscribed":"Subscribe")+'</button>':'')+
       '<div class="bt-actions">'+
       '<button type="button" class="bt-act" id="btLikeBtn" data-bt-like="1" aria-label="Like this video">👍 <span class="bt-count"></span></button>'+
       '<button type="button" class="bt-act" id="btCommentBtn" data-bt-comments-jump="1" aria-label="Comments">💬 <span class="bt-count"></span></button>'+
+      '<button type="button" class="bt-act bt-share-act" data-bt-share="1" aria-label="Share this video">↗ Share</button>'+
+      '<button type="button" class="bt-act bt-social-post" data-bt-social-post="1" aria-label="Post this video to ONE WORLD Social">👥 Post to Social</button>'+
       '<button type="button" class="bt-act" data-bt-dislike="1" aria-label="Show less like this">👎</button>'+
       '<button type="button" class="bt-act" data-bt-float="1" aria-label="Float this video in a mini player — it keeps playing while you browse">⧉ Mini</button>'+
-      '<button type="button" class="bt-act" data-bt-share="1">↗ Share</button>'+
-      '<button type="button" class="bt-act bt-social-post" data-bt-social-post="1" aria-label="Post this video to ONE WORLD Social">👥 Post to Social</button>'+
       '<button type="button" class="bt-act'+(saved?" on":"")+'" data-bt-save="1" aria-label="Save">🔖</button>'+
       '<button type="button" class="bt-act'+(later?" on":"")+'" data-bt-later="1" aria-label="Watch Later">🕐</button>'+
       '</div></div>'+
@@ -31474,7 +31526,9 @@ window.BPLLoadMaps=function(cb,onErr){
           v.handle=String(o.author_url||"").replace(/^https?:\/\/(www\.)?youtube\.com\//,"");
           btOpenWatchRefresh(v)},function(){})}}
   function btOpenWatchRefresh(v){
-    var h=btMain.querySelector(".bt-watch h2");if(h)h.textContent=v.title}
+    var h=btMain.querySelector(".bt-watch h2");if(h)h.textContent=v.title;
+    var c=$("btWChan");if(c&&v.channel){c.textContent=v.channel;
+      c.setAttribute("data-bt-handle",v.handle||"")}}
   window.addEventListener("message",function(e){
     if(e.origin!=="https://www.youtube.com"&&
        e.origin!=="https://www.youtube-nocookie.com")return;
@@ -31533,7 +31587,7 @@ window.BPLLoadMaps=function(cb,onErr){
           '<button type="button" data-bt-scomment="'+i+'" aria-label="Comments">💬<span class="bt-scount" data-bt-comment-count="'+esc(s.id)+'"></span></button>'+
           '<button type="button" data-bt-ssave="'+i+'" aria-label="Save">🔖</button>'+
           '<button type="button" class="bt-sfloat" data-bt-sfloat="'+i+'" aria-label="Float this Short in a mini player — it keeps playing while you browse">⧉ Mini</button>'+
-          '<button type="button" data-bt-sshare="'+i+'" aria-label="Share">↗</button>'+
+          '<button type="button" class="bt-sshare" data-bt-sshare="'+i+'" aria-label="Share this Short">↗ Share</button>'+
           '<button type="button" class="bt-ssocial" data-bt-ssocial="'+i+'" aria-label="Post this Short to ONE WORLD Social">👥 Social</button>'+
           (s.channelId||s.handle?'<button type="button" data-bt-schan="'+i+'" aria-label="Channel">📺</button>':'')+
           '</div></div></div>'}).join("");
@@ -31541,6 +31595,8 @@ window.BPLLoadMaps=function(cb,onErr){
     btLoadShortLikes(list);btLoadShortCommentCounts(list);btUpdateLikeButtons();
     document.body.style.overflow="hidden";
     function close(){view.remove();document.body.style.overflow="";
+      btCloseShare();
+      if(/^#\/tube\/short\//.test(location.hash))btSetHash("#/tube");
       if(btShortsObs)btShortsObs.disconnect()}
     view.querySelector(".bt-sclose").addEventListener("click",close);
     view.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
@@ -31561,6 +31617,7 @@ window.BPLLoadMaps=function(cb,onErr){
       fr.addEventListener("load",function(){btPlayerListen(fr);
         setTimeout(function(){btPlayerListen(fr)},800)});
       slide.insertBefore(fr,slide.firstChild);
+      btSetHash("#/tube/short/"+encodeURIComponent(s.id));
       s.watchedAt=Date.now();
       btHist=[btStripVideo(s)].concat(btHist.filter(function(h){return h.id!==s.id})).slice(0,120);
       btLearn(s,1);btSave();
@@ -31601,7 +31658,7 @@ window.BPLLoadMaps=function(cb,onErr){
           btSave()}))return;
         if(btSaved[s2.id]){delete btSaved[s2.id];save.classList.remove("on")}
         else{btSaved[s2.id]=btStripVideo(s2);save.classList.add("on");btToast("🔖 Saved")}btSave()}
-      if(share)btShare(list[+share.getAttribute("data-bt-sshare")]);
+      if(share)btShare(list[+share.getAttribute("data-bt-sshare")],{beforeSocial:close});
       if(chan){var s3=list[+chan.getAttribute("data-bt-schan")];close();
         btOpenChannel(s3.channelId,s3.handle)}});
     var target=view.querySelector('[data-bt-slide="'+(start||0)+'"]');
@@ -31625,7 +31682,7 @@ window.BPLLoadMaps=function(cb,onErr){
           '<button type="button" data-bt-scomment="'+i+'" aria-label="Comments">💬<span class="bt-scount" data-bt-comment-count="'+esc(s.id)+'"></span></button>'+
           '<button type="button" data-bt-ssave="'+i+'" aria-label="Save">🔖</button>'+
           '<button type="button" class="bt-sfloat" data-bt-sfloat="'+i+'" aria-label="Float this Short in a mini player — it keeps playing while you browse">⧉ Mini</button>'+
-          '<button type="button" data-bt-sshare="'+i+'" aria-label="Share">↗</button>'+
+          '<button type="button" class="bt-sshare" data-bt-sshare="'+i+'" aria-label="Share this Short">↗ Share</button>'+
           '<button type="button" class="bt-ssocial" data-bt-ssocial="'+i+'" aria-label="Post this Short to ONE WORLD Social">👥 Social</button></div></div></div>'}).join(""));
       btLoadShortLikes(fresh);btLoadShortCommentCounts(fresh);btUpdateLikeButtons();
       view.querySelectorAll(".bt-slide").forEach(function(sl){
@@ -31647,12 +31704,95 @@ window.BPLLoadMaps=function(cb,onErr){
         '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:20px 12px">'+
         list.map(function(s,i){return btShortCard(s,i)}).join("")+'</div></div>';
       if(list.length)btOpenShorts(list,0)})}
-  function btShare(v){
-    var url="https://www.youtube.com/watch?v="+v.id;
-    if(navigator.share){navigator.share({title:v.title,url:url}).catch(function(){})}
-    else if(navigator.clipboard){navigator.clipboard.writeText(url)
-      .then(function(){btToast("🔗 Link copied")},function(){btToast(url)})}
-    else btToast(url)}
+  /* Share: every video/Short gets a BitPayLife deep link
+     (bitpaylife.com/#/tube/watch/<id> or /short/<id>) so whoever
+     receives it lands on the same video inside BPL Tube — not on
+     YouTube. The sheet offers the phone's own share menu first,
+     then copy-link and WhatsApp / X / Facebook / Post to Social. */
+  function btVideoLink(v){
+    return "https://bitpaylife.com/#/tube/"+(v&&v.short?"short/":"watch/")+
+      encodeURIComponent(v?v.id:"")}
+  function btSetHash(h){
+    if(!/#\/tube/.test(location.hash))return;
+    if(location.hash!==h){try{history.replaceState(null,"",h)}catch(e){}}}
+  function btCopyLink(url,msgEl,inputEl){
+    function done(ok){
+      if(ok){btToast("🔗 Link copied — paste it anywhere");
+        if(msgEl)msgEl.textContent="🔗 Link copied — paste it anywhere."}
+      else{if(msgEl)msgEl.textContent="Copy did not work here — tap the link above to select it, then copy.";
+        if(inputEl){inputEl.focus();inputEl.select()}}}
+    function fallback(){
+      try{
+        var ta=document.createElement("textarea");ta.value=url;
+        ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";
+        document.body.appendChild(ta);ta.select();
+        var ok=document.execCommand("copy");ta.remove();done(!!ok);
+      }catch(e){done(false)}}
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+      navigator.clipboard.writeText(url).then(function(){done(true)},fallback);
+    else fallback()}
+  function btCloseShare(){var m=$("btShareModal");if(m)m.remove()}
+  function btShare(v,opts){
+    if(!v||!v.id)return;
+    opts=opts||{};
+    btCloseShare();
+    var url=btVideoLink(v);
+    var title=v.title||(v.short?"BPL Tube Short":"BPL Tube video");
+    var text="▶ "+title+(v.channel?" · "+v.channel:"")+
+      "\nWatch on BPL Tube 👇";
+    var modal=document.createElement("div");
+    modal.className="bt-modal bt-share-modal";modal.id="btShareModal";
+    modal.innerHTML='<div class="bt-share-sheet" role="dialog" aria-modal="true" aria-label="Share this '+(v.short?"Short":"video")+'">'+
+      '<div class="bt-share-head">'+
+      '<img'+(v.short?' class="short"':'')+' src="'+btThumb(v.id,!!v.short)+'" alt="" onerror="this.onerror=null;this.src=\''+btThumb(v.id)+'\'">'+
+      '<div style="min-width:0"><h3>'+esc(title)+'</h3>'+
+      '<p>'+esc(v.channel||"BPL Tube")+' · Share this '+(v.short?"Short":"video")+'</p></div>'+
+      '<button type="button" class="bt-share-close" data-bt-share-close="1" aria-label="Close share">✕</button></div>'+
+      '<div class="bt-share-linkrow">'+
+      '<input type="text" readonly value="'+esc(url)+'" aria-label="BPL Tube link for this video" data-bt-share-link="1">'+
+      '<button type="button" class="bt-share-copy" data-bt-share-copy="1">Copy</button></div>'+
+      '<p class="bt-share-msg" role="status" data-bt-share-msg="1"></p>'+
+      '<div class="bt-share-grid">'+
+      (navigator.share?'<button type="button" class="bt-share-opt primary" data-bt-share-native="1"><span class="ic">📲</span>Share…</button>':"")+
+      '<button type="button" class="bt-share-opt" data-bt-share-copy="1"><span class="ic">🔗</span>Copy link</button>'+
+      '<button type="button" class="bt-share-opt wa" data-bt-share-wa="1"><span class="ic">💬</span>WhatsApp</button>'+
+      '<button type="button" class="bt-share-opt" data-bt-share-x="1"><span class="ic">𝕏</span>X</button>'+
+      '<button type="button" class="bt-share-opt fb" data-bt-share-fb="1"><span class="ic">f</span>Facebook</button>'+
+      '<button type="button" class="bt-share-opt" data-bt-share-social="1"><span class="ic">👥</span>Post to Social</button>'+
+      '</div></div>';
+    document.body.appendChild(modal);
+    var msg=modal.querySelector("[data-bt-share-msg]"),
+        input=modal.querySelector("[data-bt-share-link]");
+    function openShare(u){window.open(u,"_blank","noopener,width=640,height=560")}
+    modal.addEventListener("click",function(e){
+      if(e.target===modal||e.target.closest("[data-bt-share-close]")){btCloseShare();return}
+      if(e.target.closest("[data-bt-share-link]")){input.select();return}
+      if(e.target.closest("[data-bt-share-copy]")){btCopyLink(url,msg,input);return}
+      if(e.target.closest("[data-bt-share-native]")){
+        try{
+          var pr=navigator.share({title:title,text:text,url:url});
+          if(pr&&pr.catch)pr.catch(function(err){
+            if(err&&err.name!=="AbortError")
+              msg.textContent="Share menu did not open — copy the link instead."});
+        }catch(err){msg.textContent="Share menu did not open — copy the link instead."}
+        return}
+      if(e.target.closest("[data-bt-share-wa]")){
+        openShare("https://wa.me/?text="+encodeURIComponent(text+"\n"+url));return}
+      if(e.target.closest("[data-bt-share-x]")){
+        openShare("https://twitter.com/intent/tweet?text="+
+          encodeURIComponent(text)+"&url="+encodeURIComponent(url));return}
+      if(e.target.closest("[data-bt-share-fb]")){
+        openShare("https://www.facebook.com/sharer/sharer.php?u="+
+          encodeURIComponent(url));return}
+      if(e.target.closest("[data-bt-share-social]")){
+        btCloseShare();
+        if(opts.beforeSocial)opts.beforeSocial();
+        btPostToSocial(v);return}});
+    modal.addEventListener("keydown",function(e){
+      if(e.key==="Escape")btCloseShare()});
+    var first=modal.querySelector("[data-bt-share-native]")||
+      modal.querySelector("[data-bt-share-copy]");
+    if(first)first.focus()}
   /* Tube -> Social: hand the video to the Social composer, ready to
      publish. Nothing posts automatically — the member presses Publish. */
   function btPostToSocial(v){
@@ -31890,7 +32030,7 @@ window.BPLLoadMaps=function(cb,onErr){
     m.innerHTML=
       '<button type="button" data-bt-m="later">🕐 Watch Later</button>'+
       '<button type="button" data-bt-m="save">🔖 Save</button>'+
-      '<button type="button" data-bt-m="share">↗ Share</button>'+
+      '<button type="button" data-bt-m="share">↗ Share video</button>'+
       '<button type="button" data-bt-m="social">👥 Post to Social</button>'+
       (v.channelId||v.handle?'<button type="button" data-bt-m="chan">📺 Channel</button>':'')+
       '<button type="button" data-bt-m="hide">🚫 Not interested</button>';
@@ -32224,19 +32364,39 @@ window.BPLLoadMaps=function(cb,onErr){
     if(/#\/tube/.test(location.hash)){
       var v=btPendingSocialVideo;btPendingSocialVideo=null;btOpenWatch(v)}
   });
-  /* boot when tube page opens */
+  /* boot when tube page opens. A shared link
+     (#/tube/watch/<id> or #/tube/short/<id>) opens that exact
+     video/Short for the receiver. */
   var btBooted=false;
+  function btDeepLink(){
+    var m=(location.hash||"").match(/^#\/tube\/(watch|short)\/([A-Za-z0-9_-]{11})/);
+    if(m)return{kind:m[1],id:m[2]};
+    m=(location.hash||"").match(/^#\/tube\?v=([A-Za-z0-9_-]{11})/);
+    if(m)return{kind:"watch",id:m[1]};
+    return null}
   function btBoot(){
     if(!/#\/tube/.test(location.hash)){
       btStopVideoSocial(true);
       var sheet=$("btCommentsSheet");if(sheet)sheet.remove();
-      btCloseLogin();
+      btCloseLogin();btCloseShare();
       return;
     }
     btRenderSide();
     btInitAuth();
-    if(!btBooted){btBooted=true;btLoadHome();setTimeout(btCheckBell,6000);setTimeout(btScrollTop,60)}
-    if(btPendingSocialVideo){var pv=btPendingSocialVideo;btPendingSocialVideo=null;btOpenWatch(pv)}}
+    var deep=btDeepLink();
+    if(!btBooted){btBooted=true;
+      if(!deep)btLoadHome();
+      setTimeout(btCheckBell,6000);
+      if(!deep)setTimeout(btScrollTop,60)}
+    if(btPendingSocialVideo){var pv=btPendingSocialVideo;btPendingSocialVideo=null;btOpenWatch(pv);return}
+    if(deep&&deep.kind==="watch"){
+      if(!(btView.name==="watch"&&btWatch&&btWatch.id===deep.id))
+        btOpenWatch(btFindVideo(deep.id));
+    }else if(deep&&deep.kind==="short"){
+      if(!document.querySelector(".bt-shortsview")){
+        var sv=Object.assign({},btFindVideo(deep.id),{short:true});
+        if(sv.title==="Video")sv.title="Short";
+        btOpenShorts([sv],0)}}}
   window.addEventListener("hashchange",btBoot);btBoot();
   }
 
@@ -39330,6 +39490,115 @@ else if(/#\/superos/.test(location.hash||""))onPage("superos");
   window.addEventListener("bpl:page",function(e){
     if(e.detail&&e.detail.page==="market"){loadHL();loadCryptoDetail();loadChart();clock()}
   });
+})();
+</script>
+
+<!-- ===== Scroll-hide bottom chrome (X-style, BitPayLife identity) =====
+     On phones the bottom icon bar (main site, Social, BPL Tube) slides
+     away while scrolling down so content gets the full screen, and
+     returns on scroll up, when scrolling stops, or at the page top /
+     bottom. Transform + opacity only: no layout jump, safe-area kept.
+     It never hides while typing, chatting, swiping Shorts/Reels, or
+     with a sheet/menu open; the compose FAB and BPL-01 dock lower in
+     the freed corner instead of covering content. -->
+<style>
+@media(max-width:860px){
+  #bottomNav,#social .s2-nav,.bt-mobnav{
+    transition:transform .3s cubic-bezier(.32,.72,.24,1),opacity .24s ease,visibility 0s linear 0s;
+    will-change:transform}
+  html.bpl-chrome-hidden #bottomNav,
+  html.bpl-chrome-hidden .bt-mobnav{
+    transform:translateY(calc(100% + 14px));opacity:0;visibility:hidden;pointer-events:none;
+    transition:transform .3s cubic-bezier(.32,.72,.24,1),opacity .24s ease,visibility 0s linear .3s}
+  html.bpl-chrome-hidden #social .s2-nav{
+    transform:translate(-50%,calc(100% + 14px));opacity:0;visibility:hidden;pointer-events:none;
+    transition:transform .3s cubic-bezier(.32,.72,.24,1),opacity .24s ease,visibility 0s linear .3s}
+  /* compose button stays reachable (like the + in the big apps),
+     dropping into the corner the hidden bar freed */
+  .s2-compose-fab{transition:bottom .3s cubic-bezier(.32,.72,.24,1)}
+  html.bpl-chrome-hidden .s2-compose-fab{
+    bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  /* BPL-01 pill / avatar docks low too, clear of the content */
+  #bplBotRestore{transition:bottom .3s cubic-bezier(.32,.72,.24,1)}
+  body:has(#social.page-active) #bplBot,
+  body:has([data-page="tube"].page-active) #bplBot{
+    transition:bottom .3s cubic-bezier(.32,.72,.24,1)}
+  html.bpl-chrome-hidden #bplBotRestore,
+  html.bpl-chrome-hidden body:has(#social.page-active) #bplBotRestore,
+  html.bpl-chrome-hidden body:has([data-page="tube"].page-active) #bplBotRestore,
+  html.bpl-chrome-hidden body:has(#social.page-active) #bplBot,
+  html.bpl-chrome-hidden body:has([data-page="tube"].page-active) #bplBot{
+    bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media(prefers-reduced-motion:reduce){
+  #bottomNav,#social .s2-nav,.bt-mobnav,.s2-compose-fab,#bplBotRestore{transition:none}
+}
+</style>
+<script>
+(function(){
+  "use strict";
+  var root=document.documentElement;
+  var mq=window.matchMedia("(max-width:860px)");
+  var lastY=Math.max(0,window.scrollY||0),acc=0,hidden=false,idle=null,ticking=false;
+  function show(){
+    if(!hidden)return;
+    hidden=false;root.classList.remove("bpl-chrome-hidden");
+  }
+  function hide(){
+    if(hidden||!mq.matches)return;
+    hidden=true;root.classList.add("bpl-chrome-hidden");
+  }
+  /* Never hide while the user is typing, chatting, swiping Shorts or
+     Reels, reading comments in a sheet, or using a menu/composer —
+     those controls must stay reachable. */
+  function blocked(){
+    var ae=document.activeElement;
+    if(ae&&(ae.tagName==="INPUT"||ae.tagName==="TEXTAREA"||ae.tagName==="SELECT"||ae.isContentEditable))return true;
+    return !!document.querySelector(
+      ".bt-shortsview,#reelPlayer.open,.bt-comments-sheet,"+
+      "#s2Panel-compose.on,#s2Panel-messages.chat-open,.drawer-overlay.open");
+  }
+  function onScroll(){
+    if(ticking)return;
+    ticking=true;
+    window.requestAnimationFrame(function(){
+      ticking=false;
+      var y=Math.max(0,window.scrollY||document.documentElement.scrollTop||0);
+      var dy=y-lastY;lastY=y;
+      if(idle){window.clearTimeout(idle);idle=null;}
+      if(!mq.matches||blocked()||y<48){show();acc=0;return;}
+      var max=document.documentElement.scrollHeight-window.innerHeight;
+      if(max>0&&y>=max-24){show();acc=0;return;}
+      if(dy>0){
+        acc=acc>0?acc+dy:dy;
+        if(acc>28&&y>110)hide();
+      }else if(dy<0){
+        acc=acc<0?acc+dy:dy;
+        if(acc<-10)show();
+      }
+      /* scrolling stopped: bring the icons back */
+      idle=window.setTimeout(function(){idle=null;acc=0;show();},1150);
+    });
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});
+  function reset(){
+    show();acc=0;
+    window.setTimeout(function(){lastY=Math.max(0,window.scrollY||0);},60);
+  }
+  window.addEventListener("hashchange",reset);
+  window.addEventListener("bpl:page",reset);
+  window.addEventListener("resize",function(){if(!mq.matches)show();},{passive:true});
+  if(mq.addEventListener)mq.addEventListener("change",function(){if(!mq.matches)show();});
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)show();});
+  document.addEventListener("focusin",function(e){
+    var t=e.target;
+    if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))show();
+    else if(t&&t.closest&&t.closest("#bottomNav,#social .s2-nav,.bt-mobnav"))show();
+  });
+  window.BPLChromeHide={
+    show:show,hide:hide,
+    isHidden:function(){return hidden;}
+  };
 })();
 </script>
 </body>
