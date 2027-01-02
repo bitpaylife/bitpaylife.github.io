@@ -8979,6 +8979,82 @@ section[data-page="messenger"]{padding:12px 0 88px}
     .bt-chanrow img{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none}
     .bt-chanrow h3{margin:0 0 3px}
     .bt-chanrow p{margin:0;color:#9db8cc;font-size:.88rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    /* ===== BPL Tube account: same BitPayLife login as Social ===== */
+    .bt-account{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:5px 13px 5px 6px;border-radius:999px;
+      border:1px solid var(--bt-line2);background:rgba(56,214,255,.12);font-weight:800;color:#eaf6ff;white-space:nowrap}
+    .bt-account:hover{background:rgba(56,214,255,.22)}
+    .bt-account.guest{padding:5px 16px;background:linear-gradient(92deg,#38d6ff,#3ee6a8);color:#04101f;border-color:transparent}
+    .bt-account .bt-myava{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#0a1f38;flex:none}
+    .bt-account .bt-myinitial{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;
+      background:linear-gradient(135deg,#0ea5e9,#7c3aed);color:#fff;font-size:.8rem;font-weight:900}
+    .bt-account .bt-myname{max-width:130px;overflow:hidden;text-overflow:ellipsis}
+    .bt-account-head{display:flex;gap:12px;align-items:center;padding:10px}
+    .bt-account-head img,.bt-account-head .bt-myinitial{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#0a1f38;flex:none}
+    .bt-account-head .bt-myinitial{display:grid;place-items:center;background:linear-gradient(135deg,#0ea5e9,#7c3aed);color:#fff;font-weight:900}
+    .bt-account-head b{display:block;font-size:1rem}.bt-account-head small{color:#9db8cc;overflow-wrap:anywhere}
+    .bt-account-note{margin:0 10px 10px;color:#9db8cc;font-size:.86rem;line-height:1.5}
+    .bt-account-actions{display:grid;gap:4px;padding:0 4px 6px}
+    .bt-account-actions a,.bt-account-actions button{display:flex;width:100%;gap:12px;align-items:center;padding:11px 13px;border-radius:11px;
+      text-align:left;font-weight:700;color:#eaf6ff;text-decoration:none}
+    .bt-account-actions a:hover,.bt-account-actions button:hover{background:rgba(56,214,255,.14)}
+    .bt-login-sheet{max-height:calc(100dvh - 32px);overflow:auto}
+    .bt-login-providers{display:grid;gap:10px;margin:16px 0 4px}
+    .bt-login-provider{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:11px 16px;
+      border-radius:999px;background:#fff;color:#17202a;font-weight:800;border:1px solid rgba(255,255,255,.35)}
+    .bt-login-provider.fb{background:#1877f2;color:#fff}.bt-login-provider.ig{background:linear-gradient(92deg,#7c3aed,#db2777,#f59e0b);color:#fff}
+    .bt-login-provider .bt-gmark{width:22px;height:22px;display:grid;place-items:center;font-weight:900}
+    .bt-login-note{border:1px solid var(--bt-line2);border-radius:14px;padding:12px 14px;color:#c7e6f7;line-height:1.5;font-size:.9rem}
+    .bt-login-divider{display:flex;align-items:center;gap:12px;margin:18px 0 12px;color:#7fa8c4;font-size:.72rem;font-weight:800;letter-spacing:.16em}
+    .bt-login-divider::before,.bt-login-divider::after{content:"";height:1px;flex:1;background:var(--bt-line)}
+    .bt-login-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border:1px solid var(--bt-line);border-radius:999px;margin-bottom:14px}
+    .bt-login-tabs button{padding:10px;border-radius:999px;font-weight:800;color:#9db8cc}
+    .bt-login-tabs button.on{background:#eaf6ff;color:#04101f}
+    .bt-login-field{margin:12px 0}.bt-login-field label{display:block;margin:0 0 7px;font-weight:700;color:#c7e6f7}
+    .bt-login-msg{min-height:22px;margin:14px 0 0!important;color:#fda4af!important;line-height:1.45}
+    .bt-login-msg.ok{color:#6ee7b7!important}
+    .bt-login-close{float:right;width:38px;height:38px;border-radius:50%;background:rgba(56,214,255,.12);font-size:18px}
+    .bt-you-account{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 22px;padding:16px;border:1px solid var(--bt-line);
+      border-radius:18px;background:var(--bt-panel)}
+    .bt-you-account img,.bt-you-account .bt-myinitial{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#0a1f38;flex:none}
+    .bt-you-account .bt-myinitial{display:grid;place-items:center;background:linear-gradient(135deg,#0ea5e9,#7c3aed);color:#fff;font-weight:900}
+    .bt-you-account b{display:block;font-size:1.05rem}.bt-you-account p{margin:3px 0 0;color:#9db8cc;line-height:1.45}
+    /* ===== BPL Tube comments + shared likes ===== */
+    .bt-comments{margin-top:26px;border-top:1px solid var(--bt-line);padding-top:20px}
+    .bt-comments h3{margin:0 0 16px;font-size:1.08rem}
+    .bt-comment-form{display:flex;gap:12px;align-items:flex-start;margin-bottom:22px}
+    .bt-comment-form img,.bt-comment-form .bt-myinitial,.bt-comment>img,.bt-comment>.bt-myinitial{
+      width:40px;height:40px;border-radius:50%;object-fit:cover;background:#0a1f38;flex:none}
+    .bt-comment-form .bt-myinitial,.bt-comment>.bt-myinitial{display:grid;place-items:center;
+      background:linear-gradient(135deg,#0ea5e9,#7c3aed);color:#fff;font-weight:900;font-size:.82rem}
+    .bt-comment-box{flex:1;min-width:0}
+    .bt-comment-box textarea{width:100%;min-height:46px;max-height:140px;resize:vertical;border:0;border-bottom:1px solid var(--bt-line2);
+      background:transparent;color:#fff;padding:10px 2px;font:inherit;outline:none}
+    .bt-comment-box textarea:focus{border-bottom-color:#38d6ff}
+    .bt-comment-formrow{display:flex;justify-content:flex-end;gap:9px;margin-top:9px;align-items:center}
+    .bt-comment-msg{margin-right:auto;color:#fda4af;font-size:.86rem;line-height:1.4}
+    .bt-comment-list{display:grid;gap:20px}
+    .bt-comment{display:flex;gap:12px;align-items:flex-start;min-width:0}
+    .bt-comment-body{flex:1;min-width:0}
+    .bt-comment-meta{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;color:#9db8cc;font-size:.82rem}
+    .bt-comment-meta b{color:#eaf6ff;font-size:.9rem}
+    .bt-comment-text{margin:5px 0 0;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+    .bt-comment-delete{margin-top:7px;padding:5px 9px;border-radius:999px;color:#9db8cc;font-weight:700;font-size:.82rem}
+    .bt-comment-delete:hover{background:rgba(255,45,85,.14);color:#fda4af}
+    .bt-comment-delete.confirm{background:#ff2d55;color:#fff}
+    .bt-comments-empty,.bt-comments-guest{border:1px solid var(--bt-line);border-radius:16px;padding:18px;background:var(--bt-panel);color:#c7e6f7;line-height:1.55}
+    .bt-comments-guest{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .bt-comments-guest b{display:block;color:#fff;margin-bottom:3px}
+    .bt-comments-guest .bt-btn{margin-left:auto;flex:none}
+    .bt-comments-error{border:1px solid rgba(255,45,85,.45);border-radius:16px;padding:16px;background:rgba(255,45,85,.08);color:#fecdd3;line-height:1.55}
+    .bt-act .bt-count{font-variant-numeric:tabular-nums}
+    .bt-sacts button .bt-scount{display:block;font-size:.66rem;font-weight:800;line-height:1;margin-top:2px}
+    .bt-comments-sheet{position:fixed;inset:0;z-index:160;background:rgba(1,6,14,.72);display:flex;align-items:flex-end;justify-content:center}
+    .bt-comments-panel{width:min(760px,100%);max-height:min(82dvh,760px);overflow:auto;background:linear-gradient(180deg,#0a1f3a,#050f1f);
+      border:1px solid var(--bt-line2);border-bottom:0;border-radius:24px 24px 0 0;padding:20px;color:#eaf6ff;
+      padding-bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .bt-comments-panel .bt-comments{margin-top:0;border-top:0;padding-top:0}
+    .bt-comments-panelhead{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+    .bt-comments-panelhead b{line-height:1.4}.bt-comments-panelhead button{width:38px;height:38px;border-radius:50%;background:rgba(56,214,255,.12);flex:none}
     @media(max-width:1080px){.bt-watch{grid-template-columns:1fr}.bt-upnext{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.bt-upnext h3{grid-column:1/-1}}
     @media(max-width:860px){
       .bt-body{grid-template-columns:1fr}.bt-side{display:none}.bt-main{padding:12px 12px 26px}
@@ -8993,7 +9069,9 @@ section[data-page="messenger"]{padding:12px 0 88px}
       .bt-top{top:0;padding:10px 10px;gap:8px}
       .bt-playerwrap{position:sticky;top:65px;z-index:20}
     }
-    @media(max-width:560px){.bt-logo b{display:none}.bt-search .bt-go{width:46px}#btGear{display:none}}
+    @media(max-width:700px){.bt-account .bt-myname{display:none}.bt-account{padding-right:6px}.bt-account.guest{padding:5px 13px}}
+    @media(max-width:560px){.bt-logo b{display:none}.bt-search .bt-go{width:46px}#btGear{display:none}#btBell{display:none}}
+    @media(max-width:400px){.bt-add{display:none}.bt-account.guest{padding:5px 11px}}
     @media(prefers-reduced-motion:reduce){.bt-app *{animation:none!important;transition:none!important}}
 
     /* ===== BPL Tube full-screen fit: the Tube IS the page =====
@@ -9067,6 +9145,7 @@ section[data-page="messenger"]{padding:12px 0 88px}
           <button type="button" class="bt-add" id="btImportBtn">＋ <span class="bt-addtxt">Channel</span></button>
           <button type="button" class="bt-iconbtn" id="btBell" aria-label="Notifications">🔔<span class="bt-dot" id="btBellDot" hidden></span></button>
           <button type="button" class="bt-iconbtn" id="btGear" aria-label="Settings">⚙️</button>
+          <button type="button" class="bt-account" id="btAccountBtn" aria-haspopup="dialog" aria-label="BitPayLife account"><span class="bt-myname">Account</span></button>
           <div class="bt-panel" id="btPanel" hidden></div>
         </div>
         <div class="bt-body">
@@ -9815,8 +9894,18 @@ section[data-page="messenger"]{padding:12px 0 88px}
     <div class="wrap">
       <p class="eyebrow">Progress · Changelog</p>
       <h2>Built in the open, day by day</h2>
-      <p class="lead">Real updates with real dates — what actually shipped on bitpaylife.com. Last updated 1 January 2027.</p>
+      <p class="lead">Real updates with real dates — what actually shipped on bitpaylife.com. Last updated 2 January 2027.</p>
       <div class="log">
+        <article class="log-entry">
+          <span class="bp-pill live"><i></i>2 January 2027 · BPL Tube login</span>
+          <h3>BPL Tube joins the BitPayLife login system — comments and real likes</h3>
+          <ul>
+            <li><strong>👤 One account everywhere:</strong> BPL Tube now uses the same BitPayLife login as Social — Google, Facebook, Instagram through Facebook, or email. Sign in once and your profile appears in Tube; sign out from the Tube account menu.</li>
+            <li><strong>💬 Real comments:</strong> signed-in members can comment on videos and Shorts, see other members' comments live, and delete their own comments. No seeded or fake comments — an empty video honestly says no comments yet.</li>
+            <li><strong>👍 Real likes:</strong> each video's like count is the real number of signed-in members who liked it. Guests can watch and search, and get a sign-in prompt when they tap Like or Comment.</li>
+            <li><strong>☁️ Your Tube follows you:</strong> subscriptions, watch history, liked, saved and Watch Later videos sync privately to your BitPayLife account across devices.</li>
+          </ul>
+        </article>
         <article class="log-entry">
           <span class="bp-pill live"><i></i>1 January 2027 · BPL Tube floating</span>
           <h3>BPL Tube gets the Social floating player</h3>
@@ -10322,15 +10411,15 @@ section[data-page="messenger"]{padding:12px 0 88px}
     <div class="wrap legal">
       <p class="eyebrow">Privacy Policy</p>
       <h2>Your data, in plain words</h2>
-      <p class="lead">Last updated 1 January 2027. BitPayLife is a free community project. We do not sell your personal data, and this site carries no advertising trackers.</p>
+      <p class="lead">Last updated 2 January 2027. BitPayLife is a free community project. We do not sell your personal data, and this site carries no advertising trackers.</p>
       <h3>What stays on your device</h3>
       <ul>
         <li><strong>AI Vision</strong> camera and photo tools process everything on your device. Nothing is uploaded, recorded or stored unless you press Record, Snapshot or Export — and those files save only to your own device.</li>
         <li><strong>Preferences</strong> such as theme, news language, cached headlines and Academy progress are saved in your browser on your device. Clearing your browser data removes them.</li>
         <li><strong>Paper trading</strong> sessions and watchlists stay in your browser. No real money, wallet or exchange account is connected.</li>
       </ul>
-      <h3>BitPayLife Social accounts</h3>
-      <p>If you join Social, sign-in is handled by Google / Firebase Authentication — BitPayLife never sees or stores your password. Your profile, posts, photos, follows and messages are stored in our Firebase (Firestore) database so the community can see and reply to them. Posts are public to visitors; private messages are for the members in that conversation. Do not post passwords, codes, seed phrases or private documents.</p>
+      <h3>BitPayLife accounts — Social and BPL Tube</h3>
+      <p>One BitPayLife account works in Social and BPL Tube. Sign-in is handled by Google / Facebook / Firebase Authentication — BitPayLife never sees or stores your password. Your profile, posts, photos, follows and messages are stored in our Firebase (Firestore) database so the community can see and reply to them. Posts are public to visitors; private messages are for the members in that conversation. In BPL Tube, your comments and likes are shared with signed-in members, and your subscriptions, watch history, liked, saved and Watch Later videos sync privately to your own account so they follow you across devices. You can delete your own Tube comments inside BPL Tube. Do not post passwords, codes, seed phrases or private documents.</p>
       <h3>Peer-to-peer chat and calls (Messenger)</h3>
       <p>Messenger chat, voice and video calls connect directly browser-to-browser (peer-to-peer) and are not saved on a BitPayLife server. Because the connection is direct, the person you connect with can see your IP address, and you can see theirs — this is how peer-to-peer calls work. Only share your BPL ID with people you trust, and use Block if a stranger bothers you.</p>
       <h3>Outside services this site loads</h3>
@@ -11104,7 +11193,7 @@ section[data-page="messenger"]{padding:12px 0 88px}
     <span>ONE WORLD · Earth Governance Vision — Your Life. Your Pay. · Pay, Grow, Live.</span>
     <span data-t="foot_free">Free community project · No investment · No token sale · Not affiliated with BitPay</span>
     <span>© 2026 BitPayLife · bitpaylife.com</span>
-    <span>Updated 1 January 2027 · Site version 54 · <a href="#/progress">What changed</a></span>
+    <span>Updated 2 January 2027 · Site version 55 · <a href="#/progress">What changed</a></span>
   </div>
 </footer>
 
@@ -13650,6 +13739,14 @@ window.BPLLoadFirebase=function(cb,onErr){
      "local" is only for when the Auth library itself cannot load. */
   var mode="connecting",fbAuth=null,fbDb=null,cloudUser=null,cloudProfile=null,cloudPosts=[],pendingSignupName="",cloudReady=false;
   var feedErr="",postsUnsub=null,authReady=false,authWired=false;
+  /* Shared BitPayLife login bridge: BPL Tube (and any other BitPayLife
+     system) signs in through this same Firebase account + profile, so
+     one login works everywhere. Listeners get {user,profile,mode,ready}. */
+  var authListeners=[];
+  function notifyAuth(){
+    var state={user:cloudUser,profile:cloudProfile,mode:mode,ready:authReady};
+    authListeners.slice().forEach(function(fn){try{fn(state)}catch(e){}});
+  }
   var cloudPeople=[],cloudMessages=[],peopleState="idle",messagesState="idle",peopleUnsub=null,messagesUnsub=null,messagesUid="";
   function uid(){return "u"+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
   function ago(ts){var s=Math.max(0,Math.floor((Date.now()-ts)/1000));if(s<60)return "just now";if(s<3600)return Math.floor(s/60)+"m ago";if(s<86400)return Math.floor(s/3600)+"h ago";return Math.floor(s/86400)+"d ago"}
@@ -13980,13 +14077,14 @@ window.BPLLoadFirebase=function(cb,onErr){
       toast(name+" linked ✓ Next time, one tap with "+name+".");
     }).catch(function(){/* sign-in itself worked; linking can retry next time */});
   }
-  function providerLogin(kind){
+  function providerLogin(kind,msgFn){
     var who=kind==="facebook"?"Facebook":"Google";
+    var say=msgFn||authMsg;
     if(!fbAuth){
-      authMsg(who+" sign-in is still loading — the cloud sign-in library is not ready yet"+
+      say(who+" sign-in is still loading — the cloud sign-in library is not ready yet"+
         (feedErr?" (exact error: "+feedErr+")":"")+
-        ". Tap ↻ Retry cloud connection above, wait a few seconds, then tap Continue with "+who+" again.");
-      retryCloud();return;
+        ". Wait a few seconds, then tap Continue with "+who+" again.");
+      retryCloud();return Promise.reject(new Error("auth-not-ready"));
     }
     var provider;
     if(kind==="facebook"){
@@ -13998,20 +14096,22 @@ window.BPLLoadFirebase=function(cb,onErr){
       provider=new firebase.auth.GoogleAuthProvider();
       provider.setCustomParameters({prompt:"select_account"});
     }
-    authMsg("Opening "+who+" sign-in…",true);
-    fbAuth.signInWithPopup(provider).then(function(cred){
-      authMsg("",true);
+    say("Opening "+who+" sign-in…",true);
+    return fbAuth.signInWithPopup(provider).then(function(cred){
+      say("",true);
       tryLinkPending(cred&&cred.user);
+      return cred;
     }).catch(function(err){
       var c=(err&&err.code)||"";
       if(c==="auth/account-exists-with-different-credential"&&err.credential){
         pendingLinkCredential=err.credential;pendingLinkName=who;
-        authMsg(friendlyAuthError(err,who));return;
+        say(friendlyAuthError(err,who));throw err;
       }
       if(c==="auth/popup-blocked"||c==="auth/operation-not-supported-in-this-environment"){
-        authMsg("Popup blocked — redirecting to "+who+"…",true);
-        fbAuth.signInWithRedirect(provider).catch(function(e2){authMsg(friendlyAuthError(e2,who))});
-      }else authMsg(friendlyAuthError(err,who));
+        say("Popup blocked — redirecting to "+who+"…",true);
+        return fbAuth.signInWithRedirect(provider).catch(function(e2){say(friendlyAuthError(e2,who));throw e2});
+      }
+      say(friendlyAuthError(err,who));throw err;
     });
   }
   $("s2GoogleBtn").addEventListener("click",function(){providerLogin("google")});
@@ -19060,6 +19160,7 @@ window.BPLLoadFirebase=function(cb,onErr){
       if(profileUnsub)profileUnsub();
       profileUnsub=ref.onSnapshot(function(snap){
         cloudProfile=snap.exists?snap.data():null;
+        notifyAuth();
         syncAlertsReadFromCloud();
         renderProfile();renderFeed();renderPeople();renderAlertsBadge();
         vfSyncAffiliation();
@@ -19085,6 +19186,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     if(activeThread!=="official"&&activeThread!=="bpl01")activeThread="official";
     feedErr=reason||"";
     noticeLocal(reason);
+    notifyAuth();
     renderAll();
   }
   function startPostsListener(){
@@ -19151,6 +19253,7 @@ window.BPLLoadFirebase=function(cb,onErr){
     /* Auth is ready: cloud mode from here, whatever Firestore does. */
     var wasLocal=mode==="local";
     mode="cloud";authReady=true;
+    notifyAuth();
     if(wasLocal)toast("BitPayLife cloud sign-in is open ✓");
     if(!fbDb){
       feedErr="Firestore library did not load (firebase-firestore-compat.js) — sign-in still works; tap Retry or Reload page for the feed.";
@@ -19179,6 +19282,7 @@ window.BPLLoadFirebase=function(cb,onErr){
         if(activeThread!=="official")activeThread="";
         if(feedErr)startPostsListener();
       }
+      notifyAuth();
       renderProfile();renderPeople();renderThreads();renderChat();renderFeed();renderAlertsBadge();
       if(currentPanel==="verify")renderVerify();
       if(currentPanel==="admin")renderAdmin(true);
@@ -19198,6 +19302,56 @@ window.BPLLoadFirebase=function(cb,onErr){
     });
     else goLocal("cloud library blocked — Firebase loader missing");
   }
+  /* Email login/signup for other BitPayLife systems (BPL Tube) — same
+     Firebase account and same cloud profile as Social. */
+  function signInEmail(email,pass,msgFn){
+    var say=msgFn||authMsg;
+    if(!fbAuth){say("Cloud sign-in is still loading — wait a few seconds, then try again.");startFirebaseOnce();
+      return Promise.reject(new Error("auth-not-ready"))}
+    say("Signing you in…",true);
+    return fbAuth.signInWithEmailAndPassword(email,pass).then(function(cred){
+      say("",true);tryLinkPending(cred&&cred.user);return cred;
+    }).catch(function(err){say(friendlyAuthError(err));throw err});
+  }
+  function signUpEmail(name,email,pass,msgFn){
+    var say=msgFn||authMsg;
+    if(!fbAuth){say("Cloud sign-in is still loading — wait a few seconds, then try again.");startFirebaseOnce();
+      return Promise.reject(new Error("auth-not-ready"))}
+    pendingSignupName=name;
+    say("Creating your account…",true);
+    return fbAuth.createUserWithEmailAndPassword(email,pass).then(function(cred){
+      return cred.user.updateProfile({displayName:name}).then(function(){return cred});
+    }).then(function(cred){
+      say("",true);return cred;
+    }).catch(function(err){pendingSignupName="";say(friendlyAuthError(err));throw err});
+  }
+  function signOutAccount(){
+    if(fbAuth)return fbAuth.signOut();
+    store.session=null;save();renderAll();notifyAuth();
+    return Promise.resolve();
+  }
+  window.BPLAuth={
+    ensure:function(){
+      if(mode==="local"&&!fbAuth)fbStarted=false;
+      startFirebaseOnce();
+    },
+    user:function(){return cloudUser},
+    profile:function(){return cloudProfile},
+    me:me,
+    auth:function(){return fbAuth},
+    db:function(){return fbDb},
+    mode:function(){return mode},
+    ready:function(){return authReady},
+    onChange:function(fn){
+      authListeners.push(fn);
+      try{fn({user:cloudUser,profile:cloudProfile,mode:mode,ready:authReady})}catch(e){}
+      return function(){authListeners=authListeners.filter(function(x){return x!==fn})};
+    },
+    providerLogin:providerLogin,
+    signInEmail:signInEmail,
+    signUpEmail:signUpEmail,
+    signOut:signOutAccount
+  };
   function onSocialPage(){return window.BPLRouter&&(BPLRouter.current()==="social"||BPLRouter.current().indexOf("social-")===0)}
   if(onSocialPage()){startFirebaseOnce();applySocialPage(BPLRouter.current(),BPLRouter.section?BPLRouter.section():"")}
   window.addEventListener("bpl:page",function(e){if(e.detail.page==="social"||e.detail.page.indexOf("social-")===0)startFirebaseOnce()});
@@ -28355,6 +28509,9 @@ window.BPLLoadMaps=function(cb,onErr){
       btAff=store("bt_aff_v1")||{ch:{},kw:{}},
       btSet=store("bt_set_v1")||{autoplay:true,saver:false},
       btSeen=store("bt_seen_v1")||0;
+  if(!btAff||typeof btAff!=="object")btAff={ch:{},kw:{}};
+  if(!btAff.ch)btAff.ch={};
+  if(!btAff.kw)btAff.kw={};
   var btView={name:"home"},btFeed=[],btShortsPool=[],btSeenIds={},btLoading=false,btTopicIdx=0,
       btChip="All",btQuery="",btChan=null,btWatch=null,btUpNext=[],btObserver=null,btShortsObs=null;
   var BT_TOPICS=["humanoid robot","artificial intelligence","future technology","space exploration",
@@ -28362,12 +28519,720 @@ window.BPLLoadMaps=function(cb,onErr){
   var BT_CHIPS=["All","For You","Live","AI","Robots","Tech","Crypto","Space","Music","Gaming","News","Sports","Comedy","Shorts"];
   var BT_CHIPQ={Live:"live stream","AI":"artificial intelligence",Robots:"humanoid robot",Tech:"technology",
     Crypto:"crypto news",Space:"space",Music:"music",Gaming:"gaming",News:"world news",Sports:"sports",Comedy:"comedy"};
-  function btSave(){store("bt_subs_v1",btSubs);store("bt_hist_v1",btHist.slice(0,120));
+  function btSaveLocal(){store("bt_subs_v1",btSubs);store("bt_hist_v1",btHist.slice(0,120));
     store("bt_liked_v1",btLiked);store("bt_saved_v1",btSaved);store("bt_later_v1",btLater);
     store("bt_hidden_v1",btHidden);store("bt_aff_v1",btAff);store("bt_set_v1",btSet)}
+  function btSave(){btSaveLocal();
+    if(btAuthUser)btScheduleCloudSave();else store("bt_guest_dirty",1)}
   function btToast(msg){var old=document.querySelector(".bt-toast");if(old)old.remove();
     var t=document.createElement("div");t.className="bt-toast";t.textContent=msg;
     document.body.appendChild(t);setTimeout(function(){t.remove()},2600)}
+
+  /* ===== BPL Tube account — same BitPayLife login as Social =====
+     One Firebase account (window.BPLAuth from Social) drives Tube:
+     profile in the top bar, real shared comments + likes per video,
+     and subscriptions / history / liked / saved / Watch Later synced
+     privately to users/{uid}.tube. Guests can watch and search;
+     like, comment, subscribe, save and Watch Later ask for sign-in. */
+  var btAuthUser=null,btAuthProfile=null,btAuthReady=false,btAuthMode="connecting",
+      btAuthWired=false,btCloudReady=false,btCloudTimer=null,btCloudSaving=false,
+      btCloudDirty=false,btExplicitSignOut=false,btPendingAction=null,
+      btLastProfileKey="";
+  function btDb(){return window.BPLAuth&&BPLAuth.db?BPLAuth.db():null}
+  function btMyName(){
+    return (btAuthProfile&&btAuthProfile.displayName)||
+      (btAuthUser&&btAuthUser.displayName)||
+      (btAuthUser&&btAuthUser.email?btAuthUser.email.split("@")[0]:"")||
+      "BitPayLife Member"}
+  function btMyHandle(){return (btAuthProfile&&btAuthProfile.handle)||""}
+  function btMyPhoto(){
+    if(btAuthProfile&&"photoURL" in btAuthProfile)return btAuthProfile.photoURL||"";
+    return (btAuthUser&&btAuthUser.photoURL)||""}
+  function btInitials(name){
+    return String(name||"?").trim().split(/\s+/).slice(0,2)
+      .map(function(w){return w[0]?w[0].toUpperCase():""}).join("")||"?"}
+  function btAvatarHtml(photo,name,cls){
+    if(photo)return '<img class="'+(cls||"bt-myava")+'" src="'+esc(photo)+'" alt="" referrerpolicy="no-referrer">';
+    return '<span class="bt-myinitial" aria-hidden="true">'+esc(btInitials(name))+'</span>'}
+  function btRenderAccount(){
+    var btn=$("btAccountBtn");if(!btn)return;
+    if(btAuthUser){
+      btn.className="bt-account";
+      btn.setAttribute("aria-label","Account — "+btMyName());
+      btn.innerHTML=btAvatarHtml(btMyPhoto(),btMyName())+
+        '<span class="bt-myname">'+esc(btMyName())+'</span>';
+    }else if(!btAuthReady&&btAuthMode!=="local"&&btAuthMode!=="unavailable"){
+      btn.className="bt-account";
+      btn.setAttribute("aria-label","BitPayLife account — connecting");
+      btn.innerHTML='<span class="bt-myname">Account</span>';
+    }else{
+      btn.className="bt-account guest";
+      btn.setAttribute("aria-label","Sign in to BPL Tube");
+      btn.innerHTML='<span>Sign in</span>';
+    }
+  }
+  function btCloseLogin(){var m=document.querySelector(".bt-login-modal");if(m)m.remove()}
+  function btOpenLogin(reason){
+    if(btAuthUser)return;
+    btCloseLogin();
+    if(window.BPLAuth)BPLAuth.ensure();
+    var m=document.createElement("div");m.className="bt-modal bt-login-modal";m.style.zIndex="180";
+    m.innerHTML='<div class="bt-sheet bt-login-sheet" role="dialog" aria-modal="true" aria-labelledby="btLoginTitle">'+
+      '<button type="button" class="bt-login-close" data-bt-login-close="1" aria-label="Close sign in">✕</button>'+
+      '<h3 id="btLoginTitle">Sign in to BPL Tube</h3>'+
+      '<p>'+(reason?'Sign in to '+esc(reason)+'. ':'')+
+      'Use the same free BitPayLife account as Social — one login for your profile, comments, likes, subscriptions and history.</p>'+
+      '<div class="bt-login-providers">'+
+      '<button type="button" class="bt-login-provider" data-bt-provider="google"><span class="bt-gmark" aria-hidden="true">G</span>Continue with Google</button>'+
+      '<button type="button" class="bt-login-provider fb" data-bt-provider="facebook"><span class="bt-gmark" aria-hidden="true">f</span>Continue with Facebook</button>'+
+      '<button type="button" class="bt-login-provider ig" data-bt-provider="instagram"><span class="bt-gmark" aria-hidden="true">◎</span>Continue with Instagram</button>'+
+      '<div class="bt-login-note" id="btIgNote" hidden><b>Instagram login runs through Meta.</b> '+
+      'If your Instagram is linked to your Facebook account, continue with that same Meta account — no Instagram password is asked here.'+
+      '<div style="margin-top:10px"><button type="button" class="bt-btn primary" data-bt-provider="facebook">Continue with Facebook →</button></div></div>'+
+      '</div>'+
+      '<div class="bt-login-divider">OR WITH EMAIL</div>'+
+      '<div class="bt-login-tabs" role="tablist" aria-label="Log in or sign up">'+
+      '<button type="button" class="on" data-bt-login-tab="login" role="tab" aria-selected="true">Log In</button>'+
+      '<button type="button" data-bt-login-tab="signup" role="tab" aria-selected="false">Sign Up</button></div>'+
+      '<form id="btLoginForm">'+
+      '<div class="bt-login-field"><label for="btLoginEmail">Email</label>'+
+      '<input id="btLoginEmail" type="email" autocomplete="email" placeholder="Your email address" required></div>'+
+      '<div class="bt-login-field"><label for="btLoginPass">Password</label>'+
+      '<input id="btLoginPass" type="password" autocomplete="current-password" placeholder="Your password" required></div>'+
+      '<button type="submit" class="bt-btn primary" style="width:100%;justify-content:center;min-height:50px">Log In</button></form>'+
+      '<form id="btSignupForm" hidden>'+
+      '<div class="bt-login-field"><label for="btSignupName">Your name</label>'+
+      '<input id="btSignupName" type="text" autocomplete="name" maxlength="60" placeholder="e.g. Your Name" required></div>'+
+      '<div class="bt-login-field"><label for="btSignupEmail">Email</label>'+
+      '<input id="btSignupEmail" type="email" autocomplete="email" placeholder="Your email address" required></div>'+
+      '<div class="bt-login-field"><label for="btSignupPass">Create password</label>'+
+      '<input id="btSignupPass" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required></div>'+
+      '<button type="submit" class="bt-btn primary" style="width:100%;justify-content:center;min-height:50px">Create Account</button></form>'+
+      '<p class="bt-login-msg" id="btLoginMsg" role="status"></p>'+
+      '<p style="margin:12px 0 0;font-size:.84rem">Your password stays with Google / Facebook / Firebase Auth — BitPayLife never sees or stores it.</p>'+
+      '</div>';
+    document.body.appendChild(m);
+    function msg(t,ok){var el=m.querySelector("#btLoginMsg");
+      if(el){el.textContent=t||"";el.className="bt-login-msg"+(ok?" ok":"")}}
+    if(!window.BPLAuth)msg("Cloud sign-in could not load — check your connection and reopen BPL Tube.");
+    else if(btAuthMode==="local")msg("Cloud sign-in could not load on this browser — check your connection, then try again.");
+    m.addEventListener("click",function(e){
+      if(e.target===m||e.target.closest("[data-bt-login-close]")){btCloseLogin();return}
+      var tab=e.target.closest("[data-bt-login-tab]");
+      if(tab){
+        var login=tab.getAttribute("data-bt-login-tab")==="login";
+        m.querySelectorAll("[data-bt-login-tab]").forEach(function(b){
+          var on=b===tab;b.classList.toggle("on",on);
+          b.setAttribute("aria-selected",on?"true":"false")});
+        m.querySelector("#btLoginForm").hidden=!login;
+        m.querySelector("#btSignupForm").hidden=login;
+        msg("");return;
+      }
+      var prov=e.target.closest("[data-bt-provider]");
+      if(prov){
+        var kind=prov.getAttribute("data-bt-provider");
+        if(kind==="instagram"){
+          var note=m.querySelector("#btIgNote");note.hidden=!note.hidden;return;
+        }
+        if(!window.BPLAuth){msg("Cloud sign-in could not load — check your connection and try again.");return}
+        BPLAuth.ensure();
+        BPLAuth.providerLogin(kind,msg).catch(function(){});
+      }
+    });
+    m.querySelector("#btLoginForm").addEventListener("submit",function(e){
+      e.preventDefault();
+      if(!window.BPLAuth){msg("Cloud sign-in could not load — check your connection and try again.");return}
+      BPLAuth.ensure();
+      BPLAuth.signInEmail(m.querySelector("#btLoginEmail").value.trim().toLowerCase(),
+        m.querySelector("#btLoginPass").value,msg).catch(function(){});
+    });
+    m.querySelector("#btSignupForm").addEventListener("submit",function(e){
+      e.preventDefault();
+      var name=m.querySelector("#btSignupName").value.trim();
+      if(name.length<2){msg("Please write your name.");return}
+      if(!window.BPLAuth){msg("Cloud sign-in could not load — check your connection and try again.");return}
+      BPLAuth.ensure();
+      BPLAuth.signUpEmail(name,m.querySelector("#btSignupEmail").value.trim().toLowerCase(),
+        m.querySelector("#btSignupPass").value,msg).catch(function(){});
+    });
+    m.addEventListener("keydown",function(e){if(e.key==="Escape")btCloseLogin()});
+    var first=m.querySelector('[data-bt-provider="google"]');
+    if(first)first.focus();
+  }
+  function btRunPending(){
+    var fn=btPendingAction;btPendingAction=null;
+    if(fn)try{fn()}catch(e){}
+  }
+  function btRequireLogin(action,fn){
+    if(btAuthUser&&btCloudReady)return true;
+    btPendingAction=fn||null;
+    if(btAuthUser){btToast("Account syncing… one moment");return false}
+    btOpenLogin(action);
+    return false;
+  }
+  /* ----- personal Tube data sync (private, per account) ----- */
+  function btStripVideo(v){
+    v=v||{};
+    return {id:v.id||"",title:v.title||"Video",channel:v.channel||"",
+      channelId:v.channelId||"",handle:v.handle||"",avatar:v.avatar||"",
+      views:v.views||"",time:v.time||"",ts:v.ts||0,dur:v.dur||"",
+      live:!!v.live,short:!!v.short,watchedAt:v.watchedAt||0}}
+  function btMapStrip(map,limit){
+    var keys=Object.keys(map||{});
+    if(keys.length>limit)keys=keys.slice(keys.length-limit);
+    var out={};
+    keys.forEach(function(k){if(map[k]&&map[k].id)out[k]=btStripVideo(map[k])});
+    return out}
+  function btPruneAff(aff){
+    function top(obj){
+      var out={};
+      Object.keys(obj||{}).sort(function(a,b){return (obj[b]||0)-(obj[a]||0)})
+        .slice(0,100).forEach(function(k){out[k]=obj[k]});
+      return out}
+    return {ch:top(aff&&aff.ch),kw:top(aff&&aff.kw)}}
+  function btPersonalData(){
+    return {v:1,
+      subs:btSubs.slice(0,100).map(function(c){
+        return {id:c.id,handle:c.handle||"",name:c.name||"Channel",
+          avatar:c.avatar||"",subs:c.subs||""}}),
+      hist:btHist.slice(0,60).map(btStripVideo),
+      liked:btMapStrip(btLiked,200),saved:btMapStrip(btSaved,200),
+      later:btMapStrip(btLater,200),
+      hidden:Object.keys(btHidden||{}).slice(-300).reduce(function(out,k){
+        out[k]=btHidden[k];return out},{}),
+      aff:btPruneAff(btAff),settings:btSet,seen:btSeen,
+      updatedAt:Date.now()}}
+  function btNormalizeMap(map){
+    var out={};
+    Object.keys(map||{}).forEach(function(k){
+      if(map[k]&&map[k].id)out[k]=btStripVideo(map[k])});
+    return out}
+  function btApplyPersonal(data,mergeLocal){
+    data=data||{};
+    var cloudSubs=(Array.isArray(data.subs)?data.subs:[])
+      .filter(function(c){return c&&c.id});
+    if(mergeLocal){
+      var byId={};
+      btSubs.forEach(function(c){byId[c.id]=c});
+      cloudSubs.forEach(function(c){byId[c.id]=c});
+      btSubs=Object.keys(byId).map(function(k){return byId[k]});
+    }else btSubs=cloudSubs;
+    var cloudHist=(Array.isArray(data.hist)?data.hist:[])
+      .filter(function(v){return v&&v.id}).map(btStripVideo);
+    if(mergeLocal){
+      var seenH={},merged=[];
+      btHist.concat(cloudHist).forEach(function(v){
+        if(v&&v.id&&!seenH[v.id]){seenH[v.id]=1;merged.push(btStripVideo(v))}});
+      merged.sort(function(a,b){return (b.watchedAt||0)-(a.watchedAt||0)});
+      btHist=merged.slice(0,120);
+    }else btHist=cloudHist.slice(0,120);
+    var cloudLiked=btNormalizeMap(data.liked),
+        cloudSaved=btNormalizeMap(data.saved),
+        cloudLater=btNormalizeMap(data.later);
+    if(mergeLocal){
+      btLiked=Object.assign({},cloudLiked,btNormalizeMap(btLiked));
+      btSaved=Object.assign({},cloudSaved,btNormalizeMap(btSaved));
+      btLater=Object.assign({},cloudLater,btNormalizeMap(btLater));
+      btHidden=Object.assign({},data.hidden||{},btHidden);
+      var aff=btPruneAff(data.aff);
+      ["ch","kw"].forEach(function(kind){
+        Object.keys(aff[kind]).forEach(function(k){
+          btAff[kind][k]=(btAff[kind][k]||0)+aff[kind][k]})});
+      btAff=btPruneAff(btAff);
+    }else{
+      btLiked=cloudLiked;btSaved=cloudSaved;btLater=cloudLater;
+      btHidden=data.hidden||{};btAff=btPruneAff(data.aff);
+    }
+    if(data.settings)btSet={autoplay:data.settings.autoplay!==false,
+      saver:!!data.settings.saver};
+    btSeen=Math.max(btSeen||0,data.seen||0);
+    btSaveLocal();btRenderSide();
+  }
+  function btResetPersonal(){
+    btSubs=[BT_SEED];btHist=[];btLiked={};btSaved={};btLater={};
+    btHidden={};btAff={ch:{},kw:{}};btSet={autoplay:true,saver:false};btSeen=0;
+    store("bt_feed_All",null);store("bt_feed_subs",null);
+    btSaveLocal();btRenderSide();
+  }
+  function btRefreshPersonalView(){
+    if(btView.name==="subs")btLoadSubs();
+    else if(btView.name==="library"||btView.name==="history"||
+      btView.name==="liked"||btView.name==="later")
+      btLoadLibrary(btView.name==="library"?null:btView.name);
+  }
+  function btScheduleCloudSave(){
+    if(!btAuthUser||!btCloudReady)return;
+    btCloudDirty=true;
+    clearTimeout(btCloudTimer);
+    btCloudTimer=setTimeout(btSaveCloud,1000);
+  }
+  function btSaveCloud(){
+    var db=btDb(),user=btAuthUser;
+    if(!db||!user||!btCloudReady)return Promise.resolve(false);
+    if(btCloudSaving){btCloudDirty=true;return Promise.resolve(false)}
+    btCloudSaving=true;btCloudDirty=false;
+    var data=btPersonalData();
+    return db.collection("users").doc(user.uid)
+      .set({tube:data,tubeUpdatedAt:data.updatedAt},{merge:true})
+      .then(function(){
+        btCloudSaving=false;
+        store("bt_cloud_uid",user.uid);
+        store("bt_cloud_updated",data.updatedAt);
+        if(btCloudDirty)btScheduleCloudSave();
+        return true;
+      },function(){
+        btCloudSaving=false;
+        return false;
+      });
+  }
+  function btSyncFromCloud(user){
+    var db=btDb();
+    btCloudReady=false;btRenderAccount();
+    if(!db){
+      btCloudReady=true;btRenderAccount();btRunPending();return;
+    }
+    var lastUid=store("bt_cloud_uid")||"",
+        guestDirty=!!store("bt_guest_dirty"),
+        mergeLocal=guestDirty||!lastUid;
+    if(lastUid&&lastUid!==user.uid&&!guestDirty)btResetPersonal();
+    db.collection("users").doc(user.uid).get().then(function(snap){
+      if(!btAuthUser||btAuthUser.uid!==user.uid)return;
+      var data=snap.exists?snap.data():{};
+      var tube=data&&data.tube;
+      if(tube){
+        var cloudUpdated=tube.updatedAt||data.tubeUpdatedAt||0,
+            localUpdated=store("bt_cloud_updated")||0;
+        if(mergeLocal)btApplyPersonal(tube,true);
+        else if(cloudUpdated>=localUpdated)btApplyPersonal(tube,false);
+      }
+      store("bt_cloud_uid",user.uid);
+      store("bt_guest_dirty",null);
+      btCloudReady=true;
+      btRenderSide();btRenderAccount();btRefreshPersonalView();
+      btSaveCloud().then(btRunPending,btRunPending);
+    },function(){
+      if(!btAuthUser||btAuthUser.uid!==user.uid)return;
+      btCloudReady=true;btRenderAccount();
+      btToast("Tube account sync could not load — videos still work on this device.");
+      btRunPending();
+    });
+  }
+  function btSignOut(){
+    var panel=$("btPanel");if(panel)panel.hidden=true;
+    var flush=btAuthUser?btSaveCloud():Promise.resolve(true);
+    flush.then(function(){
+      btExplicitSignOut=true;
+      return window.BPLAuth?BPLAuth.signOut():Promise.resolve();
+    }).catch(function(){
+      btExplicitSignOut=false;
+      btToast("Sign-out failed — try again.");
+    });
+  }
+  function btOnAuth(state){
+    var prev=btAuthUser;
+    btAuthReady=!!state.ready;
+    btAuthMode=state.mode||btAuthMode;
+    if(state.user){
+      var changed=!prev||prev.uid!==state.user.uid;
+      btAuthUser=state.user;
+      if(state.profile)btAuthProfile=state.profile;
+      else if(changed)btAuthProfile=null;
+      btRenderAccount();
+      var profileKey=btMyName()+"|"+btMyHandle()+"|"+btMyPhoto();
+      if(changed){
+        btLastProfileKey=profileKey;
+        btCloseLogin();
+        btSyncFromCloud(state.user);
+        btRefreshVideoSocial();
+      }else if(profileKey!==btLastProfileKey){
+        btLastProfileKey=profileKey;
+        btRenderComments();btUpdateLikeButtons();
+      }
+    }else{
+      btAuthUser=null;btAuthProfile=null;btCloudReady=false;btLastProfileKey="";
+      btStopVideoSocial(false);
+      if(prev){
+        btResetPersonal();
+        btRefreshPersonalView();
+        if(btExplicitSignOut)btToast("Signed out of BPL Tube");
+      }
+      btExplicitSignOut=false;
+      btRenderAccount();btRenderComments();btUpdateLikeButtons();
+    }
+  }
+  function btInitAuth(){
+    if(btAuthWired)return;
+    btAuthWired=true;
+    btRenderAccount();
+    if(window.BPLAuth){
+      BPLAuth.onChange(btOnAuth);
+      BPLAuth.ensure();
+    }else{
+      btAuthMode="unavailable";btRenderAccount();
+    }
+  }
+  $("btAccountBtn").addEventListener("click",function(){
+    if(btAuthUser)btTogglePanel("account");
+    else btOpenLogin("");
+  });
+
+  /* ----- real shared comments + likes per video -----
+     Comments live in superosTubeComments with a videoId (same
+     collection + rules as Super-OS Tube comments); each video's
+     likes live in superosTubeMeta/video_{id} as a likedBy list, so
+     the count shown is exactly the number of members who liked it.
+     Nothing is seeded: no comments means an honest empty state. */
+  var btSocialVideo=null,btComments=[],btLikedBy=[],btLikeCount=null,
+      btCommentsLoading=false,btSocialError="",btCommentUnsub=null,
+      btMetaUnsub=null,btLikeBusy=false,btCommentBusy=false,btLikeCache={},
+      btCommentCountCache={};
+  function btSocialErrorText(err){
+    if(err&&err.code==="permission-denied")
+      return "Comments and likes are ready, but cloud rules are pending — the owner publishes the updated Firestore rules once in Social → Owner Admin Center → Rules & Setup, then this opens for everyone.";
+    return "Comments could not load — check your connection and try again.";
+  }
+  function btStopVideoSocial(clearVideo){
+    if(btCommentUnsub){try{btCommentUnsub()}catch(e){}btCommentUnsub=null}
+    if(btMetaUnsub){try{btMetaUnsub()}catch(e){}btMetaUnsub=null}
+    if(clearVideo){
+      btSocialVideo=null;btComments=[];btLikedBy=[];btLikeCount=null;
+      btCommentsLoading=false;btSocialError="";
+    }
+  }
+  function btRefreshVideoSocial(){
+    if(btSocialVideo)btStartVideoSocial(btSocialVideo,true);
+  }
+  function btStartVideoSocial(v,force){
+    if(!v||!v.id)return;
+    if(btSocialVideo&&btSocialVideo.id===v.id&&!force){
+      btRenderComments();btUpdateLikeButtons();return;
+    }
+    btStopVideoSocial(true);
+    btSocialVideo=v;btComments=[];btLikedBy=[];
+    btLikeCount=btLikeCache[v.id]?btLikeCache[v.id].count:null;
+    btSocialError="";btCommentsLoading=!!btAuthUser;
+    btRenderComments();btUpdateLikeButtons();
+    var db=btDb();
+    if(!btAuthUser||!db)return;
+    btCommentUnsub=db.collection("superosTubeComments")
+      .where("videoId","==",v.id)
+      .onSnapshot(function(snap){
+        if(!btSocialVideo||btSocialVideo.id!==v.id)return;
+        btComments=snap.docs.map(function(d){
+            var o=d.data()||{};o.id=d.id;return o})
+          .filter(function(c){return c.videoId===v.id&&c.text})
+          .sort(function(a,b){return (b.ts||0)-(a.ts||0)});
+        btCommentCountCache[v.id]=btComments.length;
+        btCommentsLoading=false;btSocialError="";
+        btRenderComments();btUpdateLikeButtons();
+      },function(err){
+        if(!btSocialVideo||btSocialVideo.id!==v.id)return;
+        btCommentsLoading=false;btSocialError=btSocialErrorText(err);
+        btRenderComments();
+      });
+    btMetaUnsub=db.collection("superosTubeMeta").doc("video_"+v.id)
+      .onSnapshot(function(snap){
+        if(!btSocialVideo||btSocialVideo.id!==v.id)return;
+        var d=snap.exists?snap.data():{};
+        var likedBy=Array.isArray(d.likedBy)?d.likedBy:[];
+        btLikedBy=likedBy.filter(function(uid,i){return likedBy.indexOf(uid)===i});
+        btLikeCount=btLikedBy.length;
+        btLikeCache[v.id]={count:btLikeCount,
+          liked:!!(btAuthUser&&btLikedBy.indexOf(btAuthUser.uid)>=0)};
+        btReconcileLiked(v,btLikeCache[v.id].liked);
+        btUpdateLikeButtons();
+      },function(err){
+        if(!btSocialVideo||btSocialVideo.id!==v.id)return;
+        btSocialError=btSocialErrorText(err);
+        btRenderComments();btUpdateLikeButtons();
+      });
+  }
+  function btReconcileLiked(v,liked){
+    if(!btAuthUser||!v)return;
+    var has=!!btLiked[v.id];
+    if(liked&&!has){btLiked[v.id]=btStripVideo(v);btSave()}
+    else if(!liked&&has){delete btLiked[v.id];btSave()}
+  }
+  function btIsLiked(id){
+    if(btSocialVideo&&btSocialVideo.id===id&&btAuthUser)
+      return btLikedBy.indexOf(btAuthUser.uid)>=0;
+    return !!(btLikeCache[id]&&btLikeCache[id].liked);
+  }
+  function btUpdateLikeButtons(){
+    var likeBtn=$("btLikeBtn");
+    if(likeBtn&&btWatch){
+      var count=(btSocialVideo&&btSocialVideo.id===btWatch.id)?btLikeCount:
+        (btLikeCache[btWatch.id]?btLikeCache[btWatch.id].count:null);
+      likeBtn.classList.toggle("on",btIsLiked(btWatch.id));
+      likeBtn.disabled=btLikeBusy;
+      likeBtn.innerHTML='👍 <span class="bt-count">'+
+        (count===null||count===undefined?"":esc(count))+'</span>';
+      likeBtn.setAttribute("aria-label","Like this video"+
+        (count===null||count===undefined?"":" — "+count+" likes"));
+    }
+    var commentBtn=$("btCommentBtn");
+    if(commentBtn&&btWatch){
+      var cc=(btSocialVideo&&btSocialVideo.id===btWatch.id&&btAuthUser&&
+        !btCommentsLoading&&!btSocialError)?btComments.length:
+        (btAuthUser&&btWatch.id in btCommentCountCache?
+          btCommentCountCache[btWatch.id]:null);
+      commentBtn.innerHTML='💬 <span class="bt-count">'+
+        (cc===null?"":esc(cc))+'</span>';
+    }
+    document.querySelectorAll("[data-bt-slike]").forEach(function(b){
+      var id=b.getAttribute("data-bt-like-video");
+      var cache=btLikeCache[id];
+      b.classList.toggle("on",btIsLiked(id));
+      var span=b.querySelector(".bt-scount");
+      if(span)span.textContent=cache?cache.count:"";
+    });
+    document.querySelectorAll("[data-bt-comment-count]").forEach(function(span){
+      var id=span.getAttribute("data-bt-comment-count");
+      span.textContent=(btSocialVideo&&btSocialVideo.id===id&&btAuthUser&&
+        !btCommentsLoading&&!btSocialError)?btComments.length:
+        (btAuthUser&&id in btCommentCountCache?btCommentCountCache[id]:"");
+    });
+  }
+  function btToggleVideoLike(v){
+    if(!v||!v.id)return;
+    if(!btRequireLogin("like this video",function(){btToggleVideoLike(v)}))return;
+    if(btLikeBusy)return;
+    var db=btDb();
+    if(!db){btToast("Cloud is not connected — check your connection.");return}
+    btLikeBusy=true;btUpdateLikeButtons();
+    var ref=db.collection("superosTubeMeta").doc("video_"+v.id);
+    var uid=btAuthUser.uid;
+    db.runTransaction(function(tx){
+      return tx.get(ref).then(function(snap){
+        var d=snap.exists?snap.data():{};
+        var likedBy=Array.isArray(d.likedBy)?d.likedBy.slice():[];
+        var i=likedBy.indexOf(uid);
+        if(i>=0)likedBy.splice(i,1);else likedBy.push(uid);
+        tx.set(ref,{videoId:v.id,videoTitle:String(v.title||"").slice(0,200),
+          likedBy:likedBy,likes:likedBy.length,updatedAt:Date.now()},{merge:true});
+        return likedBy;
+      });
+    }).then(function(likedBy){
+      btLikeBusy=false;
+      var liked=likedBy.indexOf(uid)>=0;
+      btLikeCache[v.id]={count:likedBy.length,liked:liked};
+      if(btSocialVideo&&btSocialVideo.id===v.id){
+        btLikedBy=likedBy;btLikeCount=likedBy.length;
+      }
+      btReconcileLiked(v,liked);
+      btUpdateLikeButtons();
+    },function(err){
+      btLikeBusy=false;btUpdateLikeButtons();
+      btToast(btSocialErrorText(err));
+    });
+  }
+  function btLoadShortLikes(list){
+    var db=btDb();
+    if(!db||!btAuthUser||!list||!list.length)return;
+    var seen={},ids=[];
+    list.forEach(function(v){
+      if(v&&v.id&&!seen[v.id]&&ids.length<30){seen[v.id]=1;ids.push(v.id)}});
+    Promise.all(ids.map(function(id){
+      return db.collection("superosTubeMeta").doc("video_"+id).get()
+        .then(function(snap){
+          var d=snap.exists?snap.data():{};
+          var likedBy=Array.isArray(d.likedBy)?d.likedBy:[];
+          btLikeCache[id]={count:likedBy.length,
+            liked:likedBy.indexOf(btAuthUser.uid)>=0};
+        },function(){});
+    })).then(btUpdateLikeButtons);
+  }
+  function btLoadShortCommentCounts(list){
+    var db=btDb();
+    if(!db||!btAuthUser||!list||!list.length)return;
+    var seen={},ids=[];
+    list.forEach(function(v){
+      if(v&&v.id&&!seen[v.id]&&ids.length<30){seen[v.id]=1;ids.push(v.id)}});
+    if(!ids.length)return;
+    db.collection("superosTubeComments").where("videoId","in",ids).get()
+      .then(function(snap){
+        ids.forEach(function(id){btCommentCountCache[id]=0});
+        snap.docs.forEach(function(d){
+          var vid=(d.data()||{}).videoId;
+          if(vid in btCommentCountCache)btCommentCountCache[vid]++;
+        });
+        btUpdateLikeButtons();
+      },function(){});
+  }
+  var BT_ADULT_RE=/\b(porn\w*|xxx|nsfw|hentai|erotic\w*|nude|nudity|naked|sex\s*(video|chat|tape|film|photo|pic)|adult\s*(video|film|site|content|chat)|onlyfans|escort\s*(service|girl)|call\s*girl|18\+\s*(video|content|only))\b/i;
+  var BT_ADULT_DOMAINS=/(pornhub|xvideos|xnxx|redtube|youporn|xhamster|spankbang|brazzers|onlyfans|chaturbate|stripchat|livejasmin|adultfriendfinder)/i;
+  function btCommentsHtml(){
+    if(!btSocialVideo)return "";
+    var head='<h3>💬 Comments'+
+      ((btAuthUser&&!btCommentsLoading&&!btSocialError)?
+        ' · '+btComments.length:'')+'</h3>';
+    if(!btAuthUser){
+      return head+'<div class="bt-comments-guest"><div>'+
+        '<b>Sign in to comment and like</b>'+
+        'Comments are from real BitPayLife members. Sign in with the same account as Social to join in.</div>'+
+        '<button type="button" class="bt-btn primary" data-bt-comment-signin="1">Sign in</button></div>';
+    }
+    var html=head+
+      '<form class="bt-comment-form" data-bt-comment-form="1">'+
+      btAvatarHtml(btMyPhoto(),btMyName())+
+      '<div class="bt-comment-box">'+
+      '<textarea data-bt-comment-input="1" maxlength="500" rows="1" '+
+      'placeholder="Add a comment as '+esc(btMyName())+'…" aria-label="Add a comment"></textarea>'+
+      '<div class="bt-comment-formrow"><span class="bt-comment-msg" data-bt-comment-msg="1" role="status"></span>'+
+      '<button type="submit" class="bt-btn primary" '+(btCommentBusy?"disabled":"")+'>Comment</button>'+
+      '</div></div></form>';
+    if(btSocialError){
+      html+='<div class="bt-comments-error">'+esc(btSocialError)+
+        '<div style="margin-top:12px"><button type="button" class="bt-btn" data-bt-social-retry="1">↻ Retry</button></div></div>';
+      return html;
+    }
+    if(btCommentsLoading){
+      html+='<div class="bt-status" style="padding:18px"><div class="bt-spin"></div>Loading comments…</div>';
+      return html;
+    }
+    if(!btComments.length){
+      html+='<div class="bt-comments-empty">No comments yet — be the first to comment.</div>';
+      return html;
+    }
+    html+='<div class="bt-comment-list">'+btComments.map(function(c){
+      var own=btAuthUser&&c.uid===btAuthUser.uid;
+      return '<article class="bt-comment">'+
+        btAvatarHtml(c.photo||"",c.user||"Member")+
+        '<div class="bt-comment-body"><div class="bt-comment-meta">'+
+        '<b>'+esc(c.user||"BitPayLife Member")+'</b>'+
+        (c.handle?'<span>@'+esc(c.handle)+'</span>':'')+
+        (c.ts?'<span>'+esc(btRelTime(c.ts))+'</span>':'')+'</div>'+
+        '<p class="bt-comment-text">'+esc(c.text)+'</p>'+
+        (own?'<button type="button" class="bt-comment-delete" data-bt-comment-delete="'+
+          esc(c.id)+'">Delete</button>':'')+
+        '</div></article>';
+    }).join("")+'</div>';
+    return html;
+  }
+  function btFocusComment(){
+    var t=document.querySelector("[data-bt-comments] [data-bt-comment-input]");
+    if(t){
+      t.scrollIntoView({behavior:"smooth",block:"center"});
+      setTimeout(function(){t.focus()},280);
+    }
+  }
+  function btRenderComments(){
+    document.querySelectorAll("[data-bt-comments]").forEach(function(box){
+      var old=box.querySelector("[data-bt-comment-input]");
+      var draft=old?old.value:"",
+          wasFocused=!!(old&&document.activeElement===old),
+          selStart=old?old.selectionStart:0,selEnd=old?old.selectionEnd:0;
+      box.innerHTML=btCommentsHtml();
+      var input=box.querySelector("[data-bt-comment-input]");
+      if(input&&draft)input.value=draft;
+      if(input&&wasFocused){
+        input.focus();
+        try{input.setSelectionRange(selStart,selEnd)}catch(e){}
+      }
+      var signin=box.querySelector("[data-bt-comment-signin]");
+      if(signin)signin.addEventListener("click",function(){
+        btRequireLogin("comment and like",btFocusComment);
+      });
+      var retry=box.querySelector("[data-bt-social-retry]");
+      if(retry)retry.addEventListener("click",btRefreshVideoSocial);
+      var form=box.querySelector("[data-bt-comment-form]");
+      if(form)form.addEventListener("submit",function(e){
+        e.preventDefault();btPostComment(form);
+      });
+      box.querySelectorAll("[data-bt-comment-delete]").forEach(function(b){
+        b.addEventListener("click",function(){
+          btDeleteComment(b.getAttribute("data-bt-comment-delete"),b);
+        });
+      });
+    });
+  }
+  function btPostComment(form){
+    if(!btSocialVideo)return;
+    if(!btRequireLogin("comment",btFocusComment))return;
+    if(btCommentBusy)return;
+    var input=form.querySelector("[data-bt-comment-input]"),
+        msg=form.querySelector("[data-bt-comment-msg]"),
+        text=input.value.trim();
+    function say(t){if(msg)msg.textContent=t||""}
+    if(!text){say("Write a comment first.");input.focus();return}
+    if(text.length>500){say("Comment is too long — keep it under 500 characters.");return}
+    if(BT_ADULT_RE.test(text)||BT_ADULT_DOMAINS.test(text)){
+      say("⛔ Adult / 18+ content is not allowed on BitPayLife.");return;
+    }
+    var db=btDb();
+    if(!db){say("Cloud is not connected — check your connection.");return}
+    btCommentBusy=true;say("");
+    var btn=form.querySelector('button[type="submit"]');
+    if(btn)btn.disabled=true;
+    db.collection("superosTubeComments").add({
+      videoId:btSocialVideo.id,
+      videoTitle:String(btSocialVideo.title||"").slice(0,200),
+      uid:btAuthUser.uid,user:btMyName(),handle:btMyHandle(),
+      photo:btMyPhoto(),text:text,ts:Date.now(),
+      createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    }).then(function(){
+      btCommentBusy=false;
+      input.value="";
+      if(btn)btn.disabled=false;
+      btToast("💬 Comment posted");
+    },function(err){
+      btCommentBusy=false;
+      if(btn)btn.disabled=false;
+      say(btSocialErrorText(err));
+    });
+  }
+  function btDeleteComment(id,btn){
+    if(!id||!btAuthUser)return;
+    if(btn.getAttribute("data-confirm")!=="1"){
+      btn.setAttribute("data-confirm","1");
+      btn.classList.add("confirm");
+      btn.textContent="Confirm delete?";
+      setTimeout(function(){
+        if(btn.isConnected){
+          btn.removeAttribute("data-confirm");
+          btn.classList.remove("confirm");
+          btn.textContent="Delete";
+        }
+      },3500);
+      return;
+    }
+    var db=btDb();
+    if(!db){btToast("Cloud is not connected — check your connection.");return}
+    btn.disabled=true;btn.textContent="Deleting…";
+    db.collection("superosTubeComments").doc(id).delete()
+      .then(function(){btToast("🗑 Comment deleted")},
+        function(err){
+          btn.disabled=false;btn.textContent="Delete";
+          btn.classList.remove("confirm");
+          btn.removeAttribute("data-confirm");
+          btToast(btSocialErrorText(err));
+        });
+  }
+  function btCloseCommentsSheet(){
+    var sheet=$("btCommentsSheet");
+    if(sheet)sheet.remove();
+    if(btView.name==="watch"&&btWatch)btStartVideoSocial(btWatch,true);
+    else btStopVideoSocial(true);
+  }
+  function btOpenCommentsSheet(v){
+    if(!v||!v.id)return;
+    var old=$("btCommentsSheet");if(old)old.remove();
+    var sheet=document.createElement("div");
+    sheet.className="bt-comments-sheet";sheet.id="btCommentsSheet";
+    sheet.innerHTML='<div class="bt-comments-panel" role="dialog" aria-modal="true" aria-label="Comments">'+
+      '<div class="bt-comments-panelhead"><b>'+esc(v.title||"Video")+'</b>'+
+      '<button type="button" data-bt-comments-close="1" aria-label="Close comments">✕</button></div>'+
+      '<section class="bt-comments" data-bt-comments="1"></section></div>';
+    document.body.appendChild(sheet);
+    btStartVideoSocial(v,true);
+    sheet.addEventListener("click",function(e){
+      if(e.target===sheet||e.target.closest("[data-bt-comments-close]"))
+        btCloseCommentsSheet();
+    });
+    sheet.addEventListener("keydown",function(e){
+      if(e.key==="Escape")btCloseCommentsSheet();
+    });
+  }
   function btThumb(id,short){return "https://i.ytimg.com/vi/"+id+"/"+(short?"oardefault":((btSet.saver||window.innerWidth<900)?"mqdefault":"hqdefault"))+".jpg"}
   function btAbs(u){u=String(u||"");if(u.indexOf("//")===0)return "https:"+u;return u}
   function btRuns(t){if(!t)return "";if(t.simpleText)return t.simpleText;
@@ -28727,9 +29592,10 @@ window.BPLLoadMaps=function(cb,onErr){
       b.classList.toggle("on",b.getAttribute("data-bt-nav")===name)})}
   function btRenderSide(){
     var el=$("btSideSubs");if(!el)return;
-    el.innerHTML=btSubs.map(function(c){
+    el.innerHTML=btSubs.length?btSubs.map(function(c){
       return '<button type="button" class="bt-subrow" data-bt-chan="'+esc(c.id)+'" data-bt-handle="'+esc(c.handle||"")+'">'+
-        '<img src="'+esc(c.avatar||"")+'" alt="" loading="lazy"><b>'+esc(c.name)+'</b></button>'}).join("")}
+        '<img src="'+esc(c.avatar||"")+'" alt="" loading="lazy"><b>'+esc(c.name)+'</b></button>'}).join("")
+      :'<p style="margin:4px 10px;color:#7fa8c4;font-size:.86rem;line-height:1.5">No channels yet — subscribe to a channel and it will appear here.</p>'}
   function btScrollTop(){
     var y=btRoot.getBoundingClientRect().top+window.scrollY-66;
     window.scrollTo({top:Math.max(0,y),behavior:"auto"})}
@@ -28869,6 +29735,15 @@ window.BPLLoadMaps=function(cb,onErr){
   /* ---------- subscriptions / library ---------- */
   function btLoadSubs(){
     btView={name:"subs"};btSetNav("subs");
+    if(!btSubs.length){
+      btFeed=[];btShortsPool=[];
+      btMain.innerHTML='<div class="bt-status">📺<br><br>No subscriptions yet.<br>'+
+        (btAuthUser?'Open a channel and tap Subscribe — it will sync to your account.'
+          :'Sign in, then subscribe to channels — they will follow your account.')+
+        '<br><br>'+(btAuthUser?'':'<button type="button" class="bt-btn primary" data-bt-login="1">Sign in</button> ')+
+        '<button type="button" class="bt-btn" data-bt-nav="home">🏠 Home</button></div>';
+      return;
+    }
     var head='<div class="bt-pillbtnrow">'+btSubs.map(function(c){
       return '<button type="button" class="bt-pillbtn" data-bt-chan="'+esc(c.id)+'" data-bt-handle="'+esc(c.handle||"")+'">'+esc(c.name)+'</button>'}).join("")+
       '</div><div id="btFeedWrap">';
@@ -28911,17 +29786,33 @@ window.BPLLoadMaps=function(cb,onErr){
     btFeed=btHist.concat(liked,later,saved);
     var html="";
     if(!which||which==="library"){
+      if(btAuthUser){
+        html+='<div class="bt-you-account">'+btAvatarHtml(btMyPhoto(),btMyName())+
+          '<div style="flex:1;min-width:200px"><b>'+esc(btMyName())+
+          (btMyHandle()?' <span style="color:#7dd3fc;font-size:.9rem">@'+esc(btMyHandle())+'</span>':'')+'</b>'+
+          '<p>'+(btCloudReady?'☁️ Signed in — subscriptions, history, liked, saved and Watch Later sync with your BitPayLife account.'
+            :'☁️ Signed in — syncing your Tube account…')+'</p></div>'+
+          '<a class="bt-btn" href="#/social/profile" style="text-decoration:none">My Social profile</a>'+
+          '<button type="button" class="bt-btn" data-bt-signout="1">Sign out</button></div>';
+      }else{
+        html+='<div class="bt-you-account"><span class="bt-myinitial" aria-hidden="true">👤</span>'+
+          '<div style="flex:1;min-width:200px"><b>Guest</b>'+
+          '<p>Sign in with your BitPayLife account to comment, like, subscribe and sync your Tube across devices.</p></div>'+
+          '<button type="button" class="bt-btn primary" data-bt-login="1">Sign in</button></div>';
+      }
       html+='<div class="bt-librow"><h2>🗂️ You</h2>'+
         '<button type="button" class="bt-btn" id="btClearHist" style="margin-left:auto">🗑 History</button></div>';
-      html+=btLibSection("History","🕘",btHist.slice(0,12),"—");
-      html+=btLibSection("Watch Later","🕐",later,"—");
-      html+=btLibSection("Liked","👍",liked,"—");
-      html+=btLibSection("Saved","🔖",saved,"—");
-      html+='<div class="bt-librow"><h2>📺 Channels</h2></div>'+btSubs.map(function(c){
+      html+=btLibSection("History","🕘",btHist.slice(0,12),"No watch history yet.");
+      html+=btLibSection("Watch Later","🕐",later,"Nothing in Watch Later yet.");
+      html+=btLibSection("Liked","👍",liked,"No liked videos yet.");
+      html+=btLibSection("Saved","🔖",saved,"No saved videos yet.");
+      html+='<div class="bt-librow"><h2>📺 Channels</h2></div>'+
+        (btSubs.length?btSubs.map(function(c){
         return '<button type="button" class="bt-chanrow" data-bt-chan="'+esc(c.id)+'" data-bt-handle="'+esc(c.handle||"")+'">'+
           '<img src="'+esc(c.avatar||"")+'" alt=""><span><h3>'+esc(c.name)+'</h3><p>'+esc(c.handle||"")+
-          (c.subs?" · "+esc(c.subs):"")+'</p></span></button>'}).join("");
-    }else if(which==="history")html=btLibSection("History","🕘",btHist,"—");
+          (c.subs?" · "+esc(c.subs):"")+'</p></span></button>'}).join("")
+        :'<div class="bt-status" style="padding:8px 4px;text-align:left">No channels yet.</div>');
+    }else if(which==="history")html=btLibSection("History","🕘",btHist,"No watch history yet.");
     else if(which==="liked")html=btLibSection("Liked","👍",liked,"—");
     else if(which==="later")html=btLibSection("Watch Later","🕐",later,"—");
     btMain.innerHTML=html;
@@ -29077,13 +29968,16 @@ window.BPLLoadMaps=function(cb,onErr){
           (p.img?'<img class="bt-pimg" loading="lazy" src="'+esc(p.img)+'" alt="">':'')+'</article>'}).join("")}
     body.innerHTML=html}
   function btToggleSub(meta){
+    if(!meta||!meta.id)return;
+    if(!btRequireLogin("subscribe to channels",function(){btToggleSub(meta)}))return;
     if(btIsSub(meta.id)){btSubs=btSubs.filter(function(c){return c.id!==meta.id});btToast("Unsubscribed")}
     else{btSubs.push({id:meta.id,handle:meta.handle,name:meta.name,avatar:meta.avatar,subs:meta.subs||""});
       btLearn({channelId:meta.id,title:meta.name},3);btToast("🔔 "+meta.name)}
     btSave();btRenderSide();
     store("bt_feed_All",null);store("bt_feed_subs",null);
-    btMain.querySelectorAll("[data-bt-sub]").forEach(function(b){
-      if(b.getAttribute("data-bt-sub")===meta.id){
+    btMain.querySelectorAll("[data-bt-sub],[data-bt-subchan]").forEach(function(b){
+      if(b.getAttribute("data-bt-sub")===meta.id||
+         b.getAttribute("data-bt-subchan")===meta.id){
         var on=btIsSub(meta.id);
         b.className="bt-btn "+(on?"subbed":"primary");
         b.textContent=on?"🔔 Subscribed":"Subscribe"}})}
@@ -29092,9 +29986,10 @@ window.BPLLoadMaps=function(cb,onErr){
   function btOpenWatch(v){
     if(!v||!v.id)return;
     btView={name:"watch"};btWatch=v;btSetNav("");
-    btHist=[v].concat(btHist.filter(function(h){return h.id!==v.id})).slice(0,120);
+    v.watchedAt=Date.now();
+    btHist=[btStripVideo(v)].concat(btHist.filter(function(h){return h.id!==v.id})).slice(0,120);
     btLearn(v,2);btSave();
-    var liked=!!btLiked[v.id],saved=!!btSaved[v.id],later=!!btLater[v.id];
+    var saved=!!btSaved[v.id],later=!!btLater[v.id];
     btMain.innerHTML='<div class="bt-watch"><div>'+
       '<div class="bt-playerwrap"><div class="bt-player" id="btPlayer"></div></div>'+
       '<h2>'+esc(v.title)+'</h2>'+
@@ -29105,16 +30000,18 @@ window.BPLLoadMaps=function(cb,onErr){
       (v.channelId?'<button type="button" class="bt-btn '+(btIsSub(v.channelId)?"subbed":"primary")+'" data-bt-sub="'+esc(v.channelId)+'">'+
         (btIsSub(v.channelId)?"🔔 Subscribed":"Subscribe")+'</button>':'')+
       '<div class="bt-actions">'+
-      '<button type="button" class="bt-act'+(liked?" on":"")+'" data-bt-like="1">👍</button>'+
-      '<button type="button" class="bt-act" data-bt-dislike="1">👎</button>'+
+      '<button type="button" class="bt-act" id="btLikeBtn" data-bt-like="1" aria-label="Like this video">👍 <span class="bt-count"></span></button>'+
+      '<button type="button" class="bt-act" id="btCommentBtn" data-bt-comments-jump="1" aria-label="Comments">💬 <span class="bt-count"></span></button>'+
+      '<button type="button" class="bt-act" data-bt-dislike="1" aria-label="Show less like this">👎</button>'+
       '<button type="button" class="bt-act" data-bt-float="1" aria-label="Float this video in a mini player — it keeps playing while you browse">⧉ Mini</button>'+
       '<button type="button" class="bt-act" data-bt-share="1">↗ Share</button>'+
-      '<button type="button" class="bt-act'+(saved?" on":"")+'" data-bt-save="1">🔖</button>'+
-      '<button type="button" class="bt-act'+(later?" on":"")+'" data-bt-later="1">🕐</button>'+
-      '<a class="bt-act" href="https://www.youtube.com/watch?v='+esc(v.id)+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">💬</a>'+
+      '<button type="button" class="bt-act'+(saved?" on":"")+'" data-bt-save="1" aria-label="Save">🔖</button>'+
+      '<button type="button" class="bt-act'+(later?" on":"")+'" data-bt-later="1" aria-label="Watch Later">🕐</button>'+
       '</div></div>'+
       '<div class="bt-desc" id="btWDesc" hidden></div>'+
+      '<section class="bt-comments" data-bt-comments="1" aria-label="Comments"></section>'+
       '</div><aside class="bt-upnext" id="btUpNext"><h3>▶ Up next</h3>'+btSkeleton(4)+'</aside></div>';
+    btStartVideoSocial(v,true);
     var frame=document.createElement("iframe");
     frame.src="https://www.youtube.com/embed/"+encodeURIComponent(v.id)+
       "?autoplay=1&rel=0&playsinline=1&enablejsapi=1";
@@ -29210,13 +30107,15 @@ window.BPLLoadMaps=function(cb,onErr){
           '" onerror="this.src=\''+btThumb(s.id)+'\'" alt="">'+
           '<div class="bt-sinfo"><b>'+esc(s.channel||"⚡ Shorts")+'</b><span>'+esc(s.title)+'</span></div>'+
           '<div class="bt-sacts">'+
-          '<button type="button" data-bt-slike="'+i+'" aria-label="Like">👍</button>'+
+          '<button type="button" data-bt-slike="'+i+'" data-bt-like-video="'+esc(s.id)+'" aria-label="Like">👍<span class="bt-scount"></span></button>'+
+          '<button type="button" data-bt-scomment="'+i+'" aria-label="Comments">💬<span class="bt-scount" data-bt-comment-count="'+esc(s.id)+'"></span></button>'+
           '<button type="button" data-bt-ssave="'+i+'" aria-label="Save">🔖</button>'+
           '<button type="button" class="bt-sfloat" data-bt-sfloat="'+i+'" aria-label="Float this Short in a mini player — it keeps playing while you browse">⧉ Mini</button>'+
           '<button type="button" data-bt-sshare="'+i+'" aria-label="Share">↗</button>'+
           (s.channelId||s.handle?'<button type="button" data-bt-schan="'+i+'" aria-label="Channel">📺</button>':'')+
           '</div></div></div>'}).join("");
     document.body.appendChild(view);
+    btLoadShortLikes(list);btLoadShortCommentCounts(list);btUpdateLikeButtons();
     document.body.style.overflow="hidden";
     function close(){view.remove();document.body.style.overflow="";
       if(btShortsObs)btShortsObs.disconnect()}
@@ -29237,7 +30136,8 @@ window.BPLLoadMaps=function(cb,onErr){
       fr.setAttribute("allow","accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen");
       fr.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
       slide.insertBefore(fr,slide.firstChild);
-      btHist=[s].concat(btHist.filter(function(h){return h.id!==s.id})).slice(0,120);
+      s.watchedAt=Date.now();
+      btHist=[btStripVideo(s)].concat(btHist.filter(function(h){return h.id!==s.id})).slice(0,120);
       btLearn(s,1);btSave();
       if(i>list.length-4)btMoreShorts(list,view)}
     btShortsObs=new IntersectionObserver(function(es){
@@ -29247,6 +30147,7 @@ window.BPLLoadMaps=function(cb,onErr){
     view.addEventListener("click",function(e){
       var like=e.target.closest("[data-bt-slike]"),save=e.target.closest("[data-bt-ssave]"),
           share=e.target.closest("[data-bt-sshare]"),chan=e.target.closest("[data-bt-schan]"),
+          comment=e.target.closest("[data-bt-scomment]"),
           sfloat=e.target.closest("[data-bt-sfloat]");
       if(sfloat){
         var si=+sfloat.getAttribute("data-bt-sfloat"),s4=list[si];
@@ -29262,12 +30163,16 @@ window.BPLLoadMaps=function(cb,onErr){
           close();
         }else btToast("⚡ Short abhi load ho raha hai — ek pal ruko");
         return}
+      if(comment){btOpenCommentsSheet(list[+comment.getAttribute("data-bt-scomment")]);return}
       if(like){var s=list[+like.getAttribute("data-bt-slike")];
-        if(btLiked[s.id]){delete btLiked[s.id];like.classList.remove("on")}
-        else{btLiked[s.id]=s;like.classList.add("on");btLearn(s,3)}btSave()}
+        btToggleVideoLike(s);return}
       if(save){var s2=list[+save.getAttribute("data-bt-ssave")];
+        if(!btRequireLogin("save videos",function(){
+          if(btSaved[s2.id]){delete btSaved[s2.id];save.classList.remove("on")}
+          else{btSaved[s2.id]=btStripVideo(s2);save.classList.add("on");btToast("🔖 Saved")}
+          btSave()}))return;
         if(btSaved[s2.id]){delete btSaved[s2.id];save.classList.remove("on")}
-        else{btSaved[s2.id]=s2;save.classList.add("on");btToast("🔖 Saved")}btSave()}
+        else{btSaved[s2.id]=btStripVideo(s2);save.classList.add("on");btToast("🔖 Saved")}btSave()}
       if(share)btShare(list[+share.getAttribute("data-bt-sshare")]);
       if(chan){var s3=list[+chan.getAttribute("data-bt-schan")];close();
         btOpenChannel(s3.channelId,s3.handle)}});
@@ -29288,10 +30193,12 @@ window.BPLLoadMaps=function(cb,onErr){
         return '<div class="bt-slide" data-bt-slide="'+i+'"><div class="bt-sframe">'+
           '<img class="bt-scover" loading="lazy" src="'+btThumb(s.id,true)+'" alt="">'+
           '<div class="bt-sinfo"><b>'+esc(s.channel||"⚡ Shorts")+'</b><span>'+esc(s.title)+'</span></div>'+
-          '<div class="bt-sacts"><button type="button" data-bt-slike="'+i+'">👍</button>'+
+          '<div class="bt-sacts"><button type="button" data-bt-slike="'+i+'" data-bt-like-video="'+esc(s.id)+'" aria-label="Like">👍<span class="bt-scount"></span></button>'+
+          '<button type="button" data-bt-scomment="'+i+'" aria-label="Comments">💬<span class="bt-scount" data-bt-comment-count="'+esc(s.id)+'"></span></button>'+
           '<button type="button" data-bt-ssave="'+i+'" aria-label="Save">🔖</button>'+
           '<button type="button" class="bt-sfloat" data-bt-sfloat="'+i+'" aria-label="Float this Short in a mini player — it keeps playing while you browse">⧉ Mini</button>'+
           '<button type="button" data-bt-sshare="'+i+'" aria-label="Share">↗</button></div></div></div>'}).join(""));
+      btLoadShortLikes(fresh);btLoadShortCommentCounts(fresh);btUpdateLikeButtons();
       view.querySelectorAll(".bt-slide").forEach(function(sl){
         if(!sl._obs){sl._obs=1;btShortsObs.observe(sl)}})},function(){view._loading=false})}
   function btOpenShortsFeed(){
@@ -29438,6 +30345,22 @@ window.BPLLoadMaps=function(cb,onErr){
     var p=$("btPanel");
     if(!p.hidden&&p._kind===kind){p.hidden=true;return}
     p._kind=kind;p.hidden=false;
+    if(kind==="account"){
+      if(!btAuthUser){p.hidden=true;btOpenLogin("");return}
+      p.innerHTML='<div class="bt-account-head">'+
+        btAvatarHtml(btMyPhoto(),btMyName())+
+        '<div style="min-width:0"><b>'+esc(btMyName())+'</b>'+
+        '<small>'+esc(btMyHandle()?"@"+btMyHandle():(btAuthUser.email||"BitPayLife Member"))+'</small></div></div>'+
+        '<p class="bt-account-note">'+(btCloudReady?
+          '☁️ One BitPayLife account for Social + BPL Tube. Subscriptions, history, liked, saved and Watch Later sync across devices.':
+          '☁️ Syncing your Tube account…')+'</p>'+
+        '<div class="bt-account-actions">'+
+        '<a href="#/social/profile">👤 My Social profile</a>'+
+        '<button type="button" data-bt-nav="library">🗂️ You — history, liked, saved</button>'+
+        '<button type="button" data-bt-nav="subs">📺 Subscriptions</button>'+
+        '<button type="button" data-bt-signout="1">↩ Sign out</button>'+
+        '</div>';
+      return}
     if(kind==="settings"){
       p.innerHTML='<h4>⚙️ SETTINGS</h4>'+
         '<div class="bt-switchrow">▶ Autoplay next<button type="button" class="bt-sw'+(btSet.autoplay?" on":"")+'" data-bt-set="autoplay" aria-label="Autoplay"></button></div>'+
@@ -29458,7 +30381,7 @@ window.BPLLoadMaps=function(cb,onErr){
           '<small>'+esc(v.channel||"")+" · "+(v.ts?btRelTime(v.ts):"")+
           (v.ts&&v.ts>btSeen?' · <span style="color:#38d6ff">NEW</span>':'')+'</small></span></button>'}).join("")
         :'<div class="bt-status">🔔 —</div>');
-      btSeen=Date.now();store("bt_seen_v1",btSeen);
+      btSeen=Date.now();store("bt_seen_v1",btSeen);btSave();
       var dot=$("btBellDot");if(dot)dot.hidden=true})}
   function btCheckBell(){
     Promise.all(btSubs.slice(0,6).map(function(c){return btCap(btChannelRss(c),9000)}))
@@ -29486,8 +30409,15 @@ window.BPLLoadMaps=function(cb,onErr){
     m.addEventListener("click",function(e){
       var b=e.target.closest("[data-bt-m]");if(!b)return;
       var act=b.getAttribute("data-bt-m");
-      if(act==="later"){btLater[v.id]=v;btToast("🕐 Watch Later")}
-      if(act==="save"){btSaved[v.id]=v;btToast("🔖 Saved")}
+      if(act==="later"||act==="save"){
+        var doSave=function(){
+          if(act==="later"){btLater[v.id]=btStripVideo(v);btToast("🕐 Watch Later")}
+          else{btSaved[v.id]=btStripVideo(v);btToast("🔖 Saved")}
+          btSave()};
+        btCloseMenu();
+        if(btRequireLogin(act==="later"?"use Watch Later":"save videos",doSave))doSave();
+        return;
+      }
       if(act==="share")btShare(v);
       if(act==="chan")btOpenChannel(v.channelId,v.handle);
       if(act==="hide"){btHidden[v.id]=1;
@@ -29498,6 +30428,8 @@ window.BPLLoadMaps=function(cb,onErr){
 
   /* ---------- events ---------- */
   btRoot.addEventListener("click",function(e){
+    if(e.target.closest("[data-bt-login]")){btOpenLogin("");return}
+    if(e.target.closest("[data-bt-signout]")){btSignOut();return}
     var nav=e.target.closest("[data-bt-nav]");
     if(nav){var n=nav.getAttribute("data-bt-nav");
       $("btPanel").hidden=true;
@@ -29551,22 +30483,29 @@ window.BPLLoadMaps=function(cb,onErr){
       btToast("⧉ Floating mini player — video keeps playing while you browse");
       return}
     if(e.target.closest("[data-bt-like]")&&btWatch){
-      var b1=e.target.closest("[data-bt-like]");
-      if(btLiked[btWatch.id]){delete btLiked[btWatch.id];b1.classList.remove("on")}
-      else{btLiked[btWatch.id]=btWatch;b1.classList.add("on");btLearn(btWatch,3)}
-      btSave();return}
+      btToggleVideoLike(btWatch);return}
+    if(e.target.closest("[data-bt-comments-jump]")&&btWatch){
+      if(btAuthUser)btFocusComment();
+      else btRequireLogin("comment and like",btFocusComment);
+      return}
     if(e.target.closest("[data-bt-dislike]")&&btWatch){
       btHidden[btWatch.id]=1;btSave();btToast("👎 Kam dikhayenge");return}
     if(e.target.closest("[data-bt-save]")&&btWatch){
-      var b2=e.target.closest("[data-bt-save]");
-      if(btSaved[btWatch.id]){delete btSaved[btWatch.id];b2.classList.remove("on")}
-      else{btSaved[btWatch.id]=btWatch;b2.classList.add("on");btToast("🔖 Saved")}
-      btSave();return}
+      var doSaveWatch=function(){
+        var b2=btMain.querySelector("[data-bt-save]");
+        if(btSaved[btWatch.id]){delete btSaved[btWatch.id];if(b2)b2.classList.remove("on")}
+        else{btSaved[btWatch.id]=btStripVideo(btWatch);if(b2)b2.classList.add("on");btToast("🔖 Saved")}
+        btSave()};
+      if(btRequireLogin("save videos",doSaveWatch))doSaveWatch();
+      return}
     if(e.target.closest("[data-bt-later]")&&btWatch){
-      var b3=e.target.closest("[data-bt-later]");
-      if(btLater[btWatch.id]){delete btLater[btWatch.id];b3.classList.remove("on")}
-      else{btLater[btWatch.id]=btWatch;b3.classList.add("on");btToast("🕐 Watch Later")}
-      btSave();return}
+      var doLaterWatch=function(){
+        var b3=btMain.querySelector("[data-bt-later]");
+        if(btLater[btWatch.id]){delete btLater[btWatch.id];if(b3)b3.classList.remove("on")}
+        else{btLater[btWatch.id]=btStripVideo(btWatch);if(b3)b3.classList.add("on");btToast("🕐 Watch Later")}
+        btSave()};
+      if(btRequireLogin("use Watch Later",doLaterWatch))doLaterWatch();
+      return}
     if(e.target.closest("[data-bt-share]")&&btWatch){btShare(btWatch);return}
     if(e.target.closest("[data-bt-retry]")){btLoadHome();return}
     if(e.target.closest("[data-bt-retry-search]")){btDoSearch(btQuery);return}
@@ -29586,7 +30525,8 @@ window.BPLLoadMaps=function(cb,onErr){
     if(!e.target.closest(".bt-menu")&&!e.target.closest("[data-bt-menu]"))btCloseMenu();
     var p=$("btPanel");
     if(p&&!p.hidden&&!e.target.closest("#btPanel")&&
-       !e.target.closest("#btBell")&&!e.target.closest("#btGear"))p.hidden=true;
+       !e.target.closest("#btBell")&&!e.target.closest("#btGear")&&
+       !e.target.closest("#btAccountBtn"))p.hidden=true;
     var sug=$("btSug");
     if(sug&&!e.target.closest(".bt-search"))sug.hidden=true});
   $("btImportBtn").addEventListener("click",btImportModal);
@@ -29647,8 +30587,14 @@ window.BPLLoadMaps=function(cb,onErr){
   /* boot when tube page opens */
   var btBooted=false;
   function btBoot(){
-    if(!/#\/tube/.test(location.hash))return;
+    if(!/#\/tube/.test(location.hash)){
+      btStopVideoSocial(true);
+      var sheet=$("btCommentsSheet");if(sheet)sheet.remove();
+      btCloseLogin();
+      return;
+    }
     btRenderSide();
+    btInitAuth();
     if(!btBooted){btBooted=true;btLoadHome();setTimeout(btCheckBell,6000);setTimeout(btScrollTop,60)}}
   window.addEventListener("hashchange",btBoot);btBoot();
   }
@@ -31294,6 +32240,8 @@ window.BPLLoadMaps=function(cb,onErr){
          el.classList.contains("s2-prof-handle")||el.classList.contains("s2-prof-meta")||
          el.classList.contains("news-card")||el.classList.contains("ticker")||
          el.classList.contains("s2-ticker")||
+         el.classList.contains("bt-comment")||el.classList.contains("bt-myname")||
+         el.classList.contains("bt-account-head")||
          el.classList.contains("sai-msgs")||el.classList.contains("s2-ai-chat")))return true;
       if(el.id==="socFeed"||el.id==="s2CommentsList"||el.id==="msgMessages"||
          el.id==="socChat"||el.id==="bplLangStatus"||
@@ -35572,7 +36520,7 @@ function startCloudSync(){
     allMessages=snap.docs.map(function(d){var o=d.data()||{};o.id=d.id;return o});
     renderMessages();
   },function(e){$("soFeed").innerHTML='<div class="so-empty">'+esc(cloudErrText(e))+"</div>"});
-  commentUnsub=fbDb.collection("superosTubeComments").orderBy("ts","desc").limit(50).onSnapshot(function(snap){
+  commentUnsub=fbDb.collection("superosTubeComments").orderBy("ts","desc").limit(100).onSnapshot(function(snap){
     tubeComments=snap.docs.map(function(d){return d.data()||{}});
     renderTubeMeta();
   },function(e){$("soTubeStatus").className="so-status err";$("soTubeStatus").textContent=cloudErrText(e)});
@@ -35980,8 +36928,11 @@ function renderTubeMeta(){
   $("soLikeCount").textContent=tubeLikes===null?"—":tubeLikes;
   var list=$("soComments");
   if(!fbUser){list.innerHTML='<div class="so-comment">Sign in on Social to like and comment.</div>';return}
-  if(!tubeComments.length){list.innerHTML='<div class="so-comment">No comments yet — be the first.</div>';return}
-  list.innerHTML=tubeComments.slice(0,30).map(function(c){
+  /* BPL Tube per-video comments share this collection with a videoId;
+     Super-OS shows only its own global Tube comments. */
+  var ownComments=tubeComments.filter(function(c){return !c.videoId});
+  if(!ownComments.length){list.innerHTML='<div class="so-comment">No comments yet — be the first.</div>';return}
+  list.innerHTML=ownComments.slice(0,30).map(function(c){
     return '<div class="so-comment"><b>'+esc(c.user||"Member")+":</b> "+esc(String(c.text||"").slice(0,500))+"</div>";
   }).join("");
 }
@@ -36001,6 +36952,7 @@ $("soCommentForm").addEventListener("submit",function(ev){
   if(!fbDb)return;
   inp.value="";
   fbDb.collection("superosTubeComments").add({
+    scope:"superos",
     user:myName(),uid:fbUser.uid,text:txt.slice(0,500),
     ts:Date.now(),createdAt:firebase.firestore.FieldValue.serverTimestamp()
   }).catch(function(e){toast(cloudErrText(e))});
