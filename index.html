@@ -9053,8 +9053,26 @@ html,body{overflow-x:clip}
     .bt-act.on{background:linear-gradient(92deg,rgba(56,214,255,.4),rgba(124,58,237,.35));color:#fff;box-shadow:inset 0 0 0 1px var(--bt-line2)}
     .bt-desc{margin-top:16px;background:var(--bt-panel);border:1px solid var(--bt-line);border-radius:16px;padding:15px 17px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
     .bt-desc a{color:#7ceaff}
+    .bt-playbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;
+      padding:10px 12px;border:1px solid var(--bt-line);border-radius:16px;background:var(--bt-panel)}
+    .bt-app .bt-nextbtn{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:999px;
+      background:linear-gradient(92deg,#ff5c7a,#7c3aed);color:#fff;font-weight:900;font-size:.95rem;flex:none}
+    .bt-app .bt-nextbtn:hover{filter:brightness(1.14)}
+    .bt-app .bt-nextbtn:disabled{opacity:.45;cursor:wait;filter:none}
+    .bt-playbar-note{order:3;flex:1 1 100%;color:#9db8cc;font-size:.85rem;font-weight:600}
+    .bt-autoplay{margin-left:auto;display:inline-flex;align-items:center;gap:9px;font-weight:800}
+    .bt-app .bt-autoplay .bt-sw{width:46px;height:26px;background:rgba(255,255,255,.16)}
+    .bt-app .bt-autoplay .bt-sw.on{background:linear-gradient(92deg,#0ea5e9,#3ee6a8)}
+    .bt-autoplay .bt-sw::after{width:20px;height:20px}
+    .bt-autoplay .bt-sw.on::after{left:23px}
     .bt-upnext{display:grid;gap:14px}
     .bt-upnext h3{margin:0;font-size:1rem}
+    .bt-upnext-head{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+    .bt-upnext-head small{color:#9db8cc;font-weight:600}
+    .bt-mini.bt-next-first{background:rgba(56,214,255,.09);border:1px solid var(--bt-line2);
+      border-radius:16px;padding:8px}
+    .bt-nextbadge{position:absolute;left:6px;top:6px;z-index:2;padding:3px 8px;border-radius:999px;
+      background:linear-gradient(92deg,#ff5c7a,#7c3aed);color:#fff;font-size:.66rem;font-weight:900;letter-spacing:.05em}
     .bt-mini{display:flex;gap:11px;text-align:left;min-width:0}
     .bt-mini .bt-mthumb{position:relative;width:168px;flex:none;aspect-ratio:16/9;border-radius:13px;overflow:hidden;background:#000}
     .bt-mini img{width:100%;height:100%;object-fit:cover}
@@ -10042,6 +10060,15 @@ html,body{overflow-x:clip}
       <h2>Built in the open, day by day</h2>
       <p class="lead">Real updates with real dates — what actually shipped on bitpaylife.com. Last updated 2 January 2027.</p>
       <div class="log">
+        <article class="log-entry">
+          <span class="bp-pill live"><i></i>2 January 2027 · BPL Tube autoplay</span>
+          <h3>BPL Tube autoplay-next — the trending next song plays by itself</h3>
+          <ul>
+            <li><strong>▶ Autoplay next (on by default):</strong> when a video or song ends on BPL Tube, the next one starts automatically — no tap needed. The toggle sits right under the player and remembers your choice.</li>
+            <li><strong>🔥 Trending + related algorithm:</strong> the next pick follows what is trending (popularity, views-per-hour, freshness) and what fits the song you just heard (same artist/channel, same topic, related words), while channels and topics take turns and just-played videos do not repeat.</li>
+            <li><strong>⏭ Up next = what plays:</strong> the first video in the Up Next list, marked NEXT, is exactly what autoplay will play — and the new Next button jumps to it any time. Autoplay also follows the floating mini-player.</li>
+          </ul>
+        </article>
         <article class="log-entry">
           <span class="bp-pill live"><i></i>2 January 2027 · Missions, Quantum-AI, live prices &amp; future hubs</span>
           <h3>Four new systems from the Gemini module plan — integrated honestly</h3>
@@ -11604,7 +11631,7 @@ html,body{overflow-x:clip}
     <span>ONE WORLD · Earth Governance Vision — Your Life. Your Pay. · Pay, Grow, Live.</span>
     <span data-t="foot_free">Free community project · No investment · No token sale · Not affiliated with BitPay</span>
     <span>© 2026 BitPayLife · bitpaylife.com</span>
-    <span>Updated 2 January 2027 · Site version 56 · <a href="#/progress">What changed</a></span>
+    <span>Updated 2 January 2027 · Site version 57 · <a href="#/progress">What changed</a></span>
   </div>
 </footer>
 
@@ -28963,8 +28990,17 @@ window.BPLLoadMaps=function(cb,onErr){
   if(!btAff||typeof btAff!=="object")btAff={ch:{},kw:{}};
   if(!btAff.ch)btAff.ch={};
   if(!btAff.kw)btAff.kw={};
+  if(!btSet||typeof btSet!=="object")btSet={autoplay:true,saver:false};
+  if(btSet.autoplay===undefined)btSet.autoplay=true;   /* Autoplay next: ON by default */
   var btView={name:"home"},btFeed=[],btShortsPool=[],btSeenIds={},btLoading=false,btTopicIdx=0,
       btChip="All",btQuery="",btChan=null,btWatch=null,btUpNext=[],btObserver=null,btShortsObs=null;
+  /* Autoplay-next player state: which embed is the Tube watch player,
+     what it last reported (state / time / duration), the session play
+     chain (so the algorithm never repeats a just-played video), and
+     the duration-timer fallback for embeds that never report "ended". */
+  var btPlaySeq=[],btPlayerFrame=null,btPlayerId="",btPlayerState=-1,
+      btPlayerTime=0,btPlayerDur=0,btPlayerHeard=false,btEndedFor="",
+      btFallbackTimer=null,btPendingNext=false,btUpNextFor="";
   var BT_TOPICS=["humanoid robot","artificial intelligence","future technology","space exploration",
     "robotics","crypto blockchain","science documentary","electric vehicles","AI news","future city"];
   var BT_CHIPS=["All","For You","Live","AI","Robots","Tech","Crypto","Space","Music","Gaming","News","Sports","Comedy","Shorts"];
@@ -29792,6 +29828,95 @@ window.BPLLoadMaps=function(cb,onErr){
       res.push(pick)}
     return res}
 
+  /* ===== BPL Tube Up Next / Autoplay algorithm =====
+     The next video is picked for TRENDING + RELATED together:
+     popularity, views-per-hour velocity and freshness (what is
+     trending now), plus same artist/channel, same topic and shared
+     title keywords with the video that just played. A greedy
+     diversity re-rank then spaces channels and topics out, so one
+     channel or one topic never floods the list, and anything played
+     in this session (or watched very recently) is pushed right down.
+     The rendered Up Next order IS the autoplay order: item 1 plays. */
+  function btDurSec(v){
+    if(!v)return 0;
+    if(v._durSec)return +v._durSec||0;
+    var parts=String(v.dur||"").split(":").map(function(x){return parseInt(x,10)});
+    if(parts.length<2||parts.some(function(x){return isNaN(x)}))return 0;
+    return parts.reduce(function(a,x){return a*60+x},0)}
+  function btTrendQuery(v){
+    var t=btTopicOf(v),ch=String((v&&v.channel)||"").trim();
+    if(t==="music")return (ch?ch+" ":"")+"trending songs";
+    if(t==="tech")return "trending technology videos";
+    if(t==="sports")return "trending sports highlights";
+    if(t==="gaming")return "trending gaming videos";
+    if(t==="comedy")return "trending comedy videos";
+    if(t==="finance")return "trending crypto finance news";
+    if(t==="space")return "trending space videos";
+    if(t==="education")return "trending education videos";
+    if(t==="war")return "trending world news";
+    return "trending videos"}
+  function btRankUpNext(list,current){
+    if(!current)return btRank(list,null,false);
+    var seen={},pool=[],curKw=btKw(current.title),curTopic=btTopicOf(current),
+        curChanKw=btKw(current.channel);
+    var seqIdx={},histIdx={};
+    btPlaySeq.slice(0,14).forEach(function(id,i){seqIdx[id]=i});
+    btHist.slice(0,10).forEach(function(h,i){if(h&&h.id)histIdx[h.id]=i});
+    (list||[]).forEach(function(v){
+      if(!v||!v.id||v.id===current.id||seen[v.id]||btHidden[v.id]||
+         btHidden["ch:"+v.channelId])return;
+      seen[v.id]=1;
+      var age=v.ts?Math.max(1,(Date.now()-v.ts)/36e5):Math.max(1,btAgeHours(v.time));
+      var views=btViewsNum(v.views),s=0;
+      s+=Math.min(34,Math.log10(views+10)*6);                 /* popularity */
+      s+=30*Math.exp(-age/96);                                /* freshness */
+      if(views)s+=Math.min(20,Math.log10(views/age+1)*5);     /* trending velocity */
+      s+=v._src||0;                                           /* search-result rank */
+      if((v.channelId&&v.channelId===current.channelId)||
+         (v.handle&&current.handle&&v.handle===current.handle)||
+         (v.channel&&current.channel&&
+          v.channel.toLowerCase()===current.channel.toLowerCase()))s+=24;  /* same artist/channel */
+      var topic=btTopicOf(v);v._t=topic;
+      if(topic!=="other"&&topic===curTopic)s+=20;             /* same topic */
+      var kw=btKw(v.title),shared=0,chanShared=0;
+      kw.forEach(function(k){
+        if(curKw.indexOf(k)>=0)shared++;
+        if(curChanKw.indexOf(k)>=0)chanShared++});
+      s+=Math.min(32,shared*8)+Math.min(12,chanShared*6);     /* related title/artist words */
+      if(btIsSub(v.channelId))s+=14;
+      s+=Math.min(14,Math.log(1+(btAff.ch[v.channelId]||0))*5);
+      var affKw=0;kw.forEach(function(k){
+        affKw+=Math.min(3,Math.log(1+(btAff.kw[k]||0))*1.4)});
+      s+=Math.min(10,affKw);
+      if(btLiked[v.id])s+=10;
+      if(btSaved[v.id]||btLater[v.id])s+=6;
+      if(v.short&&!current.short)s-=38;                       /* a song is followed by a song, not a Short */
+      if(v.live&&!current.live)s-=12;
+      var dur=btDurSec(v);
+      if(dur>=90&&dur<=600)s+=6;                              /* song-length bonus */
+      if(dur>3600)s-=8;
+      if(seqIdx[v.id]!==undefined)s-=140-seqIdx[v.id]*6;      /* never repeat this session's chain */
+      else if(histIdx[v.id]!==undefined&&histIdx[v.id]>0)s-=70;
+      s+=Math.random()*4;                                     /* light exploration */
+      v._s=s;pool.push(v)});
+    var chCount={},tpCount={},res=[];
+    while(pool.length){
+      var best=-1,bestAdj=-Infinity;
+      for(var i=0;i<pool.length;i++){
+        var v=pool[i],c=v.channelId||v.channel||"?",adj=v._s,cc=chCount[c]||0;
+        adj-=cc*15+cc*cc*9;                                   /* channel diversity */
+        if(res.length&&(res[res.length-1].channelId||res[res.length-1].channel||"?")===c)adj-=34;
+        if(v._t!=="other"){
+          var tc=tpCount[v._t]||0;
+          adj-=tc*6+Math.max(0,tc-2)*10;                      /* topic diversity */
+          if(res.length&&res[res.length-1]._t===v._t)adj-=8}
+        if(adj>bestAdj){bestAdj=adj;best=i}}
+      var pick=pool.splice(best,1)[0],pc=pick.channelId||pick.channel||"?";
+      chCount[pc]=(chCount[pc]||0)+1;
+      tpCount[pick._t]=(tpCount[pick._t]||0)+1;
+      res.push(pick)}
+    return res}
+
   /* ---------- data routes ---------- */
   function btFetchText(url,ms,ext){
     var ctrl=("AbortController" in window)?new AbortController():null;
@@ -30509,16 +30634,131 @@ window.BPLLoadMaps=function(cb,onErr){
         b.className="bt-btn "+(on?"subbed":"primary");
         b.textContent=on?"🔔 Subscribed":"Subscribe"}})}
 
-  /* ---------- watch ---------- */
-  function btOpenWatch(v){
+  /* ---------- watch + autoplay next ---------- */
+  function btSyncAutoplayUI(){
+    var on=!!btSet.autoplay;
+    btRoot.querySelectorAll('[data-bt-set="autoplay"]').forEach(function(b){
+      b.classList.toggle("on",on);b.setAttribute("aria-checked",on?"true":"false")});
+    btRoot.querySelectorAll("[data-bt-autoplay-status]").forEach(function(el){
+      el.textContent=on?"Autoplay on — trending next plays by itself"
+                       :"Autoplay off — tap Next when you are ready"});
+    var head=$("btUpNextAuto");
+    if(head)head.textContent=on?"Autoplay on · trending + related, no repeats"
+                               :"Autoplay off · trending + related, no repeats"}
+  function btFallbackPool(v){
+    var pool=[].concat(btFeed||[],btShortsPool||[],btSeedList());
+    [btSaved,btLater].forEach(function(map){
+      Object.keys(map||{}).forEach(function(id){if(map[id])pool.push(map[id])})});
+    return pool.filter(function(x){return x&&x.id&&x.id!==v.id})}
+  function btRenderUpNext(){
+    var el=$("btUpNext");
+    if(el){
+      el.innerHTML='<div class="bt-upnext-head"><h3>▶ Up next</h3>'+
+        '<small id="btUpNextAuto"></small></div>'+
+        (btUpNext.length?btUpNext.map(function(x,i){
+          return '<button type="button" class="bt-mini'+(i===0?" bt-next-first":"")+
+            '" data-bt-play="'+esc(x.id)+'">'+
+            '<span class="bt-mthumb"><img loading="lazy" src="'+btThumb(x.id)+'" alt="">'+
+            (i===0?'<span class="bt-nextbadge">⏭ NEXT</span>':'')+
+            (x.dur?'<span class="bt-dur">'+esc(x.dur)+'</span>':'')+
+            (x.live?'<span class="bt-live">🔴 LIVE</span>':'')+'</span>'+
+            '<span style="min-width:0"><h4>'+esc(x.title)+'</h4><p>'+esc(x.channel||"")+
+            (x.views||x.time?'<br>'+esc([x.views,x.time].filter(Boolean).join(" · ")):'')+
+            '</p></span></button>'}).join("")
+        :btSkeleton(4))}
+    var nb=$("btNextBtn");
+    if(nb){nb.disabled=!btUpNext.length;
+      nb.title=btUpNext.length?("Next: "+(btUpNext[0].title||"")):"Finding the next video…"}
+    btSyncAutoplayUI()}
+  function btClearFallback(){
+    if(btFallbackTimer){clearTimeout(btFallbackTimer);btFallbackTimer=null}}
+  /* Duration-timer fallback: armed from the player's own reported
+     time/duration while it is playing (paused clears it), or — if an
+     embed never reports anything at all — from load + known duration.
+     The real "ended" event normally wins; this only covers embeds
+     that cannot report it, so autoplay still advances. */
+  function btArmFallback(extraSec){
+    btClearFallback();
+    if(!btSet.autoplay||!btPlayerId||!btPlayerDur)return;
+    if(btWatch&&btWatch.live)return;
+    if(btPlayerHeard&&btPlayerState!==1&&btPlayerState!==3)return;
+    var remain=Math.max(1,btPlayerDur-btPlayerTime)+(extraSec||1.6);
+    var forId=btPlayerId;
+    btFallbackTimer=setTimeout(function(){
+      btFallbackTimer=null;
+      if(btPlayerId!==forId||!btWatch||btWatch.id!==forId)return;
+      if(btPlayerFrame&&!btPlayerFrame.isConnected)return;
+      btOnVideoEnded()},remain*1000)}
+  function btPlayerListen(frame){
+    if(!frame||!frame.contentWindow)return;
+    try{
+      frame.contentWindow.postMessage(JSON.stringify(
+        {event:"listening",id:frame.id||"btPlayerFrame",channel:"widget"}),
+        "https://www.youtube.com");
+      frame.contentWindow.postMessage(JSON.stringify(
+        {event:"command",func:"addEventListener",args:["onStateChange"],
+         id:frame.id||"btPlayerFrame",channel:"widget"}),
+        "https://www.youtube.com");
+    }catch(e){}}
+  function btWirePlayer(frame,v){
+    btClearFallback();
+    btPlayerFrame=frame;btPlayerId=v.id;btPlayerState=-1;
+    btPlayerTime=0;btPlayerDur=btDurSec(v);btPlayerHeard=false;btEndedFor="";
+    /* enablejsapi=1 alone never makes the embed report anything: the
+       parent must send the "listening" handshake, then the player
+       sends onReady / onStateChange / infoDelivery (time+duration).
+       Without this, "ended" never arrived and autoplay never fired. */
+    frame.addEventListener("load",function(){
+      btPlayerListen(frame);
+      setTimeout(function(){btPlayerListen(frame)},700);
+      setTimeout(function(){btPlayerListen(frame)},2000);
+      if(btPlayerId===v.id&&!btPlayerHeard)btArmFallback(3)});
+    setTimeout(function(){if(btPlayerFrame===frame)btPlayerListen(frame)},1200)}
+  function btOnVideoEnded(){
+    if(!btWatch||btEndedFor===btWatch.id)return;
+    btEndedFor=btWatch.id;btClearFallback();
+    if(btSet.autoplay)btPlayNext(true);
+    else btToast("▶ Video ended — Autoplay is off")}
+  function btPlayNext(auto){
+    if(!btWatch)return false;
+    if(auto&&!btSet.autoplay)return false;
+    var next=btUpNext.filter(function(x){return x.id!==btWatch.id})[0];
+    if(!next){
+      btUpNext=btRankUpNext(btFallbackPool(btWatch),btWatch).slice(0,24);
+      btRenderUpNext();
+      next=btUpNext[0]}
+    if(!next){
+      if(auto){btPendingNext=true;btToast("⏭ Finding the next trending video…")}
+      else btToast("⏭ Next video is still loading…");
+      return false}
+    btPendingNext=false;
+    btToast("⏭ "+(auto?"Autoplay next: ":"Next: ")+
+      String(next.title||"").slice(0,70));
+    /* Browsing another page with the mini-player: keep it floating
+       there instead of yanking the page back to Tube. */
+    var away=!/#\/tube/.test(location.hash);
+    btOpenWatch(next,{keepPlace:away});
+    return true}
+  function btOpenWatch(v,opts){
     if(!v||!v.id)return;
+    opts=opts||{};
     btView={name:"watch"};btWatch=v;btSetNav("");
+    btPlaySeq=[v.id].concat(btPlaySeq.filter(function(id){return id!==v.id})).slice(0,30);
+    btUpNext=[];btUpNextFor=v.id;btPendingNext=false;
     v.watchedAt=Date.now();
     btHist=[btStripVideo(v)].concat(btHist.filter(function(h){return h.id!==v.id})).slice(0,120);
     btLearn(v,2);btSave();
     var saved=!!btSaved[v.id],later=!!btLater[v.id];
     btMain.innerHTML='<div class="bt-watch"><div>'+
       '<div class="bt-playerwrap"><div class="bt-player" id="btPlayer"></div></div>'+
+      '<div class="bt-playbar">'+
+      '<button type="button" class="bt-nextbtn" id="btNextBtn" data-bt-next="1" disabled '+
+        'aria-label="Play the next trending video now">⏭ Next</button>'+
+      '<span class="bt-playbar-note" data-bt-autoplay-status></span>'+
+      '<div class="bt-autoplay"><span>Autoplay</span>'+
+      '<button type="button" role="switch" aria-checked="'+(btSet.autoplay?"true":"false")+
+        '" class="bt-sw'+(btSet.autoplay?" on":"")+'" data-bt-set="autoplay" '+
+        'aria-label="Autoplay next video"></button></div></div>'+
       '<h2>'+esc(v.title)+'</h2>'+
       '<div class="bt-wrow">'+
       (v.avatar?'<img class="bt-av" src="'+esc(v.avatar)+'" alt="" data-bt-chan="'+esc(v.channelId||"")+'" data-bt-handle="'+esc(v.handle||"")+'">':'')+
@@ -30541,49 +30781,71 @@ window.BPLLoadMaps=function(cb,onErr){
       '</div><aside class="bt-upnext" id="btUpNext"><h3>▶ Up next</h3>'+btSkeleton(4)+'</aside></div>';
     btStartVideoSocial(v,true);
     var frame=document.createElement("iframe");
+    frame.id="btPlayerFrame";
+    var origin=/^https?:\/\//.test(location.origin||"")
+      ?"&origin="+encodeURIComponent(location.origin):"";
     frame.src="https://www.youtube.com/embed/"+encodeURIComponent(v.id)+
-      "?autoplay=1&rel=0&playsinline=1&enablejsapi=1";
+      "?autoplay=1&rel=0&playsinline=1&enablejsapi=1"+origin;
     frame.title=v.title;frame.allowFullscreen=true;
     frame.setAttribute("allow","accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen");
     frame.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
+    btWirePlayer(frame,v);
     /* Same floating system as Social: the video plays in place here,
        tap ⧉ Mini (or scroll / browse away) and it floats in the corner
        mini-player — drag it, hide it to the side edge, expand it back —
-       and it keeps playing while you browse the rest of BitPayLife. */
+       and it keeps playing while you browse the rest of BitPayLife.
+       Autoplay-next follows it into the mini-player too. */
     var player=$("btPlayer");
     if(window.BPLFloat){
       BPLFloat.open({media:frame,placeholder:player,
         title:v.title||"BPL Tube",originHash:"#/tube",
         sourceUrl:"https://www.youtube.com/watch?v="+v.id,sourceLabel:"YouTube",
         onClose:function(){
+          if(btPlayerFrame===frame){btPlayerFrame=null;btClearFallback()}
           if(player.isConnected&&btWatch&&btWatch.id===v.id&&!player.querySelector("iframe"))
             player.innerHTML='<button type="button" class="bt-replay" data-bt-replay="1" aria-label="Play this video again">▶<span>Play again</span></button>'}});
+      if(opts.keepPlace)BPLFloat.minimize();
     }else player.appendChild(frame);
-    btScrollTop();
+    if(!opts.keepPlace)btScrollTop();
+    btSyncAutoplayUI();
     btLoadUpNext(v)}
   function btLoadUpNext(v){
+    /* Instant provisional Up Next from what is already on the device,
+       so even a 30-second song ending early has a real next video.
+       Fresh trending + related results replace it moments later;
+       either way, item 1 in the list is what autoplay plays. */
+    var pool0=btFallbackPool(v);
+    if(pool0.length){
+      btUpNext=btRankUpNext(pool0,v).slice(0,24);
+      btRenderUpNext()}
+    function tag(list,base){
+      return (list||[]).map(function(x,i){
+        var c=Object.assign({},x);
+        c._src=base+Math.max(0,18-i)*0.55;return c})}
     var jobs=[];
-    if(v.channelId)jobs.push(btChannelRss({id:v.channelId,name:v.channel,handle:v.handle,avatar:v.avatar}));
-    jobs.push(btSearch(btKw(v.title).slice(0,4).join(" ")||v.channel||"technology")
-      .then(function(r){return r.videos},function(){return[]}));
+    if(v.channelId)jobs.push(btChannelRss({id:v.channelId,name:v.channel,handle:v.handle,avatar:v.avatar})
+      .then(function(list){return tag(list,10)},function(){return[]}));
+    var topic=btTopicOf(v);
+    var relatedQ=btKw(v.title).slice(0,5).join(" ")||v.channel||"trending videos";
+    if(topic==="music"&&!/song|music/i.test(relatedQ))relatedQ+=" song";
+    jobs.push(btSearch(relatedQ)
+      .then(function(r){return tag(r.videos,14)},function(){return[]}));
+    var trendQ=btTrendQuery(v);
+    if(trendQ.toLowerCase()!==relatedQ.toLowerCase())
+      jobs.push(btSearch(trendQ)
+        .then(function(r){return tag(r.videos,16)},function(){return[]}));
     Promise.all(jobs.map(function(j){return btCap(j,10000)})).then(function(parts){
       parts=parts.map(function(x){return x||[]});
-      if(btView.name!=="watch"||!btWatch||btWatch.id!==v.id)return;
+      if(!btWatch||btWatch.id!==v.id||btUpNextFor!==v.id)return;
       var list=parts.reduce(function(a,b){return a.concat(b)},[])
+        .concat(pool0)
         .filter(function(x){return x.id!==v.id});
-      btUpNext=btRank(list,[v],false).slice(0,24);
-      var el=$("btUpNext");if(!el)return;
-      el.innerHTML='<h3>▶ Up next</h3>'+btUpNext.map(function(x){
-        return '<button type="button" class="bt-mini" data-bt-play="'+esc(x.id)+'">'+
-          '<span class="bt-mthumb"><img loading="lazy" src="'+btThumb(x.id)+'" alt="">'+
-          (x.dur?'<span class="bt-dur">'+esc(x.dur)+'</span>':'')+
-          (x.live?'<span class="bt-live">🔴 LIVE</span>':'')+'</span>'+
-          '<span style="min-width:0"><h4>'+esc(x.title)+'</h4><p>'+esc(x.channel||"")+
-          (x.views||x.time?'<br>'+esc([x.views,x.time].filter(Boolean).join(" · ")):'')+
-          '</p></span></button>'}).join("")});
-    /* description + real views/date from the watch page */
+      btUpNext=btRankUpNext(list,v).slice(0,24);
+      btRenderUpNext();
+      if(btPendingNext&&btSet.autoplay)btPlayNext(true)});
+    /* description + real views/date/duration from the watch page */
     btYtPage("/watch?v="+v.id).then(function(data){
-      if(btView.name!=="watch"||!btWatch||btWatch.id!==v.id)return;
+      if(!btWatch||btWatch.id!==v.id)return;
       var s=JSON.stringify(data);
       var desc="",views="",date="";
       var m=s.match(/"shortDescription":"((?:[^"\\]|\\.)*)"/);
@@ -30591,6 +30853,13 @@ window.BPLLoadMaps=function(cb,onErr){
       m=s.match(/"viewCount":"(\d+)"/);
       if(m)views=Number(m[1]).toLocaleString("en-IN")+" views";
       m=s.match(/"publishDate":"([^"]+)"/);if(m)date=m[1];
+      m=s.match(/"lengthSeconds":"(\d+)"/);
+      if(m&&+m[1]>0){
+        v._durSec=+m[1];
+        if(btPlayerId===v.id&&!btPlayerDur){
+          btPlayerDur=+m[1];
+          if(!btPlayerHeard||btPlayerState===1)btArmFallback(2)}}
+      if(btView.name!=="watch")return;
       var meta=$("btWMeta");
       if(meta&&(views||date))meta.textContent=[views,date].filter(Boolean).join(" · ");
       var d=$("btWDesc");
@@ -30602,23 +30871,50 @@ window.BPLLoadMaps=function(cb,onErr){
       fetch("https://www.youtube.com/oembed?url="+encodeURIComponent(
         "https://www.youtube.com/watch?v="+v.id)+"&format=json")
         .then(function(r){return r.json()}).then(function(o){
-          if(btView.name!=="watch"||btWatch.id!==v.id)return;
+          if(!btWatch||btWatch.id!==v.id)return;
           v.title=o.title||v.title;v.channel=o.author_name||"";
           v.handle=String(o.author_url||"").replace(/^https?:\/\/(www\.)?youtube\.com\//,"");
           btOpenWatchRefresh(v)},function(){})}}
   function btOpenWatchRefresh(v){
     var h=btMain.querySelector(".bt-watch h2");if(h)h.textContent=v.title}
   window.addEventListener("message",function(e){
-    if(e.origin!=="https://www.youtube.com")return;
+    if(e.origin!=="https://www.youtube.com"&&
+       e.origin!=="https://www.youtube-nocookie.com")return;
     var d;try{d=typeof e.data==="string"?JSON.parse(e.data):e.data}catch(err){return}
-    /* Shorts playhead, so a floated Short resumes near the same second */
-    if(d&&d.event==="infoDelivery"&&d.info&&typeof d.info.currentTime==="number"){
-      var sfr=document.querySelector(".bt-shortsview iframe");
-      if(sfr&&sfr.contentWindow===e.source)sfr._btTime=d.info.currentTime;
+    if(!d||!d.event)return;
+    /* Shorts playhead, so a floated Short resumes near the same second.
+       Shorts keep their own loop/swipe behaviour — never autoplay-next. */
+    var sfr=document.querySelector(".bt-shortsview iframe");
+    if(sfr&&sfr.contentWindow===e.source){
+      if((d.event==="infoDelivery"||d.event==="initialDelivery")&&
+         d.info&&typeof d.info.currentTime==="number")
+        sfr._btTime=d.info.currentTime;
       return}
-    if(btView.name!=="watch"||!btSet.autoplay)return;
-    if(d&&d.event==="onStateChange"&&d.info===0&&btUpNext.length)
-      btOpenWatch(btUpNext[0])});
+    /* Only the Tube watch player itself can trigger autoplay-next —
+       a Social/mini embed ending must not skip the Tube queue. */
+    if(!btPlayerFrame||e.source!==btPlayerFrame.contentWindow)return;
+    if(d.event==="onReady"){btPlayerHeard=true;btPlayerListen(btPlayerFrame);return}
+    if(d.event==="onStateChange"&&typeof d.info==="number"){
+      btPlayerHeard=true;btPlayerState=d.info;
+      if(d.info===0)btOnVideoEnded();                    /* ended */
+      else if(d.info===1)btArmFallback();                /* playing */
+      else if(d.info===2)btClearFallback();              /* paused */
+      else if(d.info===3)btArmFallback(6);               /* buffering */
+      return}
+    if((d.event==="infoDelivery"||d.event==="initialDelivery")&&d.info){
+      var info=d.info;
+      if(info.videoData&&info.videoData.video_id&&
+         info.videoData.video_id!==btPlayerId)return;
+      btPlayerHeard=true;
+      if(typeof info.currentTime==="number")btPlayerTime=info.currentTime;
+      if(typeof info.duration==="number"&&info.duration>0)btPlayerDur=info.duration;
+      if(typeof info.playerState==="number")btPlayerState=info.playerState;
+      if(btPlayerState===0){btOnVideoEnded();return}
+      if(btPlayerState===1){
+        if(btPlayerDur>0&&btPlayerTime>=btPlayerDur-0.45){btOnVideoEnded();return}
+        btArmFallback()}
+      else if(btPlayerState===2)btClearFallback()}});
+
 
   /* ---------- shorts viewer ---------- */
   function btOpenShorts(list,start){
@@ -30664,6 +30960,8 @@ window.BPLLoadMaps=function(cb,onErr){
       fr.title=s.title;fr.allowFullscreen=true;
       fr.setAttribute("allow","accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen");
       fr.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
+      fr.addEventListener("load",function(){btPlayerListen(fr);
+        setTimeout(function(){btPlayerListen(fr)},800)});
       slide.insertBefore(fr,slide.firstChild);
       s.watchedAt=Date.now();
       btHist=[btStripVideo(s)].concat(btHist.filter(function(h){return h.id!==s.id})).slice(0,120);
@@ -30915,7 +31213,7 @@ window.BPLLoadMaps=function(cb,onErr){
       return}
     if(kind==="settings"){
       p.innerHTML='<h4>⚙️ SETTINGS</h4>'+
-        '<div class="bt-switchrow">▶ Autoplay next<button type="button" class="bt-sw'+(btSet.autoplay?" on":"")+'" data-bt-set="autoplay" aria-label="Autoplay"></button></div>'+
+        '<div class="bt-switchrow">▶ Autoplay next<button type="button" role="switch" aria-checked="'+(btSet.autoplay?"true":"false")+'" class="bt-sw'+(btSet.autoplay?" on":"")+'" data-bt-set="autoplay" aria-label="Autoplay next video"></button></div>'+
         '<div class="bt-switchrow">📶 Data saver<button type="button" class="bt-sw'+(btSet.saver?" on":"")+'" data-bt-set="saver" aria-label="Data saver"></button></div>'+
         '<div class="bt-switchrow">🗑 History<button type="button" class="bt-btn" data-bt-clearhist="1">Clear</button></div>'+
         '<div class="bt-switchrow">🎯 Algorithm<button type="button" class="bt-btn" data-bt-resetaff="1">Reset</button></div>';
@@ -31030,6 +31328,7 @@ window.BPLLoadMaps=function(cb,onErr){
     var play=e.target.closest("[data-bt-play]");
     if(play){$("btPanel").hidden=true;
       btOpenWatch(btFindVideo(play.getAttribute("data-bt-play")));return}
+    if(e.target.closest("[data-bt-next]")&&btWatch){btPlayNext(false);return}
     if(e.target.closest("[data-bt-replay]")&&btWatch){btOpenWatch(btWatch);return}
     if(e.target.closest("[data-bt-float]")&&btWatch){
       if(window.BPLFloat&&BPLFloat.isOpen())BPLFloat.minimize();
@@ -31072,7 +31371,15 @@ window.BPLLoadMaps=function(cb,onErr){
     if(e.target.closest("[data-bt-retry-subs]")){btLoadSubs();return}
     var set=e.target.closest("[data-bt-set]");
     if(set){var k=set.getAttribute("data-bt-set");btSet[k]=!btSet[k];
-      set.classList.toggle("on",btSet[k]);btSave();return}
+      set.classList.toggle("on",btSet[k]);
+      set.setAttribute("aria-checked",btSet[k]?"true":"false");
+      if(k==="autoplay"){
+        btSyncAutoplayUI();
+        if(btSet.autoplay){btEndedFor="";btArmFallback(2);
+          btToast("▶ Autoplay on — next trending video plays by itself")}
+        else{btClearFallback();btPendingNext=false;
+          btToast("⏸ Autoplay off")}}
+      btSave();return}
     if(e.target.closest("[data-bt-clearhist]")){btHist=[];btSave();btToast("🗑 History clear");return}
     if(e.target.closest("[data-bt-resetaff]")){btAff={ch:{},kw:{}};btSave();btToast("🎯 Reset");return}
   });
